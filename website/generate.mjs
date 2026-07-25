@@ -458,9 +458,9 @@ a{color:var(--accent)}
 .wit-doc .note,.wit-doc aside{background:var(--surface-2);border-left:3px solid var(--accent);
   padding:.7rem 1rem;border-radius:8px;margin:1.2em 0}
 img,svg{max-width:100%;height:auto}
-/* Wide content never forces the page to scroll sideways — it scrolls itself */
+/* Wide content never forces the page to scroll sideways — it scrolls itself.
+   Tables keep normal table layout on desktop; they go scrollable only on mobile. */
 .wit-doc pre,.wit-doc table{max-width:100%}
-.wit-doc table{display:block;overflow-x:auto}
 
 @media(max-width:820px){
   body{overflow-x:hidden}
@@ -477,6 +477,7 @@ img,svg{max-width:100%;height:auto}
   .wit-doc h1{font-size:1.9rem}
   .wit-doc h2{font-size:1.3rem}
   .wit-doc pre{font-size:.8rem}
+  .wit-doc table{display:block;overflow-x:auto}
 }
 @media(max-width:720px){
   .wit-doc .example{grid-template-columns:1fr}

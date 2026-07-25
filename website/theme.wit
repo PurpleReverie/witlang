@@ -43,9 +43,9 @@ h1, h2, h3 { font-weight: 700; letter-spacing: -0.01em; }
 a { color: var(--accent); text-underline-offset: 3px; }
 html, body { overflow-x: hidden; }
 img, svg { max-width: 100%; height: auto; }
-/* Any code block or table scrolls inside its own box — never widens the page */
+/* Code blocks scroll inside their own box — never widen the page. Tables keep
+   normal table layout on desktop; their wrapper scrolls if too wide. */
 pre { max-width: 100%; overflow-x: auto; }
-table { display: block; max-width: 100%; overflow-x: auto; }
 .spec-table { overflow-x: auto; }
 .wrap { max-width: 1060px; margin: 0 auto; padding: 0 1.5rem; }
 .grad { background: linear-gradient(95deg, var(--accent), var(--accent-2));
