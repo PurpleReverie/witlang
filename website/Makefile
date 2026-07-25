@@ -16,19 +16,13 @@ CLI  := ../packages/cli/dist/bin.js
 # One compiled artifact standing in for "the @witlang packages are built".
 DIST := ../packages/parser/dist/index.js
 
-# User-local tool dir (ensure-tools.sh installs pnpm/pm2 here without root).
-# Put it on PATH for every recipe so make's /bin/sh finds them.
+# User-local tool dir (ensure-tools.sh installs pnpm if missing, without root).
+# Put it on PATH for every recipe so make's /bin/sh finds it.
 PNPM_HOME ?= $(HOME)/.local/share/pnpm
 export PATH := $(PNPM_HOME):$(PATH)
 
-# `make ship` — build here (where the toolchain works), then rsync just the
-# static output to the server. The server needs nothing: no pnpm, no @witlang
-# install, no build. Override on the CLI if the host/path change.
-SSH_HOST   ?= Per-Wit-Lang
-REMOTE_DIR ?= /home/witlang/webapps/witlang/website/build
-
 .DEFAULT_GOAL := help
-.PHONY: help build docs landing serve open clean dist config deploy undeploy logs ship ship-dry
+.PHONY: help build docs landing serve open clean dist config deploy undeploy logs
 
 help:
 	@echo 'Wit website targets:'
@@ -38,13 +32,12 @@ help:
 	@echo '  make clean   remove build/ and site.html'
 	@echo '  make dist    force-rebuild the @witlang packages'
 	@echo '  make config  regenerate parts/config.wit from .env (repo/brand)'
-	@echo '  make ship    build here, rsync static build/ to the server (no server build)'
 	@echo '  make deploy  build, then serve build/ under pm2 (port/host from .env)'
 	@echo '  make undeploy  stop and remove the pm2 process'
 	@echo '  make logs    tail the pm2 process logs'
 	@echo ''
-	@echo 'Config lives in website/.env (copy .env.example). Set WIT_REPO_URL,'
-	@echo 'WIT_SITE_TITLE, WIT_SITE_TAGLINE, WIT_SITE_URL, and PORT/HOST there.'
+	@echo 'Deploy: on the server, `git pull && make build`; the web server serves'
+	@echo 'website/build/. Config lives in website/.env (copy .env.example).'
 
 # The generator and CLI import the compiled @witlang packages. Build them once
 # if the dist is missing; after editing the parser/renderer, run `make dist`.
@@ -102,16 +95,6 @@ logs:
 
 open:
 	@open 'http://localhost:$(PORT)/'
-
-# Build locally, then push ONLY the static output to the server. The server
-# serves build/ with nginx (or the zero-dep server.mjs) — no toolchain there.
-# --delete makes the remote mirror local exactly. Preview first with ship-dry.
-ship: build
-	rsync -avz --delete build/ $(SSH_HOST):$(REMOTE_DIR)/
-	@echo "Shipped build/ -> $(SSH_HOST):$(REMOTE_DIR)"
-
-ship-dry: build
-	rsync -avzn --delete build/ $(SSH_HOST):$(REMOTE_DIR)/
 
 clean:
 	rm -rf build site.html
