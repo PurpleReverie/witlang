@@ -86,8 +86,9 @@ describe('migrate — body forms', () => {
     expect(run('@card title:Kappa status:draft card@')).toBe('@card(title: Kappa, status: draft) card@');
   });
 
-  it('reports mid-body pipe switching', () => {
-    const res = migrate('@scene\nCalm.\n|mood tense|\nStorm.\nscene@', '<t>', { defs: new Map() });
+  it('folds mid-body pipes into the params, last value winning, as 0.2 read them', () => {
+    const res = migrate('@scene(mood: calm)\nCalm.\n|mood tense|\nStorm.\nscene@', '<t>', { defs: new Map() });
+    expect(res.output).toBe('@scene(mood: tense)\nCalm.\nStorm.\nscene@');
     expect(res.warnings.map((w) => w.message).join()).toMatch(/mid-body/);
   });
 });

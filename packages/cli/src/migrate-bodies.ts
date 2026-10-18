@@ -29,7 +29,7 @@ export function migrateBody(
 }
 
 // The `name@` that closes the open at `i` (the stray pass recorded where).
-function closeIndex(ctx: MigrateCtx, i: number): number {
+export function closeIndex(ctx: MigrateCtx, i: number): number {
   const at = (ctx.tokens[i] as NodeOpen).closeEnd;
   if (at === undefined) return -1;
   return ctx.tokens.findIndex((t, j) => j > i && t.kind === 'nodeClose' && end(t) === at);

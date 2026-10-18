@@ -6,8 +6,8 @@
 
 import { CORE_VOCAB_NAMES, type NodeOpen, type ParenArgs, type Token } from '@witlang/parser';
 
-import type { MigrateCtx } from './migrate.js';
-import { migrateBody } from './migrate-bodies.js';
+import { warn, type MigrateCtx } from './migrate.js';
+import { closeIndex, migrateBody } from './migrate-bodies.js';
 import { param, splitPieces, unquote } from './migrate-text.js';
 
 const end = (t: Token): number => t.loc.offset + t.loc.length;
@@ -36,8 +36,18 @@ export function migrateUse(ctx: MigrateCtx, i: number): number {
   const nameEnd = end(ctx.tokens[k - 1]!);
   const target = targetOf(ctx, open.name);
   const parens = ctx.tokens[k]?.kind === 'parenArgs' ? ctx.tokens[k] as ParenArgs : null;
-  if (parens !== null) { fixSpaceSeparated(ctx, parens, target); k += 1; }
+  if (parens !== null) k += 1;
   const run = pipeRun(ctx, k, target);
+  const mid = open.paired === true ? midBodyPipes(ctx, i, run?.next ?? k) : [];
+  if (mid.length > 0) {
+    const before = [...(parens === null ? [] : parensParams(parens, target)), ...(run?.params ?? [])];
+    const upTo = run?.end ?? (parens === null ? nameEnd : end(parens));
+    const merged = lastWins(namePositional([...before, ...mid], target));
+    ctx.edits.push({ start: nameEnd, end: upTo, text: `(${merged.map((p) => param(p.name, p.value)).join(', ')})` });
+    warn(ctx, open.loc.offset, 'mid-body pipes moved into the params — 0.2 applied the last value to the whole use');
+    return run?.next ?? k;
+  }
+  if (parens !== null) fixSpaceSeparated(ctx, parens, target);
   if (run !== null) {
     writeParams(ctx, nameEnd, parens, run.end, run.params);
     return run.next;
@@ -142,6 +152,65 @@ function slotParam(ctx: MigrateCtx, open: number, close: number): Param | null {
 // `body` is reserved in 0.3; a 0.2 capture of that name is `body_text`.
 export function paramName(name: string, target: UseTarget): string {
   return name === 'body' && target.captures.includes('body_text') ? 'body_text' : name;
+}
+
+// ---------------------------------------------------------------------------
+// Mid-body pipes: a `|k v|` line inside the body. 0.2 let the last value
+// of each key win for the whole use, so they fold into the params.
+// ---------------------------------------------------------------------------
+
+function midBodyPipes(ctx: MigrateCtx, i: number, from: number): Param[] {
+  const close = closeIndex(ctx, i);
+  const out: Param[] = [];
+  let depth = 0;
+  for (let j = from; j < close; j += 1) {
+    const t = ctx.tokens[j]!;
+    if (t.kind === 'nodeOpen' && t.paired === true) depth += 1;
+    else if (t.kind === 'nodeClose') depth -= 1;
+    else if (t.kind === 'pipeOpen' && depth === 0 && !ctx.consumed.has(j) && startsLine(ctx, t.loc.offset)) {
+      const c = findKind(ctx.tokens, j + 1, 'pipeClose');
+      if (c === -1) continue;
+      for (let x = j; x <= c; x += 1) ctx.consumed.add(x);
+      const p = slotParam(ctx, j, c);
+      if (p !== null) out.push(p);
+      deleteSpan(ctx, t.loc.offset, end(ctx.tokens[c]!));
+      j = c;
+    }
+  }
+  return out;
+}
+
+function startsLine(ctx: MigrateCtx, offset: number): boolean {
+  return ctx.src.slice(ctx.src.lastIndexOf('\n', offset - 1) + 1, offset).trim() === '';
+}
+
+// Remove a pipe — and its whole line when nothing else is on it.
+function deleteSpan(ctx: MigrateCtx, start: number, stop: number): void {
+  const lineStart = ctx.src.lastIndexOf('\n', start - 1) + 1;
+  const nl = ctx.src.indexOf('\n', stop);
+  const lineEnd = nl === -1 ? ctx.src.length : nl;
+  const alone = ctx.src.slice(lineStart, start).trim() === '' && ctx.src.slice(stop, lineEnd).trim() === '';
+  if (alone) ctx.edits.push({ start: lineStart, end: Math.min(lineEnd + 1, ctx.src.length), text: '' });
+  else ctx.edits.push({ start, end: stop, text: '' });
+}
+
+function parensParams(parens: ParenArgs, target: UseTarget): Param[] {
+  return splitPieces(parens.raw).map((piece) => {
+    const key = KEY_RE.exec(piece.text);
+    if (key !== null) return { name: key[1]!, value: piece.text.slice(key[0].length).trim() };
+    const m = /^([A-Za-z_][\w-]*)[ \t]+(\S[\s\S]*)$/.exec(piece.text);
+    if (m !== null && target.names.includes(m[1]!)) return { name: m[1]!, value: m[2]! };
+    return { name: null, value: piece.text };
+  });
+}
+
+function lastWins(params: Param[]): Param[] {
+  const out: Param[] = [];
+  for (const p of params) {
+    const at = p.name === null ? -1 : out.findIndex((q) => q.name === p.name);
+    if (at >= 0) out[at] = p; else out.push(p);
+  }
+  return out;
 }
 
 // 0.2 bound positional values to a headerless definition's captures in
