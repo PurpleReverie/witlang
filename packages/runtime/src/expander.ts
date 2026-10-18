@@ -81,12 +81,9 @@ export function expand(resolved: ResolvedDocument): ExpandedDocument {
   const bridge = createLhBridge({
     expanded,
     resolved,
-    parseAndExpand: (src) => {
-      const sub = parse(src, '<inject>');
-      const subResolved = resolve(sub);
-      const subExpanded = expand(subResolved);
-      return subExpanded.children;
-    },
+    // An injected snippet expands against the document's definitions and
+    // data (C17: `lh.inject(id, '@greet there')` couldn't see `#greet`).
+    parseAndExpand: (src) => expand({ ...resolved, children: parse(src, '<inject>').children }).children,
   });
   return runScripts(expanded, bridge);
 }

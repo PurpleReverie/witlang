@@ -1,0 +1,3 @@
+<% lh.set('n', 5) %>
+
+N is <% lh.data.n %>.

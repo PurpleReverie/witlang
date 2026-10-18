@@ -1,0 +1,5 @@
+@@style .x { color: red; width: 100px } style@@
+
+One two three.
+
+Words: <% lh.prose().wordCount() %>

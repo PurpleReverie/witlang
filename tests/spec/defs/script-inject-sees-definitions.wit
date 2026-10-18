@@ -1,0 +1,7 @@
+#greet: Hello !!
+
+<%
+lh.inject('slot', '@greet there');
+%>
+
+@section(id: slot) placeholder section@

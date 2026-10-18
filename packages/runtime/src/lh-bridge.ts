@@ -67,7 +67,7 @@ export interface BridgeDeps {
 
 export function createLhBridge(deps: BridgeDeps): LhBridge {
   const overlay = new Map<string, unknown>();
-  const data = buildDataProxy(deps.resolved);
+  const data = buildDataProxy(deps.resolved, overlay);
   return {
     data,
     overlay,
@@ -86,17 +86,20 @@ export function createLhBridge(deps: BridgeDeps): LhBridge {
 // lh.data — read-only proxy over resolved DataDefs.
 // ---------------------------------------------------------------------------
 
+// A value set by `lh.set` (C17) is visible here, ahead of the document's
+// own data of that name.
 function buildDataProxy(
-  resolved: ResolvedDocument,
+  resolved: ResolvedDocument, overlay: ReadonlyMap<string, unknown>,
 ): Record<string, LhData | undefined> {
   const target: Record<string, LhData | undefined> = {};
   return new Proxy(target, {
     get: (_t, key) => {
       if (typeof key !== 'string') return undefined;
+      if (overlay.has(key)) return overlay.get(key) as LhData;
       const def = resolved.dataDefs.get(key);
       return def === undefined ? undefined : asLhValue(def.value);
     },
-    has: (_t, key) => typeof key === 'string' && resolved.dataDefs.has(key),
+    has: (_t, key) => typeof key === 'string' && (overlay.has(key) || resolved.dataDefs.has(key)),
     set: () => false,
     deleteProperty: () => false,
   });
@@ -253,16 +256,28 @@ function injectInto(deps: BridgeDeps, id: string, witSource: string): void {
   (target as NodeUse).body = fresh as (Block | Inline)[];
 }
 
+function proseOf(nodes: readonly TreeNode[]): string {
+  let out = '';
+  for (const n of nodes) {
+    if (n.kind === 'text') out += (n as { value: string }).value;
+    else if (n.kind === 'nodeUse' && (n as NodeUse).raw === true) continue;
+    else {
+      const kids = mutableChildList(n);
+      if (kids !== null) out += (n.kind === 'paragraph' ? ' ' : '') + proseOf(kids) + ' ';
+    }
+  }
+  return out;
+}
+
 // ---------------------------------------------------------------------------
 // Prose — concatenate all text content across the tree.
 // ---------------------------------------------------------------------------
 
+// Raw bodies (`@@style`, `@@math`) are not prose; text runs within a
+// paragraph join as written, and blocks are separated by a space (C17:
+// joining every text node with a space split words and counted CSS).
 function proseResult(expanded: ExpandedDocument): ProseResult {
-  const parts: string[] = [];
-  walkTree(expanded.children, (n) => {
-    if (n.kind === 'text') parts.push(n.value);
-  });
-  const text = parts.join(' ');
+  const text = proseOf(expanded.children as unknown as TreeNode[]).replace(/\s+/g, ' ');
   return {
     text,
     wordCount(): number {
