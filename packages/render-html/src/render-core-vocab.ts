@@ -76,7 +76,8 @@ function renderCoreElement(
 function renderGeneric(
   tag: string, use: NodeUse, renderBody: BodyRenderer,
 ): string {
-  const attrs = coreAttrs(use.params, tag);
+  const start = tag === 'ol' ? paramValue(use.params, 'start') : undefined;
+  const attrs = coreAttrs(use.params, tag) + (start !== undefined && /^\d+$/.test(start) ? ` start="${start}"` : '');
   const body = tag === 'pre' || tag === 'code' ? preText(renderBody(use)) : renderBody(use);
   return `<${tag}${attrs}>${flattenIfInline(tag, body)}</${tag}>`;
 }
