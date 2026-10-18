@@ -829,6 +829,19 @@ ol@
 <ol><li>Weil, S. (1952). <em>Gravity and Grace</em>.</li><li>Berger, J. (1972). <em>Ways of Seeing</em>.</li></ol>
 ```
 
+Used bare on its own line, the list renders one paragraph per entry.
+
+```wit
++#sources: Weil, S. (1952). _Gravity and Grace_. !!
++#sources: Berger, J. (1972). _Ways of Seeing_. !!
+
+@sources
+```
+
+```html expected
+<p>Weil, S. (1952). <em>Gravity and Grace</em>.</p><p>Berger, J. (1972). <em>Ways of Seeing</em>.</p>
+```
+
 # Records
 
 A record is a set of named values in `{ … }`, written `key: value`. A key may

@@ -122,7 +122,7 @@ function concatBodies(
   return out;
 }
 
-// Each `+#name:` value-block contribution represents one logical
+// Each `+#name:` value contribution (one line or several) is one logical
 // element (e.g. one bibliography entry). Wrap its inline body in a
 // Paragraph so block-level expansion of the merged def keeps each
 // contribution on its own line, instead of fusing them into a single
@@ -131,7 +131,7 @@ function concatBodies(
 export function wrapPartialBody(
   def: NodeDef,
 ): readonly (Block | Inline | Record | Collection)[] {
-  if (def.shape !== 'value-block') return def.body;
+  if (def.shape !== 'value-block' && def.shape !== 'single-line') return def.body;
   if (def.body.length === 0) return def.body;
   const inlines: Inline[] = [];
   for (const item of def.body) {
