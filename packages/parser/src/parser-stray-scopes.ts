@@ -7,6 +7,7 @@ import {
 } from './parser-stray-state.js';
 import type { NodeOpen } from './tokens.js';
 import { defEnd, usesBodyCapture } from './parser-closeless.js';
+import { endLineDefAtLineEnd } from './parser-stray-line-def.js';
 
 // Every open is a candidate for the next `name@` close (nearest open wins).
 // Closeless names (void core names, definitions without a body slot) still
@@ -53,10 +54,12 @@ export function onAdditive(st: StrayState, i: number): number {
 export function onHashOpen(st: StrayState, i: number): number {
   const tok = st.tokens[i];
   if (tok.kind !== 'hashOpen' || !isDefHeader(st, i)) return demote(st, i, i);
+  const singleLine = isSingleLineHeader(st, i);
+  if (singleLine) endLineDefAtLineEnd(st, i);
   st.scopes.push({
     type: 'def', name: tok.name, line: tok.loc.line,
     closable: hasCloserAfter(st, `def:${tok.name}`, i),
-    singleLine: isSingleLineHeader(st, i),
+    singleLine,
     bodyCapture: usesBodyCapture(st.tokens, i + 1, defEnd(st.tokens, i, tok.name)),
   });
   return keep(st, i);
