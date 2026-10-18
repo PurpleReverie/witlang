@@ -41,6 +41,15 @@ describe('collectSemanticTokens', () => {
     expect(tags.length).toBeGreaterThan(0);
   });
 
+  it('colours the close of a user-defined parenthesis form and of name@', () => {
+    const src = '#title\n@h1 ::body:: h1@\ntitle#\n\n(title The Keeper title)\n\n@title Again title@\n';
+    const tags = collectSemanticTokens(parse(src), src).filter((t) => t.tokenType === 'tag');
+    const at = (line: number, ch: number, len: number) => tags.some((t) => t.line === line && t.startChar === ch && t.length === len);
+    expect(at(4, 0, 6)).toBe(true);   // (title
+    expect(at(4, 18, 6)).toBe(true);  // title)
+    expect(at(6, 13, 6)).toBe(true);  // title@
+  });
+
   it('emits property tokens for access-path segments', () => {
     const tokens = tokenize('@book.title\n');
     const props = tokens.filter((t) => t.tokenType === 'property');

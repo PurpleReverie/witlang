@@ -2,6 +2,7 @@
 // LSP encodes tokens as a flat number[] where every 5 numbers describe one
 // token: [deltaLine, deltaStart, length, tokenType, tokenModifiers].
 
+import { closeTokens } from './semantic-closes.js';
 import type {
   Block,
   Comment,
@@ -52,9 +53,11 @@ export interface RawToken {
 }
 
 // Walk the Document and produce raw tokens. Pure: no I/O, deterministic.
-export function collectSemanticTokens(doc: Document): RawToken[] {
+// With the source, closes (`title)`, `title@`) are coloured too.
+export function collectSemanticTokens(doc: Document, source?: string): RawToken[] {
   const out: RawToken[] = [];
   visitBlocks(doc.children, out);
+  if (source !== undefined) out.push(...closeTokens(doc.children, source));
   return sortTokens(out);
 }
 

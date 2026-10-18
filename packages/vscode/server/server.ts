@@ -109,7 +109,7 @@ connection.languages.semanticTokens.on(
 function semanticTokens(params: SemanticTokensParams): SemanticTokens {
   const state = cache.get(params.textDocument.uri);
   if (!state?.parsed) return { data: [] };
-  const raw = collectSemanticTokens(state.parsed);
+  const raw = collectSemanticTokens(state.parsed, state.source);
   const builder = new SemanticTokensBuilder();
   const typeIndex = new Map(SEMANTIC_TOKEN_TYPES.map((n, i) => [n, i]));
   for (const t of raw) {
