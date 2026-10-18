@@ -1,7 +1,56 @@
 {
-  "error": {
-    "code": "E_UNCLOSED_NODE",
-    "message": "unclosed @aside"
+  "ast": {
+    "children": [
+      {
+        "body": [
+          {
+            "body": [
+              {
+                "children": [
+                  {
+                    "body": null,
+                    "closeStyle": "bare",
+                    "inline": true,
+                    "kind": "nodeUse",
+                    "name": "em",
+                    "params": [],
+                    "paramsSource": "none"
+                  },
+                  {
+                    "kind": "text",
+                    "value": " the lens kept its vigil !!"
+                  }
+                ],
+                "kind": "paragraph"
+              }
+            ],
+            "closeStyle": "named",
+            "inline": false,
+            "kind": "nodeUse",
+            "name": "aside",
+            "params": [
+              {
+                "name": "tone",
+                "value": "wry"
+              }
+            ],
+            "paramsSource": "pipes"
+          }
+        ],
+        "closeStyle": "named",
+        "inline": false,
+        "kind": "nodeUse",
+        "name": "chapter",
+        "params": [
+          {
+            "name": "title",
+            "value": "The Lamp"
+          }
+        ],
+        "paramsSource": "pipes"
+      }
+    ],
+    "kind": "document"
   },
-  "ok": false
+  "ok": true
 }

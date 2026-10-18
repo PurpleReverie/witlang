@@ -1,5 +1,5 @@
 === html (exit 1) ===
-tests/fixtures/17-combinations/nested-nodes-with-params.wit:2:1: E_UNCLOSED_NODE: unclosed @aside
+tests/fixtures/17-combinations/nested-nodes-with-params.wit:1:1: E_UNRESOLVED_REFERENCE: Unresolved reference @chapter
 
 === md (exit 1) ===
-tests/fixtures/17-combinations/nested-nodes-with-params.wit:2:1: E_UNCLOSED_NODE: unclosed @aside
+tests/fixtures/17-combinations/nested-nodes-with-params.wit:1:1: E_UNRESOLVED_REFERENCE: Unresolved reference @chapter

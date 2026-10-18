@@ -17,6 +17,7 @@ interface Scope {
   line: number;
   closable: boolean;
   singleLine: boolean; // `#name: text …` — also ends at a paragraph break
+  valueBlock?: boolean; // `@name(…):` use, closed by `!!`
 }
 
 interface StrayState {
@@ -186,23 +187,30 @@ function findScope(st: StrayState, match: (s: Scope) => boolean): number {
   return -1;
 }
 
-// `!!` closes the innermost scope that has no explicit closer: a
-// definition, or a node opened on the same line (`@em text !!`). A scope
-// with its own closer stops the search — there `!!` is an exclamation —
-// except a node opened on the `!!` line, whose closer may belong to a
-// later use (`+#bib: @cite |…| !!`).
+// `!!` closes value blocks only: the innermost definition without its own
+// `name#` closer, or a `@name(…):` value-block use. It never closes an
+// ordinary node use — elsewhere it is two exclamation marks. A scope with
+// its own closer stops the search.
 function onBangBang(st: StrayState, i: number): number {
   const line = st.tokens[i].loc.line;
   for (let k = st.scopes.length - 1; k >= 0; k -= 1) {
     const s = st.scopes[k];
-    const sameLineNode = s.type === 'node' && s.line === line;
-    if (s.closable && !sameLineNode) break;
-    if (!s.closable && (s.type === 'def' || sameLineNode)) {
-      st.scopes.length = k;
-      return keep(st, i);
+    if (s.type === 'node') {
+      if (s.valueBlock) return closeScope(st, i, k);
+      // A node opened on this line can't be closed by `!!`, and its closer
+      // may belong to a later use (`+#bib: @cite(…) !!`): look past it.
+      if (s.closable && s.line !== line) break;
+      continue;
     }
+    if (s.closable) break;
+    return closeScope(st, i, k);
   }
   return demote(st, i, i);
+}
+
+function closeScope(st: StrayState, i: number, k: number): number {
+  st.scopes.length = k;
+  return keep(st, i);
 }
 
 function endSingleLineDefs(st: StrayState): void {
