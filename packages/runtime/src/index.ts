@@ -44,3 +44,4 @@ export {
 } from './core-vocab.js';
 
 export { scanCloseless, scanNames, type GraphNames } from './closeless-scan.js';
+export { templateNames, templatesDir } from './template-paths.js';

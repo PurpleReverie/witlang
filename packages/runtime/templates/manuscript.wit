@@ -1,0 +1,32 @@
+~ wit/manuscript — standard manuscript format for submitting fiction:
+~ US Letter, 1 in margins, 12 pt Courier double-spaced, indented
+~ paragraphs, chapters on new pages, "#" scene breaks.
+
+reference ./shared/pieces.wit
+
+@@style
+:root {
+  --wit-sans: "Courier Prime", "Courier New", Courier, monospace;
+  --wit-page: 8.5in;
+  --wit-pad: 1in;
+}
+@page {
+  size: letter;
+  margin: 1in;
+  @bottom-center { content: none; }
+  @top-right { content: counter(page); font-family: "Courier New", Courier, monospace; font-size: 12pt; }
+}
+@page :first { @top-right { content: none; } }
+body { font-size: 12pt; line-height: 2; }
+.wit-doc p { margin: 0; }
+.wit-doc :where(p:not([class])) { text-indent: 0.5in; }
+.wit-doc h1, .wit-doc h2, .wit-doc h3 { font-size: 12pt; font-weight: 400; color: var(--wit-ink); text-align: center; margin: 0; }
+.wit-doc .wit-title { margin-top: 3in; text-transform: uppercase; }
+.wit-doc .wit-subtitle, .wit-doc .wit-author, .wit-doc .wit-date { font-size: 12pt; text-align: center; color: var(--wit-ink); margin: 0; }
+.wit-doc .wit-author::before { content: "by "; }
+.wit-doc h1.wit-chapter { break-before: page; margin: 2in 0 1em; }
+.wit-doc hr.wit-scenebreak { margin: 0; }
+.wit-doc hr.wit-scenebreak::after { content: "#"; color: var(--wit-ink); }
+.wit-doc blockquote { border: 0; color: var(--wit-ink); padding: 0; margin: 0 0.5in; }
+.wit-doc em { font-style: normal; text-decoration: underline; }
+style@@

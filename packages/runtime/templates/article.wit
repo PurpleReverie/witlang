@@ -1,0 +1,31 @@
+~ wit/article — a long read for the web. No page frame: a narrow
+~ serif column on the page background, a large title, sans headings.
+~ Follows the reader's light or dark setting.
+
+reference ./shared/pieces.wit
+
+@@style
+:root {
+  --wit-serif: "Charter", "Bitstream Charter", "Sitka Text", Cambria, "Iowan Old Style", Georgia, serif;
+  --wit-heading: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+body { background: var(--wit-bg); padding: 0; font-family: var(--wit-serif); font-size: 1.15rem; line-height: 1.65; }
+.wit-doc { max-width: 40rem; padding: 4rem 1.25rem 6rem; border: 0; box-shadow: none; }
+.wit-doc h1, .wit-doc h2, .wit-doc h3, .wit-doc h4 { font-family: var(--wit-heading); font-weight: 700; color: var(--wit-ink); }
+.wit-doc .wit-title { font-size: 2.6rem; line-height: 1.1; letter-spacing: -0.01em; }
+.wit-doc .wit-subtitle { font-size: 1.35rem; line-height: 1.4; margin-bottom: 1.5rem; }
+.wit-doc .wit-author, .wit-doc .wit-date { font-family: var(--wit-heading); font-size: 0.85rem; color: var(--wit-muted); }
+.wit-doc .wit-date { margin-bottom: 2.5rem; }
+.wit-doc p { margin: 0 0 1.1em; }
+.wit-doc h2 { font-size: 1.5rem; margin: 2.2em 0 0.6em; }
+.wit-doc h3 { font-size: 1.2rem; color: var(--wit-ink); margin: 1.8em 0 0.5em; }
+.wit-doc h1.wit-chapter { font-size: 1.9rem; margin: 2.4em 0 0.6em; }
+.wit-doc blockquote { font-size: 1.3rem; line-height: 1.45; font-style: italic; border-left: 3px solid var(--wit-accent); color: var(--wit-ink); padding-left: 1.2em; margin: 1.6em 0; }
+.wit-doc figure { margin: 2em 0; }
+.wit-doc img { border-radius: 4px; }
+.wit-doc figcaption { font-family: var(--wit-heading); font-size: 0.8rem; }
+.wit-doc .wit-abstract, .wit-doc .wit-summary { font-size: 1.25rem; line-height: 1.5; color: var(--wit-muted); }
+.wit-doc .wit-abstract h2, .wit-doc .wit-summary h2 { display: none; }
+@media (max-width: 860px) { .wit-doc { padding: 2rem 1.25rem 4rem; } }
+@media print { body { font-size: 11pt; } .wit-doc { max-width: none; } }
+style@@

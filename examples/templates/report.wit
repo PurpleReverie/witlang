@@ -1,0 +1,44 @@
+reference wit/report
+
+(title Harbour Light Network Review title)
+(subtitle Condition, risk and renewal options subtitle)
+(author Coastal Operations Group author)
+(date October 2026 date)
+
+(summary
+The network's twelve lights are in serviceable condition, but four have
+lenses or housings near the end of their working life. We recommend
+replacing the Pencarrow and Cape Palliser lanterns in the next financial
+year and moving all stations to remote monitoring by 2028.
+summary)
+
+(chapter Findings chapter)
+
+(h2 Condition h2)
+
+(table
+(thead (tr (th Station th) (th Built th) (th Condition th) (th Action th) tr) thead)
+(tbody
+(tr (td Pencarrow td) (td 1859 td) (td Poor td) (td Replace lantern td) tr)
+(tr (td Cape Palliser td) (td 1897 td) (td Poor td) (td Replace lantern td) tr)
+(tr (td Baring Head td) (td 1935 td) (td Fair td) (td Monitor td) tr)
+(tr (td Somes Island td) (td 1900 td) (td Good td) (td None td) tr)
+tbody)
+table)
+
+(note Condition grades follow the 2024 asset-management standard. note)
+
+(h2 Risk h2)
+
+Two lights are exposed to coastal erosion. Neither is at immediate risk,
+but both need a relocation plan within ten years.
+
+(warning The Cape Palliser access road closes in heavy swell; plan works for summer. warning)
+
+(chapter Recommendations chapter)
+
+(ol
+(li Replace the Pencarrow and Cape Palliser lanterns in 2027. li)
+(li Fit remote monitoring to all stations by 2028. li)
+(li Commission erosion surveys at both exposed sites. li)
+ol)

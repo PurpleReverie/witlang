@@ -1,0 +1,20 @@
+~ wit/letter — a formal letter. A letterhead from the title, the
+~ sender's address and the date on the right, the recipient on the
+~ left, a bold subject line, and room for a signature.
+
+reference ./shared/pieces.wit
+
+@@style
+:root { --wit-page: 210mm; --wit-pad: 25mm; }
+@page { size: A4; margin: 22mm 25mm 25mm; }
+@page :first { @bottom-center { content: none; } }
+body { font-size: 11pt; line-height: 1.45; }
+.wit-doc .wit-title { font-size: 18pt; font-weight: 700; letter-spacing: 0.04em; text-align: center; padding-bottom: 0.4em; border-bottom: 1px solid var(--wit-rule); margin: 0 0 1.5em; }
+.wit-doc .wit-subtitle { text-align: center; font-size: 10pt; margin: -1.2em 0 1.5em; }
+.wit-doc .wit-from { text-align: right; margin: 0 0 1em; }
+.wit-doc .wit-date { text-align: right; color: var(--wit-ink); margin: 0 0 2em; }
+.wit-doc .wit-to { margin: 0 0 2em; }
+.wit-doc .wit-subject { margin: 0 0 1.2em; }
+.wit-doc .wit-closing { margin: 1.8em 0 0; }
+.wit-doc .wit-signature { margin: 3.5em 0 0; }
+style@@

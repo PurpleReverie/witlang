@@ -1,0 +1,31 @@
+~ wit/report — a business or technical report. A sans-serif page
+~ with an accent colour, a cover, an executive summary on its own page,
+~ sections on new pages, callouts, and "Page N of M" at the foot.
+
+reference ./shared/pieces.wit
+
+@@style
+:root { --wit-page: 210mm; --wit-pad: 22mm; }
+@page {
+  size: A4;
+  margin: 22mm 22mm 26mm;
+  @bottom-center { content: none; }
+  @bottom-right { content: "Page " counter(page) " of " counter(pages); font-family: Calibri, Carlito, Arial, sans-serif; font-size: 8.5pt; color: #5f6368; }
+}
+@page :first { @bottom-right { content: none; } }
+body { font-size: 10.5pt; line-height: 1.5; }
+.wit-doc .wit-title { font-size: 30pt; font-weight: 700; line-height: 1.1; color: var(--wit-accent); margin: 70mm 0 0.3em; padding-top: 0.4em; border-top: 6px solid var(--wit-accent); }
+.wit-doc .wit-subtitle { font-size: 15pt; margin-bottom: 3em; }
+.wit-doc .wit-author { font-weight: 700; }
+.wit-doc .wit-summary, .wit-doc .wit-abstract { break-before: page; background: var(--wit-faint); padding: 1em 1.2em; border-left: 4px solid var(--wit-accent); }
+.wit-doc .wit-summary h2, .wit-doc .wit-abstract h2 { font-size: 13pt; color: var(--wit-accent); }
+.wit-doc h1, .wit-doc h2, .wit-doc h3 { font-weight: 700; color: var(--wit-ink); }
+.wit-doc h1.wit-chapter { break-before: page; font-size: 20pt; color: var(--wit-accent); border-bottom: 2px solid var(--wit-accent); padding-bottom: 0.2em; margin: 0 0 0.8em; }
+.wit-doc h2 { font-size: 14pt; margin: 1.5em 0 0.4em; }
+.wit-doc h3 { font-size: 11.5pt; color: var(--wit-accent); margin: 1.2em 0 0.3em; }
+.wit-doc table { width: 100%; font-size: 9.5pt; }
+.wit-doc thead th { background: var(--wit-accent); color: #fff; border-color: var(--wit-accent); }
+.wit-doc tbody tr:nth-child(even) td { background: var(--wit-faint); }
+.wit-doc .wit-note { border-left-color: var(--wit-accent); }
+.wit-doc .wit-warning { border-left-color: #c47f00; background: #fff6e0; color: #202124; }
+style@@

@@ -1,0 +1,119 @@
+=== html (exit 0) ===
+<article class="wit-doc"><style>.wit-doc .wit-title { margin: 0 0 0.2em; }
+.wit-doc .wit-subtitle { font-size: 1.25em; color: var(--wit-muted); margin: 0 0 0.8em; }
+.wit-doc .wit-author, .wit-doc .wit-affiliation, .wit-doc .wit-date { margin: 0; }
+.wit-doc .wit-affiliation, .wit-doc .wit-date { color: var(--wit-muted); }
+.wit-doc .wit-date { margin-bottom: 1.5em; }
+.wit-doc .wit-abstract, .wit-doc .wit-summary { margin: 1.5em 0; }
+.wit-doc .wit-abstract h2, .wit-doc .wit-summary h2 {
+  font-size: 1em; font-weight: 700; margin: 0 0 0.4em;
+}
+.wit-doc .wit-keywords { margin: 0 0 1.5em; }
+.wit-doc .wit-dedication { font-style: italic; margin: 2em 0; }
+.wit-doc .wit-dedication p { text-align: center; }
+.wit-doc .wit-epigraph { border: 0; font-style: italic; margin: 1.5em 2em; }
+.wit-doc .wit-pagebreak { break-after: page; }
+.wit-doc hr.wit-scenebreak { border: 0; margin: 1.2em 0; text-align: center; overflow: visible; }
+.wit-doc hr.wit-scenebreak::after { content: "*\2003*\2003*"; color: var(--wit-muted); }
+.wit-doc .wit-warning { border-left-color: #c47f00; }
+.wit-doc .wit-references p { padding-left: 1.5em; text-indent: -1.5em; margin-bottom: 0.5em; }
+.wit-doc .wit-from, .wit-doc .wit-to, .wit-doc .wit-signature, .wit-doc .wit-affiliation,
+.wit-doc .wit-epigraph p, .wit-doc .wit-dedication p { white-space: pre-line; }
+.wit-doc .wit-subject { font-weight: 700; }
+.wit-doc .wit-closing { margin-top: 1.5em; }
+.wit-doc .wit-signature { margin-top: 2.5em; }
+@media screen {
+  .wit-doc .wit-pagebreak { border-top: 1px dashed var(--wit-rule); margin: 2em 0; }
+}</style><style>:root { --wit-page: 210mm; --wit-pad: 22mm; }
+@page {
+  size: A4;
+  margin: 22mm 22mm 26mm;
+  @bottom-center { content: none; }
+  @bottom-right { content: "Page " counter(page) " of " counter(pages); font-family: Calibri, Carlito, Arial, sans-serif; font-size: 8.5pt; color: #5f6368; }
+}
+@page :first { @bottom-right { content: none; } }
+body { font-size: 10.5pt; line-height: 1.5; }
+.wit-doc .wit-title { font-size: 30pt; font-weight: 700; line-height: 1.1; color: var(--wit-accent); margin: 70mm 0 0.3em; padding-top: 0.4em; border-top: 6px solid var(--wit-accent); }
+.wit-doc .wit-subtitle { font-size: 15pt; margin-bottom: 3em; }
+.wit-doc .wit-author { font-weight: 700; }
+.wit-doc .wit-summary, .wit-doc .wit-abstract { break-before: page; background: var(--wit-faint); padding: 1em 1.2em; border-left: 4px solid var(--wit-accent); }
+.wit-doc .wit-summary h2, .wit-doc .wit-abstract h2 { font-size: 13pt; color: var(--wit-accent); }
+.wit-doc h1, .wit-doc h2, .wit-doc h3 { font-weight: 700; color: var(--wit-ink); }
+.wit-doc h1.wit-chapter { break-before: page; font-size: 20pt; color: var(--wit-accent); border-bottom: 2px solid var(--wit-accent); padding-bottom: 0.2em; margin: 0 0 0.8em; }
+.wit-doc h2 { font-size: 14pt; margin: 1.5em 0 0.4em; }
+.wit-doc h3 { font-size: 11.5pt; color: var(--wit-accent); margin: 1.2em 0 0.3em; }
+.wit-doc table { width: 100%; font-size: 9.5pt; }
+.wit-doc thead th { background: var(--wit-accent); color: #fff; border-color: var(--wit-accent); }
+.wit-doc tbody tr:nth-child(even) td { background: var(--wit-faint); }
+.wit-doc .wit-note { border-left-color: var(--wit-accent); }
+.wit-doc .wit-warning { border-left-color: #c47f00; background: #fff6e0; color: #202124; }</style><h1 class="wit-title">Harbour Light Network Review</h1>
+<p class="wit-subtitle">Condition, risk and renewal options</p>
+<p class="wit-author">Coastal Operations Group</p>
+<p class="wit-date">October 2026</p>
+<section class="wit-summary"><h2>Summary</h2>
+<p>The network&#39;s twelve lights are in serviceable condition, but four have
+lenses or housings near the end of their working life. We recommend
+replacing the Pencarrow and Cape Palliser lanterns in the next financial
+year and moving all stations to remote monitoring by 2028.</p>
+</section>
+<h1 class="wit-chapter">Findings</h1>
+<h2>Condition</h2>
+<table><thead><tr><th>Station</th><th>Built</th><th>Condition</th><th>Action</th></tr>
+</thead>
+<tbody><tr><td>Pencarrow</td><td>1859</td><td>Poor</td><td>Replace lantern</td></tr>
+<tr><td>Cape Palliser</td><td>1897</td><td>Poor</td><td>Replace lantern</td></tr>
+<tr><td>Baring Head</td><td>1935</td><td>Fair</td><td>Monitor</td></tr>
+<tr><td>Somes Island</td><td>1900</td><td>Good</td><td>None</td></tr>
+</tbody>
+</table>
+<aside class="wit-note"><p>Condition grades follow the 2024 asset-management standard.</p>
+</aside>
+<h2>Risk</h2>
+<p>Two lights are exposed to coastal erosion. Neither is at immediate risk,
+but both need a relocation plan within ten years.</p>
+<aside class="wit-warning"><p>The Cape Palliser access road closes in heavy swell; plan works for summer.</p>
+</aside>
+<h1 class="wit-chapter">Recommendations</h1>
+<ol><li>Replace the Pencarrow and Cape Palliser lanterns in 2027.</li>
+<li>Fit remote monitoring to all stations by 2028.</li>
+<li>Commission erosion surveys at both exposed sites.</li>
+</ol>
+</article>
+
+=== md (exit 0) ===
+# Harbour Light Network Review
+
+Condition, risk and renewal options
+
+Coastal Operations Group
+
+October 2026
+
+## Summary
+
+The network's twelve lights are in serviceable condition, but four have lenses or housings near the end of their working life. We recommend replacing the Pencarrow and Cape Palliser lanterns in the next financial year and moving all stations to remote monitoring by 2028.
+
+# Findings
+
+## Condition
+
+| Station | Built | Condition | Action |
+| --- | --- | --- | --- |
+| Pencarrow | 1859 | Poor | Replace lantern |
+| Cape Palliser | 1897 | Poor | Replace lantern |
+| Baring Head | 1935 | Fair | Monitor |
+| Somes Island | 1900 | Good | None |
+
+> Condition grades follow the 2024 asset-management standard.
+
+## Risk
+
+Two lights are exposed to coastal erosion. Neither is at immediate risk, but both need a relocation plan within ten years.
+
+> The Cape Palliser access road closes in heavy swell; plan works for summer.
+
+# Recommendations
+
+1. Replace the Pencarrow and Cape Palliser lanterns in 2027.
+2. Fit remote monitoring to all stations by 2028.
+3. Commission erosion surveys at both exposed sites.

@@ -1,0 +1,91 @@
+=== html (exit 0) ===
+<article class="wit-doc"><style>.wit-doc .wit-title { margin: 0 0 0.2em; }
+.wit-doc .wit-subtitle { font-size: 1.25em; color: var(--wit-muted); margin: 0 0 0.8em; }
+.wit-doc .wit-author, .wit-doc .wit-affiliation, .wit-doc .wit-date { margin: 0; }
+.wit-doc .wit-affiliation, .wit-doc .wit-date { color: var(--wit-muted); }
+.wit-doc .wit-date { margin-bottom: 1.5em; }
+.wit-doc .wit-abstract, .wit-doc .wit-summary { margin: 1.5em 0; }
+.wit-doc .wit-abstract h2, .wit-doc .wit-summary h2 {
+  font-size: 1em; font-weight: 700; margin: 0 0 0.4em;
+}
+.wit-doc .wit-keywords { margin: 0 0 1.5em; }
+.wit-doc .wit-dedication { font-style: italic; margin: 2em 0; }
+.wit-doc .wit-dedication p { text-align: center; }
+.wit-doc .wit-epigraph { border: 0; font-style: italic; margin: 1.5em 2em; }
+.wit-doc .wit-pagebreak { break-after: page; }
+.wit-doc hr.wit-scenebreak { border: 0; margin: 1.2em 0; text-align: center; overflow: visible; }
+.wit-doc hr.wit-scenebreak::after { content: "*\2003*\2003*"; color: var(--wit-muted); }
+.wit-doc .wit-warning { border-left-color: #c47f00; }
+.wit-doc .wit-references p { padding-left: 1.5em; text-indent: -1.5em; margin-bottom: 0.5em; }
+.wit-doc .wit-from, .wit-doc .wit-to, .wit-doc .wit-signature, .wit-doc .wit-affiliation,
+.wit-doc .wit-epigraph p, .wit-doc .wit-dedication p { white-space: pre-line; }
+.wit-doc .wit-subject { font-weight: 700; }
+.wit-doc .wit-closing { margin-top: 1.5em; }
+.wit-doc .wit-signature { margin-top: 2.5em; }
+@media screen {
+  .wit-doc .wit-pagebreak { border-top: 1px dashed var(--wit-rule); margin: 2em 0; }
+}</style><style>:root {
+  --wit-serif: "Charter", "Bitstream Charter", "Sitka Text", Cambria, "Iowan Old Style", Georgia, serif;
+  --wit-heading: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+body { background: var(--wit-bg); padding: 0; font-family: var(--wit-serif); font-size: 1.15rem; line-height: 1.65; }
+.wit-doc { max-width: 40rem; padding: 4rem 1.25rem 6rem; border: 0; box-shadow: none; }
+.wit-doc h1, .wit-doc h2, .wit-doc h3, .wit-doc h4 { font-family: var(--wit-heading); font-weight: 700; color: var(--wit-ink); }
+.wit-doc .wit-title { font-size: 2.6rem; line-height: 1.1; letter-spacing: -0.01em; }
+.wit-doc .wit-subtitle { font-size: 1.35rem; line-height: 1.4; margin-bottom: 1.5rem; }
+.wit-doc .wit-author, .wit-doc .wit-date { font-family: var(--wit-heading); font-size: 0.85rem; color: var(--wit-muted); }
+.wit-doc .wit-date { margin-bottom: 2.5rem; }
+.wit-doc p { margin: 0 0 1.1em; }
+.wit-doc h2 { font-size: 1.5rem; margin: 2.2em 0 0.6em; }
+.wit-doc h3 { font-size: 1.2rem; color: var(--wit-ink); margin: 1.8em 0 0.5em; }
+.wit-doc h1.wit-chapter { font-size: 1.9rem; margin: 2.4em 0 0.6em; }
+.wit-doc blockquote { font-size: 1.3rem; line-height: 1.45; font-style: italic; border-left: 3px solid var(--wit-accent); color: var(--wit-ink); padding-left: 1.2em; margin: 1.6em 0; }
+.wit-doc figure { margin: 2em 0; }
+.wit-doc img { border-radius: 4px; }
+.wit-doc figcaption { font-family: var(--wit-heading); font-size: 0.8rem; }
+.wit-doc .wit-abstract, .wit-doc .wit-summary { font-size: 1.25rem; line-height: 1.5; color: var(--wit-muted); }
+.wit-doc .wit-abstract h2, .wit-doc .wit-summary h2 { display: none; }
+@media (max-width: 860px) { .wit-doc { padding: 2rem 1.25rem 4rem; } }
+@media print { body { font-size: 11pt; } .wit-doc { max-width: none; } }</style><h1 class="wit-title">The Last Keeper of Pencarrow</h1>
+<p class="wit-subtitle">When the light went automatic in 1935, a way of life went with it.</p>
+<p class="wit-author">Mara Finch</p>
+<p class="wit-date">19 October 2026</p>
+<p>The lamp at Pencarrow Head was lit for the first time on New Year&#39;s Day,
+1859. For the next seventy-six years someone climbed the tower every
+evening to light it, and every morning to put it out.</p>
+<h2>A day governed by the lamp</h2>
+<p>The keeper&#39;s day began at dusk. The wick had to be trimmed, the lens
+polished free of salt, and the clockwork wound so the beam would keep
+turning through the night.</p>
+<blockquote><p>The light must be kept burning, whatever else is neglected.</p>
+</blockquote>
+<p>The instruction was printed inside the front cover of every log. Keepers
+took it literally: entries record nights spent at the top of the tower in
+gales, rewinding the mechanism every two hours.</p>
+<h2>Automation</h2>
+<p>In 1935 the Marine Department installed an automatic lamp, and the last
+keeper left the station. The log ends mid-page.</p>
+</article>
+
+=== md (exit 0) ===
+# The Last Keeper of Pencarrow
+
+When the light went automatic in 1935, a way of life went with it.
+
+Mara Finch
+
+19 October 2026
+
+The lamp at Pencarrow Head was lit for the first time on New Year's Day, 1859. For the next seventy-six years someone climbed the tower every evening to light it, and every morning to put it out.
+
+## A day governed by the lamp
+
+The keeper's day began at dusk. The wick had to be trimmed, the lens polished free of salt, and the clockwork wound so the beam would keep turning through the night.
+
+> The light must be kept burning, whatever else is neglected.
+
+The instruction was printed inside the front cover of every log. Keepers took it literally: entries record nights spent at the top of the tower in gales, rewinding the mechanism every two hours.
+
+## Automation
+
+In 1935 the Marine Department installed an automatic lamp, and the last keeper left the station. The log ends mid-page.

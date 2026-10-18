@@ -1,0 +1,42 @@
+~ wit/thesis — a thesis or dissertation. A4, serif at 12pt with
+~ one-and-a-half spacing, a title page, front matter and each chapter
+~ on a new page, and a wide left margin for binding.
+
+reference ./shared/pieces.wit
+
+@@style
+:root {
+  --wit-sans: "Charter", "Bitstream Charter", "Sitka Text", Cambria, "Iowan Old Style", Georgia, serif;
+  --wit-page: 210mm;
+  --wit-pad: 25mm 25mm 25mm 35mm;
+}
+@page {
+  size: A4;
+  margin: 25mm 25mm 28mm 35mm;
+  @bottom-center { font-family: Charter, Cambria, Georgia, serif; font-size: 10pt; }
+}
+@page :first { @bottom-center { content: none; } }
+body { font-size: 12pt; line-height: 1.6; }
+.wit-doc { hyphens: auto; }
+.wit-doc p { margin: 0; text-align: justify; }
+.wit-doc :where(p:not([class]) + p:not([class])) { text-indent: 1.5em; }
+.wit-doc .wit-title { font-size: 24pt; font-weight: 700; line-height: 1.2; text-align: center; margin: 60mm 0 0.5em; }
+.wit-doc .wit-subtitle { font-size: 15pt; text-align: center; color: var(--wit-ink); margin-bottom: 4em; }
+.wit-doc .wit-author { font-size: 14pt; text-align: center; }
+.wit-doc .wit-affiliation, .wit-doc .wit-date { text-align: center; color: var(--wit-ink); }
+.wit-doc .wit-affiliation { margin-top: 1em; }
+.wit-doc .wit-abstract, .wit-doc .wit-dedication, .wit-doc .wit-summary { break-before: page; }
+.wit-doc .wit-abstract h2, .wit-doc .wit-summary h2 { font-size: 16pt; margin: 0 0 1em; }
+.wit-doc .wit-dedication { margin-top: 70mm; }
+.wit-doc .wit-epigraph { margin: 3em 3em 2em auto; max-width: 60%; font-size: 11pt; }
+.wit-doc h1, .wit-doc h2, .wit-doc h3, .wit-doc h4 { color: var(--wit-ink); font-weight: 700; }
+.wit-doc h1.wit-chapter { break-before: page; font-size: 22pt; margin: 3em 0 1.5em; }
+.wit-doc h2 { font-size: 15pt; margin: 1.8em 0 0.6em; }
+.wit-doc h3 { font-size: 12.5pt; margin: 1.4em 0 0.4em; }
+.wit-doc blockquote { color: var(--wit-ink); border: 0; padding: 0; margin: 1em 2.5em; font-size: 11pt; line-height: 1.45; }
+.wit-doc figcaption, .wit-doc caption { font-size: 10.5pt; color: var(--wit-ink); }
+.wit-doc .wit-references { break-before: page; }
+.wit-doc .wit-references h2 { font-size: 22pt; margin: 3em 0 1.5em; }
+.wit-doc .wit-references p { text-align: left; }
+@media print { .wit-doc a { color: inherit; text-decoration: none; } }
+style@@

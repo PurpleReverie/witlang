@@ -49,7 +49,8 @@
   "scripts": {
     "typecheck": "tsc --build --noEmit",
     "bundle:client": "esbuild client/extension.ts --bundle --platform=node --target=node20 --external:vscode --format=cjs --outfile=client/dist/extension.js",
-    "bundle:server": "esbuild server/server.ts --bundle --platform=node --target=node20 --external:vscode --format=cjs --outfile=server/dist/server.js",
+    "bundle:server": "esbuild server/server.ts --bundle --platform=node --target=node20 --external:vscode --format=cjs --banner:js=\"const import_meta_url = require('url').pathToFileURL(__filename).href;\" --define:import.meta.url=import_meta_url --outfile=server/dist/server.js && pnpm run bundle:templates",
+    "bundle:templates": "rm -rf server/templates && cp -R ../runtime/templates server/templates",
     "bundle": "pnpm run bundle:client && pnpm run bundle:server && pnpm run bundle:cjs-marker",
     "bundle:cjs-marker": "mkdir -p client/dist server/dist && printf '%s' '{\"type\":\"commonjs\"}' > client/dist/package.json && printf '%s' '{\"type\":\"commonjs\"}' > server/dist/package.json",
     "build": "pnpm run bundle",

@@ -1,0 +1,105 @@
+=== html (exit 0) ===
+<article class="wit-doc"><style>.wit-doc .wit-title { margin: 0 0 0.2em; }
+.wit-doc .wit-subtitle { font-size: 1.25em; color: var(--wit-muted); margin: 0 0 0.8em; }
+.wit-doc .wit-author, .wit-doc .wit-affiliation, .wit-doc .wit-date { margin: 0; }
+.wit-doc .wit-affiliation, .wit-doc .wit-date { color: var(--wit-muted); }
+.wit-doc .wit-date { margin-bottom: 1.5em; }
+.wit-doc .wit-abstract, .wit-doc .wit-summary { margin: 1.5em 0; }
+.wit-doc .wit-abstract h2, .wit-doc .wit-summary h2 {
+  font-size: 1em; font-weight: 700; margin: 0 0 0.4em;
+}
+.wit-doc .wit-keywords { margin: 0 0 1.5em; }
+.wit-doc .wit-dedication { font-style: italic; margin: 2em 0; }
+.wit-doc .wit-dedication p { text-align: center; }
+.wit-doc .wit-epigraph { border: 0; font-style: italic; margin: 1.5em 2em; }
+.wit-doc .wit-pagebreak { break-after: page; }
+.wit-doc hr.wit-scenebreak { border: 0; margin: 1.2em 0; text-align: center; overflow: visible; }
+.wit-doc hr.wit-scenebreak::after { content: "*\2003*\2003*"; color: var(--wit-muted); }
+.wit-doc .wit-warning { border-left-color: #c47f00; }
+.wit-doc .wit-references p { padding-left: 1.5em; text-indent: -1.5em; margin-bottom: 0.5em; }
+.wit-doc .wit-from, .wit-doc .wit-to, .wit-doc .wit-signature, .wit-doc .wit-affiliation,
+.wit-doc .wit-epigraph p, .wit-doc .wit-dedication p { white-space: pre-line; }
+.wit-doc .wit-subject { font-weight: 700; }
+.wit-doc .wit-closing { margin-top: 1.5em; }
+.wit-doc .wit-signature { margin-top: 2.5em; }
+@media screen {
+  .wit-doc .wit-pagebreak { border-top: 1px dashed var(--wit-rule); margin: 2em 0; }
+}</style><style>:root {
+  --wit-sans: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Charter, Georgia, serif;
+  --wit-page: 6in;
+  --wit-pad: 0.75in 0.6in;
+}
+@page {
+  size: 6in 9in;
+  margin: 0.7in 0.6in 0.8in;
+  @bottom-center { font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 9pt; }
+}
+@page :left { margin-left: 0.6in; margin-right: 0.8in; }
+@page :right { margin-left: 0.8in; margin-right: 0.6in; }
+@page :first { @bottom-center { content: none; } }
+body { font-size: 10.5pt; line-height: 1.45; }
+.wit-doc { hyphens: auto; }
+.wit-doc p { margin: 0; text-align: justify; orphans: 2; widows: 2; }
+.wit-doc :where(p:not([class]) + p:not([class])) { text-indent: 1.3em; }
+.wit-doc h1, .wit-doc h2, .wit-doc h3 { color: var(--wit-ink); font-weight: 400; text-align: center; }
+.wit-doc .wit-title { font-size: 26pt; line-height: 1.15; margin: 2in 0 0.4em; }
+.wit-doc .wit-subtitle { text-align: center; font-style: italic; font-size: 13pt; color: var(--wit-ink); }
+.wit-doc .wit-author { text-align: center; font-size: 13pt; letter-spacing: 0.12em; text-transform: uppercase; margin-top: 3em; }
+.wit-doc .wit-date, .wit-doc .wit-affiliation { text-align: center; }
+.wit-doc .wit-dedication { break-before: page; margin-top: 2.5in; }
+.wit-doc .wit-epigraph { break-before: page; margin: 2in 1.5em 0; font-size: 10pt; }
+.wit-doc .wit-epigraph p { text-align: center; }
+.wit-doc h1.wit-chapter { break-before: page; font-size: 18pt; margin: 1.6in 0 0.5in; letter-spacing: 0.05em; }
+.wit-doc h1.wit-chapter + p::first-letter { float: left; font-size: 3.6em; line-height: 0.82; padding: 0.06em 0.08em 0 0; }
+.wit-doc hr.wit-scenebreak::after { content: "⁂"; color: var(--wit-ink); }
+.wit-doc hr.wit-scenebreak + p { text-indent: 0; }
+.wit-doc h2 { font-size: 13pt; font-style: italic; margin: 1.5em 0 0.6em; }
+.wit-doc blockquote { border: 0; color: var(--wit-ink); padding: 0; margin: 0.8em 1.5em; }
+@media print { .wit-doc a { color: inherit; text-decoration: none; } }</style><h1 class="wit-title">The Keeper</h1>
+<p class="wit-subtitle">A Novel</p>
+<p class="wit-author">Mara Finch</p>
+<section class="wit-dedication"><p>For my grandmother, who kept the light.</p>
+</section>
+<blockquote class="wit-epigraph"><p>The sea does not forgive forgetting.
+— coastal proverb</p>
+</blockquote>
+<h1 class="wit-chapter">One</h1>
+<p>The beam swept the harbour twice a minute, and twice a minute Ada counted
+it, the way other children counted sheep. She had been born in the
+keeper&#39;s cottage and had never slept anywhere the light did not reach.</p>
+<p>Her father kept the log. Every evening he wrote the weather, the hours the
+lamp burned, the ships that passed. He wrote in a small, square hand that
+never changed, whatever the night was doing outside.</p>
+<hr class="wit-scenebreak"><p>The storm came in October. It began as a long swell from the south, a
+heaving of the whole sea that rattled the cottage windows without any wind
+at all.</p>
+<h1 class="wit-chapter">Two</h1>
+<p>By morning the boat was gone. Ada found the mooring line frayed through on
+the rocks below the tower, and her father standing at the top of the
+stairs with the log open in his hands.</p>
+</article>
+
+=== md (exit 0) ===
+# The Keeper
+
+A Novel
+
+Mara Finch
+
+For my grandmother, who kept the light.
+
+> The sea does not forgive forgetting. — coastal proverb
+
+# One
+
+The beam swept the harbour twice a minute, and twice a minute Ada counted it, the way other children counted sheep. She had been born in the keeper's cottage and had never slept anywhere the light did not reach.
+
+Her father kept the log. Every evening he wrote the weather, the hours the lamp burned, the ships that passed. He wrote in a small, square hand that never changed, whatever the night was doing outside.
+
+---
+
+The storm came in October. It began as a long swell from the south, a heaving of the whole sea that rattled the cottage windows without any wind at all.
+
+# Two
+
+By morning the boat was gone. Ada found the mooring line frayed through on the rocks below the tower, and her father standing at the top of the stairs with the log open in his hands.

@@ -1,0 +1,5 @@
+~ wit/document — the default look (a word-processor page) with the
+~ shared pieces. Use it to write against the pieces before picking a
+~ template, or to switch a manuscript back to the plain look.
+
+reference ./shared/pieces.wit

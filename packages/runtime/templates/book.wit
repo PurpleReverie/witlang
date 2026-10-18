@@ -1,0 +1,40 @@
+~ wit/book — a printed book. A 6 × 9 in trade page with mirrored
+~ margins, justified serif text with indented paragraphs, chapters
+~ opening on a new page with a drop cap, and ornamented scene breaks.
+
+reference ./shared/pieces.wit
+
+@@style
+:root {
+  --wit-sans: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Charter, Georgia, serif;
+  --wit-page: 6in;
+  --wit-pad: 0.75in 0.6in;
+}
+@page {
+  size: 6in 9in;
+  margin: 0.7in 0.6in 0.8in;
+  @bottom-center { font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 9pt; }
+}
+@page :left { margin-left: 0.6in; margin-right: 0.8in; }
+@page :right { margin-left: 0.8in; margin-right: 0.6in; }
+@page :first { @bottom-center { content: none; } }
+body { font-size: 10.5pt; line-height: 1.45; }
+.wit-doc { hyphens: auto; }
+.wit-doc p { margin: 0; text-align: justify; orphans: 2; widows: 2; }
+.wit-doc :where(p:not([class]) + p:not([class])) { text-indent: 1.3em; }
+.wit-doc h1, .wit-doc h2, .wit-doc h3 { color: var(--wit-ink); font-weight: 400; text-align: center; }
+.wit-doc .wit-title { font-size: 26pt; line-height: 1.15; margin: 2in 0 0.4em; }
+.wit-doc .wit-subtitle { text-align: center; font-style: italic; font-size: 13pt; color: var(--wit-ink); }
+.wit-doc .wit-author { text-align: center; font-size: 13pt; letter-spacing: 0.12em; text-transform: uppercase; margin-top: 3em; }
+.wit-doc .wit-date, .wit-doc .wit-affiliation { text-align: center; }
+.wit-doc .wit-dedication { break-before: page; margin-top: 2.5in; }
+.wit-doc .wit-epigraph { break-before: page; margin: 2in 1.5em 0; font-size: 10pt; }
+.wit-doc .wit-epigraph p { text-align: center; }
+.wit-doc h1.wit-chapter { break-before: page; font-size: 18pt; margin: 1.6in 0 0.5in; letter-spacing: 0.05em; }
+.wit-doc h1.wit-chapter + p::first-letter { float: left; font-size: 3.6em; line-height: 0.82; padding: 0.06em 0.08em 0 0; }
+.wit-doc hr.wit-scenebreak::after { content: "⁂"; color: var(--wit-ink); }
+.wit-doc hr.wit-scenebreak + p { text-indent: 0; }
+.wit-doc h2 { font-size: 13pt; font-style: italic; margin: 1.5em 0 0.6em; }
+.wit-doc blockquote { border: 0; color: var(--wit-ink); padding: 0; margin: 0.8em 1.5em; }
+@media print { .wit-doc a { color: inherit; text-decoration: none; } }
+style@@

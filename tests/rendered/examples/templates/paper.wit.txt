@@ -1,0 +1,145 @@
+=== html (exit 0) ===
+<article class="wit-doc"><style>.wit-doc .wit-title { margin: 0 0 0.2em; }
+.wit-doc .wit-subtitle { font-size: 1.25em; color: var(--wit-muted); margin: 0 0 0.8em; }
+.wit-doc .wit-author, .wit-doc .wit-affiliation, .wit-doc .wit-date { margin: 0; }
+.wit-doc .wit-affiliation, .wit-doc .wit-date { color: var(--wit-muted); }
+.wit-doc .wit-date { margin-bottom: 1.5em; }
+.wit-doc .wit-abstract, .wit-doc .wit-summary { margin: 1.5em 0; }
+.wit-doc .wit-abstract h2, .wit-doc .wit-summary h2 {
+  font-size: 1em; font-weight: 700; margin: 0 0 0.4em;
+}
+.wit-doc .wit-keywords { margin: 0 0 1.5em; }
+.wit-doc .wit-dedication { font-style: italic; margin: 2em 0; }
+.wit-doc .wit-dedication p { text-align: center; }
+.wit-doc .wit-epigraph { border: 0; font-style: italic; margin: 1.5em 2em; }
+.wit-doc .wit-pagebreak { break-after: page; }
+.wit-doc hr.wit-scenebreak { border: 0; margin: 1.2em 0; text-align: center; overflow: visible; }
+.wit-doc hr.wit-scenebreak::after { content: "*\2003*\2003*"; color: var(--wit-muted); }
+.wit-doc .wit-warning { border-left-color: #c47f00; }
+.wit-doc .wit-references p { padding-left: 1.5em; text-indent: -1.5em; margin-bottom: 0.5em; }
+.wit-doc .wit-from, .wit-doc .wit-to, .wit-doc .wit-signature, .wit-doc .wit-affiliation,
+.wit-doc .wit-epigraph p, .wit-doc .wit-dedication p { white-space: pre-line; }
+.wit-doc .wit-subject { font-weight: 700; }
+.wit-doc .wit-closing { margin-top: 1.5em; }
+.wit-doc .wit-signature { margin-top: 2.5em; }
+@media screen {
+  .wit-doc .wit-pagebreak { border-top: 1px dashed var(--wit-rule); margin: 2em 0; }
+}</style><style>:root {
+  --wit-sans: "Charter", "Bitstream Charter", "Sitka Text", Cambria, "Iowan Old Style", Georgia, serif;
+  --wit-page: 210mm;
+  --wit-pad: 25mm;
+}
+@page {
+  size: A4;
+  margin: 25mm 25mm 28mm;
+  @bottom-center { font-family: Charter, Cambria, Georgia, serif; font-size: 9pt; }
+}
+body { font-size: 11pt; line-height: 1.45; }
+.wit-doc { hyphens: auto; }
+.wit-doc p { margin: 0; text-align: justify; }
+.wit-doc :where(p:not([class]) + p:not([class])) { text-indent: 1.5em; }
+.wit-doc .wit-title { font-size: 17pt; font-weight: 700; text-align: center; margin: 0 0 0.3em; }
+.wit-doc .wit-subtitle { font-size: 12pt; font-style: italic; text-align: center; color: var(--wit-ink); }
+.wit-doc .wit-author, .wit-doc .wit-affiliation, .wit-doc .wit-date { text-align: center; }
+.wit-doc .wit-affiliation, .wit-doc .wit-date { font-size: 10pt; }
+.wit-doc .wit-date { margin-bottom: 2em; }
+.wit-doc .wit-abstract { margin: 0 2.5em 1em; font-size: 10pt; }
+.wit-doc .wit-abstract h2 { text-align: center; font-size: 10pt; }
+.wit-doc .wit-keywords { margin: 0 2.5em 2.5em; font-size: 10pt; text-align: left; }
+.wit-doc h1, .wit-doc h2, .wit-doc h3, .wit-doc h4 { color: var(--wit-ink); font-weight: 700; }
+.wit-doc h1.wit-chapter, .wit-doc h2 { font-size: 12.5pt; margin: 1.6em 0 0.5em; }
+.wit-doc h3 { font-size: 11pt; font-style: italic; margin: 1.2em 0 0.4em; }
+.wit-doc h4 { font-size: 11pt; font-weight: 400; font-style: italic; margin: 1em 0 0.3em; }
+.wit-doc blockquote { color: var(--wit-ink); border: 0; padding: 0; margin: 0.8em 2em; font-size: 10pt; }
+.wit-doc figure { margin: 1.2em 0; }
+.wit-doc figcaption, .wit-doc caption { font-size: 9.5pt; color: var(--wit-ink); }
+.wit-doc table { font-size: 10pt; }
+.wit-doc ul, .wit-doc ol { margin: 0.5em 0; }
+.wit-doc .wit-references h2 { margin-top: 2em; }
+.wit-doc .wit-references p { text-align: left; font-size: 10pt; }
+@media print { .wit-doc a { color: inherit; text-decoration: none; } }</style><h1 class="wit-title">Attention as a Moral Practice</h1>
+<p class="wit-subtitle">Weil, Murdoch, and the Ethics of Looking</p>
+<p class="wit-author">T. Greig</p>
+<p class="wit-affiliation">School of Philosophy, Victoria University of Wellington</p>
+<p class="wit-date">October 2026</p>
+<section class="wit-abstract"><h2>Abstract</h2>
+<p>This paper argues that attention is not a preliminary to moral action but
+a moral act in its own right. Drawing on Simone Weil&#39;s account of attention
+as a suspension of thought and Iris Murdoch&#39;s notion of the just and loving
+gaze, it defends the claim that how we look at others is already a way of
+treating them.</p>
+</section>
+<p class="wit-keywords"><strong>Keywords:</strong> attention, moral perception, Weil, Murdoch</p>
+<h2>1. Introduction</h2>
+<p>Moral philosophy has tended to locate the ethical in choice: the moment at
+which an agent, having surveyed the options, decides. On this picture
+perception is morally neutral — a gathering of facts that precedes the
+real work of deliberation.</p>
+<p>Weil and Murdoch both reject this picture. For Weil, attention is &quot;the
+rarest and purest form of generosity&quot;; for Murdoch, the moral life is
+something that goes on continually, not something switched off between
+explicit moral choices.</p>
+<h2>2. Attention as suspension</h2>
+<p>Weil describes attention as a negative effort: a waiting, an emptying of
+the mind so that it may be penetrated by the object.</p>
+<blockquote><p>Attention consists of suspending our thought, leaving it detached, empty,
+and ready to be penetrated by the object.</p>
+</blockquote>
+<h3>2.1 The problem of the self</h3>
+<p>If attention requires the suppression of the self, it is unclear who does
+the attending. The answer, I suggest, is that attention is a skill whose
+exercise reshapes the one who exercises it.</p>
+<h2>3. Conclusion</h2>
+<p>To attend well is already to act well toward someone. The ethics of
+looking is not a prelude to ethics; it is where ethics begins.</p>
+<section class="wit-references"><h2>References</h2>
+<p>Murdoch, I. (1970). <em>The Sovereignty of Good</em>. London: Routledge.</p>
+<p>Weil, S. (1952). <em>Gravity and Grace</em>. Trans. E. Crawford and M. von der Ruhr. London: Routledge.</p>
+<p>Weil, S. (1951). Reflections on the right use of school studies with a view to the love of God. In <em>Waiting for God</em> (pp. 105–116). New York: Putnam.</p>
+</section>
+</article>
+
+=== md (exit 0) ===
+# Attention as a Moral Practice
+
+Weil, Murdoch, and the Ethics of Looking
+
+T. Greig
+
+School of Philosophy, Victoria University of Wellington
+
+October 2026
+
+## Abstract
+
+This paper argues that attention is not a preliminary to moral action but a moral act in its own right. Drawing on Simone Weil's account of attention as a suspension of thought and Iris Murdoch's notion of the just and loving gaze, it defends the claim that how we look at others is already a way of treating them.
+
+**Keywords:** attention, moral perception, Weil, Murdoch
+
+## 1. Introduction
+
+Moral philosophy has tended to locate the ethical in choice: the moment at which an agent, having surveyed the options, decides. On this picture perception is morally neutral — a gathering of facts that precedes the real work of deliberation.
+
+Weil and Murdoch both reject this picture. For Weil, attention is "the rarest and purest form of generosity"; for Murdoch, the moral life is something that goes on continually, not something switched off between explicit moral choices.
+
+## 2. Attention as suspension
+
+Weil describes attention as a negative effort: a waiting, an emptying of the mind so that it may be penetrated by the object.
+
+> Attention consists of suspending our thought, leaving it detached, empty, and ready to be penetrated by the object.
+
+### 2.1 The problem of the self
+
+If attention requires the suppression of the self, it is unclear who does the attending. The answer, I suggest, is that attention is a skill whose exercise reshapes the one who exercises it.
+
+## 3. Conclusion
+
+To attend well is already to act well toward someone. The ethics of looking is not a prelude to ethics; it is where ethics begins.
+
+## References
+
+Murdoch, I. (1970). *The Sovereignty of Good*. London: Routledge.
+
+Weil, S. (1952). *Gravity and Grace*. Trans. E. Crawford and M. von der Ruhr. London: Routledge.
+
+Weil, S. (1951). Reflections on the right use of school studies with a view to the love of God. In *Waiting for God* (pp. 105–116). New York: Putnam.

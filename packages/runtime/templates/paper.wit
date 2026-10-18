@@ -1,0 +1,41 @@
+~ wit/paper — an academic article. A4, serif, a centred title block,
+~ an indented abstract, indented paragraphs, hanging-indent references.
+
+reference ./shared/pieces.wit
+
+@@style
+:root {
+  --wit-sans: "Charter", "Bitstream Charter", "Sitka Text", Cambria, "Iowan Old Style", Georgia, serif;
+  --wit-page: 210mm;
+  --wit-pad: 25mm;
+}
+@page {
+  size: A4;
+  margin: 25mm 25mm 28mm;
+  @bottom-center { font-family: Charter, Cambria, Georgia, serif; font-size: 9pt; }
+}
+body { font-size: 11pt; line-height: 1.45; }
+.wit-doc { hyphens: auto; }
+.wit-doc p { margin: 0; text-align: justify; }
+.wit-doc :where(p:not([class]) + p:not([class])) { text-indent: 1.5em; }
+.wit-doc .wit-title { font-size: 17pt; font-weight: 700; text-align: center; margin: 0 0 0.3em; }
+.wit-doc .wit-subtitle { font-size: 12pt; font-style: italic; text-align: center; color: var(--wit-ink); }
+.wit-doc .wit-author, .wit-doc .wit-affiliation, .wit-doc .wit-date { text-align: center; }
+.wit-doc .wit-affiliation, .wit-doc .wit-date { font-size: 10pt; }
+.wit-doc .wit-date { margin-bottom: 2em; }
+.wit-doc .wit-abstract { margin: 0 2.5em 1em; font-size: 10pt; }
+.wit-doc .wit-abstract h2 { text-align: center; font-size: 10pt; }
+.wit-doc .wit-keywords { margin: 0 2.5em 2.5em; font-size: 10pt; text-align: left; }
+.wit-doc h1, .wit-doc h2, .wit-doc h3, .wit-doc h4 { color: var(--wit-ink); font-weight: 700; }
+.wit-doc h1.wit-chapter, .wit-doc h2 { font-size: 12.5pt; margin: 1.6em 0 0.5em; }
+.wit-doc h3 { font-size: 11pt; font-style: italic; margin: 1.2em 0 0.4em; }
+.wit-doc h4 { font-size: 11pt; font-weight: 400; font-style: italic; margin: 1em 0 0.3em; }
+.wit-doc blockquote { color: var(--wit-ink); border: 0; padding: 0; margin: 0.8em 2em; font-size: 10pt; }
+.wit-doc figure { margin: 1.2em 0; }
+.wit-doc figcaption, .wit-doc caption { font-size: 9.5pt; color: var(--wit-ink); }
+.wit-doc table { font-size: 10pt; }
+.wit-doc ul, .wit-doc ol { margin: 0.5em 0; }
+.wit-doc .wit-references h2 { margin-top: 2em; }
+.wit-doc .wit-references p { text-align: left; font-size: 10pt; }
+@media print { .wit-doc a { color: inherit; text-decoration: none; } }
+style@@
