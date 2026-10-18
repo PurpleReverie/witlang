@@ -25,7 +25,19 @@ node packages/cli/dist/bin.js build <file.wit> --fragment [--format md]
 node packages/cli/dist/bin.js tokens [--parser] -e '<source>'   # how a snippet lexes
 ```
 
-## Snapshots — three harnesses
+## Spec conformance — the target behaviour
+
+`tests/runner/spec.test.ts` runs hand-written expectations, not snapshots:
+- every ```` ```wit ```` example in `docs/spec.md` followed by a ```` ```html expected ````,
+  ```` ```md expected ```` or ```` ```text expected-error ```` block (`E_CODE` or `E_CODE at L:C`);
+- `tests/spec/**/<case>.wit` with sibling `.expected.html` / `.expected.md` / `.expected-error`
+  (a folder with `main.wit` is a multi-file case).
+
+`tests/spec/pending.txt` lists cases not implemented yet. They must still fail; when one
+passes, the run fails until you delete its line. The run prints "N of M cases pass". Write
+the spec case first, mark it pending, implement, delete the pending line.
+
+## Snapshots — three harnesses (they record current behaviour, not intent)
 
 - `tests/fixtures/<category>/*.json` — parse AST per fixture (`tests/runner/fixtures.test.ts`).
 - `tests/integration/*.json`, `*.expanded.json` — AST and expanded AST.
