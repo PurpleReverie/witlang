@@ -6,7 +6,7 @@
 import * as path from 'node:path';
 import { parse, WitError } from '@witlang/parser';
 import {
-  expand, loadExternalData, resolve, RuntimeError,
+  expand, loadExternalData, resolve, RuntimeError, scanCloseless,
   type ExpandedDocument,
 } from '@witlang/runtime';
 import { makeDataLoader } from './data-sources.js';
@@ -18,12 +18,16 @@ export interface DataOptions {
 }
 
 export function compile(file: string, source: string, data: DataOptions): ExpandedDocument {
-  const parsed = parse(source, file);
+  const rootPath = path.resolve(file);
+  // Definitions anywhere in the reference graph decide which uses are
+  // closeless, so scan the graph before parsing any of it.
+  const closeless = scanCloseless(rootPath, source);
+  const parsed = parse(source, file, { closeless });
   // External-data seam: rewrite `@load <alias>` uses into DataDefs before
   // resolution, so loaded data behaves like any other data def downstream.
   const loader = makeDataLoader({ ...data, cwd: path.dirname(path.resolve(file)) });
   const doc = loadExternalData(parsed, loader);
-  const resolved = resolve(doc, { rootPath: path.resolve(file) });
+  const resolved = resolve(doc, { rootPath, closeless });
   return expand(resolved);
 }
 

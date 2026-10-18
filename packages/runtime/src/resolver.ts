@@ -43,6 +43,8 @@ export interface ResolveOptions {
   // restore the strict behaviour. Useful for in-progress documents
   // where some references are intentionally unresolved.
   onMissingReference?: (path: string) => null | void;
+  // Closeless names of the reference graph, for parsing referenced files.
+  closeless?: ReadonlySet<string>;
 }
 
 export function resolve(
@@ -55,6 +57,7 @@ export function resolve(
     resolved: new Map<string, ResolvedDocument>(),
     resolveDocument: resolveDocument,
     onMissingReference: options.onMissingReference,
+    closeless: options.closeless,
   };
   const rootPath = options.rootPath;
   guardReferences(doc, rootPath);

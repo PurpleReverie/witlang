@@ -40,6 +40,9 @@ export interface FileCtx {
   // W-10: when set, swallow E_MISSING_REFERENCE_FILE and skip the
   // referenced merge instead of throwing.
   onMissingReference?: (path: string) => null | void;
+  // Closeless names from the whole reference graph (closeless-scan.ts),
+  // passed to every child parse.
+  closeless?: ReadonlySet<string>;
 }
 
 export function defaultFileReader(absPath: string): string {
@@ -126,7 +129,7 @@ function resolveChild(
 ): ResolvedDocument {
   ctx.resolving.add(absPath);
   try {
-    const childDoc = parse(source, absPath);
+    const childDoc = parse(source, absPath, { closeless: ctx.closeless });
     const resolvedChild = ctx.resolveDocument(childDoc, ctx, absPath);
     ctx.resolved.set(absPath, resolvedChild);
     return resolvedChild;

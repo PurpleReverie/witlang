@@ -5,7 +5,7 @@
 // only; internal modules use relative paths between each other.
 
 // Top-level entry point.
-export { parse } from './parser.js';
+export { parse, type ParseOptions } from './parser.js';
 
 // AST types — only the kinds and helpers consumers actually need.
 export type {
@@ -72,4 +72,5 @@ export { format, type FormatOptions } from './format.js';
 // stray structural markers are demoted back to prose.
 export { lex } from './lexer.js';
 export { parserTokens } from './parser.js';
+export { closelessNames } from './parser-closeless.js';
 export type { Token, TokenKind } from './tokens.js';

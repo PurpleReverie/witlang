@@ -3,7 +3,7 @@
 // cross-file.ts so cache stays focused on individual document state.
 
 import { parse, WitError, type Document } from '@witlang/parser';
-import { resolve, ResolverError, type ResolvedDocument } from '@witlang/runtime';
+import { resolve, ResolverError, scanCloseless, type ResolvedDocument } from '@witlang/runtime';
 import {
   buildPositionIndex,
   type PositionEntry,
@@ -67,15 +67,28 @@ export class DocumentCache {
       positionIndex: [],
       referencedPaths: [],
     };
-    parseInto(state, uri, source);
-    if (state.parsed) resolveInto(state, uri, this.overlay);
+    const closeless = graphCloseless(uri, source, this.overlay);
+    parseInto(state, uri, source, closeless);
+    if (state.parsed) resolveInto(state, uri, this.overlay, closeless);
     return state;
   }
 }
 
-function parseInto(state: DocumentState, uri: string, source: string): void {
+// Names defined without a body slot anywhere in the file's reference
+// graph — their uses need no close (matches the CLI's pipeline).
+function graphCloseless(
+  uri: string, source: string, overlay: ReadonlyMap<string, string>,
+): Set<string> {
+  const fsPath = fsPathFromUri(uri);
+  if (!fsPath) return new Set();
+  return scanCloseless(fsPath, source, makeFileReader(overlay));
+}
+
+function parseInto(
+  state: DocumentState, uri: string, source: string, closeless: Set<string>,
+): void {
   try {
-    state.parsed = parse(source, uri);
+    state.parsed = parse(source, uri, { closeless });
   } catch (err) {
     if (err instanceof WitError) state.parseErrors.push(err);
     else throw err;
@@ -86,6 +99,7 @@ function resolveInto(
   state: DocumentState,
   uri: string,
   overlay: ReadonlyMap<string, string>,
+  closeless: Set<string>,
 ): void {
   if (!state.parsed) return;
   const fsPath = fsPathFromUri(uri);
@@ -93,6 +107,7 @@ function resolveInto(
     const resolved = resolve(state.parsed, {
       rootPath: fsPath ?? undefined,
       fileReader: fsPath ? makeFileReader(overlay) : undefined,
+      closeless,
     });
     state.resolved = resolved;
     state.referencedPaths = [...resolved.resolvedFiles.keys()];

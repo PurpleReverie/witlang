@@ -39,11 +39,19 @@ import type { ReferenceDirectiveToken, Token, TokenKind } from './tokens.js';
 
 export { ParseError };
 
-export function parse(rawSource: string, file: string = '<inline>'): Document {
+export interface ParseOptions {
+  // Names defined without a body slot in other files of the reference
+  // graph (see @witlang/runtime scanCloseless): their uses need no close.
+  closeless?: Iterable<string>;
+}
+
+export function parse(
+  rawSource: string, file: string = '<inline>', options: ParseOptions = {},
+): Document {
   // Token offsets index the newline-normalized text, so the cursor's
   // raw-source slices must use the same text.
   const source = normalizeNewlines(rawSource);
-  const cursor = new TokenCursor(parserTokens(source, file), source);
+  const cursor = new TokenCursor(parserTokens(source, file, options.closeless), source);
   const children: Block[] = [];
   while (!cursor.isAtEnd()) {
     skipParagraphBreaks(cursor);
@@ -60,9 +68,11 @@ export function parse(rawSource: string, file: string = '<inline>'): Document {
 
 // The token stream the parser walks: lexed from newline-normalized
 // source, with stray structural markers demoted back to prose.
-export function parserTokens(rawSource: string, file: string = '<inline>'): Token[] {
+export function parserTokens(
+  rawSource: string, file: string = '<inline>', closeless: Iterable<string> = [],
+): Token[] {
   const source = normalizeNewlines(rawSource);
-  return demoteStrayTokens(lexOrThrow(source, file), source);
+  return demoteStrayTokens(lexOrThrow(source, file), source, closeless);
 }
 
 function lexOrThrow(source: string, file: string): Token[] {

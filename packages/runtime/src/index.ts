@@ -42,3 +42,5 @@ export {
   isCoreVocabName,
   isReservedNodeName,
 } from './core-vocab.js';
+
+export { scanCloseless } from './closeless-scan.js';
