@@ -56,11 +56,9 @@ Renders captions `Figure 1. The lamp room`, `Table 1. Practicum hours`,
 an equation tagged `(1)`, and `Compare Figure 1 with Table 1; by Equation
 1, …`. A figure without `alt` takes its caption as alt text.
 
-- Number a figure with the `caption:` parameter, not a `(figcaption …)` in
-  its body — a body caption isn't counted, and `@ref` to it is
-  `E_UNKNOWN_LABEL`.
-- Write a numbered caption and `id` as text. A reference there
-  (`caption: @cap`, `@p.caption` in a loop) shows unresolved.
+- A body-form figure numbers its `(figcaption …)`; a table its `(caption …)`.
+- A caption or id may be a reference (`caption: @cap`, `id: @p.id` in a
+  loop); it is read through.
 
 ## `@ref`
 

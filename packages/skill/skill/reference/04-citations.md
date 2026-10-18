@@ -67,9 +67,8 @@ Each `@book`, `@article`, … becomes a `+#sources` entry keyed by its
 citation key. `address` maps to `place`, `number` to `issue`; `@string`
 macros and `{…}` braces are handled; nothing in the file is read as Wit.
 
-Use **either** a `#sources: [ … ] !!` collection **or** `+#sources`
-entries (and `.bib` files) — a collection hides every entry. To add Wit
-sources beside a `.bib`, write them as `+#sources`.
+A `#sources: [ … ] !!` collection, `+#sources` entries and `.bib` files all
+count together.
 
 ## `@cite`
 
@@ -80,6 +79,7 @@ sources beside a `.bib`, write them as `+#sources`.
 | `@cite(weil, pp. 3–5)` | (Weil, 1952, pp. 3–5) |
 | `@cite(weil, ch. 3)` | (Weil, 1952, ch. 3) |
 | `@cite(weil; murdoch)` | (Weil, 1952; Murdoch, 1970) |
+| `@cite(weil, 117; murdoch, 3)` | (Weil, 1952, p. 117; Murdoch, 1970, p. 3) |
 | `@cite(weil, narrative: true)` | Weil (1952) |
 | `@cite(weil, 117, narrative: true)` | Weil (1952, p. 117) |
 
@@ -114,10 +114,7 @@ Change the page in one place; every mention follows.
 
 ## Pitfalls
 
-- A locator holds everything after the first comma, so it can only follow
-  a single id: `@cite(weil, 117; murdoch)` renders `(Weil, 1952, 117;
-  murdoch)`. Write two cites: `@cite(weil, 117); @cite(murdoch)` — or one
-  `@cite(weil; murdoch)` without pages.
+- Each source takes its own locator: `@cite(weil, 117; murdoch, 3)`.
 - Defining `#cite` yourself replaces the built-in everywhere. Don't — pick
   another name for a citation-like template.
 - Hand-written reference lists drift from the cites. Use `@bibliography`.

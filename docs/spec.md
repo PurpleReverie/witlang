@@ -1321,7 +1321,7 @@ The log survives.(fn Except for 1931. fn)
 
 Sources are records with an `id` in `#sources`, or `+#sources` entries, or a
 BibTeX file (`reference ./refs.bib`). Authors are `Last, First`, separated by
-`;`. `@cite(id)`, `@cite(id, p. 117)`, `@cite(a; b)` and
+`;`. `@cite(id)`, `@cite(id, p. 117)`, `@cite(a, 3; b, 7)` and
 `@cite(id, narrative: true)` format in the document's style —
 `#wit_citation_style: apa | mla | chicago !!`, APA by default.
 `@bibliography` lists the works cited (every source, when none is), sorted.

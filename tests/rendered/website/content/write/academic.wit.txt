@@ -62,9 +62,10 @@ reference list and at the end. They print as endnotes.</p>
 <pre>@cite(weil)                    ~ (Weil, 1952)
 @cite(weil, 117)               ~ (Weil, 1952, p. 117)
 @cite(weil; smith)             ~ (Weil, 1952; Smith &amp; Jones, 2020)
+@cite(weil, 117; smith, 50)    ~ (Weil, 1952, p. 117; Smith &amp; Jones, 2020, p. 50)
 @cite(weil, narrative: true)   ~ Weil (1952)
 @bibliography                  ~ References, sorted</pre>
-<p>Fields: <code>author</code> (Last, First; separated by <code>;</code>), <code>year</code>, <code>title</code>, <code>publisher</code>, <code>place</code>, <code>journal</code>, <code>volume</code>, <code>issue</code>, <code>pages</code>, <code>doi</code>, <code>url</code>. In a chapter file, add one source at a time with <code>+#sources: { id: … } !!</code>. An unknown id is <code>E_UNKNOWN_SOURCE</code>.</p>
+<p>Fields: <code>author</code> (Last, First; separated by <code>;</code>), <code>year</code>, <code>title</code>, <code>publisher</code>, <code>place</code>, <code>journal</code>, <code>volume</code>, <code>issue</code>, <code>pages</code>, <code>doi</code>, <code>url</code>. A <code>#sources</code> list, <code>+#sources</code> entries and <code>.bib</code> files all count together; in a chapter file, add one source at a time with <code>+#sources: { id: … } !!</code>. An unknown id is <code>E_UNKNOWN_SOURCE</code>.</p>
 <h2>See also</h2>
 <p><a href="/docs/write/templates/">Templates</a> · <a href="/docs/recipes/thesis/">A multi-file thesis</a></p>
 </article>
@@ -159,11 +160,12 @@ Sources come from a BibTeX file, or from records in the document:
 @cite(weil)                    ~ (Weil, 1952)
 @cite(weil, 117)               ~ (Weil, 1952, p. 117)
 @cite(weil; smith)             ~ (Weil, 1952; Smith & Jones, 2020)
+@cite(weil, 117; smith, 50)    ~ (Weil, 1952, p. 117; Smith & Jones, 2020, p. 50)
 @cite(weil, narrative: true)   ~ Weil (1952)
 @bibliography                  ~ References, sorted
 ```
 
-Fields: `author` (Last, First; separated by `;`), `year`, `title`, `publisher`, `place`, `journal`, `volume`, `issue`, `pages`, `doi`, `url`. In a chapter file, add one source at a time with `+#sources: { id: … } !!`. An unknown id is `E_UNKNOWN_SOURCE`.
+Fields: `author` (Last, First; separated by `;`), `year`, `title`, `publisher`, `place`, `journal`, `volume`, `issue`, `pages`, `doi`, `url`. A `#sources` list, `+#sources` entries and `.bib` files all count together; in a chapter file, add one source at a time with `+#sources: { id: … } !!`. An unknown id is `E_UNKNOWN_SOURCE`.
 
 ## See also
 

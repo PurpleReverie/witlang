@@ -68,8 +68,7 @@ Every log was read twice.(fn Once for weather, once for work. fn)
 (h2 Results h2)
 ```
 
-With `@footnotes`, put one after the last note too — a note after the
-last `@footnotes` is not listed.
+Notes after the last `@footnotes` are listed at the end.
 
 Markdown output keeps the same shape: a `<sup>` link and a numbered list.
 
