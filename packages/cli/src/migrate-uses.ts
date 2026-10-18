@@ -61,10 +61,12 @@ function targetOf(ctx: MigrateCtx, name: string): UseTarget {
   if (def !== undefined) {
     return { names: def.captures, captures: def.captures, header: def.header, user: true };
   }
-  // `@node` passes any attribute through, so every `name value` is named.
-  if (name === 'node') return { names: [], anyName: true, captures: [], header: true, user: false };
-  const core = CORE_VOCAB_NAMES.includes(name);
-  return { names: core ? CORE_PARAMS : [], captures: [], header: true, user: false };
+  if (CORE_VOCAB_NAMES.includes(name)) {
+    return { names: CORE_PARAMS, captures: [], header: true, user: false };
+  }
+  // `@node` passes any attribute through, and a node with no definition in
+  // reach has nothing to check against: 0.2 named every `name value`.
+  return { names: [], anyName: true, captures: [], header: true, user: false };
 }
 
 // `(k: v)` text for a use: into existing parens, or new parens glued to
@@ -81,16 +83,26 @@ function writeParams(
   ctx.edits.push({ start: close, end: upTo, text: `${parens.raw.trim() === '' ? '' : ', '}${text})` });
 }
 
-// `@a(href url)` → `@a(href: url)` — only for a name the node declares,
-// so a positional value with spaces (`@cite(Simone Weil, 1952)`) stays.
+// 0.2 slots inside parens: `full width!` → `full_width: true`,
+// `background colour - slate` → `background_colour: slate`, and
+// `href url` → `href: url` — the last only for a name the node declares, so
+// a positional value with spaces (`@cite(Simone Weil, 1952)`) stays.
 function fixSpaceSeparated(ctx: MigrateCtx, parens: ParenArgs, target: UseTarget): void {
   for (const piece of splitPieces(parens.raw)) {
-    if (KEY_RE.test(piece.text)) continue;
-    const m = /^([A-Za-z_][\w-]*)[ \t]+\S/.exec(piece.text);
-    if (m === null || !(target.anyName === true || target.names.includes(m[1]!))) continue;
-    const at = parens.rawOffset + piece.start + m[1]!.length;
-    ctx.edits.push({ start: at, end: at, text: ':' });
+    const at = parens.rawOffset + piece.start;
+    const text = KEY_RE.test(piece.text) ? null : slotText(piece.text, target);
+    if (text !== null) ctx.edits.push({ start: at, end: at + piece.text.length, text });
   }
+}
+
+function slotText(piece: string, target: UseTarget): string | null {
+  const flag = /^([A-Za-z_][\w -]*?)\s*!$/.exec(piece);
+  if (flag !== null) return param(flag[1]!, 'true');
+  const dash = /^([A-Za-z_][\w ]*?)[ \t]+-[ \t]+([\s\S]+)$/.exec(piece);
+  if (dash !== null) return param(dash[1]!, dash[2]!);
+  const m = /^([A-Za-z_][\w-]*)[ \t]+(\S[\s\S]*)$/.exec(piece);
+  if (m === null || !(target.anyName === true || target.names.includes(m[1]!))) return null;
+  return `${m[1]}: ${m[2]}`;
 }
 
 // ---------------------------------------------------------------------------

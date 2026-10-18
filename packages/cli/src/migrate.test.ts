@@ -66,6 +66,14 @@ describe('migrate — record and parens calls', () => {
     expect(run('@node(type callout, tone info) x node@')).toBe('@node(type: callout, tone: info) x node@');
   });
 
+  it('reads `key - value` inside parens', () => {
+    expect(run('@panel(background colour - dark slate)')).toBe('@panel(background_colour: dark slate)');
+  });
+
+  it('turns a flag inside parens into `name: true`', () => {
+    expect(run('@figure(src: a.png, full width!)')).toBe('@figure(src: a.png, full_width: true)');
+  });
+
   it('leaves 0.3 parens untouched', () => {
     const src = '#cite(author, year): ::author:: !!\n\n@cite(Simone Weil, 1952)';
     expect(run(src)).toBe(src);
