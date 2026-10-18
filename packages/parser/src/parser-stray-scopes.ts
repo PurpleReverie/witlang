@@ -96,13 +96,17 @@ export function onClose(st: StrayState, i: number, type: Scope['type'], name: st
 }
 
 // Inside an open node, a free-standing `wrong@` is a mistyped closer —
-// keep it so the parser reports E_MISMATCHED_CLOSE. Glued to more text
-// (`jane@uni.edu`) it is prose.
+// keep it so the parser reports E_MISMATCHED_CLOSE — when the open is
+// waiting for a close, or the `wrong@` stands alone on its line. Mid-line
+// after an open that never closes (`the @code style@ block`), or glued to
+// more text (`jane@uni.edu`), it is prose.
 function looksLikeTypoClose(st: StrayState, i: number, type: Scope['type']): boolean {
   if (type !== 'node' || !st.scopes.some((s) => s.type === 'node')) return false;
   const loc = st.tokens[i].loc;
-  const after = st.source.charAt(loc.offset + loc.length);
-  return after === '' || /\s/.test(after);
+  const rest = st.source.slice(loc.offset + loc.length);
+  if (rest !== '' && !/^\s/.test(rest)) return false;
+  const ownLine = startsLine(st, i) && /^[ \t]*(\n|$)/.test(rest);
+  return ownLine || st.scopes.some((s) => s.type === 'node' && s.closable);
 }
 
 // `!!` closes value blocks only: the innermost definition without its own
