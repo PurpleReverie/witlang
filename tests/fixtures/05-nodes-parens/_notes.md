@@ -410,3 +410,5 @@ examples/05-parameters.wit.
   text run. M16 brief notes this as a known bug; the fixture's
   snapshot captures the (surprising) current output. Fixing the
   lexer to allow newlines inside parens is deferred.
+  **Status (prose-safety pass):** instead of mangling the call
+  silently, the parser now raises `E_UNCLOSED_PAREN` at the line end.

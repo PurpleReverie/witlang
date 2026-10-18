@@ -237,6 +237,9 @@ escape (e.g. `\,`) is out of scope for v1.
   decisions (does the condition AST carry an `InterpolationRef` arm,
   or do we normalize captures to a synthetic access path?). Defer to
   a dedicated M3.condition-captures task.
+  **Status (prose-safety pass):** now fails at the header itself with
+  `E_MALFORMED_STATEMENT` ("a condition cannot test a capture … yet"),
+  not with a misleading unclosed-node error far below.
 
 - `blog-post.wit` → `E_UNCLOSED_NODE @tag`. The body of
   `(each @tags as tag) ... (end)` contains `@tag @tag tag@`. Two

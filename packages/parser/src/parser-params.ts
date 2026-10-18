@@ -15,6 +15,8 @@
 
 import type { Param } from './ast.js';
 import type { Loc } from './loc.js';
+import { ErrorCode } from './errors.js';
+import { ParseError } from './parser-errors.js';
 import { probeParamValue } from './parser-data.js';
 import type { TokenCursor } from './parser-cursor.js';
 import type { Token } from './tokens.js';
@@ -34,17 +36,30 @@ function withTypedValue(p: Param): Param {
 
 export function parseParenParams(cursor: TokenCursor): Param[] {
   // Caller has already consumed ParenOpen. We read slot tokens until
-  // ParenClose, splitting on Comma.
+  // ParenClose, splitting on Comma. The lexer ends a paren slot at the
+  // line end, so a slot still open there is unclosed — reading on would
+  // swallow the following prose into the param.
   const params: Param[] = [];
-  while (!cursor.isAtEnd()) {
-    const cur = cursor.current();
-    if (cur.kind === 'parenClose') { cursor.advance(); return params; }
-    const slot = collectSlotTokens(cursor, /*paren*/ true);
+  const line = cursor.current().loc.line;
+  while (cursor.current().kind !== 'parenClose') {
+    if (leavesLine(cursor.current(), line)) throw unclosedParen(cursor.current());
+    const slot = collectSlotTokens(cursor, /*paren*/ true, line);
     const p = slotToParam(slot);
     if (p !== null) params.push(p);
     if (cursor.current().kind === 'comma') cursor.advance();
   }
+  cursor.advance();
   return params;
+}
+
+function leavesLine(tok: Token, line: number): boolean {
+  return tok.kind === 'eof' || tok.kind === 'paragraphBreak' || tok.loc.line !== line;
+}
+
+function unclosedParen(tok: Token): ParseError {
+  return new ParseError(
+    ErrorCode.E_UNCLOSED_PAREN, 'unclosed `(` — params must close on the same line', tok.loc,
+  );
 }
 
 export function parsePipeParams(cursor: TokenCursor): Param[] {
@@ -119,11 +134,14 @@ interface SlotTokens {
   loc: Loc | null;
 }
 
-function collectSlotTokens(cursor: TokenCursor, paren: boolean): SlotTokens {
+function collectSlotTokens(
+  cursor: TokenCursor, paren: boolean, line?: number,
+): SlotTokens {
   const slot: SlotTokens = {
     text: '', hyphen: false, rest: '', flag: false, loc: null,
   };
   while (!cursor.isAtEnd() && !isSlotTerminator(cursor.current(), paren)) {
+    if (line !== undefined && leavesLine(cursor.current(), line)) break;
     consumeSlotToken(cursor, slot);
   }
   return slot;

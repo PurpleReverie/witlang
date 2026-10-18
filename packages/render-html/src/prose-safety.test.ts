@@ -210,6 +210,23 @@ describe('an unbalanced quote cannot swallow the document (A10)', () => {
   });
 });
 
+describe('unclosed constructs are errors, not silent swallows (A11, A12)', () => {
+  it('reports an unclosed paren param', () => {
+    expect(() => parse('See @a(href https://x.org the site.\n\nSecond paragraph.\n', 't.wit'))
+      .toThrow(/E_UNCLOSED_PAREN|unclosed/);
+  });
+
+  it('reports a conditional with no (end)', () => {
+    expect(() => parse('#p: { draft: true } !!\n\n(if @p.draft)\nDRAFT.\n\nRest of paper.\n', 't.wit'))
+      .toThrow(/E_UNCLOSED_STATEMENT|\(end\)/);
+  });
+
+  it('reports a loop with no (end)', () => {
+    expect(() => parse('#xs: [ a, b ] !!\n\n(each @xs as x)\n@x\n', 't.wit'))
+      .toThrow(/E_UNCLOSED_STATEMENT|\(end\)/);
+  });
+});
+
 describe('pipes in prose stay literal (A4)', () => {
   it('keeps a conditional probability', () => {
     expect(onePara('We compute P(A|B) using Bayes.\n')).toContain('P(A|B)');

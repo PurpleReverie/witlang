@@ -1,27 +1,7 @@
 {
-  "ast": {
-    "children": [
-      {
-        "children": [
-          {
-            "body": null,
-            "closeStyle": "parens",
-            "inline": false,
-            "kind": "nodeUse",
-            "name": "x",
-            "params": [
-              {
-                "name": null,
-                "value": "key: value\n  key2: value2\n)"
-              }
-            ],
-            "paramsSource": "parens"
-          }
-        ],
-        "kind": "paragraph"
-      }
-    ],
-    "kind": "document"
+  "error": {
+    "code": "E_UNCLOSED_PAREN",
+    "message": "unclosed `(` — params must close on the same line"
   },
-  "ok": true
+  "ok": false
 }

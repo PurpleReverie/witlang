@@ -12,12 +12,14 @@ its cause and fix.</p>
 <tbody><tr><td>E_UNCLOSED_NODE</td><td>a block opener with no matching close</td><td>add the close or use a self-closing form</td></tr>
 <tr><td>E_UNCLOSED_COMMENT</td><td>a block comment never terminated</td><td>close the comment</td></tr>
 <tr><td>E_UNCLOSED_DEFINITION</td><td>a def with no close or double-bang</td><td>add the close or the double-bang</td></tr>
-<tr><td>E_UNCLOSED_PAREN</td><td>a parens call never closed</td><td>add the closing paren</td></tr>
+<tr><td>E_UNCLOSED_PAREN</td><td>a parens call not closed on its own line</td><td>close the paren on the same line</td></tr>
 <tr><td>E_MISMATCHED_CLOSE</td><td>close name differs from open name</td><td>make the close name match the open</td></tr>
 <tr><td>E_MALFORMED_RECORD</td><td>a bad record literal</td><td>use the hyphen delimiter in data-defs</td></tr>
 <tr><td>E_UNCLOSED_COLLECTION</td><td>a collection never closed</td><td>add the closing bracket</td></tr>
 <tr><td>E_UNCLOSED_SCRIPT</td><td>a script with no percent-close</td><td>close the script</td></tr>
 <tr><td>E_UNCLOSED_RAW_NODE</td><td>a raw node with no double-at close</td><td>add the matching close</td></tr>
+<tr><td>E_UNCLOSED_STATEMENT</td><td>an (if …) or (each …) with no (end)</td><td>add the (end)</td></tr>
+<tr><td>E_MALFORMED_STATEMENT</td><td>a statement header that is not (if @path …) or (each @path as name)</td><td>name a data path as the subject</td></tr>
 <tr><td>E_MIXED_PARAM_SOURCE</td><td>opened one param form then added another</td><td>the form you open with is the form that closes</td></tr>
 <tr><td>E_MALFORMED_FORM_FIELD</td><td>a malformed form-fill field line</td><td>fix the key colon value shape</td></tr>
 <tr><td>E_UNTERMINATED_STRING</td><td>a quoted string not closed</td><td>add the closing quote</td></tr>
@@ -92,12 +94,14 @@ Raised during lex and parse, before any name is resolved. Source: `packages/pars
 | E_UNCLOSED_NODE | a block opener with no matching close | add the close or use a self-closing form |
 | E_UNCLOSED_COMMENT | a block comment never terminated | close the comment |
 | E_UNCLOSED_DEFINITION | a def with no close or double-bang | add the close or the double-bang |
-| E_UNCLOSED_PAREN | a parens call never closed | add the closing paren |
+| E_UNCLOSED_PAREN | a parens call not closed on its own line | close the paren on the same line |
 | E_MISMATCHED_CLOSE | close name differs from open name | make the close name match the open |
 | E_MALFORMED_RECORD | a bad record literal | use the hyphen delimiter in data-defs |
 | E_UNCLOSED_COLLECTION | a collection never closed | add the closing bracket |
 | E_UNCLOSED_SCRIPT | a script with no percent-close | close the script |
 | E_UNCLOSED_RAW_NODE | a raw node with no double-at close | add the matching close |
+| E_UNCLOSED_STATEMENT | an (if …) or (each …) with no (end) | add the (end) |
+| E_MALFORMED_STATEMENT | a statement header that is not (if @path …) or (each @path as name) | name a data path as the subject |
 | E_MIXED_PARAM_SOURCE | opened one param form then added another | the form you open with is the form that closes |
 | E_MALFORMED_FORM_FIELD | a malformed form-fill field line | fix the key colon value shape |
 | E_UNTERMINATED_STRING | a quoted string not closed | add the closing quote |

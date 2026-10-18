@@ -1,5 +1,5 @@
 === html (exit 1) ===
-tests/integration/report.wit:27:1: E_UNCLOSED_NODE: unclosed @metriccard
+tests/integration/report.wit:30:1: E_MALFORMED_STATEMENT: a condition cannot test a capture (`::name::`) yet — test a data path like `@x.y`
 
 === md (exit 1) ===
-tests/integration/report.wit:27:1: E_UNCLOSED_NODE: unclosed @metriccard
+tests/integration/report.wit:30:1: E_MALFORMED_STATEMENT: a condition cannot test a capture (`::name::`) yet — test a data path like `@x.y`

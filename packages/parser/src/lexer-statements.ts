@@ -51,10 +51,12 @@ export function tryParenStatement(state: LexState, buf: RunBuf): boolean {
 }
 
 function isOpenerBoundary(state: LexState): boolean {
-  // Paragraph start or preceded by whitespace / newline.
+  // Paragraph start, or not glued to a word — so statements chain on one
+  // line: `(each @a as x)(each @b as y)<@y>(end)(end)`. A malformed
+  // header in prose is demoted back to text by parser-stray.
   if (state.cur.offset <= state.paragraphStart) return true;
   const prev = state.src.charAt(state.cur.offset - 1);
-  return prev === ' ' || prev === '\t' || prev === '\n';
+  return !/[A-Za-z0-9_]/.test(prev);
 }
 
 function matchOpenerKeyword(src: string, from: number): KeywordName | null {
