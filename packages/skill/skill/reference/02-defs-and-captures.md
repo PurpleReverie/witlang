@@ -72,11 +72,11 @@ passed by name.
 Goodbye, ::name::.
 farewell#
 
-#cite(author, year): ::author:: (::year::) !!
+#lit(place, year): ::place:: (lit ::year::) !!
 
 @farewell(name: Mara)
 
-As @cite(Weil, 1952) argued.
+Ships steered by @lit(Dunmore Head, 1871).
 ```
 
 Mark a parameter `literal` to use its value exactly as written — URLs, paths,
@@ -116,13 +116,13 @@ from every referenced file, in the order met, each once. Render with a loop.
 
 ```wit
 @ol
-(each @bibliography as entry)
+(each @reading as entry)
 (li @entry li)
 (end)
 ol@
 
-+#bibliography: Weil, S. (1952). _Gravity and Grace_. !!
-+#bibliography: Berger, J. (1972). _Ways of Seeing_. !!
++#reading: Weil, S. (1952). _Gravity and Grace_. !!
++#reading: Berger, J. (1972). _Ways of Seeing_. !!
 ```
 
 ## Rules

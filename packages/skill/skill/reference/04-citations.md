@@ -1,116 +1,129 @@
-# Citations — the argument-map pattern
+# Citations and the reference list
 
-Cite **ideas, not page numbers**. Four layers: a schema, named sources,
-named ideas, prose.
-
-## Step 1 — the schema
-
-A definition with a header names the rendering contract.
+Sources are data; `@cite(id)` formats them; `@bibliography` lists them.
+APA by default — styles in
+[`14-citation-styles-and-footnotes.md`](./14-citation-styles-and-footnotes.md).
 
 ```wit
-#cite(author, year, page): ::author:: (::year::, p. ::page::) !!
-```
-
-## Step 2 — sources
-
-One definition per source, so its constants live in one place. A header
-parameter it leaves open (`page`) becomes the source's own parameter.
-
-```wit fragment
-#weil(page): @cite(Weil, 1952, ::page::) !!
-#berger(page): @cite(Berger, 1972, ::page::) !!
-```
-
-## Step 3 — the argument map
-
-One definition per idea. The name is the idea.
-
-```wit fragment
-#weil_attention: @weil(117) !!
-#weil_generosity: @weil(42) !!
-#berger_looking: @berger(9) !!
-```
-
-## Step 4 — prose
-
-```wit
-#cite(author, year, page): ::author:: (::year::, p. ::page::) !!
-#weil(page): @cite(Weil, 1952, ::page::) !!
-#berger(page): @cite(Berger, 1972, ::page::) !!
-
-#weil_attention: @weil(117) !!
-#berger_looking: @berger(9) !!
-
-Attention, as @weil_attention argued, is the rarest form of generosity.
-Berger complicates this @berger_looking by insisting that we never look
-at one thing alone.
-```
-
-Renders: `Attention, as Weil (1952, p. 117) argued, …`. Change a page in
-the map and every mention follows; change the schema and every citation
-restyles.
-
-A citation with no locator is a plain definition:
-
-```wit
-#weil: Weil (1952) !!
-
-The lamp burned, as @weil knew it would.
-```
-
-## Bibliography from data
-
-```wit
-#refs: [
-  { author: Weil, S., title: Gravity and Grace, year: 1952 }
-  { author: Berger, J., title: Ways of Seeing, year: 1972 }
+#sources: [
+  { id: weil, author: Weil, Simone, year: 1952, title: Gravity and Grace, publisher: Routledge },
+  { id: murdoch, author: Murdoch, Iris, year: 1970, title: The Sovereignty of Good, publisher: Routledge },
 ] !!
 
-#ref(author, title, year)
-(li ::author:: (::year::). _::title::_. li)
-ref#
+Attention is generous @cite(weil, p. 117). As @cite(murdoch, narrative: true)
+put it, the moral life goes on between choices.
 
-(h2 References h2)
-
-@ol
-(each @refs as r)
-@ref(@r.author, @r.title, @r.year)
-(end)
-ol@
+@bibliography
 ```
 
-A record value runs to the next `key:`, so `Weil, S.` keeps its comma.
-Passed positionally, `@r.author` is one value — the comma inside it is
-data, not a separator.
+Renders: `Attention is generous (Weil, 1952, p. 117). As Murdoch (1970) put
+it, …`, then a `References` section with both entries, sorted.
 
-## Bibliography across files
+## Sources
 
-Each chapter adds its own entries with `+#`; the master renders the list
-once. Entries collect in the order files are met, each file once.
+A source is a record with an `id`. Fields: `author`, `year`, `title`,
+`publisher`, `place`, `journal`, `volume`, `issue`, `pages`, `doi`, `url`.
+
+- Authors are `Last, First`, separated by `;`:
+  `author: Berger, John; Blomberg, Sven`. A name without a comma (an
+  organisation) stays whole: `author: Trinity House`.
+- A record value runs to the next `key:`, so commas and colons in a title
+  are kept: `title: Gravity and Grace: Notes`.
+- A `journal` makes it an article:
 
 ```wit
-(h2 References h2)
+#sources: [
+  { id: smith, author: Smith, Ann, year: 2020, title: Lights at Sea, journal: Maritime History, volume: 12, issue: 2, pages: 44–61, doi: 10.1/abc },
+] !!
 
-@ol
-(each @bibliography as entry)
-(li @entry li)
-(end)
-ol@
+See @cite(smith).
 
-+#bibliography: Weil, S. (1952). _Gravity and Grace_. Routledge. !!
-+#bibliography: Berger, J. (1972). _Ways of Seeing_. Penguin. !!
+@bibliography
 ```
+
+Renders: `Smith, A. (2020). Lights at Sea. <em>Maritime History</em>,
+<em>12</em>(2), 44–61. https://doi.org/10.1/abc`.
+
+### One entry per file — `+#sources`
+
+Each chapter adds the sources it uses; the root cites any of them.
+
+```wit
++#sources: { id: weil, author: Weil, Simone, year: 1952, title: Gravity and Grace, publisher: Routledge } !!
++#sources: { id: berger, author: Berger, John, year: 1972, title: Ways of Seeing, publisher: Penguin } !!
+
+Looking is never neutral @cite(berger).
+```
+
+### A BibTeX file
+
+```wit fragment
+reference ./refs.bib
+
+As @cite(weil1952, 3) shows.
+```
+
+Each `@book`, `@article`, … becomes a `+#sources` entry keyed by its
+citation key. `address` maps to `place`, `number` to `issue`; `@string`
+macros and `{…}` braces are handled; nothing in the file is read as Wit.
+
+Use **either** a `#sources: [ … ] !!` collection **or** `+#sources`
+entries (and `.bib` files) — a collection hides every entry. To add Wit
+sources beside a `.bib`, write them as `+#sources`.
+
+## `@cite`
+
+| Write | APA renders |
+|---|---|
+| `@cite(weil)` | (Weil, 1952) |
+| `@cite(weil, 117)` or `@cite(weil, p. 117)` | (Weil, 1952, p. 117) |
+| `@cite(weil, pp. 3–5)` | (Weil, 1952, pp. 3–5) |
+| `@cite(weil, ch. 3)` | (Weil, 1952, ch. 3) |
+| `@cite(weil; murdoch)` | (Weil, 1952; Murdoch, 1970) |
+| `@cite(weil, narrative: true)` | Weil (1952) |
+| `@cite(weil, 117, narrative: true)` | Weil (1952, p. 117) |
+
+Two authors join with `&`; three or more give `et al.`. An unknown id is
+`E_UNKNOWN_SOURCE`, as is any `@cite(id)` with no sources defined.
+
+`@cite` with a body is still the `<cite>` element:
+`Read @cite Gravity and Grace cite@ again.`
+
+## `@bibliography`
+
+A `References` section (`Works Cited` in MLA) of the works cited, sorted
+by author, year and title. With nothing cited it lists every source — a
+reading list. Notes waiting to be listed go before it (see
+[14](./14-citation-styles-and-footnotes.md#footnotes)). Define
+`#bibliography` yourself to replace it.
+
+## Naming ideas
+
+Cite one passage from many places by naming it once:
+
+```wit
+#sources: [{ id: weil, author: Weil, Simone, year: 1952, title: Gravity and Grace }] !!
+
+#weil_attention: @cite(weil, 117) !!
+
+Attention is the rarest form of generosity @weil_attention. Later, the
+point returns @weil_attention.
+```
+
+Change the page in one place; every mention follows.
 
 ## Pitfalls
 
-- A positional value can't hold a comma: `@cite(Weil, S., 1952, 9)` is
-  `E_TOO_MANY_ARGUMENTS`. Name the values: `@cite(author: Weil, S., year: 1952, page: 9)`.
-- Two chapters declaring the same `+#` source add it twice — keep shared
-  sources in a shared file.
+- A locator holds everything after the first comma, so it can only follow
+  a single id: `@cite(weil, 117; murdoch)` renders `(Weil, 1952, 117;
+  murdoch)`. Write two cites: `@cite(weil, 117); @cite(murdoch)` — or one
+  `@cite(weil; murdoch)` without pages.
+- Defining `#cite` yourself replaces the built-in everywhere. Don't — pick
+  another name for a citation-like template.
+- Hand-written reference lists drift from the cites. Use `@bibliography`.
 
 ## See also
 
-- [`02-defs-and-captures.md`](./02-defs-and-captures.md) — definitions, headers, `::body::`.
-- [`03-data-records-iteration.md`](./03-data-records-iteration.md) — records and loops behind the bibliography.
-- [`10-document-assembly.md`](./10-document-assembly.md) — `+#` across a multi-file thesis.
-- [`14-citation-styles-and-footnotes.md`](./14-citation-styles-and-footnotes.md) — styles, footnotes, ibid.
+- [`14-citation-styles-and-footnotes.md`](./14-citation-styles-and-footnotes.md) — APA, MLA, Chicago; footnotes.
+- [`10-document-assembly.md`](./10-document-assembly.md) — sources across a multi-file thesis.
+- [`03-data-records-iteration.md`](./03-data-records-iteration.md) — records and collections.

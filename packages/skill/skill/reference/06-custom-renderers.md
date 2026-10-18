@@ -131,7 +131,7 @@ interface Collection { kind: 'collection'; items: DataValue[] }
 // Pre-expansion only:
 interface NodeDef {
   kind: 'nodeDef'; name: string;
-  header?: { name: string; literal: boolean }[];   // #cite(author, literal url)
+  header?: { name: string; literal: boolean }[];   // #link(label, literal url)
   captures: string[];                              // parameter names the body uses
   shape: 'block' | 'single-line' | 'value-block';
   body: (Block | Inline | Record | Collection)[];

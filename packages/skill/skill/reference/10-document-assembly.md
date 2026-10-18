@@ -40,60 +40,57 @@ A folder stands for its `main.wit`; `wit/<name>` is a template — the project's
 
 ```text
 thesis/
-  thesis.wit              root: references chapters, places them
-  shared/sources.wit      citation definitions
+  thesis.wit                   root: template, front matter, chapter order
+  refs.bib                     sources from a reference manager (optional)
   chapters/01-introduction.wit
   chapters/02-labour.wit
 ```
 
-`shared/sources.wit`:
-
-```wit
-#cite(author, title, year)
-::author:: (::year::). _::title::_.
-cite#
-
-#weil: @cite(Weil, Gravity and Grace, 1952) !!
-#berger: @cite(Berger, Ways of Seeing, 1972) !!
-```
-
-`chapters/01-introduction.wit` — a chapter wraps its prose in a definition
-so the root can place it:
+A chapter adds the sources it cites with `+#sources` and wraps its prose
+in a definition so the root can place it. `chapters/01-introduction.wit`:
 
 ```wit fragment
-reference ../shared/sources.wit
-
-+#bibliography: @weil !!
-+#bibliography: @berger !!
++#sources: { id: weil, author: Weil, Simone, year: 1952, title: Gravity and Grace, publisher: Routledge } !!
 
 #chapter_one
-(h2 Introduction h2)
-Attention, as @weil argued, is the rarest form of generosity.
+Attention, as @cite(weil, narrative: true) argued, is the rarest form of
+generosity.(fn The phrase recurs in her notebooks. fn)
+
+(h2(id: method) Method h2)
+
+The logs were read in order.
 chapter_one#
 ```
 
 `thesis.wit`:
 
 ```wit fragment
+reference wit/thesis
+reference ./refs.bib
 reference ./chapters/01-introduction.wit
 reference ./chapters/02-labour.wit
 
-(h1 On Attention h1)
+(title On Attention title)
+(author Mara Finch author)
+
+@contents
+
+(chapter Introduction chapter)
 
 @chapter_one
 
+(chapter Labour chapter)
+
 @chapter_two
 
-(h2 References h2)
-@ol
-(each @bibliography as entry)
-(li @entry li)
-(end)
-ol@
+@bibliography
 ```
 
-The order of uses in the root is the order of chapters. `@chapter_one`
-needs no close: its definition has no `::body::`.
+The order of uses in the root is the order of chapters; `@chapter_one`
+needs no close (its definition has no `::body::`). Chapters number `1`,
+`2`, sections `1.1`; footnotes list before the next `(chapter …)`;
+`@ref(method)` and `@cite(id)` work across files. A `.bib` and `+#sources`
+mix; a `#sources: [ … ] !!` collection would hide them.
 
 ## Entry lists across files
 
@@ -101,9 +98,10 @@ needs no close: its definition has no `::body::`.
 collect into one list, in the order met; each file contributes once however
 many references reach it. Render with `(each @name as e)`.
 
-The same entry added from two files appears twice — register each source in
-one place (e.g. next to its definition in `sources.wit`), or dedupe in a
-script ([`11-derived-content-recipes.md`](./11-derived-content-recipes.md)).
+The same entry added from two files appears twice — register each item in
+one place, or dedupe in a script
+([`11-derived-content-recipes.md`](./11-derived-content-recipes.md)).
+(`+#sources` is the exception: one id is one source.)
 
 Entries can be records:
 
@@ -142,9 +140,11 @@ abstract)
 | Template | For |
 |---|---|
 | `wit/document` | default word-processor look (Letter) |
-| `wit/paper` | academic article (A4) |
-| `wit/thesis` | title page, chapters on new pages, binding margin |
-| `wit/report` | cover, summary page, "Page N of M" |
+| `wit/paper` | academic article (A4); sections numbered from `h2` |
+| `wit/apa` | APA 7 student paper; APA citations |
+| `wit/mla` | MLA 9 paper; MLA citations, `Works Cited` |
+| `wit/thesis` | title page, chapters on new pages and numbered, binding margin |
+| `wit/report` | cover, summary page, "Page N of M"; chapters numbered |
 | `wit/letter` | formal letter |
 | `wit/article` | long read for the web |
 | `wit/book` | printed book, 6 × 9 in, mirrored margins |
@@ -155,6 +155,12 @@ them: `title`, `subtitle`, `author`, `affiliation`, `date`, `abstract`,
 `summary`, `keywords`, `dedication`, `epigraph`, `chapter`, `note`,
 `warning`, `references`, `from`, `to`, `subject`, `closing`, `signature`
 (all take a body), and closeless `@pagebreak`, `@scenebreak`.
+
+Templates also set the academic settings — `#wit_number_headings`,
+`#wit_number_figures`, `#wit_citation_style`
+([`13`](./13-glossary-and-cross-references.md#numbering),
+[`14`](./14-citation-styles-and-footnotes.md#styles)). Define one in the
+document to override it.
 
 ```sh
 wit build essay.wit -o essay.pdf
@@ -187,7 +193,7 @@ A document that fits comfortably in one file stays in one file.
 ## See also
 
 - [`02-defs-and-captures.md`](./02-defs-and-captures.md) — definition shapes and `+#` entries.
-- [`04-citations.md`](./04-citations.md) — the citation pattern this layout uses.
-- [`09-self-organising-documents.md`](./09-self-organising-documents.md) — lists, TOCs and figure indices from data.
-- [`14-citation-styles-and-footnotes.md`](./14-citation-styles-and-footnotes.md) — switching citation styles in a multi-file thesis.
+- [`04-citations.md`](./04-citations.md) — sources, `@cite`, `@bibliography`, `.bib` files.
+- [`13-glossary-and-cross-references.md`](./13-glossary-and-cross-references.md) — numbering, `@ref`, `@contents`.
+- [`14-citation-styles-and-footnotes.md`](./14-citation-styles-and-footnotes.md) — citation styles, footnotes.
 - [`../examples/multi-file-thesis/`](../examples/multi-file-thesis/) — a runnable layout.

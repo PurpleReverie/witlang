@@ -34,8 +34,8 @@ Worked example: [`examples/readme.wit`](../examples/readme.wit).
 
 ## Blog post / essay
 
-Prose first; citations as named definitions
-([`04-citations.md`](./04-citations.md)); a callout or pull quote.
+Prose first; `@cite` with `#sources`, or named definitions for informal
+references ([`04-citations.md`](./04-citations.md)); a callout or pull quote.
 Worked example: [`examples/blog-post.wit`](../examples/blog-post.wit).
 
 ## Decision record (ADR)
@@ -46,6 +46,8 @@ Worked example: [`examples/decision-record.wit`](../examples/decision-record.wit
 
 ## Academic paper
 
+A template, sources, `@cite`, footnotes, `@ref`, `@bibliography`.
+
 ```wit
 reference wit/paper
 
@@ -54,23 +56,44 @@ reference wit/paper
 (affiliation University of Somewhere affiliation)
 (date October 2026 date)
 
+#sources: [
+  { id: weil, author: Weil, Simone, year: 1952, title: Gravity and Grace, publisher: Routledge },
+  { id: murdoch, author: Murdoch, Iris, year: 1970, title: The Sovereignty of Good, publisher: Routledge },
+] !!
+
 (abstract
 This paper argues that attention is a moral act.
 abstract)
 
 (keywords attention, ethics, perception keywords)
 
-(h2 Introduction h2)
+(h2(id: intro) Introduction h2)
 
-Attention is rare.
+Attention is "the rarest and purest form of generosity" @cite(weil, 117).(fn
+Weil's notebooks were edited after her death. fn)
 
-(references
-Weil, S. (1952). _Gravity and Grace_.
-references)
+(h2 Looking h2)
+
+The moral life goes on between choices @cite(murdoch, 37), as
+@ref(intro) began to show.
+
+@bibliography
 ```
 
-Swap `wit/paper` for `wit/thesis` or `wit/report` (or build with
-`--template thesis`); the pieces are the same.
+`wit/paper` numbers sections (`1`, `1.1`) and figures, cites in APA.
+`wit/apa` and `wit/mla` give those styles; `wit/thesis` and `wit/report`
+number chapters — or build with `--template thesis`. A long paper adds
+`@contents` after the abstract. Details:
+[`04-citations.md`](./04-citations.md),
+[`13-glossary-and-cross-references.md`](./13-glossary-and-cross-references.md),
+[`14-citation-styles-and-footnotes.md`](./14-citation-styles-and-footnotes.md).
+
+## Thesis
+
+`reference wit/thesis`; `@contents` after the front matter; one
+`(chapter …)` per chapter; sources in a `.bib` or per-chapter `+#sources`.
+Layout in [`10-document-assembly.md`](./10-document-assembly.md#thesis-layout),
+runnable in [`examples/multi-file-thesis/`](../examples/multi-file-thesis/).
 
 ## Letter
 

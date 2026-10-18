@@ -96,16 +96,16 @@ See @a(href: https://x.org) the site a@ for more.
 
 ## Positional values
 
-A definition header (`#cite(author, year)`) fixes the order. Pass by position,
+A definition header (`#visit(keeper, year)`) fixes the order. Pass by position,
 by name, or both — positional first. A positional value cannot hold a comma;
 pass it by name.
 
 ```wit
-#cite(author, year, page)
-::author:: (::year::, p. ::page::)
-cite#
+#visit(keeper, year, station)
+::keeper:: (::year::, ::station::)
+visit#
 
-As @cite(Arendt, 1958, page: 42) notes, and @cite(author: Weil, S., year: 1952, page: 3).
+Logged by @visit(Finch, 1958, station: Dunmore), and @visit(keeper: Vane, A., year: 1952, station: Carrick).
 ```
 
 ## Closeless uses

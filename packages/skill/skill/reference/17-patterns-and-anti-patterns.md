@@ -7,7 +7,7 @@
 | `(em x em)`, `(h2 Title h2)`, `(a(href: …) label a)` for one-line uses | `@em x em@` everywhere — harder to scan |
 | `@section` … `section@` or `(section` … `section)` for containers | One-line paren form for a many-line body |
 | Params glued: `@img(src: a.png)` | A space before `(` — it becomes prose |
-| Positional values for short headed calls: `@cite(Weil, 1952)` | Positional values holding commas — pass by name |
+| Positional values for short headed calls: `@lit(Dunmore, 1871)` | Positional values holding commas — pass by name |
 | `@name(…):` … `!!` for a long body | A close tag forty lines below its open |
 
 [`01-invocation-forms.md`](./01-invocation-forms.md)
@@ -20,7 +20,7 @@
 | `#name(a, b)` headers on templates | Relying on inferred parameters for public definitions |
 | `::body::` in every template meant to wrap content | Closing a use of a definition with no `::body::` |
 | `literal` on URL, path and command parameters | Letting `_` in a URL turn into italics |
-| `+#name: … !!` for lists built across files | Hand-merged bibliographies and figure lists |
+| `+#name: … !!` for lists built across files | Hand-merged lists |
 | Wrap `@node(type: x)` in a named definition | Repeating `type:` at every call |
 
 [`02-defs-and-captures.md`](./02-defs-and-captures.md) · [`08-custom-nodes.md`](./08-custom-nodes.md)
@@ -40,9 +40,10 @@
 
 | Do | Avoid |
 |---|---|
-| Define each source once; name ideas (`@weil_attention`) | `@cite_3`, or a full citation pasted ten times |
-| Change style by changing one `#cite` definition | Formatting each citation by hand |
-| Stable `id`s on every reference target | "Section 3" in prose |
+| `#sources` (or a `.bib`) + `@cite(id)` + `@bibliography` | A hand-written `#cite` or reference list |
+| `#wit_citation_style` or `reference wit/apa` to change style | Formatting each citation by hand |
+| `id` on targets, `@ref(id)` in prose | "Section 3" or "Figure 2" typed in prose |
+| `(fn … fn)`, `@contents` | Hand-numbered notes, a scripted contents list |
 
 [`04-citations.md`](./04-citations.md) · [`13-glossary-and-cross-references.md`](./13-glossary-and-cross-references.md) · [`14-citation-styles-and-footnotes.md`](./14-citation-styles-and-footnotes.md)
 
@@ -51,7 +52,7 @@
 | Do | Avoid |
 |---|---|
 | `reference` lines at the top | References buried mid-file |
-| Shared definitions in `shared/`; a template via `reference wit/paper` | Copying the citation schema into every chapter |
+| Shared definitions in `shared/`; a template via `reference wit/paper` | Copying definitions into every chapter |
 | Override a referenced definition by defining it in your file | Editing the referenced file for one document |
 
 [`10-document-assembly.md`](./10-document-assembly.md)

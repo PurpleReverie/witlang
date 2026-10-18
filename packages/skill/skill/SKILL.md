@@ -58,7 +58,7 @@ Attention, as @weil argued, is a moral act.
 **Templates with a header and a body slot**
 
 ```wit
-#cite(author, year): ::author:: (::year::) !!
+#lit(place, year): ::place:: (lit ::year::) !!
 
 #card(title)
 @section
@@ -67,7 +67,7 @@ Attention, as @weil argued, is a moral act.
 section@
 card#
 
-As @cite(Weil, 1952) argued.
+Ships steered by @lit(Dunmore Head, 1871).
 
 @card(title: Delta)
 The beam swept the harbour.
@@ -117,14 +117,48 @@ ol@
 @table(schema: { name: Site, status: Status }, rows: @sites)
 
 @ol
-(each @refs as r)
-(li @r li)
+(each @stations as s)
+(li @s li)
 (end)
 ol@
 
-+#refs: Weil, S. (1952). _Gravity and Grace_. !!
-+#refs: Berger, J. (1972). _Ways of Seeing_. !!
++#stations: Dunmore Head (1871) !!
++#stations: Carrick Point (1902) !!
 ```
+
+**Papers: citations, footnotes, numbering, contents**
+
+```wit
+reference wit/paper
+
+#sources: [
+  { id: weil, author: Weil, Simone, year: 1952, title: Gravity and Grace, publisher: Routledge },
+  { id: berger, author: Berger, John; Blomberg, Sven, year: 1972, title: Ways of Seeing, publisher: Penguin },
+] !!
+
+(title On Attention title)
+
+@contents
+
+(h2(id: intro) Introduction h2)
+
+Attention is generous @cite(weil, p. 117).(fn Her notebooks, 1940–42. fn)
+As @cite(berger, narrative: true) show, looking is learned @cite(weil; berger).
+
+@figure(src: lamp.png, caption: The lamp room, id: lamp)
+
+(h2 Looking h2)
+
+See @ref(intro) and @ref(lamp).
+
+@bibliography
+```
+
+`wit/paper` numbers sections and figures and cites in APA; `wit/apa`,
+`wit/mla`, `wit/thesis` (chapters) likewise. Sources may come from
+`reference ./refs.bib` or per-file `+#sources: { … } !!`. Unknown ids are
+`E_UNKNOWN_SOURCE` / `E_UNKNOWN_LABEL`. Don't hand-roll `#cite`, numbers or
+a contents list.
 
 ## The shape of a Wit file
 
@@ -179,8 +213,8 @@ abstract)
 (h2 Introduction h2)
 ```
 
-Bundled: `wit/document`, `paper`, `thesis`, `report`, `letter`, `article`,
-`book`, `manuscript`. Swap without editing: `wit build essay.wit --template
+Bundled: `wit/document`, `paper`, `apa`, `mla`, `thesis`, `report`,
+`letter`, `article`, `book`, `manuscript`. Swap without editing: `wit build essay.wit --template
 thesis -o essay.pdf`; `--paper letter` overrides the page size. Define a piece
 yourself to override it. Details in
 [`reference/10-document-assembly.md`](./reference/10-document-assembly.md).
@@ -215,12 +249,12 @@ prose it reads `word:value` as an old form.
 
 | If you're … | Read |
 |---|---|
-| Writing citations, building a bibliography | [`reference/04-citations.md`](./reference/04-citations.md) |
-| TOCs, figure lists, see-also sidebars | [`reference/09-self-organising-documents.md`](./reference/09-self-organising-documents.md) |
-| Many files, templates (`reference wit/paper`) | [`reference/10-document-assembly.md`](./reference/10-document-assembly.md) |
+| Citing: `#sources`, `.bib`, `@cite`, `@bibliography` | [`reference/04-citations.md`](./reference/04-citations.md) |
+| Sections, inline lists, see-also sidebars from data | [`reference/09-self-organising-documents.md`](./reference/09-self-organising-documents.md) |
+| Many files, a thesis, templates (`reference wit/paper`) | [`reference/10-document-assembly.md`](./reference/10-document-assembly.md) |
 | One source, several views (draft / final / public / internal) | [`reference/12-faceted-content.md`](./reference/12-faceted-content.md) |
-| Glossary, numbered figures, cross-references | [`reference/13-glossary-and-cross-references.md`](./reference/13-glossary-and-cross-references.md) |
-| Citation styles, footnotes, ibid, multi-source refs | [`reference/14-citation-styles-and-footnotes.md`](./reference/14-citation-styles-and-footnotes.md) |
+| Numbering, `@ref`, `@contents`, a glossary | [`reference/13-glossary-and-cross-references.md`](./reference/13-glossary-and-cross-references.md) |
+| APA / MLA / Chicago, footnotes `(fn … fn)` | [`reference/14-citation-styles-and-footnotes.md`](./reference/14-citation-styles-and-footnotes.md) |
 | A specific genre (README, ADR, paper, letter, blog post, notes, recipe, CV …) | [`reference/15-common-document-genres.md`](./reference/15-common-document-genres.md) |
 | Reviewing a draft | [`reference/17-patterns-and-anti-patterns.md`](./reference/17-patterns-and-anti-patterns.md) |
 
@@ -229,14 +263,14 @@ prose it reads `word:value` as an old form.
 | If you're … | Read |
 |---|---|
 | Reaching for `<% %>` — the `lh` bridge | [`reference/05-scripts-lh-bridge.md`](./reference/05-scripts-lh-bridge.md) |
-| Ready-made script recipes (word counts, sorting, ibid) | [`reference/11-derived-content-recipes.md`](./reference/11-derived-content-recipes.md) |
+| Ready-made script recipes (word counts, sorting, grouping) | [`reference/11-derived-content-recipes.md`](./reference/11-derived-content-recipes.md) |
 
 **Renderer integration**
 
 | If you're … | Read |
 |---|---|
 | Building a custom renderer on `@witlang/runtime` | [`reference/06-custom-renderers.md`](./reference/06-custom-renderers.md) |
-| Callouts, math, diagrams, footnotes, marginalia, `@node(type: …)` | [`reference/08-custom-nodes.md`](./reference/08-custom-nodes.md) |
+| Callouts, math, diagrams, marginalia, `@node(type: …)` | [`reference/08-custom-nodes.md`](./reference/08-custom-nodes.md) |
 
 **Debugging**
 
@@ -253,7 +287,7 @@ prose it reads `word:value` as an old form.
 | [`examples/blog-post.wit`](./examples/blog-post.wit) | Essay with citations, callouts, pull quotes |
 | [`examples/readme.wit`](./examples/readme.wit) | Software README — metadata, install steps, code blocks |
 | [`examples/decision-record.wit`](./examples/decision-record.wit) | Architecture decision record with an options table |
-| [`examples/multi-file-thesis/`](./examples/multi-file-thesis/) | Root on `reference wit/thesis` + `shared/` + `chapters/` |
+| [`examples/multi-file-thesis/`](./examples/multi-file-thesis/) | `wit/thesis` + `chapters/`: sources, `@cite`, footnotes, `@contents`, `@bibliography` |
 | [`examples/all-permutations.wit`](./examples/all-permutations.wit) | Every 0.3 form — read to verify an exact shape |
 
 ## CLI
@@ -274,4 +308,6 @@ From a workspace clone: `node packages/cli/dist/bin.js <subcommand> …`.
 2. One-line use: the parenthesis form.
 3. Repeated shape: a definition with a header; repeated list: data + `(each)`.
 4. Declarative `(if)` / `(each)` before `<% %>`.
-5. Run `wit check` before reporting work done.
+5. A paper: a template, `#sources` + `@cite`, `(fn … fn)`, `@ref`,
+   `@contents`, `@bibliography` — nothing numbered by hand.
+6. Run `wit check` before reporting work done.

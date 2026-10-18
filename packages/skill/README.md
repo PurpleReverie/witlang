@@ -3,7 +3,7 @@
 A Claude Code authoring skill for the [Wit](https://github.com/PurpleReverie/witlang)
 markup language. Drop it into a downstream project so any agent
 working there writes idiomatic Wit 0.3 — the parenthesis form, glued
-parameters, named idea-citations, definitions with headers and
+parameters, built-in citations and numbering, definitions with headers and
 `::body::`.
 
 ## Install
@@ -41,7 +41,7 @@ requires.
     01-invocation-forms.md         # every way to use a node; parameters
     02-defs-and-captures.md        # definitions, headers, ::body::, +#
     03-data-records-iteration.md   # records, conditionals, iteration, tables
-    04-citations.md                # the argument-map citation pattern
+    04-citations.md                # #sources, .bib, @cite, @bibliography
     05-scripts-lh-bridge.md        # <% %> + lh.* API
     06-custom-renderers.md         # @witlang/runtime extension surface
     07-gotchas.md                  # surprises and their fixes
@@ -90,6 +90,8 @@ const citations = readFileSync(
   for one-line uses, `#name: … !!` + bare `@name` for named content,
   headers and `::body::` for templates, bundled templates
   (`reference wit/paper`).
+- **Academic writing**: `#sources` or a `.bib`, `@cite`, `(fn … fn)`,
+  `@ref`, `@contents`, `@bibliography`, APA / MLA / Chicago.
 - **The design principle**: content goes in node bodies, parameters are
   metadata.
 - **Per-topic deep dives** — uses, definitions, data and iteration,

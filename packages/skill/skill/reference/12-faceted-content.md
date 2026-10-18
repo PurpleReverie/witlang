@@ -106,9 +106,9 @@ appears in both.
 
 ## Citation style as a facet
 
-`reference` inside `(if …)` is not loaded, so a style switch is either a
-flag tested inside one `#cite` definition, or one root file per style that
-references a different `citations/<style>.wit`. See
+Build with another template — `wit build paper.wit --template mla` — or
+give each edition a root file that sets `#wit_citation_style: mla !!`
+(a definition can't sit inside `(if …)`). See
 [`14-citation-styles-and-footnotes.md`](./14-citation-styles-and-footnotes.md).
 
 ## One root file per edition

@@ -1,178 +1,85 @@
-# Citation styles, footnotes, and reference chains
+# Citation styles and footnotes
 
-Builds on [`04-citations.md`](./04-citations.md) (schema → sources →
-ideas → prose). Read that first.
+Sources and `@cite` are in [`04-citations.md`](./04-citations.md).
 
-## Switching styles
+## Styles
 
-Only the schema changes; sources, ideas and prose stay put.
-
-| Style | Schema | Renders |
-|---|---|---|
-| Chicago author-date | `#cite(author, year, page): ::author:: ::year::, ::page:: !!` | `Weil 1952, 117` |
-| MLA | `#cite(author, year, page): ::author:: ::page:: !!` | `Weil 117` |
-| APA | `#cite(author, year, page): (::author::, ::year::, p. ::page::) !!` | `(Weil, 1952, p. 117)` |
-
-A full-note style needs more fields — name them, since a title may hold
-a comma:
+One setting restyles every citation and the reference list:
 
 ```wit
-#cite(author, title, publisher, year, page)
-::author::, _::title::_ (::publisher::, ::year::), ::page::.
-cite#
+#wit_citation_style: mla !!
+#sources: [{ id: weil, author: Weil, Simone, year: 1952, title: Gravity and Grace, publisher: Routledge }] !!
 
-#weil(page): @cite(author: Weil, title: Gravity and Grace, publisher: Routledge, year: 1952, page: ::page::) !!
+Attention is generous @cite(weil, 117).
 
-@weil(117)
+@bibliography
 ```
 
-Renders: `Weil, <em>Gravity and Grace</em> (Routledge, 1952), 117.`
+| Style | `@cite(weil, 117)` | Entry | List heading |
+|---|---|---|---|
+| `apa` (default) | (Weil, 1952, p. 117) | Weil, S. (1952). _Gravity and Grace_. Routledge. | References |
+| `mla` | (Weil 117) | Weil, Simone. _Gravity and Grace_. Routledge, 1952. | Works Cited |
+| `chicago` (author-date) | (Weil 1952, 117) | Weil, Simone. 1952. _Gravity and Grace_. Routledge. | References |
 
-### One file per style
+Write locators either way — `117` or `p. 117`; each style adds or drops
+the `p.`. Titles are used as written: no case changes.
 
-```text
-project/
-  citations/chicago.wit   #cite for Chicago
-  citations/apa.wit       #cite for APA
-  sources.wit             #weil, #berger … (call @cite)
-  thesis.wit              references one style + sources.wit
-```
+Templates set the style and the look together:
 
 ```wit fragment
-reference ./citations/chicago.wit
-reference ./sources.wit
+reference wit/apa
 ```
 
-Swap the first line to restyle the whole document. A `#cite` defined in
-`thesis.wit` itself overrides the referenced one. For build-time
-switching see [`12-faceted-content.md`](./12-faceted-content.md).
+`wit/apa` (APA 7 student paper) and `wit/mla` (MLA 9) set their style;
+`wit/paper`, `wit/thesis` and `wit/report` use APA. A document's own
+`#wit_citation_style` wins over the template's. `wit build paper.wit
+--template mla -o paper.pdf` restyles without editing the file.
 
-## Inline vs footnotes
+Known limits: MLA doesn't add short titles to tell one author's works
+apart; APA doesn't add `2020a` / `2020b`. No note-and-bibliography
+(footnote-citation) style — cite in text and footnote the commentary.
 
-Inline is the bare-ref pattern from 04: `as @weil_attention argued`.
-
-For footnotes, mark the attach point with an opaque node; a renderer
-collects them in order, numbers them and emits endnotes
-([`08-custom-nodes.md`](./08-custom-nodes.md#catalog)).
+## Footnotes
 
 ```wit
-#fn(target): @node(type: footnote_ref, target: ::target::) !!
-
-#weil_attention: Weil, _Gravity and Grace_ (1952), 117. !!
-
-Attention is a moral act.@fn(weil_attention)
+Keepers logged every night.(fn Except during the 1931 earthquake. fn) The log survives.
 ```
 
-The default HTML renderer emits `<div data-type="footnote_ref" …>`;
-a custom renderer looks `target` up and numbers it. Pick one genre per
-document.
+Renders a superscript `1` linked to a numbered notes list, with a `↩`
+back-link. `(fn` may touch the word before it — `night.(fn …)` — so the
+marker sits flush. A note can hold emphasis, links and cites:
+`(fn See also @cite(berger, 9). fn)`.
 
-## Ibid
+Chrome's PDF can't put notes at the foot of a page, so they are
+endnotes. Numbers run through the whole document. The list goes:
 
-A render-time pass over the expanded tree. Each citation surfaces its
-`source` and `page` as params on an opaque node; the script rewrites
-repeats.
+1. where `@footnotes` stands, each one taking the notes since the last; or,
+   without any `@footnotes`,
+2. before each `(chapter …)` heading (a bundled-template piece), before
+   `@bibliography`, and at the end.
 
 ```wit
-#cite(source, page): @node(type: cite, source: ::source::, page: ::page::) ::source::, p. ::page:: node@ !!
+(h2 Method h2)
 
-First (@cite(Weil, 117)). Then (@cite(Weil, 117)). Then (@cite(Weil, 42)).
-Then (@cite(Berger, 9)).
+Every log was read twice.(fn Once for weather, once for work. fn)
 
-<%
-let prev = null;
-const param = (n, k) => n.params.find((p) => p.name === k)?.value;
-for (const c of lh.query('nodeUse')) {
-  if (c.name !== 'node' || param(c, 'type') !== 'cite') continue;
-  if (prev && param(prev, 'source') === param(c, 'source')) {
-    const page = param(c, 'page');
-    const text = param(prev, 'page') === page ? 'ibid.' : `ibid., p. ${page}`;
-    c.body = [{ kind: 'text', value: text }];
-  }
-  prev = c;
-}
-%>
+@footnotes
+
+(h2 Results h2)
 ```
 
-Renders: `Weil, p. 117 … ibid. … ibid., p. 42 … Berger, p. 9`. Reach for
-this only when ibid matters; otherwise keep plain argument-map entries.
+With `@footnotes`, put one after the last note too — a note after the
+last `@footnotes` is not listed.
 
-## Multi-source claims
+Markdown output keeps the same shape: a `<sup>` link and a numbered list.
 
-List the ideas; the prose carries the separators.
+## Notes that aren't footnotes
 
-```wit
-#weil_attention: Weil 1952, 117 !!
-#berger_looking: Berger 1972, 9 !!
-
-Looking is never neutral (@weil_attention; @berger_looking).
-```
-
-## See-also chains
-
-Put the pointer in the idea's definition:
-
-```wit
-#berger_looking: Berger 1972, 9 !!
-#weil_attention: Weil 1952, 117; see also @berger_looking !!
-
-Attention is rare (@weil_attention).
-```
-
-## Bibliography backrefs
-
-Each entry carries a key; a script replaces each `backrefs` node's body
-(the key) with links to the sections that cite it, using the `lh` bridge
-([`05-scripts-lh-bridge.md`](./05-scripts-lh-bridge.md)).
-
-```wit
-#sources: [
-  { key: weil, author: Weil, S., title: Gravity and Grace, year: 1952 }
-] !!
-
-@ol
-(each @sources as s)
-(li @s.author, _@s.title_ (@s.year). @node(type: backrefs) @s.key node@ li)
-(end)
-ol@
-```
-
-## Locators belong to the idea
-
-```wit
-#weil: Weil 1952 !!
-#berger: Berger 1972 !!
-
-#weil_attention: @weil, p. 117 !!
-#weil_chapter: @weil, ch. 3 !!
-#weil_range: @weil, pp. 117–125 !!
-#berger_section: @berger, §1.4 !!
-
-As @weil_range shows, and @berger_section confirms.
-```
-
-One entry per idea, not `@weil` plus a page at each use — the map is
-where pages change.
-
-## A per-use parameter
-
-When the quote really belongs in the citation, give the definition a
-parameter for it. Use a value-block use for a long value:
-
-```wit
-#cite_quoted(author, year, page)
-::author:: (::year::, p. ::page::): “::body::”
-cite_quoted#
-
-@cite_quoted(Weil, 1952, 117):
-Attention, taken to its highest degree, is the same thing as prayer.
-!!
-```
+A boxed aside is an ordinary piece: `(note …)` in every bundled template,
+or `@aside … aside@`.
 
 ## See also
 
-- [`04-citations.md`](./04-citations.md) — the argument-map pattern.
-- [`08-custom-nodes.md`](./08-custom-nodes.md#catalog) — opaque nodes and how renderers treat them.
-- [`10-document-assembly.md`](./10-document-assembly.md) — multi-file layout where style files live.
-- [`11-derived-content-recipes.md`](./11-derived-content-recipes.md) — ibid and backref scripts.
-- [`12-faceted-content.md`](./12-faceted-content.md) — switching style as a facet.
+- [`04-citations.md`](./04-citations.md) — sources, `@cite`, `@bibliography`.
+- [`10-document-assembly.md`](./10-document-assembly.md) — templates.
+- [`12-faceted-content.md`](./12-faceted-content.md) — one root file per edition.

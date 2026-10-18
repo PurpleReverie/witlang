@@ -71,62 +71,19 @@ lh.inject('by-owner', out.join('\n\n'));
 @section(id: by-owner)
 ```
 
-## Table of contents from headings
+## Not scripts any more
 
-```wit
-<%
-const text = (n) => n.kind === 'text' ? n.value : (n.children ?? n.body ?? []).map(text).join('');
-const param = (n, k) => n.params.find(p => p.name === k)?.value;
-const heads = lh.query('nodeUse').filter(n => n.name === 'h2' && param(n, 'id'));
-const items = heads.map(h => `(li (a(href: #${param(h, 'id')}) ${text(h).trim()} a) li)`);
-lh.inject('toc', `@ul\n${items.join('\n')}\nul@`);
-%>
-
-@nav(id: toc)
-
-@h2(id: site) The site h2@
-@h2(id: lens) The lens h2@
-```
-
-A TOC can also be fully declarative: keep the sections in a collection
-and loop over it twice — see
-[`09-self-organising-documents.md`](./09-self-organising-documents.md).
-
-## Numbered figure references
-
-Each `@a(href: #fig_…)` with no body becomes "Fig. N", numbered in
-document order.
-
-```wit
-<%
-const param = (n, k) => n.params.find(p => p.name === k)?.value;
-const uses = lh.query('nodeUse');
-const figs = uses.filter(n => n.name === 'figure' && param(n, 'id'));
-const num = Object.fromEntries(figs.map((f, i) => [param(f, 'id'), i + 1]));
-for (const a of uses.filter(n => n.name === 'a' && (param(n, 'href') ?? '').startsWith('#fig'))) {
-  const n = num[param(a, 'href').slice(1)];
-  a.body = [{ kind: 'text', value: n ? `Fig. ${n}` : 'Fig. ?', loc: a.loc }];
-}
-%>
-
-As @a(href: #fig_lens) shows, the lens is large.
-
-@figure(id: fig_head)
-@img(src: head.jpg, alt: Dunmore Head)
-figure@
-
-@figure(id: fig_lens)
-@img(src: lens.jpg, alt: The lens)
-figure@
-```
-
-Writing `a.body` directly works for any number of references; `lh.inject`
-only reaches the first node with a given `id`.
+A table of contents, section and figure numbers, cross-references,
+footnotes and citations are built in: `@contents`, `#wit_number_headings`,
+`@ref(id)`, `(fn … fn)`, `@cite(id)`, `@bibliography` — see
+[`13-glossary-and-cross-references.md`](./13-glossary-and-cross-references.md)
+and [`04-citations.md`](./04-citations.md). Scripts run before them, so a
+script sees `@ref` and `@cite` uses, not their numbers.
 
 ## See also
 
 - [`05-scripts-lh-bridge.md`](./05-scripts-lh-bridge.md) — the `lh` surface.
 - [`03-data-records-iteration.md`](./03-data-records-iteration.md) — declarative alternatives to most of these recipes.
 - [`08-custom-nodes.md`](./08-custom-nodes.md) — opaque nodes scripts can find by their `type` parameter.
-- [`14-citation-styles-and-footnotes.md`](./14-citation-styles-and-footnotes.md) — citation and footnote numbering.
+- [`14-citation-styles-and-footnotes.md`](./14-citation-styles-and-footnotes.md) — citation styles and footnotes.
 - [`12-faceted-content.md`](./12-faceted-content.md) — one source, several outputs.

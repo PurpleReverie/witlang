@@ -1,37 +1,111 @@
-# Glossary, terms, and cross-references
+# Numbering, cross-references, and a glossary
 
-Define each target once — a term, figure, equation, section — and refer
-to it by `id`. Numbering and links come from data or a renderer pass.
-Builds on [`08-custom-nodes.md`](./08-custom-nodes.md) and
-[`09-self-organising-documents.md`](./09-self-organising-documents.md).
+Give a target an `id`; point at it with `@ref(id)`. Numbers are counted
+at build time, so reordering never breaks a reference.
 
-## One shape for every reference
-
-Wrap the opaque node in a definition so prose stays readable and the
-AST still carries a `type` for the renderer:
+## Numbering
 
 ```wit
-#ref(kind, target): @node(type: ::kind::, target: ::target::) !!
-#term(target): @node(type: term, target: ::target::) ::body:: node@ !!
+#wit_number_headings: h2 !!
 
-As @ref(figref, fresnel) shows, the (term(target: keeper) keeper term)
-trimmed the wick.
+(h2(id: intro) Introduction h2)
+
+(h3 Scope h3)
+
+(h2 Method h2)
+
+See @ref(intro) and @ref(intro, number).
 ```
 
-Vary `type` for the kind (`figref`, `eqref`, `sectionref`, `term`), keep
-`target` as the handle. One definition per kind, not one ad-hoc name per
-reference.
+Renders headings `1 Introduction`, `1.1 Scope`, `2 Method` (the number in
+a `span.wit-number`), and `See Section 1 and 1.`, both linked to `#intro`.
+
+| Setting | Does |
+|---|---|
+| `#wit_number_headings: h2 !!` | number `h2` and below (`h1` for chapters); `none` turns it off |
+| `#wit_number_figures: true !!` | number every captioned figure and table and every display equation, not only those with an `id` |
+| `#wit_labels: { figure: Fig. } !!` | rename the words: `section`, `figure`, `table`, `equation`, `contents` |
+
+`wit/paper` numbers from `h2`; `wit/thesis` and `wit/report` from `h1`
+(`(chapter …)` headings); all three number every figure. `wit/apa` and
+`wit/mla` number no headings. A document's own setting wins over the
+template's.
+
+A heading with a class (other than `wit-chapter`) or inside a template
+piece (`(abstract …)`) is not numbered or listed.
+
+## Figures, tables, equations
+
+A figure or table is numbered when it has a `caption:` and an `id` (or
+`#wit_number_figures` is on); a display equation when it has an `id`.
+
+```wit
+@figure(src: lamp.png, caption: The lamp room, id: lamp)
+
+@table(caption: Practicum hours, id: hours, rows: [
+  [Kind, Hours]
+  [One to one, 62.75]
+])
+
+@@mathblock(id: energy) E = mc^2 mathblock@@
+
+Compare @ref(lamp) with @ref(hours); by @ref(energy), mass is energy.
+```
+
+Renders captions `Figure 1. The lamp room`, `Table 1. Practicum hours`,
+an equation tagged `(1)`, and `Compare Figure 1 with Table 1; by Equation
+1, …`. A figure without `alt` takes its caption as alt text.
+
+- Number a figure with the `caption:` parameter, not a `(figcaption …)` in
+  its body — a body caption isn't counted, and `@ref` to it is
+  `E_UNKNOWN_LABEL`.
+- Write a numbered caption and `id` as text. A reference there
+  (`caption: @cap`, `@p.caption` in a loop) shows unresolved.
+
+## `@ref`
+
+| Target | `@ref(id)` | `@ref(id, number)` |
+|---|---|---|
+| numbered heading | Section 2.1 | 2.1 |
+| unnumbered heading | its words: Introduction | Introduction |
+| figure / table / equation | Figure 3 / Table 1 / Equation 2 | 3 |
+
+Always a link to `#id`; it may come before its target. An id nothing
+carries is `E_UNKNOWN_LABEL`. Don't type "Section 3" in prose.
+
+## Contents
+
+```wit
+#wit_number_headings: h2 !!
+
+@contents(depth: 1)
+
+(h2 Introduction h2)
+
+(h3 Scope h3)
+
+(h2 Method h2)
+```
+
+`@contents` is a `nav.wit-contents` with a `Contents` heading and a nested,
+linked list of the headings, `depth` levels deep (default 2) from the
+highest present. Headings without an id get one from their words. No page
+numbers — Chrome's PDF can't compute them; the PDF's bookmarks give the
+same jumps.
 
 ## Glossary
 
+A collection plus a linking term; the list gives each entry an `id`.
+
 ```wit
 #glossary: [
-  { id: fresnel, term: Fresnel lens, def: A compact lens of concentric annular prisms, invented by Augustin-Jean Fresnel in 1819. }
+  { id: fresnel, term: Fresnel lens, def: A compact lens of concentric annular prisms. }
   { id: keeper, term: keeper, def: The lighthouse maintainer on duty. }
-  { id: second_order, term: second-order, def: A lens class by focal length, typical of harbour lights. }
 ] !!
 
-#term(target): @node(type: term, target: ::target::) ::body:: node@ !!
+#term(literal target)
+@a(href: #::target::, class: term) ::body:: a@
+term#
 
 The (term(target: keeper) keeper term) trimmed the wick of the
 (term(target: fresnel) Fresnel term) lens.
@@ -40,111 +114,16 @@ The (term(target: keeper) keeper term) trimmed the wick of the
 
 @dl
 (each @glossary as g)
-(dt @g.term dt)
+@dt(id: @g.id) @g.term dt@
 (dd @g.def dd)
 (end)
 dl@
 ```
 
-The body is the surface text, which may differ from the defined term. A
-renderer looks `target` up in `glossary` and emits a tooltip
-(`<abbr title=…>`), a link, or a marginal note:
-
-```ts
-function renderTerm(node: NodeUse, glossary: Entry[]): string {
-  const target = node.params.find((p) => p.name === 'target')?.value;
-  const entry = glossary.find((g) => g.id === target);
-  if (!entry) return renderChildren(node);
-  return `<abbr class="term" title="${escape(entry.def)}">${renderChildren(node)}</abbr>`;
-}
-```
-
-## Figures with numbering
-
-Figures come from data; prose points at them by id.
-
-```wit
-#figures: [
-  { id: dunmore, src: plates/dunmore.jpg, caption: Dunmore Head from the cove }
-  { id: fresnel, src: plates/fresnel.jpg, caption: Second-order Fresnel lens }
-] !!
-
-#ref(kind, target): @node(type: ::kind::, target: ::target::) !!
-
-(each @figures as f)
-@figure(id: @f.id)
-@img(src: @f.src, alt: @f.caption)
-(figcaption @f.caption figcaption)
-figure@
-(end)
-
-As @ref(figref, fresnel) shows, the lens collimates light.
-```
-
-Loop positions count from 0, so numbering belongs to the renderer: a pass
-numbers figures in document order and rewrites each `figref`:
-
-```ts
-const numbers = new Map<string, number>();
-figuresInOrder(expanded).forEach((f, i) => numbers.set(f.id, i + 1));
-const label = (target: string) => `Fig.&nbsp;${numbers.get(target) ?? '?'}`;
-```
-
-Reorder `#figures` and every reference renumbers.
-
-## Equations
-
-Same shape. `@@mathblock` holds AsciiMath:
-
-```wit
-#ref(kind, target): @node(type: ::kind::, target: ::target::) !!
-
-@div(id: eq_labour)
-@@mathblock L = alpha * A mathblock@@
-div@
-
-By equation @ref(eqref, eq_labour), labour is proportional to attention.
-```
-
-## Sections
-
-```wit
-#sections: [
-  { id: intro, title: Introduction }
-  { id: findings, title: Findings }
-] !!
-
-#ref(kind, target): @node(type: ::kind::, target: ::target::) !!
-
-(each @sections as s)
-@section(id: @s.id)
-(h2 @s.title h2)
-section@
-(end)
-
-I return to this in @ref(sectionref, findings).
-```
-
-The renderer rewrites `sectionref` to `§2 (Findings)` or a link to
-`#findings`.
-
-## The common contract
-
-Every target: defined once in a collection, a unique `id`, a human
-label, referenced as `@ref(kind, id)`, numbered at render time. The
-renderer walks the expanded tree in order, keeps a counter per kind,
-looks `target` up in the data, and emits the right surface per format
-(link in HTML, footnote in print, plain text elsewhere). No parser
-support is needed.
-
-## Backrefs
-
-A bibliography entry can list every section citing it — see
-[`14-citation-styles-and-footnotes.md`](./14-citation-styles-and-footnotes.md#bibliography-backrefs).
+The body is the surface text, which may differ from the term.
 
 ## See also
 
-- [`08-custom-nodes.md`](./08-custom-nodes.md) — the `@node(type: x)` extension point.
-- [`09-self-organising-documents.md`](./09-self-organising-documents.md) — data-driven TOCs and sidebars.
-- [`11-derived-content-recipes.md`](./11-derived-content-recipes.md) — cross-ref scripts.
-- [`14-citation-styles-and-footnotes.md`](./14-citation-styles-and-footnotes.md) — footnotes, ibid, backrefs.
+- [`04-citations.md`](./04-citations.md) — `@cite` and `@bibliography`.
+- [`09-self-organising-documents.md`](./09-self-organising-documents.md) — lists and sidebars from data.
+- [`10-document-assembly.md`](./10-document-assembly.md) — templates that set numbering.
