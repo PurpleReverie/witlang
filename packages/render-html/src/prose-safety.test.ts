@@ -139,6 +139,43 @@ describe('"Label: text" lines stay prose (A6)', () => {
   });
 });
 
+describe('identifiers with colons survive colon-scatter (A7)', () => {
+  it('keeps a DOI', () => {
+    expect(html('@li See doi:10.1/abc li@\n')).toContain('See doi:10.1/abc');
+  });
+
+  it('keeps arXiv and ISBN identifiers', () => {
+    const out = html('@aside\nSee arXiv:2101.00001 and ISBN:0262033844 here.\naside@\n');
+    expect(out).toContain('arXiv:2101.00001 and ISBN:0262033844 here.');
+  });
+
+  it('keeps a ratio', () => {
+    expect(html('@span odds:2.5 overall span@\n')).toContain('odds:2.5 overall');
+  });
+
+  it('keeps a colon inside a URL path', () => {
+    expect(html('@span https://x.org/a:b today span@\n')).toContain('x.org/a:b today');
+  });
+
+  it('keeps a nested list after an item ending in a colon', () => {
+    const out = html('@ul\n@li Supplies aboard the tender:\n@ul\n@li rope li@\nul@\nli@\nul@\n');
+    expect(out).toContain('Supplies aboard the tender:');
+    expect(out).toContain('<li>rope</li>');
+  });
+
+  it('still lifts a scatter param', () => {
+    const out = html('#cue ||who||\n::who:: says ...\ncue#\n\n@cue who:MIA Then we go. cue@\n');
+    expect(out).toContain('MIA says');
+    expect(out).toContain('Then we go.');
+  });
+
+  it('honours an escaped colon in the value', () => {
+    const out = html('#k ||key||\n[::key::] ...\nk#\n\n@k key:name\\:Nu rest k@\n');
+    expect(out).toContain('[name:Nu]');
+    expect(out).not.toContain(':Nu rest');
+  });
+});
+
 describe('pipes in prose stay literal (A4)', () => {
   it('keeps a conditional probability', () => {
     expect(onePara('We compute P(A|B) using Bayes.\n')).toContain('P(A|B)');

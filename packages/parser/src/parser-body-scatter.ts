@@ -84,9 +84,14 @@ function rewriteTextScatter(t: Text, lifted: Map<string, Param>): Text {
   return { ...t, value: text };
 }
 
-// Match `<id>:` at the end of a Text value (with the same lookbehind
-// contract: char before `<id>` is start-of-string or non-word non-`\`).
-const TRAILING_KEY_RE = /(^|[^A-Za-z0-9_\\])([A-Za-z][A-Za-z0-9_-]*):$/;
+// A scatter key stands as its own word — at the start, or after
+// whitespace or an opening bracket/quote — and is a lowercase identifier,
+// like a form-fill key. So `x.org/a:b`, `arXiv:…` and `ISBN:…` are prose.
+const KEY_LEAD = '(^|[\\s(\\[{"\'\u201C\u2018])';
+const KEY = '([a-z][A-Za-z0-9_-]*)';
+
+// Match `<id>:` at the end of a Text value.
+const TRAILING_KEY_RE = new RegExp(`${KEY_LEAD}${KEY}:$`);
 
 interface SiblingLift { text: Block | Inline; }
 
@@ -102,11 +107,18 @@ function trySiblingLift(
   if (node.kind !== 'text' || next === null || source === '') return null;
   if (!isNodeValueSibling(next)) return null;
   const m = TRAILING_KEY_RE.exec(node.value);
-  if (m === null) return null;
+  if (m === null || !gluedToNext(next, source)) return null;
   const raw = nodeValueRawSource(next, source);
   lifted.set(m[2], { name: m[2], value: raw, loc: structuredClone(node.loc) });
   const trimmed = node.value.slice(0, node.value.length - m[2].length - 1);
   return { text: { ...node, value: stripEscapes(trimmed) } };
+}
+
+// The value must touch its key (`key:@x`, `key:_word_`). With whitespace
+// between — "the tender:" then a nested `@ul` on the next line — the node
+// is ordinary content, not a value.
+function gluedToNext(next: Block | Inline, source: string): boolean {
+  return source.charAt(next.loc.offset - 1) === ':';
 }
 
 function isNodeValueSibling(
@@ -159,10 +171,16 @@ function skipQuoted(source: string, from: number): number {
 }
 
 // In-text scatter: scan a Text value for `<id>:<v>` where `<v>` is a
-// bare scalar or quoted string. Returns the residual text (tokens
-// removed, surrounding lookbehind char preserved) and the lifted
-// params. Last-wins handling is done by the caller via a Map.
-const SCATTER_RE = /(^|[^A-Za-z0-9_\\])([A-Za-z][A-Za-z0-9_-]*):(?:"((?:[^"\\]|\\.)*)"|([A-Za-z0-9_-]+))/g;
+// bare scalar (`\\:` escapes allowed) or quoted string, ending cleanly at
+// whitespace, the end, or closing punctuation — so `doi:10.1/abc` and
+// `odds:2.5` stay prose. Returns the residual text (tokens removed,
+// surrounding lead char preserved) and the lifted params. Last-wins
+// handling is done by the caller via a Map.
+const VALUE_END = '(?=$|\\s|[,;!?)\\]}]|\\.(?:\\s|$))';
+const SCATTER_RE = new RegExp(
+  `${KEY_LEAD}${KEY}:(?:"((?:[^"\\\\]|\\\\.)*)"|((?:[A-Za-z0-9_-]|\\\\.)+))${VALUE_END}`,
+  'g',
+);
 
 interface ScanResult { text: string; params: Param[]; }
 
@@ -177,7 +195,8 @@ function scanScatter(input: string, loc: Loc): ScanResult {
     const key = m[2];
     const rawQuoted = m[3];
     const bareVal = m[4];
-    const value = rawQuoted !== undefined ? unquoteScanned(rawQuoted) : bareVal!;
+    const value = rawQuoted !== undefined
+      ? unquoteScanned(rawQuoted) : bareVal!.replace(/\\(.)/g, '$1');
     out += input.slice(lastEnd, m.index) + lead;
     params.push({ name: key, value, loc: structuredClone(loc) });
     lastEnd = m.index + m[0].length;
