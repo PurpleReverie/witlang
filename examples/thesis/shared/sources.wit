@@ -1,6 +1,8 @@
 ~ shared/sources.wit — a named argument map: each idea pinned to a source
 ~ and page, so prose reads "attention is, as @weil_attention argued, …".
 
+reference ./schema.wit
+
 #weil_attention: @citepage(Weil, 1952, 117) !!
 #weil_generosity: @citepage(Weil, 1952, 119) !!
 #berger_looking: @citepage(Berger, 1972, 9) !!
