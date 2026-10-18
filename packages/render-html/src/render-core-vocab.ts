@@ -274,7 +274,10 @@ function scalarOf(p: Param): string | undefined {
   return undefined;
 }
 
+// A flag param is on unless its value says off (`controls: false`).
 function paramFlag(params: readonly Param[], name: string): boolean {
-  for (const p of params) if (p.name === name) return true;
+  for (const p of params) {
+    if (p.name === name) return !/^(false|no|off|0)$/i.test(p.value.trim());
+  }
   return false;
 }
