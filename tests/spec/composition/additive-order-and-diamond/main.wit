@@ -1,0 +1,13 @@
++#bib: Zero. !!
+
+reference ./a.wit
+
++#bib: Middle. !!
+
+reference ./b.wit
+
+@ol
+(each @bib as e)
+@li @e li@
+(end)
+ol@

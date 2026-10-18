@@ -26,6 +26,10 @@ import type { Block, NodeDef, DataDef, NodeUse, Loc } from '@witlang/parser';
 // need the base shape stay typed.
 export interface MergedNodeDef extends NodeDef {
   partialSources: Loc[];
+  // The non-additive `#name`, when there is one.
+  base?: NodeDef;
+  // Each `+#name` contribution once, in the order met (resolver-entries.ts).
+  entries?: NodeDef[];
 }
 
 export type Binding = NodeDef | DataDef;

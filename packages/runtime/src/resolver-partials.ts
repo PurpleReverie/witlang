@@ -44,7 +44,7 @@ function mergeOne(
   const reference: NodeDef = base ?? partials[0]!;
   if (base !== undefined) checkOne(name, base, shape, captures, reference);
   for (const p of partials) checkOne(name, p, shape, captures, reference);
-  return {
+  const merged: MergedNodeDef = {
     kind: 'nodeDef',
     name,
     captures: [...captures],
@@ -54,6 +54,9 @@ function mergeOne(
     loc: base?.loc ?? partials[0]!.loc,
     partialSources: partials.map((p) => p.loc),
   };
+  const inherited = base ?? partials.map((p) => (p as MergedNodeDef).base).find(Boolean);
+  if (inherited !== undefined) merged.base = inherited;
+  return merged;
 }
 
 function checkOne(
@@ -119,7 +122,7 @@ function concatBodies(
 // contribution on its own line, instead of fusing them into a single
 // run of inlines. Bodies that already contain block items (paragraphs,
 // nested defs, records) pass through unchanged.
-function wrapPartialBody(
+export function wrapPartialBody(
   def: NodeDef,
 ): readonly (Block | Inline | Record | Collection)[] {
   if (def.shape !== 'value-block') return def.body;

@@ -39,6 +39,7 @@ import {
   walkAccess,
   type Splice,
 } from './expander-inline.js';
+import { expandEntries, loopEntries } from './expander-entries.js';
 import { evaluateCondition, type DataLookups } from './expander-conditions.js';
 import {
   createIterEnv,
@@ -212,14 +213,17 @@ function expandIf(block: IfStatement, ctx: ExpandCtx): Block[] {
 }
 
 function expandEach(block: EachStatement, ctx: ExpandCtx): Block[] {
-  return evalEachStatement(block, {
+  const loop = {
+    defs: ctx.defs,
     lookups: lookupsFromCtx(ctx),
-    expandBody: (body) => expandBlocks(body, ctx),
+    expandBody: (body: readonly Block[]) => expandBlocks(body, ctx),
     pushFrame: (frame: IterFrame) => ctx.iterEnv.push(frame),
     popFrame: () => {
       ctx.iterEnv.pop();
     },
-  });
+  };
+  const entries = loopEntries(block, ctx.defs);
+  return entries === null ? evalEachStatement(block, loop) : expandEntries(block, entries, loop);
 }
 
 // ---------------------------------------------------------------------------

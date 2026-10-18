@@ -20,7 +20,7 @@
 //   - Collection access not resolving to a Collection → E_NOT_ITERABLE.
 //   - Empty collection → emit no body (not an error).
 
-import type { Block, DataValue, EachStatement } from '@witlang/parser';
+import type { Block, DataValue, EachStatement, Loc } from '@witlang/parser';
 import { ExpanderError, RuntimeErrorCode } from './errors.js';
 import { resolveAccessPath, type DataLookups } from './expander-conditions.js';
 
@@ -87,10 +87,13 @@ function expandPerItem(
 // `@a.last`. Records can't use those field names (E_RESERVED_FIELD), so
 // the position is never ambiguous.
 function itemFrame(each: EachStatement, item: DataValue, index: number, count: number): IterFrame {
-  const loc = each.collection.loc;
-  const name = each.itemName;
+  const frame = positionFrame(each.itemName, index, count, each.collection.loc);
+  frame.set(each.itemName, item);
+  return frame;
+}
+
+export function positionFrame(name: string, index: number, count: number, loc: Loc): IterFrame {
   return new Map<string, DataValue>([
-    [name, item],
     [`${name}.index`, { kind: 'numberValue', value: index, loc }],
     [`${name}.count`, { kind: 'numberValue', value: count, loc }],
     [`${name}.last`, { kind: 'booleanValue', value: index === count - 1, loc }],

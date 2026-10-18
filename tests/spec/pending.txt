@@ -3,7 +3,6 @@
 # Ids: `tests/spec/<path without .wit>` or `spec.md › <heading> #<n>`.
 
 
-spec.md › Additive partials #1                           # + entries form an iterable list (B15)
 spec.md › Records #6                                     # key - value removed
 spec.md › Conditionals #4                                # equals removed
 spec.md › Removed syntax #1                              # E_PIPE_SYNTAX_REMOVED
@@ -18,7 +17,6 @@ tests/spec/params/record-arg-call-removed                # E_REMOVED_SYNTAX
 
 # examples rewritten to 0.3 syntax
 examples/15-references/master                            # def header; ::body::; closeless chapter uses
-examples/16-additive-partials/master                     # + entries as an iterable list (B15); closeless uses
 examples/18-math                                         # display limits munderover (B21); raw-node key: value params (P0-6)
 examples/thesis/master                                   # headers, closeless uses, + lists, scripts in node bodies (B14)
 tests/spec/body/form-fill-use-without-slot               # E_BODY_WITHOUT_SLOT once form-fill uses are removed

@@ -25,6 +25,7 @@ import type { ResolvedDocument, Binding } from './resolved-ast.js';
 import { ResolverError, RuntimeErrorCode } from './errors.js';
 import {
   collectReferences,
+  computeAbsPath,
   defaultFileReader,
   mergeReferences,
   type FileCtx,
@@ -32,6 +33,7 @@ import {
   type MergeTargets,
 } from './resolver-files.js';
 import { mergePartials } from './resolver-partials.js';
+import { applyEntries, orderEntries } from './resolver-entries.js';
 import { isReservedNodeName } from './core-vocab.js';
 
 export interface ResolveOptions {
@@ -94,6 +96,10 @@ function resolveDocument(
   mergeReferences(doc, rootPath, ctx, targets);
   collectDefs(doc.children, targets.definitions, targets.dataDefs, targets.partials);
   mergePartials(targets.definitions, targets.partials);
+  applyEntries(
+    targets.definitions,
+    orderEntries(doc.children, rootPath, targets.resolvedFiles, computeAbsPath),
+  );
   const references = new Set<string>();
   const bindings = new Map<NodeUse, Binding>();
   bindUses(doc.children, targets.definitions, targets.dataDefs, references, bindings);
