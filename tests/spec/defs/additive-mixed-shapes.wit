@@ -1,0 +1,8 @@
++#bib: Weil, S. (1952). !!
++#bib:
+Berger, J. (1972).
+!!
+
+(each @bib as e)
+- @e
+(end)

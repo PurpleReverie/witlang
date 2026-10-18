@@ -11,10 +11,9 @@ describe('W-6 — additive partial shape mismatch references prior loc', () => {
   it('error message includes the prior declaration file:line', () => {
     const src = `#bib: single line value !!
 
-+#bib:
-  multi
-  line
-!!`;
++#bib
+block body
+bib#`;
     try {
       resolve(parse(src, '<test>'));
       throw new Error('expected ResolverError');

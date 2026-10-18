@@ -67,7 +67,7 @@ function checkOne(
   reference: NodeDef,
 ): void {
   if (def === reference) return;
-  if (def.shape !== shape) {
+  if (shapeFamily(def.shape) !== shapeFamily(shape)) {
     throw shapeMismatch(
       name,
       `shape ${def.shape} does not match ${shape}`,
@@ -77,6 +77,12 @@ function checkOne(
   if (!capturesEqual(def.captures, captures)) {
     throw shapeMismatch(name, 'captures disagree', def, reference);
   }
+}
+
+// C12: `+#bib: … !!` on one line and `+#bib:` … `!!` over several are
+// both a value — entries of one list may use either.
+function shapeFamily(shape: NodeDef['shape']): string {
+  return shape === 'value-block' ? 'single-line' : shape;
 }
 
 function shapeMismatch(

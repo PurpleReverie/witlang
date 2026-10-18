@@ -257,7 +257,7 @@ describe('resolver — merge partials', () => {
 
   it('throws E_PARTIAL_SHAPE_MISMATCH when shapes disagree', () => {
     // First partial is single-line, second is block.
-    const src = '+#x: one !!\n\n+#x:\n  Block body\n!!\n\n@x.\n';
+    const src = '+#x: one !!\n\n+#x\nBlock body\nx#\n\n@x.\n';
     const doc = parse(src, '<inline>');
     let caught: unknown;
     try {
