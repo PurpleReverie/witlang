@@ -76,7 +76,7 @@ function scanPath(state: LexState, from: number): PathScan | null {
 }
 
 // The argument must look like a path — `./x`, `../x`, `/x`, `~/x`,
-// anything ending in `.wit`, or a bundled format `wit/name` — so a
+// anything ending in `.wit`, or a bundled template `wit/name` — so a
 // wrapped prose line that happens to start with the word ("reference to
 // earlier work…") stays prose.
 function isPathLike(path: string): boolean {

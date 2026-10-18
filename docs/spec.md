@@ -1079,7 +1079,7 @@ A script that throws raises `E_SCRIPT_ERROR`.
 `reference` followed by a path pulls in another file's definitions and data.
 The path starts with `./`, `../`, `/` or `~/`, or ends in `.wit`; paths are
 relative to the referencing file. A folder stands for its `main.wit`, and
-`wit/<name>` is a format bundled with Wit (`reference wit/paper`).
+`wit/<name>` is a template bundled with Wit (`reference wit/paper`).
 
 ```wit
 reference ./shared/schema.wit

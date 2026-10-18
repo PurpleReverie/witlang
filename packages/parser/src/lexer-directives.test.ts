@@ -34,7 +34,7 @@ describe('tryReferenceDirective', () => {
     expect(toks[0].path).toBe('./sub/x.wit');
   });
 
-  it('lexes a bundled format name', () => {
+  it('lexes a bundled template name', () => {
     expect(references('reference wit/paper\n')[0]?.path).toBe('wit/paper');
   });
 

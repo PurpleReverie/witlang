@@ -24,7 +24,7 @@ import { parse } from '@witlang/parser';
 
 import type { ResolvedDocument } from './resolved-ast.js';
 import { ResolverError, RuntimeErrorCode } from './errors.js';
-import { bundledFormat, folderMain, formatNames } from './format-paths.js';
+import { bundledTemplate, folderMain, templateNames } from './template-paths.js';
 
 export type FileReader = (absPath: string) => string;
 
@@ -65,7 +65,7 @@ class MissingFile extends Error {
 // The file's true path, so `./Shared.wit` and `./shared.wit` on a
 // case-insensitive disk are one file, not a spurious duplicate.
 export function computeAbsPath(rootPath: string, refPath: string): string {
-  const bundled = bundledFormat(refPath);
+  const bundled = bundledTemplate(refPath);
   if (bundled !== null) return truePath(bundled);
   const path = isAbsolute(refPath) ? refPath : resolvePath(dirname(rootPath), refPath);
   return truePath(folderMain(path));
@@ -174,8 +174,8 @@ function readSource(
 }
 
 function missingMessage(written: string, path: string): string {
-  if (bundledFormat(written) === null) return `Referenced file not found: ${path}`;
-  return `No bundled format ${written} — available: ${formatNames().join(', ')}`;
+  if (bundledTemplate(written) === null) return `Referenced file not found: ${path}`;
+  return `No bundled template ${written} — available: ${templateNames().join(', ')}`;
 }
 
 function mergeInto(
