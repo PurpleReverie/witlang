@@ -2,6 +2,94 @@
 
 All notable changes to Wit will be documented in this file.
 
+## 0.3.0
+
+A syntax redesign: one way to pass parameters, a real body slot, and prose
+that never turns into structure by accident. Breaking — run
+`wit migrate <dir> -w` on 0.2 sources.
+
+### Language
+
+- Parameters live only in glued parens, `@img(src: a.png, alt: A lamp)`. A
+  value runs to the next `key:` the node declares, so commas and colons need
+  no quoting; parentheses inside a value balance; parameters may span lines,
+  and a blank line before `)` is `E_UNCLOSED_PAREN`.
+- Definition headers `#cite(author, year)`: positional values
+  `@cite(Weil, 1952)`, `literal` parameters, and `E_UNKNOWN_PARAM`,
+  `E_MISSING_PARAM`, `E_TOO_MANY_ARGUMENTS`, `E_POSITIONAL_WITHOUT_HEADER`.
+- `::body::` is the body slot; `...` is always prose. A use's body is always
+  content.
+- Closeless uses: a definition without `::body::` takes no body and its uses
+  need no close, across referenced files; closing one is
+  `E_BODY_WITHOUT_SLOT`. A close pairs with the nearest open of its name.
+- The parenthesis form `(name … name)` for any known node, including names
+  defined in referenced files; with both ends on lines of their own it spans
+  paragraphs.
+- Value-block uses `@name(…):` … `!!`; a value block keeps its paragraphs, and
+  one without its `!!` is `E_UNCLOSED_DEFINITION`.
+- Loop positions `@x.index`, `@x.count`, `@x.last` (reserved field names,
+  `E_RESERVED_FIELD`).
+- `+#name` entries form a list, collected once from every file; a bare use
+  renders one entry per paragraph, and a loop reads a record entry's fields.
+- Conditions test simple definitions and parameters (`(if ::met::)`); quoted
+  values compare their text; statements inside a line stay inline, and their
+  `(else)` / `(end)` may touch a word. A definition or `reference` inside
+  `(if)` or `(each)` is `E_CONDITIONAL_DEFINITION`.
+- A known node may follow a word: `H@sub 2 sub@O`.
+- Numbers render as written (`0.050`); quoted and loaded values are literal
+  text.
+- Composition: definitions are visible across the whole reference graph; a
+  file's own definition overrides a referenced one; a referenced file's
+  top-level `@@style` applies; a folder reference reads its `main.wit`.
+
+### Templates
+
+`reference wit/paper` — bundled templates with shared pieces (title, author,
+abstract, chapter, references, letter parts, …): document, paper, thesis,
+report, letter, article, book, manuscript. `wit build --template thesis`
+swaps one without editing the file.
+
+### Removed
+
+Pipe parameters `|k v|` and capture lists `||a, b||`
+(`E_PIPE_SYNTAX_REMOVED`); `{ … }` calls and space-separated parens
+(`E_REMOVED_SYNTAX`); colon-scatter and form-fill use bodies (now prose); the
+`...` body slot; `key - value` (`E_MALFORMED_RECORD`); `equals`
+(`E_MALFORMED_STATEMENT`); mid-body parameter switching.
+
+### Tooling
+
+- `wit migrate <file|dir>… [-w]` rewrites 0.2 sources, reading the
+  definitions of every referenced file.
+- Warnings — `W_UNRESOLVED_FIELD`, `W_UNUSED_DEFINITION`, `W_SUSPECT_PARAM` —
+  from `wit check` and `wit build`.
+- `wit fmt --check`; `wit fmt` never changes what a document renders.
+- `wit check` runs the full build pipeline over several files; errors name
+  the file they are in.
+- `wit tokens [--parser]` shows how a snippet lexes.
+- `wit build --paper a4|a5|letter|legal` and `--template <name>`.
+- PDF: page numbers, callouts, wrapping code, tables that break across pages,
+  print colours in dark mode.
+- VS Code: 0.3 highlighting, errors from referenced files, `::` completion of
+  the enclosing definition's parameters.
+- The Claude Code skill is rewritten for 0.3.
+
+### Fixed
+
+- Ordinary prose keeps every character: `(if any)`, `[...]`, `!!`, `P(A|B)`,
+  a lone `|`, a line starting with "reference", `Word: text` lines, emails
+  and `C#`.
+- A comment or prose line directly above a block no longer changes it.
+- Emphasis works next to non-ASCII letters; `\` escapes any punctuation; a
+  leading byte-order mark is dropped.
+- Scripts run inside node bodies; the `lh` bridge's word count, `lh.set`
+  (also on a field) and `lh.inject` work; a declaration in an inline script
+  defines its function.
+- Tables: sections, `schema` labels, rows from a parameter; figure
+  parameters, `id` and `class` (also on `hr` / `br`) render; `@node`
+  attributes resolve data and render inline.
+- Markdown: nested lists indent, prose is escaped, math is delimited.
+
 ## 0.2.0
 
 ### Language features

@@ -29,24 +29,29 @@ extension. Zero runtime dependencies.
 ## A taste
 
 ```
-~ A short Wit document.
+reference wit/paper
 
-@h1 Why I like lighthouses h1@
+(title Why I like lighthouses title)
+(author T. Greig author)
 
-Lighthouses signal *safety* across the _darkest_ nights.
+#weil: Weil, _Gravity and Grace_ (1952) !!
 
-@reference_entry
-  author: Weil, S.
-  year: 1947
-  title: Gravity and Grace
-  publisher: Routledge
-reference_entry@
+Lighthouses signal *safety* across the _darkest_ nights. Attention, as
+@weil argued, is a moral act.
+
+#keepers: [{ name: Mary Bennett, years: 1859–1865 }, { name: R. Ross, years: 1865–1891 }] !!
+
+(ul
+(each @keepers as k)
+(li @k.name, @k.years li)
+(end)
+ul)
 ```
 
-…compiles to clean HTML or Markdown via the same source. See
-[`examples/`](./examples/) for a guided tour and
-[`tests/integration/feature-tour.wit`](./tests/integration/feature-tour.wit)
-for one file exercising every AST kind.
+…builds to HTML, Markdown or a print-ready PDF from the same source. See
+[`examples/`](./examples/) for a tour of every feature, and
+[`examples/templates/`](./examples/templates/) for a sample per bundled
+template.
 
 ## Quick start
 
@@ -69,8 +74,9 @@ node packages/cli/dist/bin.js check path/to/file.wit
 node packages/cli/dist/bin.js build path/to/file.wit -o out.html
 ```
 
-The `wit` binary takes a single subcommand (`parse`, `check`, `build`,
-`tour`) plus a path; pass `--help` for the usage string.
+Subcommands: `check`, `build`, `fmt`, `migrate` (0.2 → 0.3), `tour`,
+`parse`, `tokens`; `wit --help` prints the usage. `wit build doc.wit -o
+doc.pdf --template thesis` builds with a bundled template.
 
 ### VS Code extension
 
@@ -137,12 +143,12 @@ package and a stable typed output:
 
 ## Status
 
-**v0.1.0.** The language is feature-complete for the v0.1.0 scope:
-nodes, definitions, additive partials, records, collections, data
-access, conditionals, iteration, scripting, a 47-name core vocabulary,
-tables, form-fill bodies, record-args, colon parameters, quoted
-strings, multi-line values, and block-aware capture substitution.
-727 tests across 42 files; zero external runtime dependencies.
+**v0.3.0.** A syntax redesign over 0.2 — parameters in glued parens, the
+`::body::` slot, the parenthesis form `(h1 … h1)`, bundled templates, and
+prose that never turns into structure by accident. `wit migrate` rewrites
+0.2 sources. See [`CHANGELOG.md`](./CHANGELOG.md) and the language spec in
+[`docs/spec.md`](./docs/spec.md), whose every example is a test. Zero runtime
+dependencies.
 
 ## Repository layout
 
@@ -156,11 +162,13 @@ strings, multi-line values, and block-aware capture substitution.
 - `packages/vscode` — VS Code extension (LSP client + server,
   TextMate grammar).
 - `examples/` — one short `.wit` file per language feature
-  ([see the tour](./examples/README.md)).
+  ([see the tour](./examples/README.md)); `examples/templates/` — one per
+  bundled template.
+- `packages/runtime/templates/` — the bundled templates (`reference wit/<name>`).
 - `tests/` — fixtures (categorised), error sidecars, integration
   documents, shared test runner.
 - `PLAN.md`, `RULES.md` — design log and engineering constraints.
-- `wit-spec.pdf` — current iteration of the language spec.
+- `docs/spec.md` — the language spec; every example in it is a test.
 
 ## Contributing
 

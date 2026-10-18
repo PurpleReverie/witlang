@@ -78,6 +78,8 @@ document renders. li)
 errors name the file they are in. li)
 (li @@@code wit tokens [--parser] code@@@ shows how a snippet lexes. li)
 (li @@@code wit build --paper a4|a5|letter|legal code@@@ sets the page size. li)
+(li Warnings — @@@code W_UNRESOLVED_FIELD code@@@, @@@code W_UNUSED_DEFINITION code@@@,
+@@@code W_SUSPECT_PARAM code@@@ — from (code wit check code) and (code wit build code). li)
 (li Strict arguments for parse, tokens and fmt. CSV/TSV sources read quoted
 fields; a source's @@@code run code@@@ is relative to the sources file;
 @@@code @load code@@@ works in referenced files and node bodies; asset paths in
@@ -100,6 +102,12 @@ punctuation; a leading byte-order mark is dropped. li)
 (li Tables: sections, @@@code schema code@@@ labels, rows from a parameter;
 figure parameters, @@@code id code@@@ and @@@code class code@@@ render. li)
 (li Markdown: nested lists indent, prose is escaped, math is delimited. li)
+(li A referenced file may use what its parent or a sibling defines. A value
+block keeps its paragraphs, and one without its @@@code !! code@@@ is
+@@@code E_UNCLOSED_DEFINITION code@@@. A comment or prose line above a block no
+longer changes it; @@@code (else) code@@@ / @@@code (end) code@@@ may touch a word;
+a lone @@@code | code@@@ is text; @@@code + code@@@ entry lists render one entry per
+paragraph and loop over record fields. li)
 (li A one-line definition without @@@code !! code@@@ ends at its line;
 @@@code pre code@@@ and @@@code code code@@@ keep their lines; a flag set to
 @@@code false code@@@ is off; references in any letter case resolve; readable
