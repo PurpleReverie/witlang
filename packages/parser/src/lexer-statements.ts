@@ -43,6 +43,9 @@ export function tryParenStatement(state: LexState, buf: RunBuf): boolean {
   if (!isOpenerBoundary(state)) return false;
   const kw = matchOpenerKeyword(src, cur.offset + 1);
   if (kw === null) return false;
+  // Indentation before a statement at the start of a line is cosmetic, as
+  // it is before `@name`: an indented `(if …)` is still a block statement.
+  if (/(^|\n)[ \t]*$/.test(src.slice(0, cur.offset))) buf.value = buf.value.replace(/[ \t]+$/, '');
   flushTextRun(state, buf);
   emitParenStatementOpen(state);
   emitKeyword(state, kw);

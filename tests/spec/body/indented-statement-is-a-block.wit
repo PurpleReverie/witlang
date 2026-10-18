@@ -1,0 +1,9 @@
+#report: { status: final, audience: external }
+
+(if @report.status is final)
+  (if @report.audience is external)
+    @aside Reviewed. aside@
+(else)
+    @aside Internal. aside@
+  (end)
+(end)
