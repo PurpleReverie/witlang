@@ -19,6 +19,8 @@
 //                               the document with a headless system Chrome.
 //   wit tokens [--parser] <file> | -e <source>
 //                               Print the token stream (debugging aid).
+//   wit migrate <file|dir>… [-w]
+//                               Rewrite Wit 0.2 syntax as 0.3.
 //   wit --version | --help
 
 import { realpathSync } from 'node:fs';
@@ -29,6 +31,7 @@ import { runBuild } from './cmd-build.js';
 import { runFmt } from './cmd-fmt.js';
 import { runTour } from './cmd-tour.js';
 import { runTokens } from './cmd-tokens.js';
+import { runMigrate } from './cmd-migrate.js';
 
 export const VERSION = '0.2.1';
 
@@ -43,6 +46,7 @@ export const HELP_TEXT = [
   '                    [--sources wit.sources.json --allow-exec] [--env .env]',
   '  wit tour <file>',
   '  wit tokens [--parser] <file> | -e <source>',
+  '  wit migrate <file|dir>… [-w|--write]',
   '  wit --version | --help',
 ].join('\n');
 
@@ -71,6 +75,7 @@ async function dispatch(cmd: string, rest: readonly string[], io: CliIo): Promis
   if (cmd === 'build') return runBuild(rest, io);
   if (cmd === 'tour') return runTour(rest, io);
   if (cmd === 'tokens') return runTokens(rest, io);
+  if (cmd === 'migrate') return runMigrate(rest, io);
   io.stderr(`wit: unknown command "${cmd}"\n${HELP_TEXT}\n`);
   return 2;
 }
