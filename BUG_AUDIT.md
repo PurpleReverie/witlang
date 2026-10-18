@@ -41,9 +41,11 @@ merged, tagged or pushed. Spec conformance: every case in `docs/spec.md` and
   `W_UNUSED_DEFINITION`, `W_SUSPECT_PARAM`) in the CLI and the editor, PDF
   outline, editor colouring of every close, the grammar checked in a real
   TextMate engine.
-- **Not done:** C3 (diagram/figcaption unwrap regexes, low risk). The academic
-  features (numbering, refs, footnotes, contents, citations) are designed in
-  `docs/plan/academic-features.md` and wait on its open questions.
+- **Academic features** built: numbering, `@ref`, `@contents`, footnotes,
+  citations (APA/MLA/Chicago, `#sources` or `.bib`), `wit/apa`, `wit/mla`
+  (`docs/plan/academic-features.md`).
+- **Not done:** C3 (diagram/figcaption unwrap regexes, low risk); MLA short
+  titles and APA 2020a/b.
 
 ## Status — 2026-10-18, branch `fix/prose-safety`
 

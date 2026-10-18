@@ -1,9 +1,14 @@
-# Academic features — design (draft, 2026-10-19)
+# Academic features — design (built 2026-10-19)
 
 The "real paper" milestone: numbering, cross-references, footnotes, a table of
-contents and citations, so `wit/paper` and `wit/thesis` are complete. Target:
-0.4. Nothing here is built yet; the open questions at the end need answers
-first.
+contents and citations, so `wit/paper` and `wit/thesis` are complete. **Built
+on `feat/0.3`, in 0.3.0**, with the open questions below decided as
+recommended (endnotes; no ToC page numbers; APA/MLA/Chicago free; `@cite` is
+the citation command; documents override numbering). Code:
+`packages/runtime/src/academic-*.ts`, `cite-styles.ts`, `bibtex.ts`; cases:
+`tests/spec/academic/`. As built, settings are `#wit_number_headings`,
+`#wit_number_figures`, `#wit_citation_style`, `#wit_labels`, and sources may
+also come from `reference ./refs.bib`.
 
 ## What Chrome's PDF can do (checked, Chrome 155)
 
