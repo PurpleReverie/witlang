@@ -196,21 +196,28 @@ describe('resolver — cross-file', () => {
     expect(resolved.definitions.has('x')).toBe(true);
   });
 
-  it('flags duplicate non-additive defs across files', () => {
+  it('lets a file\'s own definition override a referenced one', () => {
     const main = 'reference ./one.wit\n\n#k: local !!\n\n@k.\n';
     const one = '#k: remote !!\n';
-    const doc = parse(main, '/p/main.wit');
-    let caught: unknown;
-    try {
-      resolve(doc, {
-        rootPath: '/p/main.wit',
-        fileReader: makeReader({ '/p/one.wit': one }),
-      });
-    } catch (e) {
-      caught = e;
-    }
-    expect(caught).toBeInstanceOf(ResolverError);
-    expect((caught as ResolverError).code).toBe('E_DUPLICATE_DEFINITION');
+    const resolved = resolve(parse(main, '/p/main.wit'), {
+      rootPath: '/p/main.wit',
+      fileReader: makeReader({ '/p/one.wit': one }),
+    });
+    expect(resolved.definitions.get('k')?.loc.file).toBe('/p/main.wit');
+  });
+
+  it('flags one name defined by two referenced files', () => {
+    const main = 'reference ./one.wit\nreference ./two.wit\n\n@k.\n';
+    const reader = makeReader({ '/p/one.wit': '#k: one !!\n', '/p/two.wit': '#k: two !!\n' });
+    expect(() => resolve(parse(main, '/p/main.wit'), { rootPath: '/p/main.wit', fileReader: reader }))
+      .toThrow(expect.objectContaining({ code: 'E_DUPLICATE_DEFINITION' }));
+  });
+
+  it('flags a name defined twice in one file even when also referenced', () => {
+    const main = 'reference ./one.wit\n\n#k: a !!\n\n#k: b !!\n\n@k.\n';
+    const reader = makeReader({ '/p/one.wit': '#k: remote !!\n' });
+    expect(() => resolve(parse(main, '/p/main.wit'), { rootPath: '/p/main.wit', fileReader: reader }))
+      .toThrow(expect.objectContaining({ code: 'E_DUPLICATE_DEFINITION' }));
   });
 
   it('folds +#x partials from a referenced file into the base def', () => {

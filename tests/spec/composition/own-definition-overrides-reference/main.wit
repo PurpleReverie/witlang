@@ -1,0 +1,9 @@
+reference ./shared/format.wit
+
+#title
+@h2 ::body:: h2@
+title#
+
+(title Mine title)
+
+(heading Theirs heading)

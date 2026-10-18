@@ -1,0 +1,7 @@
+#title
+@h1(class: title) ::body:: h1@
+title#
+
+#heading
+(title ::body:: title)
+heading#

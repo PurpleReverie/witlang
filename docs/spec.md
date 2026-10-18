@@ -1058,7 +1058,11 @@ reference ./chapters/one.wit
 
 Definitions from every referenced file are visible everywhere, and `+#`
 entries from all of them collect into one list — so each chapter can register
-its own bibliography entries and table-of-contents rows. A missing file raises
+its own bibliography entries and table-of-contents rows. A file's own
+definition overrides a referenced one of the same name, everywhere it is used;
+two referenced files defining one name raise `E_DUPLICATE_DEFINITION`. A
+referenced file's top-level `@@style` blocks apply too, before the document's
+own. `(name … name)` opens for any name defined in the graph. A missing file raises
 `E_MISSING_REFERENCE_FILE`; a cycle raises `E_CIRCULAR_REFERENCE`; an error in a
 referenced file is reported against that file. Multi-file cases live in
 `tests/spec/composition/`.

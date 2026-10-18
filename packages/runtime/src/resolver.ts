@@ -1,7 +1,7 @@
 // Resolver pass — turns a parsed Document into a ResolvedDocument.
 //
 // Three walks over the AST:
-//   1. Collect every NodeDef and DataDef into name-keyed maps. Duplicate
+//   1. Collect every NodeDef and DataDef into name-keyed maps (resolver-collect.ts). Duplicate
 //      non-additive NodeDef names throw E_DUPLICATE_DEFINITION. Additive
 //      defs (+#x) land in `partials` for M4.merge-partials.
 //   2. Merge in definitions from referenced files (cross-file pass).
@@ -27,7 +27,6 @@ import { ResolverError, RuntimeErrorCode } from './errors.js';
 import {
   collectReferences,
   computeAbsPath,
-  sameLoad,
   defaultFileReader,
   mergeReferences,
   type FileCtx,
@@ -37,6 +36,7 @@ import {
 import { mergePartials } from './resolver-partials.js';
 import { applyEntries, orderEntries } from './resolver-entries.js';
 import { isReservedNodeName } from './core-vocab.js';
+import { collectDefs, isBlockKind } from './resolver-collect.js';
 
 export interface ResolveOptions {
   rootPath?: string;
@@ -103,7 +103,7 @@ function resolveDocument(
     referenced: [],
   };
   mergeReferences(doc, rootPath, ctx, targets);
-  collectDefs(doc.children, targets.definitions, targets.dataDefs, targets.partials);
+  collectDefs(doc.children, targets);
   mergePartials(targets.definitions, targets.partials);
   applyEntries(
     targets.definitions,
@@ -133,115 +133,6 @@ function buildResolved(
     unresolvedAt: [],
     loc: doc.loc,
   };
-}
-
-// ---------------------------------------------------------------------------
-// Pass 1: collect definitions.
-// ---------------------------------------------------------------------------
-
-interface CollectCtx {
-  defs: Map<string, NodeDef>;
-  data: Map<string, DataDef>;
-  partials: Map<string, NodeDef[]>;
-}
-
-function collectDefs(
-  blocks: readonly Block[],
-  defs: Map<string, NodeDef>,
-  data: Map<string, DataDef>,
-  partials: Map<string, NodeDef[]>,
-): void {
-  const ctx: CollectCtx = { defs, data, partials };
-  for (const block of blocks) collectFromBlock(block, ctx);
-}
-
-function collectFromBlock(block: Block, ctx: CollectCtx): void {
-  if (block.kind === 'nodeDef') {
-    recordNodeDef(block, ctx);
-    collectFromChildren(block.body, ctx);
-    return;
-  }
-  if (block.kind === 'dataDef') {
-    recordDataDef(block, ctx.data);
-    return;
-  }
-  if (block.kind === 'ifStatement') return collectFromIf(block, ctx);
-  if (block.kind === 'eachStatement') return collectFromEach(block, ctx);
-  if (block.kind === 'nodeUse') {
-    if (block.body) collectFromChildren(block.body, ctx);
-    return;
-  }
-  if (block.kind === 'paragraph') collectFromInlines(block.children, ctx);
-}
-
-function recordNodeDef(def: NodeDef, ctx: CollectCtx): void {
-  if (def.additive) {
-    const acc = ctx.partials.get(def.name) ?? [];
-    acc.push(def);
-    ctx.partials.set(def.name, acc);
-    return;
-  }
-  if (ctx.defs.has(def.name)) {
-    throw new ResolverError(
-      RuntimeErrorCode.E_DUPLICATE_DEFINITION,
-      `Duplicate definition #${def.name}`,
-      def.loc,
-    );
-  }
-  ctx.defs.set(def.name, def);
-}
-
-function recordDataDef(def: DataDef, data: Map<string, DataDef>): void {
-  if (sameLoad(data.get(def.name), def)) return;
-  if (data.has(def.name)) {
-    throw new ResolverError(
-      RuntimeErrorCode.E_DUPLICATE_DEFINITION,
-      `Duplicate data definition #${def.name}`,
-      def.loc,
-    );
-  }
-  data.set(def.name, def);
-}
-
-function collectFromIf(block: IfStatement, ctx: CollectCtx): void {
-  for (const b of block.then) collectFromBlock(b, ctx);
-  if (block.else) for (const b of block.else) collectFromBlock(b, ctx);
-}
-
-function collectFromEach(block: EachStatement, ctx: CollectCtx): void {
-  for (const b of block.body) collectFromBlock(b, ctx);
-}
-
-function collectFromChildren(
-  items: readonly (Block | Inline | RecordNode | Collection)[],
-  ctx: CollectCtx,
-): void {
-  for (const item of items) collectFromChild(item, ctx);
-}
-
-function collectFromChild(
-  item: Block | Inline | RecordNode | Collection,
-  ctx: CollectCtx,
-): void {
-  if (item.kind === 'record' || item.kind === 'collection') return;
-  if (isBlockKind(item.kind)) {
-    collectFromBlock(item as Block, ctx);
-    return;
-  }
-  if (item.kind === 'nodeUse' && item.body) {
-    collectFromChildren(item.body, ctx);
-  }
-}
-
-function collectFromInlines(
-  items: readonly Inline[],
-  ctx: CollectCtx,
-): void {
-  for (const item of items) {
-    if (item.kind === 'nodeUse' && item.body) {
-      collectFromChildren(item.body, ctx);
-    }
-  }
 }
 
 // ---------------------------------------------------------------------------
@@ -369,24 +260,4 @@ function bindInline(item: Inline, ctx: BindCtx): void {
   if (item.kind === 'italic' || item.kind === 'bold') {
     bindInlines(item.children, ctx);
   }
-}
-
-// ---------------------------------------------------------------------------
-// Helpers.
-// ---------------------------------------------------------------------------
-
-const BLOCK_KINDS = new Set<string>([
-  'paragraph',
-  'comment',
-  'nodeUse',
-  'nodeDef',
-  'dataDef',
-  'reference',
-  'ifStatement',
-  'eachStatement',
-  'scriptBlock',
-]);
-
-function isBlockKind(kind: string): boolean {
-  return BLOCK_KINDS.has(kind);
 }
