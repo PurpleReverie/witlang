@@ -31,7 +31,13 @@ describe('runParse', () => {
     const { io, cap } = mkIo();
     const code = runParse([], io);
     expect(code).toBe(2);
-    expect(cap.err).toContain('missing');
+    expect(cap.err).toContain('usage');
+  });
+
+  it('returns 2 when given more than one file', () => {
+    const { io, cap } = mkIo();
+    expect(runParse(['a.wit', 'b.wit'], io)).toBe(2);
+    expect(cap.err).toContain('one file');
   });
 
   it('returns 1 on unreadable file', () => {
