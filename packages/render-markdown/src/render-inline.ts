@@ -1,5 +1,6 @@
 // Inline-level Markdown rendering.
 
+import { isNoteMarker, noteMarker } from './render-footnotes.js';
 import type {
   Inline,
   Italic,
@@ -83,6 +84,7 @@ function renderInlineCoreVocab(use: NodeUse): string | null {
   if (use.name === 'u') return `<u>${body}</u>`;
   if (use.name === 's') return `~~${body}~~`;
   if (use.name === 'sub') return `<sub>${body}</sub>`;
+  if (isNoteMarker(use)) return noteMarker(use);
   if (use.name === 'sup') return `<sup>${body}</sup>`;
   if (use.name === 'mark') return `==${body}==`;
   if (use.name === 'small' || use.name === 'span') return body;

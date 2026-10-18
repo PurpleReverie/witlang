@@ -14,6 +14,7 @@ import {
   renderInline, renderInlines, renderInlineChildren, renderUnresolvedAccess,
 } from './render-inline.js';
 import { renderTableMarkdown } from './render-table.js';
+import { isNotesList, notesList } from './render-footnotes.js';
 import { codeFence, codeText, plainText } from './render-escape.js';
 
 type BlockRecursor = (block: Block) => string;
@@ -52,6 +53,7 @@ export function renderNodeUseBlock(use: NodeUse): string {
   // as prose (C4).
   if (use.raw === true && (use.name === 'style' || use.name === 'script')) return '';
   if (use.name === RESERVED_OPAQUE) return renderOpaqueBlock(use);
+  if (isNotesList(use)) return notesList(use, renderInline);
   const handler = HANDLERS.get(use.name);
   if (handler !== undefined) return handler(use);
   // Inline-mark names (em/strong/code/...) appearing at block position

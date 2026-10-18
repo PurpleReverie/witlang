@@ -157,7 +157,7 @@ This paper argues that attention is not a preliminary to moral action but a mora
 
 Moral philosophy has tended to locate the ethical in choice: the moment at which an agent, having surveyed the options, decides. On this picture perception is morally neutral — a gathering of facts that precedes the real work of deliberation.
 
-Weil and Murdoch both reject this picture. For Weil, attention is "the rarest and purest form of generosity" (Weil, 1952, p. 117); for Murdoch, the moral life is something that goes on continually, not something switched off between explicit moral choices (Murdoch, 1970, p. 37).<sup>[1](#fn-1)</sup>
+Weil and Murdoch both reject this picture. For Weil, attention is "the rarest and purest form of generosity" (Weil, 1952, p. 117); for Murdoch, the moral life is something that goes on continually, not something switched off between explicit moral choices (Murdoch, 1970, p. 37).[^1]
 
 ## Attention as suspension
 
@@ -175,7 +175,7 @@ If attention requires the suppression of the self, it is unclear who does the at
 
 To attend well is already to act well toward someone — the claim [Introduction](#intro) began with. The ethics of looking is not a prelude to ethics; it is where ethics begins.
 
-1. Murdoch's lectures were first given in 1962–1967 and collected in 1970. [↩](#fnref-1)
+[^1]: Murdoch's lectures were first given in 1962–1967 and collected in 1970.
 
 ## References
 

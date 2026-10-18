@@ -1,7 +1,7 @@
-One.<sup>[1](#fn-1)</sup>
+One.[^1]
 
-1. A note that runs over two lines. [↩](#fnref-1)
+[^1]: A note that runs over two lines.
 
-Two.<sup>[2](#fn-2)</sup>
+Two.[^2]
 
-2. Second. [↩](#fnref-2)
+[^2]: Second.
