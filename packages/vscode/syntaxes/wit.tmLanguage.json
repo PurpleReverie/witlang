@@ -338,7 +338,7 @@
       "comment": "@name / @a.b; glued to a word (H@sub) only when no . follows, so jane@uni.edu stays prose"
     },
     "node-close": {
-      "match": "(?<![A-Za-z0-9_.-])[A-Za-z][A-Za-z0-9_-]*@(?!@)(?![\\w-]+\\.\\w)(?!(?:figcaption|blockquote|section|caption|article|footer|figure|strong|header|tfoot|small|table|audio|thead|tbody|video|aside|mark|code|cite|main|node|span|sup|img|row|pre|sub|div|col|nav|td|ul|br|h2|dt|th|h1|h3|h4|em|h5|tr|dl|hr|h6|li|ol|dd|a|u|p|s)(?![\\w-]))",
+      "match": "(?<![A-Za-z0-9_.-])[A-Za-z][A-Za-z0-9_-]*@(?!@)(?![\\w-]+\\.\\w)(?!(?:figcaption|blockquote|section|caption|article|footer|figure|strong|header|tfoot|small|table|audio|thead|tbody|video|aside|mark|code|cite|fn|main|node|span|sup|img|row|pre|sub|div|col|nav|td|ul|br|h2|dt|th|h1|h3|h4|em|h5|tr|dl|hr|h6|li|ol|dd|a|u|p|s)(?![\\w-]))",
       "name": "entity.name.tag.wit",
       "comment": "name@ — a close, which may touch the next word (sub@O); before a domain (jane@uni.edu) it is prose, and before a core name (H@sub) the @ opens"
     },
@@ -463,11 +463,11 @@
     },
     "paren-node-open": {
       "comment": "(name … name) — the parenthesis form, for core names (your own definitions are coloured by the language server)",
-      "match": "(?<![\\w@)\\]])\\((?:figcaption|blockquote|section|caption|article|footer|figure|strong|header|tfoot|small|table|audio|thead|tbody|video|aside|mark|code|cite|main|node|span|sup|img|row|pre|sub|div|col|nav|td|ul|br|h2|dt|th|h1|h3|h4|em|h5|tr|dl|hr|h6|li|ol|dd|a|u|p|s)(?=[\\s(]|$)",
+      "match": "(?<![\\w@)\\]])\\((?:figcaption|blockquote|section|caption|article|footer|figure|strong|header|tfoot|small|table|audio|thead|tbody|video|aside|mark|code|cite|fn|main|node|span|sup|img|row|pre|sub|div|col|nav|td|ul|br|h2|dt|th|h1|h3|h4|em|h5|tr|dl|hr|h6|li|ol|dd|a|u|p|s)(?=[\\s(]|$)|(?<=\\w)\\(fn(?=[\\s(]|$)",
       "name": "entity.name.tag.wit"
     },
     "paren-node-close": {
-      "match": "(?<![A-Za-z0-9_-])(?:figcaption|blockquote|section|caption|article|footer|figure|strong|header|tfoot|small|table|audio|thead|tbody|video|aside|mark|code|cite|main|node|span|sup|img|row|pre|sub|div|col|nav|td|ul|br|h2|dt|th|h1|h3|h4|em|h5|tr|dl|hr|h6|li|ol|dd|a|u|p|s)\\)",
+      "match": "(?<![A-Za-z0-9_-])(?:figcaption|blockquote|section|caption|article|footer|figure|strong|header|tfoot|small|table|audio|thead|tbody|video|aside|mark|code|cite|fn|main|node|span|sup|img|row|pre|sub|div|col|nav|td|ul|br|h2|dt|th|h1|h3|h4|em|h5|tr|dl|hr|h6|li|ol|dd|a|u|p|s)\\)",
       "name": "entity.name.tag.wit"
     }
   }
