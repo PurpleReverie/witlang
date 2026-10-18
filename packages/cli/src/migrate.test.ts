@@ -31,6 +31,14 @@ describe('migrate — pipe params', () => {
     expect(run('a | b | c')).toBe('a | b | c');
   });
 
+  it('rewrites `key - value` in a record passed as a value', () => {
+    expect(run('@x |meta { kind - test, n - 2 }|')).toBe('@x(meta: { kind: test, n: 2 })');
+  });
+
+  it('rewrites `key - value` in a record inside parens', () => {
+    expect(run('@x(meta: { kind - test })')).toBe('@x(meta: { kind: test })');
+  });
+
   it('joins a multi-word key into one identifier', () => {
     expect(run('@panel |background colour - dark slate| panel@')).toBe('@panel(background_colour: dark slate) panel@');
   });

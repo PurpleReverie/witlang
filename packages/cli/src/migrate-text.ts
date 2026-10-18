@@ -60,11 +60,23 @@ export function unquote(s: string): string {
 // a comma that would start a new value — every comma in a positional
 // value, or one followed by `key:` in a named value.
 export function paramValue(value: string, positional: boolean): string {
-  let v = balanced(value) ? value : value.replace(/[()]/g, '\\$&');
-  v = positional
-    ? v.replace(/,/g, '\\,')
-    : v.replace(/,(?=\s*[A-Za-z_][\w-]*:(?:\s|$))/g, '\\,');
-  return v.replace(/\n[ \t]*\n/g, '\n');
+  const v = balanced(value) ? value : value.replace(/[()]/g, '\\$&');
+  return escapeTopCommas(v, positional).replace(/\n[ \t]*\n/g, '\n');
+}
+
+// Commas inside brackets, braces or parens belong to the nested value.
+function escapeTopCommas(v: string, positional: boolean): string {
+  let out = '';
+  let depth = 0;
+  for (let i = 0; i < v.length; i += 1) {
+    const c = v.charAt(i);
+    if (c === '\\') { out += v.slice(i, i + 2); i += 1; continue; }
+    if ('([{'.includes(c)) depth += 1;
+    if (')]}'.includes(c)) depth -= 1;
+    const startsKey = /^,\s*[A-Za-z_][\w-]*:(?:\s|$)/.test(v.slice(i));
+    out += c === ',' && depth === 0 && (positional || startsKey) ? '\\,' : c;
+  }
+  return out;
 }
 
 function balanced(s: string): boolean {

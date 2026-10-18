@@ -8,6 +8,7 @@ import { CORE_VOCAB_NAMES, type NodeOpen, type ParenArgs, type Token } from '@wi
 
 import { warn, type MigrateCtx } from './migrate.js';
 import { closeIndex, migrateBody } from './migrate-bodies.js';
+import { fixRecordText, recordEdits } from './migrate-defs.js';
 import { param, splitPieces, unquote } from './migrate-text.js';
 
 const end = (t: Token): number => t.loc.offset + t.loc.length;
@@ -47,7 +48,10 @@ export function migrateUse(ctx: MigrateCtx, i: number): number {
     warn(ctx, open.loc.offset, 'mid-body pipes moved into the params — 0.2 applied the last value to the whole use');
     return run?.next ?? k;
   }
-  if (parens !== null) fixSpaceSeparated(ctx, parens, target);
+  if (parens !== null) {
+    fixSpaceSeparated(ctx, parens, target);
+    ctx.edits.push(...recordEdits(parens.raw, parens.rawOffset));
+  }
   if (run !== null) {
     writeParams(ctx, nameEnd, parens, run.end, run.params);
     return run.next;
@@ -116,7 +120,8 @@ function pipeRun(ctx: MigrateCtx, k: number, target: UseTarget): Run | null {
     last = close;
   }
   if (last === -1) return null;
-  return { params: namePositional(params, target), end: end(ctx.tokens[last]!), next: last + 1 };
+  const fixed = params.map((p) => ({ ...p, value: /^[{[]/.test(p.value) ? fixRecordText(p.value) : p.value }));
+  return { params: namePositional(fixed, target), end: end(ctx.tokens[last]!), next: last + 1 };
 }
 
 function skipBlank(ctx: MigrateCtx, k: number): number {

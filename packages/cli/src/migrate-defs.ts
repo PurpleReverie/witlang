@@ -6,7 +6,7 @@
 import type { Token } from '@witlang/parser';
 
 import type { MigrateCtx } from './migrate.js';
-import { splitPieces, type Edit } from './migrate-text.js';
+import { applyEdits, splitPieces, type Edit } from './migrate-text.js';
 
 export interface DefInfo { captures: string[]; header: boolean; }
 export type DefTable = ReadonlyMap<string, DefInfo>;
@@ -73,6 +73,18 @@ function dataSpan(ctx: MigrateCtx, i: number): { start: number; end: number } | 
 function closesDef(t: Token, name: string): boolean {
   return t.kind === 'bangBang' || t.kind === 'hashOpen' || t.kind === 'eof' ||
     (t.kind === 'hashClose' && t.name === name);
+}
+
+// `{ k - v }` → `{ k: v }` in a value (a record passed as a param).
+export function fixRecordText(text: string): string {
+  return applyEdits(text, recordEdits(text, 0));
+}
+
+// The same, as edits on a span of the source starting at `base`.
+export function recordEdits(text: string, base: number): Edit[] {
+  const edits: Edit[] = [];
+  fixRecords(text, base, edits);
+  return edits;
 }
 
 // Inside every `{ … }` (nested in collections too), a field written
