@@ -89,7 +89,7 @@ pre@@@
             @div(class: demo-label) Wit source div@
             @div(class: demo-src)
               @@@pre
-#tip @aside(class note) 💡 ... aside@ tip#
+#tip @aside(class: note) 💡 ::body:: aside@ tip#
 
 @tip Save early. Save often. tip@
 pre@@@
@@ -116,11 +116,11 @@ pre@@@
             @div(class: demo-src)
               @@@pre
 #sites: [
-  { name - Dunmore, lit - yes }
-  { name - Carrick, lit - no }
+  { name: Dunmore, lit: yes }
+  { name: Carrick, lit: no }
 ] !!
 
-@table |schema [name, lit]| |rows @sites|
+@table(schema: [name, lit], rows: @sites)
 pre@@@
             div@
           div@

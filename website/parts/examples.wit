@@ -29,13 +29,11 @@ We pre-train on a masked-language objective, following
 @cite bert bert@, then fine-tune each task in turn.
 
 @figure
-  @img |src corpus.png| |alt Corpus by domain|
+  @img(src: corpus.png, alt: Corpus by domain)
   @figcaption Figure 3.1 — Corpus composition. figcaption@
 figure@
 
-@table
-  |schema [split, docs, tokens]|
-  |rows @corpus|
+@table(schema: [split, docs, tokens], rows: @corpus)
 table@
 
 As @xref 3.method xref@ shows, scale beats architecture —
@@ -123,7 +121,7 @@ pre@@@
             @div(class: demo-label) Wit source — data, conditions, iteration div@
             @div(class: demo-src)
               @@@pre
-#hero: { name - Vera, hp - 8, gold - 12 } !!
+#hero: { name: Vera, hp: 8, gold: 12 } !!
 
 @scene The Crossroads scene@
 
@@ -135,8 +133,8 @@ signpost. You are carrying ::hero.gold:: gold.
 (end)
 
 @choices
-  @choice |goto village| Take the lit path choice@
-  @choice |goto tower|   Take the dark path choice@
+  @choice(goto: village) Take the lit path choice@
+  @choice(goto: tower)   Take the dark path choice@
 choices@
 
 Pack: (each @hero.pack) ::this::  (end)

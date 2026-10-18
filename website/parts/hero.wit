@@ -20,8 +20,8 @@ reference ./config.wit
         @span(class: dot) span@
       div@
       @@@pre
-@div(class hero)
-  @h1 Hello, @span(class grad) world span@ h1@
+@div(class: hero)
+  @h1 Hello, @span(class: grad) world span@ h1@
   A paragraph that simply reads like a paragraph.
 div@
 pre@@@
