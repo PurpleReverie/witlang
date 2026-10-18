@@ -1,88 +1,155 @@
 === html (exit 0) ===
 <article class="wit-doc"><h1>A bibliography across files</h1>
-<p>Let each chapter declare its own sources and have one bibliography assemble
-itself at the end. Add a chapter and the list grows on its own — no central
-index to maintain.</p>
-<h2>Step 1 — Register an entry per chapter</h2>
-<p>An <strong>additive partial</strong> — a definition whose name begins with a
-leading plus — merges instead of overwriting when the same name is declared more
-than once.</p>
-<pre>~ in chapters/01-introduction.wit
+<p>Let each chapter declare its own sources and have one reference list assemble
+itself at the end. Add a chapter and the list grows — no central index to
+maintain.</p>
+<h2>Step 1 — A citation template</h2>
+<p>Declare the parameters in a header, then cite by position in prose.</p>
+<pre>~ shared/schema.wit
 
-+#bibliography: @entry Berger, John (1972). Ways of Seeing. Penguin. entry@</pre>
-<h2>Step 2 — Wrap each entry</h2>
-<p>Give each entry a tiny value definition so one partial renders as one clean
-block. Without the wrapper, inline runs fragment into stray paragraphs.</p>
-<pre>~ in shared/schema.wit
+#cite(author, year): ::author:: (::year::) !!</pre>
+<p><code>@cite(Weil, 1952)</code> renders <code>Weil (1952)</code>. Pass
+values by name when one holds a comma: <code>@cite(author: Weil, S., year: 1952)</code>.</p>
+<h2>Step 2 — Register an entry per chapter</h2>
+<p><code>+#name</code> adds an entry to a list instead of redefining it. Put
+each source in the chapter that uses it; emphasis works inside an entry.</p>
+<pre>~ chapters/01-introduction.wit
 
-#entry: ... !!</pre>
-<h2>Step 3 — Emit the merged list once</h2>
-<p>Place the assembled list wherever you want it — usually a References section in
-the final chapter.</p>
-<pre>~ in chapters/04-conclusion.wit
+reference ../shared/schema.wit
 
-@section |title References|
-@bibliography bibliography@</pre>
++#bibliography: Berger, J. (1972). _Ways of Seeing_. Penguin. !!
+
+#chapter_one
+(h2 Introduction h2)
+
+Looking is never neutral, as @cite(Berger, 1972) showed.
+chapter_one#</pre>
+<pre>~ chapters/02-conclusion.wit
+
+reference ../shared/schema.wit
+
++#bibliography: Weil, S. (1952). _Gravity and Grace_. Routledge. !!
+
+#chapter_two
+(h2 Conclusion h2)
+
+Attention, after @cite(Weil, 1952), is a moral act.
+chapter_two#</pre>
+<h2>Step 3 — Render the list once</h2>
+<p>Entries from every referenced file collect into one list, in the order the
+files are met. Loop over it wherever the references belong — here, the master.</p>
+<pre>~ master.wit
+
+reference ./chapters/01-introduction.wit
+reference ./chapters/02-conclusion.wit
+
+@chapter_one
+
+@chapter_two
+
+(h2 References h2)
+
+@ol
+(each @bibliography as entry)
+(li @entry li)
+(end)
+ol@</pre>
 <h2>Step 4 — Build the master</h2>
 <pre>wit build master.wit --fragment</pre>
-<p><strong>Result.</strong> Every additive declaration across the chapters merges,
-and the single emit in the conclusion renders the combined list. The worked <code>examples/thesis</code> does exactly this and builds green.</p>
+<p><strong>Result.</strong></p>
+<pre>&lt;h2&gt;Introduction&lt;/h2&gt;
+&lt;p&gt;Looking is never neutral, as Berger (1972) showed.&lt;/p&gt;
+&lt;h2&gt;Conclusion&lt;/h2&gt;
+&lt;p&gt;Attention, after Weil (1952), is a moral act.&lt;/p&gt;
+&lt;h2&gt;References&lt;/h2&gt;
+&lt;ol&gt;&lt;li&gt;Berger, J. (1972). &lt;em&gt;Ways of Seeing&lt;/em&gt;. Penguin.&lt;/li&gt;
+&lt;li&gt;Weil, S. (1952). &lt;em&gt;Gravity and Grace&lt;/em&gt;. Routledge.&lt;/li&gt;&lt;/ol&gt;</pre>
 <h2>Pitfalls</h2>
-<ul><li><strong>Keep entry titles plain.</strong> Inline emphasis inside an
-additive-partial body fragments the entry into one paragraph per run — the
-working example uses plain-text titles for exactly this reason.</li>
-<li><strong>An additive list isn&#39;t a collection.</strong> You can&#39;t iterate a
-merged bibliography with a loop — it is a node definition, not data. To iterate a
-list of sources, keep a separate collection literal alongside it.</li>
+<ul><li><strong>Order follows the references.</strong> Entries appear in the order
+the <code>reference</code> lines reach them, not alphabetically. Order the <code>reference</code> lines to order the list.</li>
+<li><strong>One entry per source.</strong> A file reached by several references
+still adds its entries once. Two chapters that both declare the same source add
+it twice — declare a shared source in a shared file.</li>
+<li><strong>Positional values can&#39;t hold commas.</strong> <code>@cite(Weil, S., 1952)</code> is <code>E_TOO_MANY_ARGUMENTS</code>;
+name the values instead.</li>
 </ul>
 <h2>Variations</h2>
-<p>The <strong>shared-anchor</strong> pattern: define full citations once in <code>shared/sources.wit</code>, reference it from every chapter, cite short by
-idea in prose, and list the full entries at the end. This gives you in-text
-citations and a bibliography from one source of truth.</p>
-<aside class="note"><p> 💡 The self-registering additive-partial example shipped in
-the repo is the aspirational shape but currently fails to build. Ground your work
-on <code>examples/thesis</code>, which merges and renders green. </p>
-</aside>
+<p>Pin each idea to a source once — <code>#weil_attention: @cite(Weil, 1952) !!</code> in <code>shared/sources.wit</code> — and cite by idea in prose: <code>as @weil_attention argued</code>. Number entries with <code>@entry.index</code> (from 0) inside the loop for a custom style.</p>
 <h2>See also</h2>
-<p><a href="/docs/recipes/manuscript-chapters/">A manuscript in chapters</a> is the
-multi-file spine this builds on; <a href="/docs/recipes/thesis/">A thesis to a print-ready PDF</a> covers a
-single-file Works Cited list.</p>
+<p><a href="/docs/guides/additive-partials/">Additive partials</a> covers <code>+#</code> in full; <a href="/docs/recipes/manuscript-chapters/">A manuscript in chapters</a> is the
+multi-file spine this builds on.</p>
 </article>
 
 === md (exit 0) ===
 # A bibliography across files
 
-Let each chapter declare its own sources and have one bibliography assemble itself at the end. Add a chapter and the list grows on its own — no central index to maintain.
+Let each chapter declare its own sources and have one reference list assemble itself at the end. Add a chapter and the list grows — no central index to maintain.
 
-## Step 1 — Register an entry per chapter
+## Step 1 — A citation template
 
-An **additive partial** — a definition whose name begins with a leading plus — merges instead of overwriting when the same name is declared more than once.
-
-```
-~ in chapters/01-introduction.wit
-
-+#bibliography: @entry Berger, John (1972). Ways of Seeing. Penguin. entry@
-```
-
-## Step 2 — Wrap each entry
-
-Give each entry a tiny value definition so one partial renders as one clean block. Without the wrapper, inline runs fragment into stray paragraphs.
+Declare the parameters in a header, then cite by position in prose.
 
 ```
-~ in shared/schema.wit
+~ shared/schema.wit
 
-#entry: ... !!
+#cite(author, year): ::author:: (::year::) !!
 ```
 
-## Step 3 — Emit the merged list once
+`@cite(Weil, 1952)` renders `Weil (1952)`. Pass values by name when one holds a comma: `@cite(author: Weil, S., year: 1952)`.
 
-Place the assembled list wherever you want it — usually a References section in the final chapter.
+## Step 2 — Register an entry per chapter
+
+`+#name` adds an entry to a list instead of redefining it. Put each source in the chapter that uses it; emphasis works inside an entry.
 
 ```
-~ in chapters/04-conclusion.wit
+~ chapters/01-introduction.wit
 
-@section |title References|
-@bibliography bibliography@
+reference ../shared/schema.wit
+
++#bibliography: Berger, J. (1972). _Ways of Seeing_. Penguin. !!
+
+#chapter_one
+(h2 Introduction h2)
+
+Looking is never neutral, as @cite(Berger, 1972) showed.
+chapter_one#
+```
+
+```
+~ chapters/02-conclusion.wit
+
+reference ../shared/schema.wit
+
++#bibliography: Weil, S. (1952). _Gravity and Grace_. Routledge. !!
+
+#chapter_two
+(h2 Conclusion h2)
+
+Attention, after @cite(Weil, 1952), is a moral act.
+chapter_two#
+```
+
+## Step 3 — Render the list once
+
+Entries from every referenced file collect into one list, in the order the files are met. Loop over it wherever the references belong — here, the master.
+
+```
+~ master.wit
+
+reference ./chapters/01-introduction.wit
+reference ./chapters/02-conclusion.wit
+
+@chapter_one
+
+@chapter_two
+
+(h2 References h2)
+
+@ol
+(each @bibliography as entry)
+(li @entry li)
+(end)
+ol@
 ```
 
 ## Step 4 — Build the master
@@ -91,19 +158,28 @@ Place the assembled list wherever you want it — usually a References section i
 wit build master.wit --fragment
 ```
 
-**Result.** Every additive declaration across the chapters merges, and the single emit in the conclusion renders the combined list. The worked `examples/thesis` does exactly this and builds green.
+**Result.**
+
+```
+<h2>Introduction</h2>
+<p>Looking is never neutral, as Berger (1972) showed.</p>
+<h2>Conclusion</h2>
+<p>Attention, after Weil (1952), is a moral act.</p>
+<h2>References</h2>
+<ol><li>Berger, J. (1972). <em>Ways of Seeing</em>. Penguin.</li>
+<li>Weil, S. (1952). <em>Gravity and Grace</em>. Routledge.</li></ol>
+```
 
 ## Pitfalls
 
-- **Keep entry titles plain.** Inline emphasis inside an additive-partial body fragments the entry into one paragraph per run — the working example uses plain-text titles for exactly this reason.
-- **An additive list isn't a collection.** You can't iterate a merged bibliography with a loop — it is a node definition, not data. To iterate a list of sources, keep a separate collection literal alongside it.
+- **Order follows the references.** Entries appear in the order the `reference` lines reach them, not alphabetically. Order the `reference` lines to order the list.
+- **One entry per source.** A file reached by several references still adds its entries once. Two chapters that both declare the same source add it twice — declare a shared source in a shared file.
+- **Positional values can't hold commas.** `@cite(Weil, S., 1952)` is `E_TOO_MANY_ARGUMENTS`; name the values instead.
 
 ## Variations
 
-The **shared-anchor** pattern: define full citations once in `shared/sources.wit`, reference it from every chapter, cite short by idea in prose, and list the full entries at the end. This gives you in-text citations and a bibliography from one source of truth.
-
-> 💡 The self-registering additive-partial example shipped in the repo is the aspirational shape but currently fails to build. Ground your work on `examples/thesis`, which merges and renders green.
+Pin each idea to a source once — `#weil_attention: @cite(Weil, 1952) !!` in `shared/sources.wit` — and cite by idea in prose: `as @weil_attention argued`. Number entries with `@entry.index` (from 0) inside the loop for a custom style.
 
 ## See also
 
-[A manuscript in chapters](/docs/recipes/manuscript-chapters/) is the multi-file spine this builds on; [A thesis to a print-ready PDF](/docs/recipes/thesis/) covers a single-file Works Cited list.
+[Additive partials](/docs/guides/additive-partials/) covers `+#` in full; [A manuscript in chapters](/docs/recipes/manuscript-chapters/) is the multi-file spine this builds on.

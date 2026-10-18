@@ -1,103 +1,136 @@
 === html (exit 0) ===
 <article class="wit-doc"><h1>Multi-file documents &amp; references</h1>
-<p><code>reference ./path.wit</code> pulls another file into the document&#39;s
-reference graph. Within that graph, <strong>definitions and data are global and
-hoisted</strong> — one flat namespace, visible regardless of order. This is how
-you split a thesis, report, or manual into chapter files that share one schema.</p>
-<h2>The reference directive</h2>
-<p>Put <code>reference ./chapter.wit</code> on its own line. The referenced
-file&#39;s defs and data become available to the whole document:</p>
-<pre>~ master.wit
-reference ./one.wit
+<p><code>reference ./path.wit</code> pulls another file&#39;s <strong>definitions and
+data</strong> into the document. Use it to split a thesis, manual or cookbook into
+chapter files that share one set of templates and sources.</p>
+<h2>The reference line</h2>
+<p>Put <code>reference</code> and a path on its own line. The path starts with <code>./</code>, <code>../</code>, <code>/</code> or <code>~/</code>, or ends in <code>.wit</code>, and is relative to the referencing file. A line that merely
+begins with the word &quot;reference&quot; stays prose.</p>
+<p>A referenced file contributes definitions and data, not its prose. So each
+chapter wraps its text in a definition, and the root file places it:</p>
+<pre>~ thesis.wit
+reference ./chapters/intro.wit
 
+(h1 @title h1)
+
+@intro
+
+~ chapters/intro.wit
+#title: Tidal Memory !!
+
+#intro
+(h2 Introduction h2)
+Coastal towns remember floods for about three generations.
+intro#</pre>
+<pre>&lt;h1&gt;Tidal Memory&lt;/h1&gt;
+&lt;h2&gt;Introduction&lt;/h2&gt;
+&lt;p&gt;Coastal towns remember floods for about three generations.&lt;/p&gt;</pre>
+<h2>One namespace</h2>
+<p>Everything from every referenced file shares one namespace, and visibility is
+transitive: if the root references A and A references B, the root sees B&#39;s
+definitions. Definitions are hoisted, so a use may come before the <code>reference</code> line that brings it in:</p>
+<pre>~ book.wit
 The keeper is @keeper.name.
 
-~ one.wit
-#keeper: { name - Ada }</pre>
-<p>That renders <code>The keeper is Ada.</code>. Path forms are
-same-directory <code>./one.wit</code>,
-a child directory <code>./sub/x.wit</code> (nested-subdir), and a parent <code>../shared.wit</code> (parent-relative).</p>
-<h2>One flat namespace, hoisted</h2>
-<p>Multiple references form <strong>one namespace</strong>, and visibility is <strong>transitive</strong> — a master
-that references A which references B can see B&#39;s definitions
-(transitive-references). Because everything is hoisted, the <strong>position of
-the reference line is immaterial</strong>: a use that appears <em>before</em> the <code>reference</code> still resolves (forward-then-back).</p>
-<pre>~ master.wit
-The keeper is @keeper.name.
+reference ./chapters/one.wit
 
-reference ./one.wit</pre>
-<p>Still renders <code>The keeper is Ada.</code>.</p>
-<h2>Shared schemas and diamonds</h2>
-<p>Two chapters may both reference a shared schema file; the re-convergence (a
-diamond) resolves once. This is the idiom for a common
-set of card, citation, and figure templates used across every chapter.</p>
-<h2>Self, circular, and missing</h2>
-<p>A self-reference is a no-op via the already-visited set;
-a circular pair is handled by cycle detection (circular-references); a missing
-path is a resolver error (missing-file).</p>
-<aside class="note"><p> 💡 The <code>14-composition</code> fixtures snapshot the <em>parse</em> stage — they record the <code>reference</code> node without flattening. Circular and missing-file handling are <strong>resolver-stage</strong> behaviours, seen at build time, not parse errors. </p>
-</aside>
+~ chapters/one.wit
+reference ../shared/people.wit
+
+~ shared/people.wit
+#keeper: { name: Aldous Vane } !!</pre>
+<p>That renders <code>The keeper is Aldous Vane.</code></p>
+<h2>Shared files</h2>
+<p>Two chapters may both reference one shared schema or source list; it is loaded
+once. Additive entries (<code>+#name</code>) from every file collect into one
+list, each file contributing once — see <a href="/docs/guides/additive-partials/">Additive partials</a>.</p>
+<h2>Errors</h2>
+<ul><li>A missing file is <code>E_MISSING_REFERENCE_FILE</code>.</li>
+<li>A cycle — including a file that references itself — is <code>E_CIRCULAR_REFERENCE</code>.</li>
+<li>An error inside a referenced file is reported against that file.</li>
+<li>Two files defining the same name is <code>E_DUPLICATE_DEFINITION</code>.</li>
+</ul>
 <h2>Common mistakes</h2>
-<ul><li>Expecting a <strong>conditional</strong> reference — wrapping <code>reference</code> in an <code>(if)</code> is not supported. To include
-different subsets, choose a different build root (see Faceted content).</li>
-<li>Expecting a mid-file <code>reference</code> to scope-limit — it is global
-and hoisted.</li>
-<li>Relative-path confusion — mind <code>./</code>, <code>../</code>, and <code>./sub/</code>.</li>
+<ul><li>Expecting a chapter&#39;s loose paragraphs to appear — wrap them in a
+definition and use it.</li>
+<li>Putting <code>reference</code> inside <code>(if …)</code> — it is not
+loaded. To build different editions, give each its own root file (see <a href="/docs/guides/faceted/">Faceted content</a>).</li>
+<li>Writing paths relative to the root rather than to the file that holds the <code>reference</code> line.</li>
 </ul>
 <h2>See also</h2>
-<p><a href="/docs/guides/additive-partials/">Additive partials</a> · <a href="/docs/guides/defining-nodes/">Defining nodes (hoisting)</a> · <a href="/docs/guides/self-organising/">Self-organising documents</a> · <a href="/docs/guides/faceted/">Faceted content (build roots)</a></p>
+<p><a href="/docs/guides/additive-partials/">Additive partials</a> · <a href="/docs/guides/defining-nodes/">Defining nodes</a> · <a href="/docs/guides/self-organising/">Self-organising documents</a> · <a href="/docs/guides/faceted/">Faceted content</a></p>
 </article>
 
 === md (exit 0) ===
 # Multi-file documents & references
 
-`reference ./path.wit` pulls another file into the document's reference graph. Within that graph, **definitions and data are global and hoisted** — one flat namespace, visible regardless of order. This is how you split a thesis, report, or manual into chapter files that share one schema.
+`reference ./path.wit` pulls another file's **definitions and data** into the document. Use it to split a thesis, manual or cookbook into chapter files that share one set of templates and sources.
 
-## The reference directive
+## The reference line
 
-Put `reference ./chapter.wit` on its own line. The referenced file's defs and data become available to the whole document:
+Put `reference` and a path on its own line. The path starts with `./`, `../`, `/` or `~/`, or ends in `.wit`, and is relative to the referencing file. A line that merely begins with the word "reference" stays prose.
+
+A referenced file contributes definitions and data, not its prose. So each chapter wraps its text in a definition, and the root file places it:
 
 ```
-~ master.wit
-reference ./one.wit
+~ thesis.wit
+reference ./chapters/intro.wit
 
+(h1 @title h1)
+
+@intro
+
+~ chapters/intro.wit
+#title: Tidal Memory !!
+
+#intro
+(h2 Introduction h2)
+Coastal towns remember floods for about three generations.
+intro#
+```
+
+```
+<h1>Tidal Memory</h1>
+<h2>Introduction</h2>
+<p>Coastal towns remember floods for about three generations.</p>
+```
+
+## One namespace
+
+Everything from every referenced file shares one namespace, and visibility is transitive: if the root references A and A references B, the root sees B's definitions. Definitions are hoisted, so a use may come before the `reference` line that brings it in:
+
+```
+~ book.wit
 The keeper is @keeper.name.
 
-~ one.wit
-#keeper: { name - Ada }
+reference ./chapters/one.wit
+
+~ chapters/one.wit
+reference ../shared/people.wit
+
+~ shared/people.wit
+#keeper: { name: Aldous Vane } !!
 ```
 
-That renders `The keeper is Ada.`. Path forms are same-directory `./one.wit`, a child directory `./sub/x.wit` (nested-subdir), and a parent `../shared.wit` (parent-relative).
+That renders `The keeper is Aldous Vane.`
 
-## One flat namespace, hoisted
+## Shared files
 
-Multiple references form **one namespace**, and visibility is **transitive** — a master that references A which references B can see B's definitions (transitive-references). Because everything is hoisted, the **position of the reference line is immaterial**: a use that appears *before* the `reference` still resolves (forward-then-back).
+Two chapters may both reference one shared schema or source list; it is loaded once. Additive entries (`+#name`) from every file collect into one list, each file contributing once — see [Additive partials](/docs/guides/additive-partials/).
 
-```
-~ master.wit
-The keeper is @keeper.name.
+## Errors
 
-reference ./one.wit
-```
-
-Still renders `The keeper is Ada.`.
-
-## Shared schemas and diamonds
-
-Two chapters may both reference a shared schema file; the re-convergence (a diamond) resolves once. This is the idiom for a common set of card, citation, and figure templates used across every chapter.
-
-## Self, circular, and missing
-
-A self-reference is a no-op via the already-visited set; a circular pair is handled by cycle detection (circular-references); a missing path is a resolver error (missing-file).
-
-> 💡 The `14-composition` fixtures snapshot the *parse* stage — they record the `reference` node without flattening. Circular and missing-file handling are **resolver-stage** behaviours, seen at build time, not parse errors.
+- A missing file is `E_MISSING_REFERENCE_FILE`.
+- A cycle — including a file that references itself — is `E_CIRCULAR_REFERENCE`.
+- An error inside a referenced file is reported against that file.
+- Two files defining the same name is `E_DUPLICATE_DEFINITION`.
 
 ## Common mistakes
 
-- Expecting a **conditional** reference — wrapping `reference` in an `(if)` is not supported. To include different subsets, choose a different build root (see Faceted content).
-- Expecting a mid-file `reference` to scope-limit — it is global and hoisted.
-- Relative-path confusion — mind `./`, `../`, and `./sub/`.
+- Expecting a chapter's loose paragraphs to appear — wrap them in a definition and use it.
+- Putting `reference` inside `(if …)` — it is not loaded. To build different editions, give each its own root file (see [Faceted content](/docs/guides/faceted/)).
+- Writing paths relative to the root rather than to the file that holds the `reference` line.
 
 ## See also
 
-[Additive partials](/docs/guides/additive-partials/) · [Defining nodes (hoisting)](/docs/guides/defining-nodes/) · [Self-organising documents](/docs/guides/self-organising/) · [Faceted content (build roots)](/docs/guides/faceted/)
+[Additive partials](/docs/guides/additive-partials/) · [Defining nodes](/docs/guides/defining-nodes/) · [Self-organising documents](/docs/guides/self-organising/) · [Faceted content](/docs/guides/faceted/)

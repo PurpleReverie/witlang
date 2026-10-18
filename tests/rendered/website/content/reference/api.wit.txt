@@ -1,47 +1,66 @@
 === html (exit 0) ===
 <article class="wit-doc"><h1>API reference</h1>
-<p>The exact public surface for embedders. Only the <code>index.ts</code> re-exports
-listed here are public; everything else is package-private. Pipeline for an
-embed: <code>parse → loadExternalData → resolve → expand → renderHtml</code>.</p>
-<aside class="note"><p><code>@witlang/cli</code> ships <strong>no library API</strong> — it has no <code>src/index.ts</code>, only <code>dist/bin.js</code>. Point embedders at the
-parser, runtime, and render packages below.</p>
+<p>The public surface for embedders: only what each package&#39;s <code>index.ts</code> re-exports. The pipeline is <code>scanCloseless → parse → loadExternalData → resolve → expand → render</code>.</p>
+<aside class="note"><p>💡 <code>@witlang/cli</code> has no library API — only the <code>wit</code> binary. Embed the four packages below.</p>
 </aside>
-<h2>witlang/parser</h2>
-<p>Package <code>@witlang/parser</code>.</p>
-<pre>parse(source: string, file?: string): Document
-parseInlineFromText(...): Inline[]        // inline sub-parser
-tryParseRecordFromText(...): Record | null
-tryParseCollectionFromText(...): Collection | null
+<h2><code>@witlang/parser</code></h2>
+<pre>parse(source: string, file?: string, options?: ParseOptions): Document
+ParseOptions { closeless?: Iterable&lt;string&gt; }   // body-less names from other files
 format(source: string, opts?: FormatOptions): string
-FormatOptions { indent: string }          // default &#39;  &#39;
+FormatOptions { indent: string; closeless?: Iterable&lt;string&gt; }   // indent &#39;  &#39;
+lex(source: string, file?: string, extraNames?: Iterable&lt;string&gt;): Token[]
+parserTokens(source: string, file?: string, closeless?: Iterable&lt;string&gt;): Token[]
+closelessNames(tokens: Token[], extra?: Iterable&lt;string&gt;): Set&lt;string&gt;
+splitArgs(raw: string, declared: readonly string[] | null, loc: Loc): Param[]
+parseInlineFromText(...): Inline[]
+tryParseRecordFromText(...) / tryParseCollectionFromText(...)
+CORE_VOCAB_NAMES: readonly string[]    // the 52 core names
+CORE_PARAMS: readonly string[]         // parameter names core nodes read
 class WitError { code; loc; message }</pre>
-<p><code>parseInlineFromText</code> re-parses captured raw values at substitution
-time; the two <code>tryParse…</code> scanners parse late-bound record and
-collection text.</p>
-<p><strong>Types re-exported:</strong> <code>Document · Block · Inline · AstNode ·
-Paragraph · Comment · NodeUse · NodeDef · DataDef · Record · Collection ·
-IfStatement · EachStatement · ScriptBlock · ScriptCall · ReferenceDirective ·
-Text · Italic · Bold · Interpolation · BodySlot · DataValue · StringValue ·
-NumberValue · BooleanValue · NullValue · Condition · ExistenceCondition ·
-ComparisonCondition · Param · AccessPath · Loc · HasLoc</code>.</p>
-<h2>witlang/runtime</h2>
-<p>Package <code>@witlang/runtime</code>.</p>
-<pre>resolve(doc: Document, options?: ResolveOptions): ResolvedDocument
-ResolveOptions { rootPath?; fileReader?; onMissingReference? }
+<ul><li><code>closeless</code> lists definitions without <code>::body::</code> that
+live in other files, so their uses parse without a close. Get it from <code>scanCloseless</code> in the runtime.</li>
+<li><code>lex</code> is the raw token stream; <code>parserTokens</code> is what the
+parser walks, after stray markers become prose.</li>
+<li><code>splitArgs</code> splits the text inside <code>(…)</code> against the
+declared names: a value runs to the next declared <code>key:</code>; <code>null</code> treats every identifier as a key.</li>
+</ul>
+<p>Types: <code>Document Block Inline AstNode Paragraph Comment NodeUse NodeDef
+HeaderParam DataDef Record Collection IfStatement EachStatement ScriptBlock
+ScriptCall ReferenceDirective Text Italic Bold Interpolation BodySlot DataValue
+StringValue NumberValue BooleanValue NullValue Condition ExistenceCondition
+ComparisonCondition Param AccessPath Loc HasLoc Token TokenKind NodeOpen
+ParenArgs</code>. Shapes: <a href="/docs/reference/data-model/">data model</a>, <a href="/docs/build/ast-reference/">AST reference</a>.</p>
+<h2><code>@witlang/runtime</code></h2>
+<pre>scanCloseless(rootPath: string, rootSource: string, reader?: FileReader): Set&lt;string&gt;
+resolve(doc: Document, options?: ResolveOptions): ResolvedDocument
+ResolveOptions {
+  rootPath?: string
+  fileReader?: FileReader                        // (absPath) =&gt; string
+  onMissingReference?: (path: string) =&gt; null | void
+  closeless?: ReadonlySet&lt;string&gt;                // for parsing referenced files
+  prepare?: (doc: Document) =&gt; Document          // run on each referenced file
+}
 expand(resolved: ResolvedDocument): ExpandedDocument
 loadExternalData(doc: Document, source: DataSource): Document
 DataSource = DataLoader | Record&lt;string, unknown&gt;
+DataLoader = (req: DataLoadRequest) =&gt; unknown
+DataLoadRequest { alias: string; args: Record&lt;string, string&gt;; loc: Loc }
 toDataValue(value: unknown, loc: Loc): DataValue
-class RuntimeError / ResolverError / ExpanderError
-RuntimeErrorCode                          // the code constants
-CORE_VOCAB_NAMES / RESERVED_OPAQUE
+class RuntimeError / ResolverError / ExpanderError { code; loc; message }
+RuntimeErrorCode                                 // the code constants
+CORE_VOCAB_NAMES / RESERVED_OPAQUE (&#39;node&#39;)
 isCoreVocabName(name) / isReservedNodeName(name)</pre>
-<p><code>loadExternalData</code> is the <code>load</code> pass; a plain <code>{ alias: value }</code> dictionary is the simplest embedded <code>DataSource</code>. <code>resolve</code> throws <code>ResolverError</code>; <code>expand</code> throws <code>ExpanderError</code>.</p>
-<p><strong>Types re-exported:</strong> <code>DataLoader · DataLoadRequest ·
-DataSource · ResolvedDocument · ExpandedDocument · ResolveOptions · FileReader ·
-RuntimeErrorCodeName</code>.</p>
-<h2>witlang/render-html</h2>
-<p>Package <code>@witlang/render-html</code>.</p>
+<ul><li><code>resolve</code> reads referenced files, merges <code>+#</code> entries and throws <code>ResolverError</code>. <code>expand</code> binds
+parameters, runs statements and scripts, and throws <code>ExpanderError</code>.</li>
+<li><code>onMissingReference</code> returning <code>null</code> skips a missing
+file instead of raising <code>E_MISSING_REFERENCE_FILE</code>.</li>
+<li><code>prepare</code> is how the CLI runs <code>@load</code> in referenced
+files: pass <code>(d) =&gt; loadExternalData(d, source)</code>.</li>
+<li>A plain <code>{ alias: value }</code> object is the simplest <code>DataSource</code>; a missing alias is <code>E_LOAD_FAILED</code>.</li>
+</ul>
+<p>Types: <code>DataLoader DataLoadRequest DataSource ResolvedDocument
+ExpandedDocument ResolveOptions FileReader RuntimeErrorCodeName</code>.</p>
+<h2><code>@witlang/render-html</code></h2>
 <pre>renderHtml(doc: ExpandedDocument, options?: RenderHtmlOptions): string
 RenderHtmlOptions {
   mode?: &#39;fragment&#39; | &#39;document&#39;   // default &#39;fragment&#39;
@@ -50,73 +69,90 @@ RenderHtmlOptions {
   css?: string                     // default defaultThemeCss; &#39;&#39; = unstyled
 }
 escapeHtml(s: string): string
-defaultThemeCss / rawThemeCss      // string constants</pre>
-<p><code>renderHtml</code> defaults to <strong>fragment</strong> mode — the CLI&#39;s <code>--raw</code> / <code>--fragment</code> pathways select mode and CSS on top of
-this.</p>
-<h2>witlang/render-markdown</h2>
-<p>Package <code>@witlang/render-markdown</code>. One export:</p>
+defaultThemeCss / rawThemeCss      // stylesheet strings</pre>
+<p><code>wit build</code> uses <code>document</code> mode; <code>--fragment</code> uses <code>fragment</code>, <code>--raw</code> passes <code>rawThemeCss</code>.</p>
+<h2><code>@witlang/render-markdown</code></h2>
 <pre>renderMarkdown(doc: ExpandedDocument): string</pre>
-<h2>End-to-end embed</h2>
+<h2>End-to-end</h2>
 <pre>import { parse } from &#39;@witlang/parser&#39;;
-import { loadExternalData, resolve, expand } from &#39;@witlang/runtime&#39;;
+import { scanCloseless, loadExternalData, resolve, expand } from &#39;@witlang/runtime&#39;;
 import { renderHtml } from &#39;@witlang/render-html&#39;;
 
-const doc = parse(source, &#39;doc.wit&#39;);
-const loaded = loadExternalData(doc, { sales: [{ region: &#39;West&#39;, total: 100 }] });
-const html = renderHtml(expand(resolve(loaded)), { mode: &#39;document&#39; });</pre>
+const closeless = scanCloseless(path, source);
+const doc = parse(source, path, { closeless });
+const data = { sales: [{ region: &#39;West&#39;, total: 100 }] };
+const loaded = loadExternalData(doc, data);
+const prepare = (d) =&gt; loadExternalData(d, data);
+const expanded = expand(resolve(loaded, { rootPath: path, closeless, prepare }));
+const html = renderHtml(expanded, { mode: &#39;document&#39; });</pre>
+<p>With <code>@load sales load@</code> and <code>@table(rows: @sales)</code> in the source, that renders a one-row table.</p>
 <h2>See also</h2>
-<p><a href="/docs/reference/cli/">CLI</a> · <a href="/docs/reference/data-model/">Data model</a> · <a href="/docs/reference/errors/">Errors</a> · <a href="/docs/build/embedding/">Embedding guide</a>.</p>
+<p><a href="/docs/reference/cli/">CLI</a> · <a href="/docs/reference/data-model/">Data model</a> · <a href="/docs/reference/errors/">Errors</a> · <a href="/docs/build/embed/">Embed Wit in an app</a>.</p>
 </article>
 
 === md (exit 0) ===
 # API reference
 
-The exact public surface for embedders. Only the `index.ts` re-exports listed here are public; everything else is package-private. Pipeline for an embed: `parse → loadExternalData → resolve → expand → renderHtml`.
+The public surface for embedders: only what each package's `index.ts` re-exports. The pipeline is `scanCloseless → parse → loadExternalData → resolve → expand → render`.
 
-> `@witlang/cli` ships **no library API** — it has no `src/index.ts`, only `dist/bin.js`. Point embedders at the parser, runtime, and render packages below.
+> 💡 `@witlang/cli` has no library API — only the `wit` binary. Embed the four packages below.
 
-## witlang/parser
-
-Package `@witlang/parser`.
+## 
 
 ```
-parse(source: string, file?: string): Document
-parseInlineFromText(...): Inline[]        // inline sub-parser
-tryParseRecordFromText(...): Record | null
-tryParseCollectionFromText(...): Collection | null
+parse(source: string, file?: string, options?: ParseOptions): Document
+ParseOptions { closeless?: Iterable<string> }   // body-less names from other files
 format(source: string, opts?: FormatOptions): string
-FormatOptions { indent: string }          // default '  '
+FormatOptions { indent: string; closeless?: Iterable<string> }   // indent '  '
+lex(source: string, file?: string, extraNames?: Iterable<string>): Token[]
+parserTokens(source: string, file?: string, closeless?: Iterable<string>): Token[]
+closelessNames(tokens: Token[], extra?: Iterable<string>): Set<string>
+splitArgs(raw: string, declared: readonly string[] | null, loc: Loc): Param[]
+parseInlineFromText(...): Inline[]
+tryParseRecordFromText(...) / tryParseCollectionFromText(...)
+CORE_VOCAB_NAMES: readonly string[]    // the 52 core names
+CORE_PARAMS: readonly string[]         // parameter names core nodes read
 class WitError { code; loc; message }
 ```
 
-`parseInlineFromText` re-parses captured raw values at substitution time; the two `tryParse…` scanners parse late-bound record and collection text.
+- `closeless` lists definitions without `::body::` that live in other files, so their uses parse without a close. Get it from `scanCloseless` in the runtime.
+- `lex` is the raw token stream; `parserTokens` is what the parser walks, after stray markers become prose.
+- `splitArgs` splits the text inside `(…)` against the declared names: a value runs to the next declared `key:`; `null` treats every identifier as a key.
 
-**Types re-exported:** `Document · Block · Inline · AstNode · Paragraph · Comment · NodeUse · NodeDef · DataDef · Record · Collection · IfStatement · EachStatement · ScriptBlock · ScriptCall · ReferenceDirective · Text · Italic · Bold · Interpolation · BodySlot · DataValue · StringValue · NumberValue · BooleanValue · NullValue · Condition · ExistenceCondition · ComparisonCondition · Param · AccessPath · Loc · HasLoc`.
+Types: `Document Block Inline AstNode Paragraph Comment NodeUse NodeDef HeaderParam DataDef Record Collection IfStatement EachStatement ScriptBlock ScriptCall ReferenceDirective Text Italic Bold Interpolation BodySlot DataValue StringValue NumberValue BooleanValue NullValue Condition ExistenceCondition ComparisonCondition Param AccessPath Loc HasLoc Token TokenKind NodeOpen ParenArgs`. Shapes: [data model](/docs/reference/data-model/), [AST reference](/docs/build/ast-reference/).
 
-## witlang/runtime
-
-Package `@witlang/runtime`.
+## 
 
 ```
+scanCloseless(rootPath: string, rootSource: string, reader?: FileReader): Set<string>
 resolve(doc: Document, options?: ResolveOptions): ResolvedDocument
-ResolveOptions { rootPath?; fileReader?; onMissingReference? }
+ResolveOptions {
+  rootPath?: string
+  fileReader?: FileReader                        // (absPath) => string
+  onMissingReference?: (path: string) => null | void
+  closeless?: ReadonlySet<string>                // for parsing referenced files
+  prepare?: (doc: Document) => Document          // run on each referenced file
+}
 expand(resolved: ResolvedDocument): ExpandedDocument
 loadExternalData(doc: Document, source: DataSource): Document
 DataSource = DataLoader | Record<string, unknown>
+DataLoader = (req: DataLoadRequest) => unknown
+DataLoadRequest { alias: string; args: Record<string, string>; loc: Loc }
 toDataValue(value: unknown, loc: Loc): DataValue
-class RuntimeError / ResolverError / ExpanderError
-RuntimeErrorCode                          // the code constants
-CORE_VOCAB_NAMES / RESERVED_OPAQUE
+class RuntimeError / ResolverError / ExpanderError { code; loc; message }
+RuntimeErrorCode                                 // the code constants
+CORE_VOCAB_NAMES / RESERVED_OPAQUE ('node')
 isCoreVocabName(name) / isReservedNodeName(name)
 ```
 
-`loadExternalData` is the `load` pass; a plain `{ alias: value }` dictionary is the simplest embedded `DataSource`. `resolve` throws `ResolverError`; `expand` throws `ExpanderError`.
+- `resolve` reads referenced files, merges `+#` entries and throws `ResolverError`. `expand` binds parameters, runs statements and scripts, and throws `ExpanderError`.
+- `onMissingReference` returning `null` skips a missing file instead of raising `E_MISSING_REFERENCE_FILE`.
+- `prepare` is how the CLI runs `@load` in referenced files: pass `(d) => loadExternalData(d, source)`.
+- A plain `{ alias: value }` object is the simplest `DataSource`; a missing alias is `E_LOAD_FAILED`.
 
-**Types re-exported:** `DataLoader · DataLoadRequest · DataSource · ResolvedDocument · ExpandedDocument · ResolveOptions · FileReader · RuntimeErrorCodeName`.
+Types: `DataLoader DataLoadRequest DataSource ResolvedDocument ExpandedDocument ResolveOptions FileReader RuntimeErrorCodeName`.
 
-## witlang/render-html
-
-Package `@witlang/render-html`.
+## 
 
 ```
 renderHtml(doc: ExpandedDocument, options?: RenderHtmlOptions): string
@@ -127,31 +163,35 @@ RenderHtmlOptions {
   css?: string                     // default defaultThemeCss; '' = unstyled
 }
 escapeHtml(s: string): string
-defaultThemeCss / rawThemeCss      // string constants
+defaultThemeCss / rawThemeCss      // stylesheet strings
 ```
 
-`renderHtml` defaults to **fragment** mode — the CLI's `--raw` / `--fragment` pathways select mode and CSS on top of this.
+`wit build` uses `document` mode; `--fragment` uses `fragment`, `--raw` passes `rawThemeCss`.
 
-## witlang/render-markdown
-
-Package `@witlang/render-markdown`. One export:
+## 
 
 ```
 renderMarkdown(doc: ExpandedDocument): string
 ```
 
-## End-to-end embed
+## End-to-end
 
 ```
 import { parse } from '@witlang/parser';
-import { loadExternalData, resolve, expand } from '@witlang/runtime';
+import { scanCloseless, loadExternalData, resolve, expand } from '@witlang/runtime';
 import { renderHtml } from '@witlang/render-html';
 
-const doc = parse(source, 'doc.wit');
-const loaded = loadExternalData(doc, { sales: [{ region: 'West', total: 100 }] });
-const html = renderHtml(expand(resolve(loaded)), { mode: 'document' });
+const closeless = scanCloseless(path, source);
+const doc = parse(source, path, { closeless });
+const data = { sales: [{ region: 'West', total: 100 }] };
+const loaded = loadExternalData(doc, data);
+const prepare = (d) => loadExternalData(d, data);
+const expanded = expand(resolve(loaded, { rootPath: path, closeless, prepare }));
+const html = renderHtml(expanded, { mode: 'document' });
 ```
+
+With `@load sales load@` and `@table(rows: @sales)` in the source, that renders a one-row table.
 
 ## See also
 
-[CLI](/docs/reference/cli/) · [Data model](/docs/reference/data-model/) · [Errors](/docs/reference/errors/) · [Embedding guide](/docs/build/embedding/).
+[CLI](/docs/reference/cli/) · [Data model](/docs/reference/data-model/) · [Errors](/docs/reference/errors/) · [Embed Wit in an app](/docs/build/embed/).

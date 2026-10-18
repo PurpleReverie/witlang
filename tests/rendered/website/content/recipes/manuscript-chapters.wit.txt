@@ -2,108 +2,151 @@
 <article class="wit-doc"><h1>A manuscript in chapters</h1>
 <p>Keep a long document as one file per chapter, shared vocabulary in its own file,
 and a thin master that assembles everything in order. Adding a chapter costs one
-new file and two lines.</p>
+new file and two lines in the master.</p>
+<pre>master.wit
+shared/schema.wit
+shared/sources.wit
+chapters/01-introduction.wit
+chapters/02-conclusion.wit</pre>
 <h2>Step 1 — Shared vocabulary</h2>
-<p>Put reusable templates and headings in <code>shared/schema.wit</code>, and
-bibliographic anchors in <code>shared/sources.wit</code>. A block-form definition
-declares its captures in double bars and wraps whatever the master splices in at
-the <code>...</code> point.</p>
+<p>Put reusable templates in <code>shared/schema.wit</code>. None of these
+definitions has a <code>::body::</code> slot, so a use takes no body and needs
+no close: <code>@chapter(1, Introduction)</code> on its own line is complete.</p>
 <pre>~ shared/schema.wit
 
-#cite: ::author:: (::year::) !!
+#cite(author, year): ::author:: (::year::) !!
 
-#section ||title||
-@h2 ::title:: h2@
-...
-section#</pre>
-<aside class="note"><p> 💡 Put a blank line after any comment that is the first line
-inside a definition body — without it, the following block collapses into a stray
-paragraph. </p>
-</aside>
+#chapter(number, title)
+(h2 Chapter ::number:: — ::title:: h2)
+chapter#
+
+#heading(title)
+(h3 ::title:: h3)
+heading#
+
+#watermark: _Draft — not for distribution._ !!</pre>
+<p>Pin each idea to its source once in <code>shared/sources.wit</code>, so prose
+cites by idea:</p>
+<pre>~ shared/sources.wit
+
+reference ./schema.wit
+
+#weil_attention: @cite(Weil, 1952) !!
+#berger_looking: @cite(Berger, 1972) !!</pre>
 <h2>Step 2 — One file per chapter</h2>
-<p>Each chapter references the shared files, then wraps its body in a block-form
-definition so the master can place it wherever it likes.</p>
+<p>Each chapter references the shared files and wraps its text in one block
+definition. The master decides where it goes.</p>
 <pre>~ chapters/01-introduction.wit
 
 reference ../shared/schema.wit
 reference ../shared/sources.wit
 
 #chapter_one
-@section |title The problem|
+@chapter(1, Introduction)
 
-Attention, as any careful reader knows, is the rarest form of generosity.
+@heading(The problem)
+
+Attention, as @weil_attention argued, is the rarest form of generosity.
 chapter_one#</pre>
+<p><code>chapters/02-conclusion.wit</code> has the same shape, defining <code>chapter_two</code>.</p>
 <h2>Step 3 — The master file</h2>
-<p>Reference the shared files and every chapter, add single-line metadata, then emit
-the chapters in order.</p>
+<p>Reference the shared files and every chapter, add the metadata, then place the
+chapters in order. Each chapter definition has no body slot, so <code>@chapter_one</code> alone on a line is the whole use.</p>
 <pre>~ master.wit
 
 reference ./shared/schema.wit
-reference ./chapters/00-frontmatter.wit
 reference ./chapters/01-introduction.wit
+reference ./chapters/02-conclusion.wit
 
-#thesis: { title - Attention as a Moral Practice, author - T Greig, status - draft } !!
+#thesis: { title: Attention as a Moral Practice, author: T Greig, status: draft } !!
 
-@h1 @thesis.title h1@
+(h1 @thesis.title h1)
 
 By @thesis.author
 
 (if @thesis.status is draft)
-@watermark()
+@watermark
 (end)
 
-@frontmatter frontmatter@
-@chapter_one chapter_one@</pre>
+@chapter_one
+
+@chapter_two</pre>
 <h2>Step 4 — Build the master</h2>
 <pre>wit build master.wit --fragment</pre>
-<p>Or <code>-o thesis.pdf</code>, or <code>-o thesis.md</code> — the CLI infers the
+<p>Or <code>-o thesis.pdf</code>, or <code>-o thesis.md</code> — the CLI picks the
 format from the extension.</p>
-<p><strong>Result.</strong> One document assembled from several files: the metadata
-header, a draft watermark (because <code>status</code> is <code>draft</code>), the
-frontmatter, and every chapter in order. The worked <code>examples/thesis</code> builds green and is the reference spine.</p>
+<p><strong>Result.</strong></p>
+<pre>&lt;h1&gt;Attention as a Moral Practice&lt;/h1&gt;
+&lt;p&gt;By T Greig&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Draft — not for distribution.&lt;/em&gt;&lt;/p&gt;
+&lt;h2&gt;Chapter 1 — Introduction&lt;/h2&gt;
+&lt;h3&gt;The problem&lt;/h3&gt;
+&lt;p&gt;Attention, as Weil (1952) argued, is the rarest form of generosity.&lt;/p&gt;
+&lt;h2&gt;Chapter 2 — Conclusion&lt;/h2&gt;
+…</pre>
+<p>The full worked version is <code>examples/thesis</code> in the repository.</p>
 <h2>Pitfalls</h2>
-<ul><li><strong>No commas inside a record.</strong> Commas separate fields, so <code>subtitle - Attention, Perception</code> throws a malformed-record error.
-Keep metadata comma-free, or model it as a collection.</li>
-<li><strong>Prefer single-line records for metadata.</strong> A record spanning
-several lines is not reliably classified as data under the current parser —
-write it on one line.</li>
-<li><strong>Emit real headings.</strong> If a section template lays down <code>##</code>-style text it renders as literal characters in HTML. Define the
-header with <code>@h2 ::title:: h2@</code> for a genuine heading.</li>
+<ul><li><strong>Giving a closeless use a body.</strong> <code>@chapter_one More text. chapter_one@</code> is an error (<code>E_BODY_WITHOUT_SLOT</code>): the definition has nowhere to
+put a body. Add <code>::body::</code> to the definition if you want one.</li>
+<li><strong>A container definition needs its close.</strong> If a definition does
+have <code>::body::</code> — say <code>#part(title) … ::body:: … part#</code> —
+a use that opens a block must end with <code>part@</code>.</li>
 </ul>
 <h2>Variations</h2>
-<p>Gate a draft with a conditional on <code>status</code>; share citations across
-every chapter by referencing <code>shared/sources.wit</code> — see <a href="/docs/recipes/bibliography/">A bibliography across files</a>.</p>
+<p>Gate a draft with a conditional on <code>status</code>, as above. Let every
+chapter add its own sources to one list — see <a href="/docs/recipes/bibliography/">A bibliography across files</a>.</p>
 <h2>See also</h2>
-<p><a href="/docs/recipes/bibliography/">A bibliography across files</a> builds a
-self-gathering reference list across these same chapters; <a href="/docs/recipes/thesis/">A thesis to a print-ready PDF</a> covers the
+<p><a href="/docs/guides/multi-file/">Multi-file documents</a> covers <code>reference</code> in full; <a href="/docs/recipes/thesis/">A thesis to a print-ready PDF</a> covers the
 single-file case.</p>
 </article>
 
 === md (exit 0) ===
 # A manuscript in chapters
 
-Keep a long document as one file per chapter, shared vocabulary in its own file, and a thin master that assembles everything in order. Adding a chapter costs one new file and two lines.
+Keep a long document as one file per chapter, shared vocabulary in its own file, and a thin master that assembles everything in order. Adding a chapter costs one new file and two lines in the master.
+
+```
+master.wit
+shared/schema.wit
+shared/sources.wit
+chapters/01-introduction.wit
+chapters/02-conclusion.wit
+```
 
 ## Step 1 — Shared vocabulary
 
-Put reusable templates and headings in `shared/schema.wit`, and bibliographic anchors in `shared/sources.wit`. A block-form definition declares its captures in double bars and wraps whatever the master splices in at the `...` point.
+Put reusable templates in `shared/schema.wit`. None of these definitions has a `::body::` slot, so a use takes no body and needs no close: `@chapter(1, Introduction)` on its own line is complete.
 
 ```
 ~ shared/schema.wit
 
-#cite: ::author:: (::year::) !!
+#cite(author, year): ::author:: (::year::) !!
 
-#section ||title||
-@h2 ::title:: h2@
-...
-section#
+#chapter(number, title)
+(h2 Chapter ::number:: — ::title:: h2)
+chapter#
+
+#heading(title)
+(h3 ::title:: h3)
+heading#
+
+#watermark: _Draft — not for distribution._ !!
 ```
 
-> 💡 Put a blank line after any comment that is the first line inside a definition body — without it, the following block collapses into a stray paragraph.
+Pin each idea to its source once in `shared/sources.wit`, so prose cites by idea:
+
+```
+~ shared/sources.wit
+
+reference ./schema.wit
+
+#weil_attention: @cite(Weil, 1952) !!
+#berger_looking: @cite(Berger, 1972) !!
+```
 
 ## Step 2 — One file per chapter
 
-Each chapter references the shared files, then wraps its body in a block-form definition so the master can place it wherever it likes.
+Each chapter references the shared files and wraps its text in one block definition. The master decides where it goes.
 
 ```
 ~ chapters/01-introduction.wit
@@ -112,35 +155,40 @@ reference ../shared/schema.wit
 reference ../shared/sources.wit
 
 #chapter_one
-@section |title The problem|
+@chapter(1, Introduction)
 
-Attention, as any careful reader knows, is the rarest form of generosity.
+@heading(The problem)
+
+Attention, as @weil_attention argued, is the rarest form of generosity.
 chapter_one#
 ```
 
+`chapters/02-conclusion.wit` has the same shape, defining `chapter_two`.
+
 ## Step 3 — The master file
 
-Reference the shared files and every chapter, add single-line metadata, then emit the chapters in order.
+Reference the shared files and every chapter, add the metadata, then place the chapters in order. Each chapter definition has no body slot, so `@chapter_one` alone on a line is the whole use.
 
 ```
 ~ master.wit
 
 reference ./shared/schema.wit
-reference ./chapters/00-frontmatter.wit
 reference ./chapters/01-introduction.wit
+reference ./chapters/02-conclusion.wit
 
-#thesis: { title - Attention as a Moral Practice, author - T Greig, status - draft } !!
+#thesis: { title: Attention as a Moral Practice, author: T Greig, status: draft } !!
 
-@h1 @thesis.title h1@
+(h1 @thesis.title h1)
 
 By @thesis.author
 
 (if @thesis.status is draft)
-@watermark()
+@watermark
 (end)
 
-@frontmatter frontmatter@
-@chapter_one chapter_one@
+@chapter_one
+
+@chapter_two
 ```
 
 ## Step 4 — Build the master
@@ -149,20 +197,32 @@ By @thesis.author
 wit build master.wit --fragment
 ```
 
-Or `-o thesis.pdf`, or `-o thesis.md` — the CLI infers the format from the extension.
+Or `-o thesis.pdf`, or `-o thesis.md` — the CLI picks the format from the extension.
 
-**Result.** One document assembled from several files: the metadata header, a draft watermark (because `status` is `draft`), the frontmatter, and every chapter in order. The worked `examples/thesis` builds green and is the reference spine.
+**Result.**
+
+```
+<h1>Attention as a Moral Practice</h1>
+<p>By T Greig</p>
+<p><em>Draft — not for distribution.</em></p>
+<h2>Chapter 1 — Introduction</h2>
+<h3>The problem</h3>
+<p>Attention, as Weil (1952) argued, is the rarest form of generosity.</p>
+<h2>Chapter 2 — Conclusion</h2>
+…
+```
+
+The full worked version is `examples/thesis` in the repository.
 
 ## Pitfalls
 
-- **No commas inside a record.** Commas separate fields, so `subtitle - Attention, Perception` throws a malformed-record error. Keep metadata comma-free, or model it as a collection.
-- **Prefer single-line records for metadata.** A record spanning several lines is not reliably classified as data under the current parser — write it on one line.
-- **Emit real headings.** If a section template lays down `##`-style text it renders as literal characters in HTML. Define the header with `@h2 ::title:: h2@` for a genuine heading.
+- **Giving a closeless use a body.** `@chapter_one More text. chapter_one@` is an error (`E_BODY_WITHOUT_SLOT`): the definition has nowhere to put a body. Add `::body::` to the definition if you want one.
+- **A container definition needs its close.** If a definition does have `::body::` — say `#part(title) … ::body:: … part#` — a use that opens a block must end with `part@`.
 
 ## Variations
 
-Gate a draft with a conditional on `status`; share citations across every chapter by referencing `shared/sources.wit` — see [A bibliography across files](/docs/recipes/bibliography/).
+Gate a draft with a conditional on `status`, as above. Let every chapter add its own sources to one list — see [A bibliography across files](/docs/recipes/bibliography/).
 
 ## See also
 
-[A bibliography across files](/docs/recipes/bibliography/) builds a self-gathering reference list across these same chapters; [A thesis to a print-ready PDF](/docs/recipes/thesis/) covers the single-file case.
+[Multi-file documents](/docs/guides/multi-file/) covers `reference` in full; [A thesis to a print-ready PDF](/docs/recipes/thesis/) covers the single-file case.

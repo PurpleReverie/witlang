@@ -1,139 +1,142 @@
 === html (exit 0) ===
 <article class="wit-doc"><h1>Conditionals</h1>
-<p>A conditional shows content only when the data agrees. <code>(if @path is
-value) … (end)</code> compares; <code>(if @path) … (end)</code> tests
-truthiness. Use them for status banners, draft asides, and gated variants.</p>
-<aside class="note"><p> 💡 Statements are whitespace-delimited: <code>(if …)</code>, <code>(each …)</code>, and <code>(end)</code> are recognised only when the <code>(</code> follows whitespace or the start of a line. Keep a space or newline between adjacent statements — see the last section. </p>
-</aside>
-<h2>Comparison</h2>
-<pre>#book: { status - draft }
+<p>A conditional shows content only when the data agrees — order states, draft
+banners, sale prices. Statements sit in parentheses, so logic reads as an aside.</p>
+<h2>Compare with is</h2>
+<pre>#order: { status: shipped, items: 3 } !!
 
-(if @book.status is draft) DRAFT WATERMARK (end)</pre>
-<p>That renders the watermark. The comparison keyword is <strong>is</strong> or <strong>equals</strong> — they are <strong>exact synonyms</strong>. There is <strong>no</strong> other operator: no <code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&gt;</code>, and no <code>not</code>, <code>and</code>, <code>or</code>, or <code>contains</code>.</p>
-<h2>Equality coerces to strings</h2>
-<p>The right-hand side is a bareword or number, and equality stringifies both
-sides. So a number compares equal to its digits:</p>
-<pre>#meter: { value - 99 }
-
-(if @meter.value is 99) ON TARGET (end)</pre>
-<p>That is <strong>true</strong> — the number <code>99</code> stringifies to <code>99</code>. A record or collection
-stringifies to the empty string, so a container never equals a literal
-(compare-against-string).</p>
-<h2>Existence and truthiness</h2>
-<p>Drop the operator to test whether a value is present and truthy:</p>
-<pre>#book: { flag - true }
-
-(if @book.flag) TRUTHY (end)</pre>
-<p> The <strong>falsy set</strong> is: missing or
-unresolved, the empty string, the string <code>false</code>, the number <code>0</code>, boolean <code>false</code>, null, an empty record <code>{}</code>,
-and an empty collection <code>[]</code>. Everything else is truthy.</p>
-<h2>Else, empties, and nesting</h2>
-<p>An <code>(else)</code> branch is optional:</p>
-<pre>#book: { status - draft }
-
-(if @book.status equals final) FINAL (else) NOT FINAL (end)</pre>
-<p>That renders <code>NOT FINAL</code>. Empty then
-or else branches are legal no-ops (empty-then-body, empty-else-body), and ifs
-nest with their own <code>(end)</code>:</p>
-<pre>(if @lamp.lit)
-  (if @lamp.oil is full) BRIGHT (end)
+(if @order.status is shipped)
+Your order is on its way.
+(else)
+We are packing your order.
 (end)</pre>
-<p>(nested-ifs; if-end-basic for the plain then-only form.)</p>
-<h2>The glued-statement gotcha</h2>
-<p>Because statements need whitespace before the <code>(</code>, a statement glued
-to a preceding <code>)</code> is <strong>not recognised</strong> and renders
-literally:</p>
-<pre>(each @xs as x)(if @x is a)Y(end)(end)   ~ inner (if …) prints as text
-(each @xs as x) (if @x is a) Y (end) (end)   ~ works</pre>
-<p> Always separate adjacent statements with a space or newline.</p>
-<h2>Common mistakes</h2>
-<ul><li>Reaching for <code>contains</code>, <code>&lt;</code>, <code>&gt;</code>, <code>and</code>, or <code>or</code> — none exist.</li>
-<li>Comparing a whole record to a literal — a container stringifies to empty and
-never matches.</li>
-<li>Gluing <code>(if</code> to a preceding <code>)</code> — keep a space.</li>
+<pre>&lt;p&gt;Your order is on its way.&lt;/p&gt;</pre>
+<p><code>is</code> is the only operator; the right side is a value. There is no <code>not</code>, <code>and</code>, <code>or</code>, <code>&lt;</code> or <code>contains</code> — a header other than <code>(if @path …)</code> is <code>E_MALFORMED_STATEMENT</code>. Numbers compare by value, so <code>(if @order.items is 3)</code> matches.</p>
+<h2>Test truthiness</h2>
+<p>Drop <code>is</code> to test whether a value is present and truthy. Falsy is:
+missing, empty, <code>false</code>, <code>null</code>, <code>0</code>, an empty
+record and an empty collection. Everything else is truthy. Simple definitions
+can be tested too.</p>
+<pre>#gift: false !!
+#order: { items: 3 } !!
+
+(if @order.items)Three items. (end)(if @gift)Gift-wrapped. (end)Thanks!</pre>
+<p>That renders <code>Three items. Thanks!</code></p>
+<h2>Else and nesting</h2>
+<p><code>(else)</code> is optional, either branch may be empty, and ifs nest,
+each with its own <code>(end)</code>:</p>
+<pre>#lamp: { lit: true, oil: low } !!
+
+(if @lamp.lit)
+(if @lamp.oil is low)
+Lit, but refill the oil tonight.
+(else)
+Lit and fuelled.
+(end)
+(end)</pre>
+<p>That renders <code>Lit, but refill the oil tonight.</code></p>
+<h2>Inside a definition</h2>
+<p>Test a parameter with <code>(if ::name::)</code>:</p>
+<pre>#price(amount, sale)
+£::amount::(if ::sale::) (on sale)(end)
+price#
+
+Soup @price(amount: 12, sale: true), bread @price(amount: 9, sale: false).</pre>
+<p>That renders <code>Soup £12 (on sale), bread £9.</code> A definition cannot sit
+inside a conditional — <code>E_CONDITIONAL_DEFINITION</code> — so put the
+condition inside the definition, as here.</p>
+<h2>Inline statements</h2>
+<p>Written inside a sentence, a statement stays inline. It may follow a space,
+punctuation, a reference or another statement&#39;s <code>)</code>. Glued to a
+letter it is prose: in <code>(if @x)Done(end)</code> the <code>Done(end)</code> reads like a function call, so the statement never
+closes. Write <code>Done.(end)</code> or <code>Done (end)</code>.</p>
+<h2>Errors</h2>
+<ul><li><code>E_UNCLOSED_STATEMENT</code> — no <code>(end)</code>.</li>
+<li><code>E_MALFORMED_STATEMENT</code> — an operator other than <code>is</code>, or a subject that is not <code>@path</code>.</li>
+<li><code>E_CONDITIONAL_DEFINITION</code> — a definition inside a branch.</li>
 </ul>
 <h2>See also</h2>
-<p><a href="/docs/guides/iteration/">Iteration</a> · <a href="/docs/guides/data/">Data access</a> · <a href="/docs/guides/data/">Type-classified scalars</a> · <a href="/docs/guides/faceted/">Faceted content</a> · <a href="/docs/guides/gotchas/">Gotchas</a></p>
+<p><a href="/docs/guides/iteration/">Iteration</a> · <a href="/docs/guides/data/">Data</a> · <a href="/docs/guides/faceted/">Faceted content</a> · <a href="/docs/guides/gotchas/">Gotchas</a></p>
 </article>
 
 === md (exit 0) ===
 # Conditionals
 
-A conditional shows content only when the data agrees. `(if @path is value) … (end)` compares; `(if @path) … (end)` tests truthiness. Use them for status banners, draft asides, and gated variants.
+A conditional shows content only when the data agrees — order states, draft banners, sale prices. Statements sit in parentheses, so logic reads as an aside.
 
-> 💡 Statements are whitespace-delimited: `(if …)`, `(each …)`, and `(end)` are recognised only when the `(` follows whitespace or the start of a line. Keep a space or newline between adjacent statements — see the last section.
-
-## Comparison
+## Compare with is
 
 ```
-#book: { status - draft }
+#order: { status: shipped, items: 3 } !!
 
-(if @book.status is draft) DRAFT WATERMARK (end)
-```
-
-That renders the watermark. The comparison keyword is **is** or **equals** — they are **exact synonyms**. There is **no** other operator: no `==`, `!=`, `<`, `>`, and no `not`, `and`, `or`, or `contains`.
-
-## Equality coerces to strings
-
-The right-hand side is a bareword or number, and equality stringifies both sides. So a number compares equal to its digits:
-
-```
-#meter: { value - 99 }
-
-(if @meter.value is 99) ON TARGET (end)
-```
-
-That is **true** — the number `99` stringifies to `99`. A record or collection stringifies to the empty string, so a container never equals a literal (compare-against-string).
-
-## Existence and truthiness
-
-Drop the operator to test whether a value is present and truthy:
-
-```
-#book: { flag - true }
-
-(if @book.flag) TRUTHY (end)
-```
-
-The **falsy set** is: missing or unresolved, the empty string, the string `false`, the number `0`, boolean `false`, null, an empty record `{}`, and an empty collection `[]`. Everything else is truthy.
-
-## Else, empties, and nesting
-
-An `(else)` branch is optional:
-
-```
-#book: { status - draft }
-
-(if @book.status equals final) FINAL (else) NOT FINAL (end)
-```
-
-That renders `NOT FINAL`. Empty then or else branches are legal no-ops (empty-then-body, empty-else-body), and ifs nest with their own `(end)`:
-
-```
-(if @lamp.lit)
-  (if @lamp.oil is full) BRIGHT (end)
+(if @order.status is shipped)
+Your order is on its way.
+(else)
+We are packing your order.
 (end)
 ```
 
-(nested-ifs; if-end-basic for the plain then-only form.)
-
-## The glued-statement gotcha
-
-Because statements need whitespace before the `(`, a statement glued to a preceding `)` is **not recognised** and renders literally:
-
 ```
-(each @xs as x)(if @x is a)Y(end)(end)   ~ inner (if …) prints as text
-(each @xs as x) (if @x is a) Y (end) (end)   ~ works
+<p>Your order is on its way.</p>
 ```
 
-Always separate adjacent statements with a space or newline.
+`is` is the only operator; the right side is a value. There is no `not`, `and`, `or`, `<` or `contains` — a header other than `(if @path …)` is `E_MALFORMED_STATEMENT`. Numbers compare by value, so `(if @order.items is 3)` matches.
 
-## Common mistakes
+## Test truthiness
 
-- Reaching for `contains`, `<`, `>`, `and`, or `or` — none exist.
-- Comparing a whole record to a literal — a container stringifies to empty and never matches.
-- Gluing `(if` to a preceding `)` — keep a space.
+Drop `is` to test whether a value is present and truthy. Falsy is: missing, empty, `false`, `null`, `0`, an empty record and an empty collection. Everything else is truthy. Simple definitions can be tested too.
+
+```
+#gift: false !!
+#order: { items: 3 } !!
+
+(if @order.items)Three items. (end)(if @gift)Gift-wrapped. (end)Thanks!
+```
+
+That renders `Three items. Thanks!`
+
+## Else and nesting
+
+`(else)` is optional, either branch may be empty, and ifs nest, each with its own `(end)`:
+
+```
+#lamp: { lit: true, oil: low } !!
+
+(if @lamp.lit)
+(if @lamp.oil is low)
+Lit, but refill the oil tonight.
+(else)
+Lit and fuelled.
+(end)
+(end)
+```
+
+That renders `Lit, but refill the oil tonight.`
+
+## Inside a definition
+
+Test a parameter with `(if ::name::)`:
+
+```
+#price(amount, sale)
+£::amount::(if ::sale::) (on sale)(end)
+price#
+
+Soup @price(amount: 12, sale: true), bread @price(amount: 9, sale: false).
+```
+
+That renders `Soup £12 (on sale), bread £9.` A definition cannot sit inside a conditional — `E_CONDITIONAL_DEFINITION` — so put the condition inside the definition, as here.
+
+## Inline statements
+
+Written inside a sentence, a statement stays inline. It may follow a space, punctuation, a reference or another statement's `)`. Glued to a letter it is prose: in `(if @x)Done(end)` the `Done(end)` reads like a function call, so the statement never closes. Write `Done.(end)` or `Done (end)`.
+
+## Errors
+
+- `E_UNCLOSED_STATEMENT` — no `(end)`.
+- `E_MALFORMED_STATEMENT` — an operator other than `is`, or a subject that is not `@path`.
+- `E_CONDITIONAL_DEFINITION` — a definition inside a branch.
 
 ## See also
 
-[Iteration](/docs/guides/iteration/) · [Data access](/docs/guides/data/) · [Type-classified scalars](/docs/guides/data/) · [Faceted content](/docs/guides/faceted/) · [Gotchas](/docs/guides/gotchas/)
+[Iteration](/docs/guides/iteration/) · [Data](/docs/guides/data/) · [Faceted content](/docs/guides/faceted/) · [Gotchas](/docs/guides/gotchas/)

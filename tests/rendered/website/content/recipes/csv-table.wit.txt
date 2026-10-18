@@ -1,11 +1,9 @@
 === html (exit 0) ===
 <article class="wit-doc"><h1>Load a CSV into a table</h1>
-<p>Render a real <code>.csv</code> file as a table without hand-typing a single
-row — the header line becomes the columns automatically. This is a focused
-excerpt of <a href="/docs/recipes/report-live-data/">A report with live data</a>.</p>
+<p>Render a <code>.csv</code> file as a table without typing a row — the header
+line becomes the columns. A focused excerpt of <a href="/docs/recipes/report-live-data/">A report with live data</a>.</p>
 <h2>Step 1 — Point a source at the file</h2>
-<p>Any program that emits CSV to standard output works; <code>cat</code> is the
-simplest. Wire it in <code>wit.sources.json</code>.</p>
+<p>Any program that prints CSV works; <code>cat</code> is the simplest. Wire it in <code>wit.sources.json</code>.</p>
 <pre>{
   &quot;sources&quot;: {
     &quot;downloads&quot;: { &quot;run&quot;: [&quot;cat&quot;, &quot;data/downloads.csv&quot;], &quot;format&quot;: &quot;csv&quot; }
@@ -14,49 +12,55 @@ simplest. Wire it in <code>wit.sources.json</code>.</p>
 <h2>Step 2 — Load and render it</h2>
 <pre>@load downloads load@
 
-@table |rows @downloads|</pre>
+@table(rows: @downloads)</pre>
+<p><code>@load downloads load@</code> binds the alias&#39;s data to <code>@downloads</code>. Bind it under another name with <code>@load(as: dl) downloads load@</code>.</p>
 <h2>Step 3 — Build</h2>
 <pre>wit build report.wit --sources wit.sources.json --allow-exec --fragment</pre>
-<p><strong>Result.</strong> The header row — say <code>platform,downloads,change</code> — becomes three <code>th</code> columns, and each remaining line becomes one <code>tr</code>. The verified output starts: <code>&lt;thead&gt;&lt;tr&gt;&lt;th&gt;platform&lt;/th&gt;…</code>.</p>
+<p><strong>Result.</strong> For a file whose header is <code>platform,downloads,change</code>:</p>
+<pre>&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;platform&lt;/th&gt;&lt;th&gt;downloads&lt;/th&gt;&lt;th&gt;change&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;macOS&lt;/td&gt;&lt;td&gt;1200&lt;/td&gt;&lt;td&gt;+4%&lt;/td&gt;&lt;/tr&gt;…&lt;/tbody&gt;&lt;/table&gt;</pre>
+<h2>Pick and label the columns</h2>
+<p><code>schema</code> maps each field to its header text, in the order you
+want the columns. Fields left out are not shown.</p>
+<pre>@table(schema: { platform: Platform, downloads: Downloads }, rows: @downloads)</pre>
 <h2>When you don&#39;t have a file</h2>
-<p>Two forms cover the tables you type by hand, and both build green.</p>
 <h3>Inline rows</h3>
-<p>The first inner array is the header.</p>
-<pre>@table |caption Corpus splits| |rows [[Group, A, B], [Teens, 8, 6.5]]|</pre>
-<h3>Schema plus rows</h3>
-<p>Supply the header separately, then feed a defined collection of records as the
-body.</p>
+<p>The first row is the header.</p>
+<pre>@table(caption: Corpus splits, rows: [
+  [Group, A, B]
+  [Teens, 8, 6.5]
+])</pre>
+<h3>A collection of records</h3>
+<p>Define the data once, then label its columns with <code>schema</code>.</p>
 <pre>#corpus: [
-  { split - Train, docs - 40k, tokens - 12.4M }
-  { split - Dev, docs - 5k, tokens - 1.5M }
+  { split: Train, docs: 40k, tokens: 12.4M }
+  { split: Dev, docs: 5k, tokens: 1.5M }
 ] !!
 
-@table
-  |schema [split, docs, tokens]|
-  |rows @corpus|
-table@</pre>
-<p>This renders a header of <code>split</code>, <code>docs</code>, <code>tokens</code> and one row per record.</p>
+@table(schema: { split: Split, docs: Documents, tokens: Tokens }, rows: @corpus)</pre>
+<p>This renders a header of Split, Documents, Tokens and one row per record.</p>
 <h2>Pitfalls</h2>
-<ul><li><strong>Don&#39;t freeze the table.</strong> A frozen table written with a double
-fence does <em>not</em> resolve reference rows — use a plain <code>@table</code> so <code>|rows @downloads|</code> is looked up.</li>
-<li><strong>Commas still split records.</strong> A cell like <code>12.4M</code> is
-fine, but <code>Attention, Perception</code> inside a <code>{ }</code> record
-reads as two fields.</li>
+<ul><li><strong>Don&#39;t freeze the table.</strong> A raw <code>@@table</code> is
+verbatim text; write a plain <code>@table(…)</code> so <code>rows: @downloads</code> is looked up.</li>
+<li><strong>Commas in inline rows.</strong> A comma always separates cells in an
+inline row, even inside quotes. Put such a value in a CSV file, or build the
+table from child <code>@row</code> / <code>@col</code> nodes.</li>
+<li><strong>No --allow-exec, no data.</strong> Without the flag the program does
+not run and the build fails at the <code>@load</code> line.</li>
 </ul>
 <h2>See also</h2>
-<p><a href="/docs/recipes/report-live-data/">A report with live data</a> shows the
-full data flow; <a href="/docs/reference/core-vocabulary/">Core vocabulary</a> lists the table
-nodes.</p>
+<p><a href="/docs/write/tables/">Tables</a> covers every table form; <a href="/docs/recipes/report-live-data/">A report with live data</a> shows the
+full data flow.</p>
 </article>
 
 === md (exit 0) ===
 # Load a CSV into a table
 
-Render a real `.csv` file as a table without hand-typing a single row — the header line becomes the columns automatically. This is a focused excerpt of [A report with live data](/docs/recipes/report-live-data/).
+Render a `.csv` file as a table without typing a row — the header line becomes the columns. A focused excerpt of [A report with live data](/docs/recipes/report-live-data/).
 
 ## Step 1 — Point a source at the file
 
-Any program that emits CSV to standard output works; `cat` is the simplest. Wire it in `wit.sources.json`.
+Any program that prints CSV works; `cat` is the simplest. Wire it in `wit.sources.json`.
 
 ```
 {
@@ -71,8 +75,10 @@ Any program that emits CSV to standard output works; `cat` is the simplest. Wire
 ```
 @load downloads load@
 
-@table |rows @downloads|
+@table(rows: @downloads)
 ```
+
+`@load downloads load@` binds the alias's data to `@downloads`. Bind it under another name with `@load(as: dl) downloads load@`.
 
 ## Step 3 — Build
 
@@ -80,43 +86,55 @@ Any program that emits CSV to standard output works; `cat` is the simplest. Wire
 wit build report.wit --sources wit.sources.json --allow-exec --fragment
 ```
 
-**Result.** The header row — say `platform,downloads,change` — becomes three `th` columns, and each remaining line becomes one `tr`. The verified output starts: `<thead><tr><th>platform</th>…`.
+**Result.** For a file whose header is `platform,downloads,change`:
+
+```
+<table><thead><tr><th>platform</th><th>downloads</th><th>change</th></tr></thead>
+<tbody><tr><td>macOS</td><td>1200</td><td>+4%</td></tr>…</tbody></table>
+```
+
+## Pick and label the columns
+
+`schema` maps each field to its header text, in the order you want the columns. Fields left out are not shown.
+
+```
+@table(schema: { platform: Platform, downloads: Downloads }, rows: @downloads)
+```
 
 ## When you don't have a file
 
-Two forms cover the tables you type by hand, and both build green.
-
 ### Inline rows
 
-The first inner array is the header.
+The first row is the header.
 
 ```
-@table |caption Corpus splits| |rows [[Group, A, B], [Teens, 8, 6.5]]|
+@table(caption: Corpus splits, rows: [
+  [Group, A, B]
+  [Teens, 8, 6.5]
+])
 ```
 
-### Schema plus rows
+### A collection of records
 
-Supply the header separately, then feed a defined collection of records as the body.
+Define the data once, then label its columns with `schema`.
 
 ```
 #corpus: [
-  { split - Train, docs - 40k, tokens - 12.4M }
-  { split - Dev, docs - 5k, tokens - 1.5M }
+  { split: Train, docs: 40k, tokens: 12.4M }
+  { split: Dev, docs: 5k, tokens: 1.5M }
 ] !!
 
-@table
-  |schema [split, docs, tokens]|
-  |rows @corpus|
-table@
+@table(schema: { split: Split, docs: Documents, tokens: Tokens }, rows: @corpus)
 ```
 
-This renders a header of `split`, `docs`, `tokens` and one row per record.
+This renders a header of Split, Documents, Tokens and one row per record.
 
 ## Pitfalls
 
-- **Don't freeze the table.** A frozen table written with a double fence does *not* resolve reference rows — use a plain `@table` so `|rows @downloads|` is looked up.
-- **Commas still split records.** A cell like `12.4M` is fine, but `Attention, Perception` inside a `{ }` record reads as two fields.
+- **Don't freeze the table.** A raw `@@table` is verbatim text; write a plain `@table(…)` so `rows: @downloads` is looked up.
+- **Commas in inline rows.** A comma always separates cells in an inline row, even inside quotes. Put such a value in a CSV file, or build the table from child `@row` / `@col` nodes.
+- **No --allow-exec, no data.** Without the flag the program does not run and the build fails at the `@load` line.
 
 ## See also
 
-[A report with live data](/docs/recipes/report-live-data/) shows the full data flow; [Core vocabulary](/docs/reference/core-vocabulary/) lists the table nodes.
+[Tables](/docs/write/tables/) covers every table form; [A report with live data](/docs/recipes/report-live-data/) shows the full data flow.

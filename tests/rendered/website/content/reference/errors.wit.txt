@@ -1,164 +1,168 @@
 === html (exit 0) ===
 <article class="wit-doc"><h1>Error codes</h1>
-<p>Every stable diagnostic Wit can raise: 12 parser codes plus 14 runtime codes,
-and the one non-coded <code>wit build</code> message. Paste a code here to find
-its cause and fix.</p>
-<aside class="note"><p><strong>Format everywhere:</strong> <code>file:line:col: E_CODE: message</code>. <strong>Exit codes:</strong> <code>0</code> ok · <code>1</code> stage or IO error · <code>2</code> usage error. <strong>Class hierarchy:</strong> <code>WitError</code> (parser); <code>RuntimeError</code> → <code>ResolverError</code> / <code>ExpanderError</code> (runtime).</p>
+<p>Every code Wit 0.3 raises, the smallest source that triggers it, and the fix.
+Each trigger below was built and gives the code shown.</p>
+<aside class="note"><p>💡 Diagnostics read <code>file:line:col: E_CODE: message</code>,
+naming the file the error is in — a referenced chapter, not always the file you
+built. Exit codes: <code>0</code> ok, <code>1</code> an error, <code>2</code> bad
+usage. Parser errors are <code>WitError</code>; runtime errors are <code>ResolverError</code> or <code>ExpanderError</code>, both <code>RuntimeError</code>.</p>
 </aside>
-<h2>Parser codes — 12</h2>
-<p>Raised during lex and parse, before any name is resolved. Source: <code>packages/parser/src/errors.ts</code>.</p>
-<table><caption>Parser codes</caption><thead><tr><th>Code</th><th>Cause</th><th>Fix</th></tr>
+<h2>Unclosed and mismatched</h2>
+<table><thead><tr><th>Code</th><th>Trigger</th><th>Fix</th></tr>
 </thead>
-<tbody><tr><td>E_UNCLOSED_NODE</td><td>a block opener with no matching close</td><td>add the close or use a self-closing form</td></tr>
-<tr><td>E_UNCLOSED_COMMENT</td><td>a block comment never terminated</td><td>close the comment</td></tr>
-<tr><td>E_UNCLOSED_DEFINITION</td><td>a def with no close or double-bang</td><td>add the close or the double-bang</td></tr>
-<tr><td>E_UNCLOSED_PAREN</td><td>a parens call not closed on its own line</td><td>close the paren on the same line</td></tr>
-<tr><td>E_MISMATCHED_CLOSE</td><td>close name differs from open name</td><td>make the close name match the open</td></tr>
-<tr><td>E_MALFORMED_RECORD</td><td>a bad record literal</td><td>use the hyphen delimiter in data-defs</td></tr>
-<tr><td>E_UNCLOSED_COLLECTION</td><td>a collection never closed</td><td>add the closing bracket</td></tr>
-<tr><td>E_UNCLOSED_SCRIPT</td><td>a script with no percent-close</td><td>close the script</td></tr>
-<tr><td>E_UNCLOSED_RAW_NODE</td><td>a raw node with no double-at close</td><td>add the matching close</td></tr>
-<tr><td>E_UNCLOSED_STATEMENT</td><td>an (if …) or (each …) with no (end)</td><td>add the (end)</td></tr>
-<tr><td>E_MALFORMED_STATEMENT</td><td>a statement header that is not (if @path …) or (each @path as name)</td><td>name a data path as the subject</td></tr>
-<tr><td>E_MIXED_PARAM_SOURCE</td><td>opened one param form then added another</td><td>the form you open with is the form that closes</td></tr>
-<tr><td>E_MALFORMED_FORM_FIELD</td><td>a malformed form-fill field line</td><td>fix the key colon value shape</td></tr>
-<tr><td>E_UNTERMINATED_STRING</td><td>a quoted string not closed</td><td>add the closing quote</td></tr>
+<tbody><tr><td><code>E_UNCLOSED_NODE</code></td><td><code>@section</code> on its own line, never closed</td><td>add <code>section@</code></td></tr>
+<tr><td><code>E_MISMATCHED_CLOSE</code></td><td><code>@section</code> … <code>aside@</code></td><td>make the close name match the open</td></tr>
+<tr><td><code>E_UNCLOSED_PAREN</code></td><td><code>@img(src: a.png,</code> then a blank line</td><td>close the params before the blank line</td></tr>
+<tr><td><code>E_UNCLOSED_STATEMENT</code></td><td><code>(if @x)</code> with no <code>(end)</code></td><td>add <code>(end)</code></td></tr>
+<tr><td><code>E_UNCLOSED_COMMENT</code></td><td><code>Text ~~ never closed</code></td><td>add <code>~~/</code></td></tr>
+<tr><td><code>E_UNCLOSED_COLLECTION</code></td><td><code>#x: [ [ a, b ] !!</code></td><td>balance the brackets</td></tr>
+<tr><td><code>E_UNTERMINATED_STRING</code></td><td><code>#x: { a: &quot;open } !!</code></td><td>close the quote</td></tr>
+<tr><td><code>E_UNCLOSED_SCRIPT</code></td><td><code>&lt;% a = 1</code></td><td>add <code>%&gt;</code></td></tr>
+<tr><td><code>E_UNCLOSED_RAW_NODE</code></td><td><code>@@pre hi</code> with no <code>pre@@</code></td><td>add the matching raw close</td></tr>
 </tbody>
 </table>
-<h2>Runtime codes — 14</h2>
-<p>Raised during resolve and expand. Source: <code>packages/runtime/src/errors.ts</code>.</p>
-<table><caption>Runtime codes</caption><thead><tr><th>Code</th><th>Cause</th><th>Fix</th></tr>
+<h2>Removed 0.2 syntax</h2>
+<p>Run <code>wit migrate &lt;file&gt; -w</code> to rewrite all of these; see <a href="/docs/reference/syntax/">Removed in 0.3</a>.</p>
+<table><thead><tr><th>Code</th><th>Trigger</th><th>Fix</th></tr>
 </thead>
-<tbody><tr><td>E_UNRESOLVED_REFERENCE</td><td>a name binds to no definition</td><td>define it or fix the spelling</td></tr>
-<tr><td>E_CIRCULAR_REFERENCE</td><td>a reference or def cycle</td><td>break the cycle</td></tr>
-<tr><td>E_MISSING_REFERENCE_FILE</td><td>a reference path does not exist</td><td>correct the path</td></tr>
-<tr><td>E_MISSING_FIELD</td><td>dotted access to an absent field</td><td>check the field name — access is fuzzy</td></tr>
-<tr><td>E_PARTIAL_SHAPE_MISMATCH</td><td>an additive partial conflicts with the base</td><td>match the base shape</td></tr>
-<tr><td>E_TYPE_MISMATCH</td><td>a value-type mismatch in a comparison or use</td><td>compare like with like</td></tr>
-<tr><td>E_DUPLICATE_DEFINITION</td><td>two non-additive defs share a name</td><td>rename or make it additive</td></tr>
-<tr><td>E_EXPANSION_DEPTH_LIMIT</td><td>expansion recursion cap hit</td><td>remove the runaway self-reference</td></tr>
-<tr><td>E_NOT_ITERABLE</td><td>each over a non-collection</td><td>iterate a collection def</td></tr>
-<tr><td>E_AMBIGUOUS_RECORD_KEY</td><td>a fuzzy key match tie</td><td>disambiguate the key</td></tr>
-<tr><td>E_SCRIPT_ERROR</td><td>a script threw</td><td>fix the script body</td></tr>
-<tr><td>E_MISSING_RECORD_FIELD</td><td>a record-arg omits a required capture</td><td>supply the missing field</td></tr>
-<tr><td>E_EXTRA_RECORD_FIELD</td><td>a record-arg supplies an unexpected field</td><td>drop the extra field</td></tr>
-<tr><td>E_LOAD_FAILED</td><td>load has no alias or exec is disabled or the program errored</td><td>configure the source and pass --allow-exec</td></tr>
+<tbody><tr><td><code>E_PIPE_SYNTAX_REMOVED</code></td><td><code>@cite |author Weil|</code>, <code>#cite ||author||</code></td><td><code>@cite(author: Weil)</code>, <code>#cite(author)</code></td></tr>
+<tr><td><code>E_REMOVED_SYNTAX</code></td><td><code>@img { src: a.png }</code>, <code>@aside(class note)</code></td><td><code>@img(src: a.png)</code>, <code>@aside(class: note)</code></td></tr>
+<tr><td><code>E_MALFORMED_RECORD</code></td><td><code>#x: { location - Bag End } !!</code></td><td><code>{ location: Bag End }</code></td></tr>
+<tr><td><code>E_MALFORMED_STATEMENT</code></td><td><code>(if @p.s equals d)</code></td><td><code>(if @p.s is d)</code>; a statement is <code>(if @path …)</code> or <code>(each @path as name)</code></td></tr>
 </tbody>
 </table>
-<h2>Non-coded message</h2>
-<p><code>E_UNKNOWN_OUTPUT_FORMAT</code> — a <code>wit build</code> message (not a <code>WitError</code>) when the <code>-o</code> extension is unrecognised and no <code>--format</code> is given. Exit 1.</p>
-<h2>Verified repros</h2>
-<p>Each snippet below produced exactly the diagnostic shown.</p>
-<pre>@blockquote
-hi
-                 → E_UNCLOSED_NODE: unclosed @blockquote
+<h2>Definitions and parameters</h2>
+<p>Triggers below assume <code>#cite(author, year): ::author:: (::year::) !!</code>.</p>
+<table><thead><tr><th>Code</th><th>Trigger</th><th>Fix</th></tr>
+</thead>
+<tbody><tr><td><code>E_MISSING_PARAM</code></td><td><code>@cite(author: Weil)</code></td><td>pass every header parameter</td></tr>
+<tr><td><code>E_UNKNOWN_PARAM</code></td><td><code>@cite(Weil, 1952, place: Paris)</code></td><td>use a declared name, or add it to the header</td></tr>
+<tr><td><code>E_TOO_MANY_ARGUMENTS</code></td><td><code>@cite(Weil, S., 1952)</code></td><td>a value with a comma goes by name: <code>@cite(author: Weil, S., year: 1952)</code></td></tr>
+<tr><td><code>E_POSITIONAL_WITHOUT_HEADER</code></td><td><code>@cite(Weil, 1952)</code> when the definition is <code>#cite: … !!</code></td><td>declare a header <code>#cite(author, year)</code>, or pass by name</td></tr>
+<tr><td><code>E_BODY_WITHOUT_SLOT</code></td><td><code>@sig With thanks. sig@</code> when <code>#sig</code> has no <code>::body::</code></td><td>drop the close and the body, or add <code>::body::</code></td></tr>
+<tr><td><code>E_RESERVED_PARAM</code></td><td><code>#card(body)</code></td><td>rename it; <code>::body::</code> is the body slot</td></tr>
+<tr><td><code>E_MALFORMED_HEADER</code></td><td><code>#card(a b)</code></td><td>a header entry is <code>name</code> or <code>literal name</code></td></tr>
+<tr><td><code>E_CONDITIONAL_DEFINITION</code></td><td><code>#s: DRAFT !!</code> inside <code>(if @p)</code> … <code>(end)</code></td><td>move the definition out; put the condition inside it</td></tr>
+<tr><td><code>E_DUPLICATE_DEFINITION</code></td><td><code>#x: 1 !!</code> then <code>#x: 2 !!</code></td><td>rename one, or make it an entry with <code>+#x</code></td></tr>
+<tr><td><code>E_PARTIAL_SHAPE_MISMATCH</code></td><td><code>#b: one !!</code> then <code>+#b(who): ::who:: !!</code></td><td>give every entry the same shape and parameters</td></tr>
+<tr><td><code>E_MALFORMED_FORM_FIELD</code></td><td>a non-@<code>key: value</code>@ line in <code>#w:</code> … <code>!!</code> whose other lines are fields</td><td>make every line a field, or write a record <code>{ … }</code></td></tr>
+</tbody>
+</table>
+<h2>Data, references, runtime</h2>
+<table><thead><tr><th>Code</th><th>Trigger</th><th>Fix</th></tr>
+</thead>
+<tbody><tr><td><code>E_UNRESOLVED_REFERENCE</code></td><td><code>See @nothing here.</code></td><td>define it, fix the spelling, or escape it: <code>\@nothing</code></td></tr>
+<tr><td><code>E_RESERVED_FIELD</code></td><td><code>#a: [ { first: S, last: W } ] !!</code></td><td>rename the field; <code>index</code>, <code>count</code> and <code>last</code> are loop positions</td></tr>
+<tr><td><code>E_NOT_ITERABLE</code></td><td><code>(each @x as i)</code> where <code>@x</code> is a record</td><td>loop over a collection</td></tr>
+<tr><td><code>E_AMBIGUOUS_RECORD_KEY</code></td><td><code>{ first name: A, first_name: B }</code>, then <code>@r.firstName</code></td><td>keys match loosely — keep them distinct</td></tr>
+<tr><td><code>E_MISSING_REFERENCE_FILE</code></td><td><code>reference ./nope.wit</code></td><td>fix the path; it is relative to the referencing file</td></tr>
+<tr><td><code>E_CIRCULAR_REFERENCE</code></td><td><code>a.wit</code> references <code>b.wit</code>, which references <code>a.wit</code></td><td>move shared definitions into a third file</td></tr>
+<tr><td><code>E_EXPANSION_DEPTH_LIMIT</code></td><td><code>#a: @a !!</code> then <code>@a</code></td><td>remove the self-reference (limit 256)</td></tr>
+<tr><td><code>E_SCRIPT_ERROR</code></td><td><code>&lt;% throw new Error(&quot;boom&quot;) %&gt;</code></td><td>fix the script; the message is the JavaScript error</td></tr>
+<tr><td><code>E_LOAD_FAILED</code></td><td><code>@load nothing load@</code> with no source for <code>nothing</code></td><td>add the alias to <code>wit.sources.json</code> and pass <code>--allow-exec</code></td></tr>
+</tbody>
+</table>
+<h2>Declared, not raised</h2>
+<p><code>E_UNCLOSED_DEFINITION</code>, <code>E_MISSING_FIELD</code> and <code>E_TYPE_MISMATCH</code> exist in the code tables but the current build
+does not raise them. A missing field renders <code>&lt;span class=&quot;wit-unresolved&quot;&gt;@x.field&lt;/span&gt;</code>; a definition missing
+its <code>name#</code> ends at the next blank line (see <a href="/docs/reference/limitations/">limitations</a>).</p>
+<p><code>E_UNKNOWN_OUTPUT_FORMAT</code> is a <code>wit build</code> message, not a
+code: an <code>-o</code> extension it cannot map, with no <code>--format</code>. Exit 1.</p>
+<h2>Example</h2>
+<pre>#cite(author, year)
+::author:: (::year::)
+cite#
 
-@blockquote
-hi
-quote@           → E_MISMATCHED_CLOSE: expected blockquote@ but got quote@
-
-@@pre
-hi
-                 → E_UNCLOSED_RAW_NODE: unclosed @@pre (expected pre@@)
-
-&lt;% a = 1         → E_UNCLOSED_SCRIPT: unclosed &lt;% script block
-
-@undefined       → E_UNRESOLVED_REFERENCE: Unresolved reference @undefined
-
-#x: 1
-#x: 2
-@x               → E_DUPLICATE_DEFINITION: Duplicate definition #x</pre>
-<p>The greedy-bind trap (a pipes form before a later block use of the same node)
-surfaces as <code>E_UNCLOSED_NODE</code> — see <a href="/docs/guides/gotchas/">gotchas</a>.</p>
+@cite(Weil, S., 1952)</pre>
+<pre>doc.wit:5:1: E_TOO_MANY_ARGUMENTS: @cite takes 2 positional values, got 3 — a value with a comma must be passed by name</pre>
 <h2>See also</h2>
-<p><a href="/docs/reference/syntax/">Syntax</a> · <a href="/docs/guides/gotchas/">Gotchas</a> · <a href="/docs/reference/cli/">CLI</a> · <a href="/docs/reference/config/">Config</a>.</p>
+<p><a href="/docs/reference/syntax/">Syntax</a> · <a href="/docs/guides/gotchas/">Gotchas</a> · <a href="/docs/reference/cli/">CLI</a> · <a href="/docs/reference/limitations/">Limitations</a>.</p>
 </article>
 
 === md (exit 0) ===
 # Error codes
 
-Every stable diagnostic Wit can raise: 12 parser codes plus 14 runtime codes, and the one non-coded `wit build` message. Paste a code here to find its cause and fix.
+Every code Wit 0.3 raises, the smallest source that triggers it, and the fix. Each trigger below was built and gives the code shown.
 
-> **Format everywhere:** `file:line:col: E_CODE: message`. **Exit codes:** `0` ok · `1` stage or IO error · `2` usage error. **Class hierarchy:** `WitError` (parser); `RuntimeError` → `ResolverError` / `ExpanderError` (runtime).
+> 💡 Diagnostics read `file:line:col: E_CODE: message`, naming the file the error is in — a referenced chapter, not always the file you built. Exit codes: `0` ok, `1` an error, `2` bad usage. Parser errors are `WitError`; runtime errors are `ResolverError` or `ExpanderError`, both `RuntimeError`.
 
-## Parser codes — 12
+## Unclosed and mismatched
 
-Raised during lex and parse, before any name is resolved. Source: `packages/parser/src/errors.ts`.
-
-**Parser codes**
-
-| Code | Cause | Fix |
+| Code | Trigger | Fix |
 | --- | --- | --- |
-| E_UNCLOSED_NODE | a block opener with no matching close | add the close or use a self-closing form |
-| E_UNCLOSED_COMMENT | a block comment never terminated | close the comment |
-| E_UNCLOSED_DEFINITION | a def with no close or double-bang | add the close or the double-bang |
-| E_UNCLOSED_PAREN | a parens call not closed on its own line | close the paren on the same line |
-| E_MISMATCHED_CLOSE | close name differs from open name | make the close name match the open |
-| E_MALFORMED_RECORD | a bad record literal | use the hyphen delimiter in data-defs |
-| E_UNCLOSED_COLLECTION | a collection never closed | add the closing bracket |
-| E_UNCLOSED_SCRIPT | a script with no percent-close | close the script |
-| E_UNCLOSED_RAW_NODE | a raw node with no double-at close | add the matching close |
-| E_UNCLOSED_STATEMENT | an (if …) or (each …) with no (end) | add the (end) |
-| E_MALFORMED_STATEMENT | a statement header that is not (if @path …) or (each @path as name) | name a data path as the subject |
-| E_MIXED_PARAM_SOURCE | opened one param form then added another | the form you open with is the form that closes |
-| E_MALFORMED_FORM_FIELD | a malformed form-fill field line | fix the key colon value shape |
-| E_UNTERMINATED_STRING | a quoted string not closed | add the closing quote |
+| `E_UNCLOSED_NODE` | `@section` on its own line, never closed | add `section@` |
+| `E_MISMATCHED_CLOSE` | `@section` … `aside@` | make the close name match the open |
+| `E_UNCLOSED_PAREN` | `@img(src: a.png,` then a blank line | close the params before the blank line |
+| `E_UNCLOSED_STATEMENT` | `(if @x)` with no `(end)` | add `(end)` |
+| `E_UNCLOSED_COMMENT` | `Text ~~ never closed` | add `~~/` |
+| `E_UNCLOSED_COLLECTION` | `#x: [ [ a, b ] !!` | balance the brackets |
+| `E_UNTERMINATED_STRING` | `#x: { a: "open } !!` | close the quote |
+| `E_UNCLOSED_SCRIPT` | `<% a = 1` | add `%>` |
+| `E_UNCLOSED_RAW_NODE` | `@@pre hi` with no `pre@@` | add the matching raw close |
 
-## Runtime codes — 14
+## Removed 0.2 syntax
 
-Raised during resolve and expand. Source: `packages/runtime/src/errors.ts`.
+Run `wit migrate <file> -w` to rewrite all of these; see [Removed in 0.3](/docs/reference/syntax/).
 
-**Runtime codes**
-
-| Code | Cause | Fix |
+| Code | Trigger | Fix |
 | --- | --- | --- |
-| E_UNRESOLVED_REFERENCE | a name binds to no definition | define it or fix the spelling |
-| E_CIRCULAR_REFERENCE | a reference or def cycle | break the cycle |
-| E_MISSING_REFERENCE_FILE | a reference path does not exist | correct the path |
-| E_MISSING_FIELD | dotted access to an absent field | check the field name — access is fuzzy |
-| E_PARTIAL_SHAPE_MISMATCH | an additive partial conflicts with the base | match the base shape |
-| E_TYPE_MISMATCH | a value-type mismatch in a comparison or use | compare like with like |
-| E_DUPLICATE_DEFINITION | two non-additive defs share a name | rename or make it additive |
-| E_EXPANSION_DEPTH_LIMIT | expansion recursion cap hit | remove the runaway self-reference |
-| E_NOT_ITERABLE | each over a non-collection | iterate a collection def |
-| E_AMBIGUOUS_RECORD_KEY | a fuzzy key match tie | disambiguate the key |
-| E_SCRIPT_ERROR | a script threw | fix the script body |
-| E_MISSING_RECORD_FIELD | a record-arg omits a required capture | supply the missing field |
-| E_EXTRA_RECORD_FIELD | a record-arg supplies an unexpected field | drop the extra field |
-| E_LOAD_FAILED | load has no alias or exec is disabled or the program errored | configure the source and pass --allow-exec |
+| `E_PIPE_SYNTAX_REMOVED` | `@cite \|author Weil\|`, `#cite \|\|author\|\|` | `@cite(author: Weil)`, `#cite(author)` |
+| `E_REMOVED_SYNTAX` | `@img { src: a.png }`, `@aside(class note)` | `@img(src: a.png)`, `@aside(class: note)` |
+| `E_MALFORMED_RECORD` | `#x: { location - Bag End } !!` | `{ location: Bag End }` |
+| `E_MALFORMED_STATEMENT` | `(if @p.s equals d)` | `(if @p.s is d)`; a statement is `(if @path …)` or `(each @path as name)` |
 
-## Non-coded message
+## Definitions and parameters
 
-`E_UNKNOWN_OUTPUT_FORMAT` — a `wit build` message (not a `WitError`) when the `-o` extension is unrecognised and no `--format` is given. Exit 1.
+Triggers below assume `#cite(author, year): ::author:: (::year::) !!`.
 
-## Verified repros
+| Code | Trigger | Fix |
+| --- | --- | --- |
+| `E_MISSING_PARAM` | `@cite(author: Weil)` | pass every header parameter |
+| `E_UNKNOWN_PARAM` | `@cite(Weil, 1952, place: Paris)` | use a declared name, or add it to the header |
+| `E_TOO_MANY_ARGUMENTS` | `@cite(Weil, S., 1952)` | a value with a comma goes by name: `@cite(author: Weil, S., year: 1952)` |
+| `E_POSITIONAL_WITHOUT_HEADER` | `@cite(Weil, 1952)` when the definition is `#cite: … !!` | declare a header `#cite(author, year)`, or pass by name |
+| `E_BODY_WITHOUT_SLOT` | `@sig With thanks. sig@` when `#sig` has no `::body::` | drop the close and the body, or add `::body::` |
+| `E_RESERVED_PARAM` | `#card(body)` | rename it; `::body::` is the body slot |
+| `E_MALFORMED_HEADER` | `#card(a b)` | a header entry is `name` or `literal name` |
+| `E_CONDITIONAL_DEFINITION` | `#s: DRAFT !!` inside `(if @p)` … `(end)` | move the definition out; put the condition inside it |
+| `E_DUPLICATE_DEFINITION` | `#x: 1 !!` then `#x: 2 !!` | rename one, or make it an entry with `+#x` |
+| `E_PARTIAL_SHAPE_MISMATCH` | `#b: one !!` then `+#b(who): ::who:: !!` | give every entry the same shape and parameters |
+| `E_MALFORMED_FORM_FIELD` | a non-@`key: value`@ line in `#w:` … `!!` whose other lines are fields | make every line a field, or write a record `{ … }` |
 
-Each snippet below produced exactly the diagnostic shown.
+## Data, references, runtime
+
+| Code | Trigger | Fix |
+| --- | --- | --- |
+| `E_UNRESOLVED_REFERENCE` | `See @nothing here.` | define it, fix the spelling, or escape it: `\@nothing` |
+| `E_RESERVED_FIELD` | `#a: [ { first: S, last: W } ] !!` | rename the field; `index`, `count` and `last` are loop positions |
+| `E_NOT_ITERABLE` | `(each @x as i)` where `@x` is a record | loop over a collection |
+| `E_AMBIGUOUS_RECORD_KEY` | `{ first name: A, first_name: B }`, then `@r.firstName` | keys match loosely — keep them distinct |
+| `E_MISSING_REFERENCE_FILE` | `reference ./nope.wit` | fix the path; it is relative to the referencing file |
+| `E_CIRCULAR_REFERENCE` | `a.wit` references `b.wit`, which references `a.wit` | move shared definitions into a third file |
+| `E_EXPANSION_DEPTH_LIMIT` | `#a: @a !!` then `@a` | remove the self-reference (limit 256) |
+| `E_SCRIPT_ERROR` | `<% throw new Error("boom") %>` | fix the script; the message is the JavaScript error |
+| `E_LOAD_FAILED` | `@load nothing load@` with no source for `nothing` | add the alias to `wit.sources.json` and pass `--allow-exec` |
+
+## Declared, not raised
+
+`E_UNCLOSED_DEFINITION`, `E_MISSING_FIELD` and `E_TYPE_MISMATCH` exist in the code tables but the current build does not raise them. A missing field renders `<span class="wit-unresolved">@x.field</span>`; a definition missing its `name#` ends at the next blank line (see [limitations](/docs/reference/limitations/)).
+
+`E_UNKNOWN_OUTPUT_FORMAT` is a `wit build` message, not a code: an `-o` extension it cannot map, with no `--format`. Exit 1.
+
+## Example
 
 ```
-@blockquote
-hi
-                 → E_UNCLOSED_NODE: unclosed @blockquote
+#cite(author, year)
+::author:: (::year::)
+cite#
 
-@blockquote
-hi
-quote@           → E_MISMATCHED_CLOSE: expected blockquote@ but got quote@
-
-@@pre
-hi
-                 → E_UNCLOSED_RAW_NODE: unclosed @@pre (expected pre@@)
-
-<% a = 1         → E_UNCLOSED_SCRIPT: unclosed <% script block
-
-@undefined       → E_UNRESOLVED_REFERENCE: Unresolved reference @undefined
-
-#x: 1
-#x: 2
-@x               → E_DUPLICATE_DEFINITION: Duplicate definition #x
+@cite(Weil, S., 1952)
 ```
 
-The greedy-bind trap (a pipes form before a later block use of the same node) surfaces as `E_UNCLOSED_NODE` — see [gotchas](/docs/guides/gotchas/).
+```
+doc.wit:5:1: E_TOO_MANY_ARGUMENTS: @cite takes 2 positional values, got 3 — a value with a comma must be passed by name
+```
 
 ## See also
 
-[Syntax](/docs/reference/syntax/) · [Gotchas](/docs/guides/gotchas/) · [CLI](/docs/reference/cli/) · [Config](/docs/reference/config/).
+[Syntax](/docs/reference/syntax/) · [Gotchas](/docs/guides/gotchas/) · [CLI](/docs/reference/cli/) · [Limitations](/docs/reference/limitations/).

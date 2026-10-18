@@ -1,131 +1,169 @@
 === html (exit 0) ===
 <article class="wit-doc"><h1>Iteration</h1>
-<p><code>(each @collection as item) … (end)</code> renders its body once per
-element, in source order. It is how you turn a collection into a table of
-contents, a list, a set of cards — any repeated view of your data.</p>
-<h2>Over scalars and over records</h2>
-<pre>#themes: [ solitude, vigilance, return ]
+<p><code>(each @list as item) … (end)</code> repeats its body once per item, in
+order — a menu, a crew list, a route, a set of cards from one collection.</p>
+<h2>Over records</h2>
+<pre>#crew: [
+  { name: Ada, role: navigator }
+  { name: Bo, role: cook }
+] !!
 
-(each @themes as item) The watch returned to @item. (end)</pre>
-<p>Inside the body, <code>@item</code> is the whole element. When the elements are records, walk into them
-with a dotted access:</p>
-<pre>#watchers: [ { name - Ada, post - lamp }, { name - Bo, post - log } ]
+@ul
+(each @crew as c)
+(li @c.name, @c.role li)
+(end)
+ul@</pre>
+<pre>&lt;ul&gt;&lt;li&gt;Ada, navigator&lt;/li&gt;&lt;li&gt;Bo, cook&lt;/li&gt;&lt;/ul&gt;</pre>
+<p>Inside the body, <code>@c</code> is the whole item and <code>@c.name</code> reaches into it. Loop values work as parameter values
+too: <code>@metric(@m.label, @m.value)</code>.</p>
+<h2>Loop positions</h2>
+<p>Each item exposes <code>.index</code> (from 0), <code>.count</code> and <code>.last</code>.</p>
+<pre>#crew: [ { name: Ada }, { name: Bo } ] !!
 
-(each @watchers as item) @item.name kept the @item.post. (end)</pre>
-<p>(each-over-records.) Loop variables are usable inside parameter values too — <code>@watch |keeper @item.name|</code> (body-with-params).</p>
-<h2>Collections only</h2>
-<p>The target must be a collection. A record or scalar is <strong>not iterable</strong> — <code>E_NOT_ITERABLE</code>. There is no &quot;iterate a record&#39;s fields&quot;
-form; to loop a nested list, point at it with a dotted target like <code>@deck.hands</code>.</p>
-<h2>Scope and shadowing</h2>
-<p>The loop variable is <strong>body-local</strong> and <strong>shadows</strong> a
-same-named global:</p>
-<pre>#item: solitary
-#hands: [ { name - Ada }, { name - Bo } ]
+@ol
+(each @crew as c)
+(li @c.name (@c.index of @c.count) li)
+(end)
+ol@</pre>
+<pre>&lt;ol&gt;&lt;li&gt;Ada (0 of 2)&lt;/li&gt;&lt;li&gt;Bo (1 of 2)&lt;/li&gt;&lt;/ol&gt;</pre>
+<p>Positions are values, not arithmetic — for 1-based numbering use <code>@ol</code>, or store the number in the data.</p>
+<h2>Inline lists with separators</h2>
+<p>Written inside a sentence, a loop stays inline. Pair it with <code>(if @x.last)</code> to put separators between items only:</p>
+<pre>#stops: [ Porto, Coimbra, Lisbon ] !!
 
-Outside the loop, @item is solitary.
+Route: (each @stops as s)@s(if @s.last)(else) → (end)(end).</pre>
+<p>That renders <code>Route: Porto → Coimbra → Lisbon.</code> The same shape gives
+author lists: <code>(if @a.last)(else), (end)</code>.</p>
+<h2>Nesting</h2>
+<p>Loops nest; the outer item stays visible inside. Point a loop at a list inside a
+record with a dotted path.</p>
+<pre>#menu: {
+  courses: [
+    { name: Starters, dishes: [ Soup, Pâté ] }
+    { name: Mains, dishes: [ Hake, Risotto ] }
+  ]
+} !!
 
-(each @hands as item) @item.name (end)</pre>
-<p>Outside, <code>@item</code> is the global <code>solitary</code>; inside, it is
-each element in turn. Resolution
-precedence is: iteration frames (innermost first), then data definitions, then
-node definitions.</p>
-<h2>What iteration does not give you</h2>
-<p>There is <strong>no index, position, first, last, or counter</strong> variable —
-call it out when you plan a layout that needs numbering, and supply the numbers
-in the data or via a script. An <strong>empty collection emits nothing</strong> (not an error; fixture empty-collection), an empty body is legal (empty-body),
-and order is always preserved (iteration-order-preservation).</p>
-<h2>Nesting and combining with conditions</h2>
-<p>Loops nest — the inner loop gets its own frame, and the outer element stays
-visible:</p>
-<pre>(each @decks as deck)
-  (each @deck.hands as hand) @hand, (end)
+(each @menu.courses as c)
+(h3 @c.name h3)
+@ul
+(each @c.dishes as d)
+(li @d li)
+(end)
+ul@
 (end)</pre>
-<p>(nested-each; <code>(end)</code> tokens pair last-in-first-out, end-token-pairing.)
-A loop and a condition compose, with the condition resolved through the
-iteration frame:</p>
-<pre>(each @hands as item)
-  (if @item.awake is true) @item.name is on watch. (end)
-(end)</pre>
-<h2>Common mistakes</h2>
-<ul><li>Iterating a record — use a collection, or a dotted list inside it.</li>
-<li>Expecting an index variable — there is none.</li>
-<li>Gluing <code>(each …)(if …)</code> with no space — the inner statement is not
-recognised. Keep a space or newline (see Gotchas).</li>
+<pre>&lt;h3&gt;Starters&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;Soup&lt;/li&gt;&lt;li&gt;Pâté&lt;/li&gt;&lt;/ul&gt;
+&lt;h3&gt;Mains&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;Hake&lt;/li&gt;&lt;li&gt;Risotto&lt;/li&gt;&lt;/ul&gt;</pre>
+<h2>Scope</h2>
+<p>The loop name is local to the body and hides a definition of the same name.
+After <code>#item: solitary !!</code>, <code>@item</code> outside a loop
+over <code>as item</code> is <code>solitary</code>; inside it is each element.
+An empty collection renders nothing.</p>
+<h2>Errors</h2>
+<ul><li>Iterating a record or a single value is <code>E_NOT_ITERABLE</code> — point
+at a list, such as <code>@menu.courses</code>.</li>
+<li>A missing <code>(end)</code> is <code>E_UNCLOSED_STATEMENT</code>.</li>
+<li>A definition inside a loop is <code>E_CONDITIONAL_DEFINITION</code>.</li>
 </ul>
 <h2>See also</h2>
-<p><a href="/docs/guides/conditionals/">Conditionals</a> · <a href="/docs/guides/data/">Data</a> · <a href="/docs/guides/data/">Data access</a> · <a href="/docs/guides/self-organising/">Self-organising documents</a> · <a href="/docs/guides/multi-file/">Multi-file references</a></p>
+<p><a href="/docs/guides/conditionals/">Conditionals</a> · <a href="/docs/guides/data/">Data</a> · <a href="/docs/guides/additive-partials/">Additive partials</a> · <a href="/docs/guides/self-organising/">Self-organising documents</a></p>
 </article>
 
 === md (exit 0) ===
 # Iteration
 
-`(each @collection as item) … (end)` renders its body once per element, in source order. It is how you turn a collection into a table of contents, a list, a set of cards — any repeated view of your data.
+`(each @list as item) … (end)` repeats its body once per item, in order — a menu, a crew list, a route, a set of cards from one collection.
 
-## Over scalars and over records
-
-```
-#themes: [ solitude, vigilance, return ]
-
-(each @themes as item) The watch returned to @item. (end)
-```
-
-Inside the body, `@item` is the whole element. When the elements are records, walk into them with a dotted access:
+## Over records
 
 ```
-#watchers: [ { name - Ada, post - lamp }, { name - Bo, post - log } ]
+#crew: [
+  { name: Ada, role: navigator }
+  { name: Bo, role: cook }
+] !!
 
-(each @watchers as item) @item.name kept the @item.post. (end)
+@ul
+(each @crew as c)
+(li @c.name, @c.role li)
+(end)
+ul@
 ```
 
-(each-over-records.) Loop variables are usable inside parameter values too — `@watch |keeper @item.name|` (body-with-params).
-
-## Collections only
-
-The target must be a collection. A record or scalar is **not iterable** — `E_NOT_ITERABLE`. There is no "iterate a record's fields" form; to loop a nested list, point at it with a dotted target like `@deck.hands`.
-
-## Scope and shadowing
-
-The loop variable is **body-local** and **shadows** a same-named global:
-
 ```
-#item: solitary
-#hands: [ { name - Ada }, { name - Bo } ]
-
-Outside the loop, @item is solitary.
-
-(each @hands as item) @item.name (end)
+<ul><li>Ada, navigator</li><li>Bo, cook</li></ul>
 ```
 
-Outside, `@item` is the global `solitary`; inside, it is each element in turn. Resolution precedence is: iteration frames (innermost first), then data definitions, then node definitions.
+Inside the body, `@c` is the whole item and `@c.name` reaches into it. Loop values work as parameter values too: `@metric(@m.label, @m.value)`.
 
-## What iteration does not give you
+## Loop positions
 
-There is **no index, position, first, last, or counter** variable — call it out when you plan a layout that needs numbering, and supply the numbers in the data or via a script. An **empty collection emits nothing** (not an error; fixture empty-collection), an empty body is legal (empty-body), and order is always preserved (iteration-order-preservation).
-
-## Nesting and combining with conditions
-
-Loops nest — the inner loop gets its own frame, and the outer element stays visible:
+Each item exposes `.index` (from 0), `.count` and `.last`.
 
 ```
-(each @decks as deck)
-  (each @deck.hands as hand) @hand, (end)
+#crew: [ { name: Ada }, { name: Bo } ] !!
+
+@ol
+(each @crew as c)
+(li @c.name (@c.index of @c.count) li)
+(end)
+ol@
+```
+
+```
+<ol><li>Ada (0 of 2)</li><li>Bo (1 of 2)</li></ol>
+```
+
+Positions are values, not arithmetic — for 1-based numbering use `@ol`, or store the number in the data.
+
+## Inline lists with separators
+
+Written inside a sentence, a loop stays inline. Pair it with `(if @x.last)` to put separators between items only:
+
+```
+#stops: [ Porto, Coimbra, Lisbon ] !!
+
+Route: (each @stops as s)@s(if @s.last)(else) → (end)(end).
+```
+
+That renders `Route: Porto → Coimbra → Lisbon.` The same shape gives author lists: `(if @a.last)(else), (end)`.
+
+## Nesting
+
+Loops nest; the outer item stays visible inside. Point a loop at a list inside a record with a dotted path.
+
+```
+#menu: {
+  courses: [
+    { name: Starters, dishes: [ Soup, Pâté ] }
+    { name: Mains, dishes: [ Hake, Risotto ] }
+  ]
+} !!
+
+(each @menu.courses as c)
+(h3 @c.name h3)
+@ul
+(each @c.dishes as d)
+(li @d li)
+(end)
+ul@
 (end)
 ```
 
-(nested-each; `(end)` tokens pair last-in-first-out, end-token-pairing.) A loop and a condition compose, with the condition resolved through the iteration frame:
-
 ```
-(each @hands as item)
-  (if @item.awake is true) @item.name is on watch. (end)
-(end)
+<h3>Starters</h3><ul><li>Soup</li><li>Pâté</li></ul>
+<h3>Mains</h3><ul><li>Hake</li><li>Risotto</li></ul>
 ```
 
-## Common mistakes
+## Scope
 
-- Iterating a record — use a collection, or a dotted list inside it.
-- Expecting an index variable — there is none.
-- Gluing `(each …)(if …)` with no space — the inner statement is not recognised. Keep a space or newline (see Gotchas).
+The loop name is local to the body and hides a definition of the same name. After `#item: solitary !!`, `@item` outside a loop over `as item` is `solitary`; inside it is each element. An empty collection renders nothing.
+
+## Errors
+
+- Iterating a record or a single value is `E_NOT_ITERABLE` — point at a list, such as `@menu.courses`.
+- A missing `(end)` is `E_UNCLOSED_STATEMENT`.
+- A definition inside a loop is `E_CONDITIONAL_DEFINITION`.
 
 ## See also
 
-[Conditionals](/docs/guides/conditionals/) · [Data](/docs/guides/data/) · [Data access](/docs/guides/data/) · [Self-organising documents](/docs/guides/self-organising/) · [Multi-file references](/docs/guides/multi-file/)
+[Conditionals](/docs/guides/conditionals/) · [Data](/docs/guides/data/) · [Additive partials](/docs/guides/additive-partials/) · [Self-organising documents](/docs/guides/self-organising/)

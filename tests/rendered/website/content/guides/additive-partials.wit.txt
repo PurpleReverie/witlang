@@ -1,124 +1,178 @@
 === html (exit 0) ===
 <article class="wit-doc"><h1>Additive partials</h1>
-<p>An additive partial lets <strong>many places contribute to one growing node</strong>. Prefix a definition with <code>+</code> — <code>+#name</code> —
-and every declaration of that name <strong>merges</strong> in document order.
-This is how a table of contents, a bibliography, or a figure list assembles
-itself as chapters are written and reordered.</p>
-<h2>The problem it solves</h2>
-<p>Without additive partials, a bibliography is a second list you maintain by hand,
-always drifting from the citations. With them, each chapter registers its own
-entry where the citation lives, and the bibliography is simply the merge of all
-of them.</p>
-<h2>The two shapes</h2>
-<p>Both definition shapes take the <code>+</code> prefix. Block:</p>
-<pre>+#toc
-I. The Lamp
-toc#
+<p><code>+#name</code> adds an entry to a list instead of defining the name
+once. Each chapter registers its own bibliography entry, figure or contents row
+where it is written, and one loop renders them all.</p>
+<h2>Add entries, render with each</h2>
+<pre>@ol
+(each @bibliography as entry)
+(li @entry li)
+(end)
+ol@
 
-+#toc
-II. The Watch
-toc#
++#bibliography: Weil, S. (1952). _Gravity and Grace_. !!
++#bibliography: Berger, J. (1972). _Ways of Seeing_. !!</pre>
+<pre>&lt;ol&gt;&lt;li&gt;Weil, S. (1952). &lt;em&gt;Gravity and Grace&lt;/em&gt;.&lt;/li&gt;&lt;li&gt;Berger, J. (1972). &lt;em&gt;Ways of Seeing&lt;/em&gt;.&lt;/li&gt;&lt;/ol&gt;</pre>
+<p>Entries are collected before rendering, so the loop may sit above them. An
+entry&#39;s value is read as Wit — emphasis and references work.</p>
+<h2>Block entries</h2>
+<p>The block shape works too, for entries longer than a line:</p>
+<pre>@ol
+(each @contents as row)
+(li @row li)
+(end)
+ol@
 
-@toc</pre>
-<p>That merges to <code>I. The Lamp II. The Watch</code>. And
-single-line:</p>
-<pre>+#bibliography: @weil Simone Weil, Gravity and Grace, 1952 !!</pre>
-<p> A lone <code>+#name</code> with no sibling is a complete one-entry definition
-(simple-additive-prefix). Additive defs may carry captures with <code>::name::</code> just like ordinary defs (additive-with-captures).</p>
-<h2>Order and mixing</h2>
-<p>Contributions merge in <strong>document order</strong>, and across files in
-reference (depth-first) order. A non-additive <strong>base</strong> can
-seed the node and additives extend it (mix-normal-and-additive).</p>
-<aside class="note"><p> 💡 All contributions to one name must agree on <strong>body shape</strong> — you cannot mix a block contribution with a single-line one. A mismatch is <code>E_PARTIAL_SHAPE_MISMATCH</code>. </p>
-</aside>
++#contents
+(strong I. strong) The Lamp
+contents#
+
++#contents
+(strong II. strong) The Watch
+contents#</pre>
+<pre>&lt;ol&gt;&lt;li&gt;&lt;strong&gt;I.&lt;/strong&gt; The Lamp&lt;/li&gt;&lt;li&gt;&lt;strong&gt;II.&lt;/strong&gt; The Watch&lt;/li&gt;&lt;/ol&gt;</pre>
+<p>Every entry for one name must have the same shape — mixing single-line and
+block entries is <code>E_PARTIAL_SHAPE_MISMATCH</code>.</p>
 <h2>Across files</h2>
-<p>The pattern that makes a self-organising bibliography work: a master file
-references each chapter and holds a bare <code>@bibliography</code>; each
-chapter self-registers with <code>+#bibliography</code>.</p>
-<pre>~ master.wit
+<p>Entries collect from every file in the reference graph. A master file holds the
+loop; each chapter registers its own entries.</p>
+<pre>~ main.wit
 reference ./one.wit
 reference ./two.wit
 
-@bibliography
+(h2 References h2)
+
+@ol
+(each @bibliography as entry)
+(li @entry li)
+(end)
+ol@
 
 ~ one.wit
-+#bibliography: @weil Simone Weil, Gravity and Grace, 1952 !!</pre>
-<p>Every referenced file&#39;s contributions merge into the one node, in reference
-order. The reference graph is
-the scope.</p>
+reference ./shared.wit
++#bibliography: Weil, S. (1952). _Gravity and Grace_. !!
+
+~ two.wit
+reference ./shared.wit
++#bibliography: Berger, J. (1972). _Ways of Seeing_. !!
+
+~ shared.wit
++#bibliography: Sontag, S. (1977). _On Photography_. !!</pre>
+<p>The list is Sontag, Weil, Berger:</p>
+<ul><li><strong>Order is the order entries are met</strong>, reading depth-first
+from the root — <code>one.wit</code> references <code>shared.wit</code> before its
+own entry, so Sontag comes first.</li>
+<li><strong>Each file contributes once</strong> — <code>shared.wit</code> is
+reached twice but its entry appears once.</li>
+</ul>
+<p>To sort entries some other way, sort the data instead (see <a href="/docs/guides/derived-content/">Derived content</a>).</p>
+<aside class="note"><p>💡 An entry is content. Field access into a record entry — <code>+#figures: { n: 1, caption: … } !!</code> then <code>@f.caption</code> — does not resolve yet; keep structured lists in an
+ordinary collection.</p>
+</aside>
 <h2>Common mistakes</h2>
-<ul><li>Mixing body shapes across contributions (block vs single-line) — <code>E_PARTIAL_SHAPE_MISMATCH</code>.</li>
-<li>Declaring a plain <code>#bibliography</code> in the master when chapters
-already use <code>+#bibliography</code> — unless you mean it as the base.</li>
-<li>Putting whitespace between the <code>+</code> and the <code>#</code> —
-write <code>+#name</code>.</li>
+<ul><li>Rendering with a bare <code>@bibliography</code> — that runs the entries
+together; loop with <code>(each … as …)</code> and wrap each one.</li>
+<li>Writing <code>#bibliography</code> once and <code>+#bibliography</code> elsewhere — make every entry additive.</li>
+<li>A space between <code>+</code> and <code>#</code> — write <code>+#name</code>.</li>
 </ul>
 <h2>See also</h2>
-<p><a href="/docs/guides/defining-nodes/">Defining nodes</a> · <a href="/docs/guides/multi-file/">Multi-file references</a> · <a href="/docs/guides/self-organising/">Self-organising documents</a> · <a href="/docs/reference/glossary/">Glossary &amp; cross-references</a></p>
+<p><a href="/docs/guides/multi-file/">Multi-file documents</a> · <a href="/docs/guides/iteration/">Iteration</a> · <a href="/docs/guides/self-organising/">Self-organising documents</a> · <a href="/docs/guides/defining-nodes/">Defining nodes</a></p>
 </article>
 
 === md (exit 0) ===
 # Additive partials
 
-An additive partial lets **many places contribute to one growing node**. Prefix a definition with `+` — `+#name` — and every declaration of that name **merges** in document order. This is how a table of contents, a bibliography, or a figure list assembles itself as chapters are written and reordered.
+`+#name` adds an entry to a list instead of defining the name once. Each chapter registers its own bibliography entry, figure or contents row where it is written, and one loop renders them all.
 
-## The problem it solves
-
-Without additive partials, a bibliography is a second list you maintain by hand, always drifting from the citations. With them, each chapter registers its own entry where the citation lives, and the bibliography is simply the merge of all of them.
-
-## The two shapes
-
-Both definition shapes take the `+` prefix. Block:
+## Add entries, render with each
 
 ```
-+#toc
-I. The Lamp
-toc#
+@ol
+(each @bibliography as entry)
+(li @entry li)
+(end)
+ol@
 
-+#toc
-II. The Watch
-toc#
-
-@toc
++#bibliography: Weil, S. (1952). _Gravity and Grace_. !!
++#bibliography: Berger, J. (1972). _Ways of Seeing_. !!
 ```
 
-That merges to `I. The Lamp II. The Watch`. And single-line:
-
 ```
-+#bibliography: @weil Simone Weil, Gravity and Grace, 1952 !!
+<ol><li>Weil, S. (1952). <em>Gravity and Grace</em>.</li><li>Berger, J. (1972). <em>Ways of Seeing</em>.</li></ol>
 ```
 
-A lone `+#name` with no sibling is a complete one-entry definition (simple-additive-prefix). Additive defs may carry captures with `::name::` just like ordinary defs (additive-with-captures).
+Entries are collected before rendering, so the loop may sit above them. An entry's value is read as Wit — emphasis and references work.
 
-## Order and mixing
+## Block entries
 
-Contributions merge in **document order**, and across files in reference (depth-first) order. A non-additive **base** can seed the node and additives extend it (mix-normal-and-additive).
+The block shape works too, for entries longer than a line:
 
-> 💡 All contributions to one name must agree on **body shape** — you cannot mix a block contribution with a single-line one. A mismatch is `E_PARTIAL_SHAPE_MISMATCH`.
+```
+@ol
+(each @contents as row)
+(li @row li)
+(end)
+ol@
+
++#contents
+(strong I. strong) The Lamp
+contents#
+
++#contents
+(strong II. strong) The Watch
+contents#
+```
+
+```
+<ol><li><strong>I.</strong> The Lamp</li><li><strong>II.</strong> The Watch</li></ol>
+```
+
+Every entry for one name must have the same shape — mixing single-line and block entries is `E_PARTIAL_SHAPE_MISMATCH`.
 
 ## Across files
 
-The pattern that makes a self-organising bibliography work: a master file references each chapter and holds a bare `@bibliography`; each chapter self-registers with `+#bibliography`.
+Entries collect from every file in the reference graph. A master file holds the loop; each chapter registers its own entries.
 
 ```
-~ master.wit
+~ main.wit
 reference ./one.wit
 reference ./two.wit
 
-@bibliography
+(h2 References h2)
+
+@ol
+(each @bibliography as entry)
+(li @entry li)
+(end)
+ol@
 
 ~ one.wit
-+#bibliography: @weil Simone Weil, Gravity and Grace, 1952 !!
+reference ./shared.wit
++#bibliography: Weil, S. (1952). _Gravity and Grace_. !!
+
+~ two.wit
+reference ./shared.wit
++#bibliography: Berger, J. (1972). _Ways of Seeing_. !!
+
+~ shared.wit
++#bibliography: Sontag, S. (1977). _On Photography_. !!
 ```
 
-Every referenced file's contributions merge into the one node, in reference order. The reference graph is the scope.
+The list is Sontag, Weil, Berger:
+
+- **Order is the order entries are met**, reading depth-first from the root — `one.wit` references `shared.wit` before its own entry, so Sontag comes first.
+- **Each file contributes once** — `shared.wit` is reached twice but its entry appears once.
+
+To sort entries some other way, sort the data instead (see [Derived content](/docs/guides/derived-content/)).
+
+> 💡 An entry is content. Field access into a record entry — `+#figures: { n: 1, caption: … } !!` then `@f.caption` — does not resolve yet; keep structured lists in an ordinary collection.
 
 ## Common mistakes
 
-- Mixing body shapes across contributions (block vs single-line) — `E_PARTIAL_SHAPE_MISMATCH`.
-- Declaring a plain `#bibliography` in the master when chapters already use `+#bibliography` — unless you mean it as the base.
-- Putting whitespace between the `+` and the `#` — write `+#name`.
+- Rendering with a bare `@bibliography` — that runs the entries together; loop with `(each … as …)` and wrap each one.
+- Writing `#bibliography` once and `+#bibliography` elsewhere — make every entry additive.
+- A space between `+` and `#` — write `+#name`.
 
 ## See also
 
-[Defining nodes](/docs/guides/defining-nodes/) · [Multi-file references](/docs/guides/multi-file/) · [Self-organising documents](/docs/guides/self-organising/) · [Glossary & cross-references](/docs/reference/glossary/)
+[Multi-file documents](/docs/guides/multi-file/) · [Iteration](/docs/guides/iteration/) · [Self-organising documents](/docs/guides/self-organising/) · [Defining nodes](/docs/guides/defining-nodes/)

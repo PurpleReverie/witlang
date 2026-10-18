@@ -1,5 +1,5 @@
 === html (exit 0) ===
-<article class="wit-doc"><aside><p> the keeper said nothing </p>
+<article class="wit-doc"><aside><p>the keeper said nothing</p>
 </aside>
 </article>
 

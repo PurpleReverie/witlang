@@ -1,5 +1,5 @@
 === html (exit 0) ===
-<article class="wit-doc"><blockquote><p>  A quoted passage worth remembering.</p>
+<article class="wit-doc"><blockquote><p>A quoted passage worth remembering.</p>
 </blockquote>
 <pre>  function example() { return 1; }</pre>
 <hr></article>

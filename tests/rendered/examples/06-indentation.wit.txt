@@ -1,9 +1,9 @@
 === html (exit 0) ===
-<article class="wit-doc"><section><aside><p> Keepers do. </p>
+<article class="wit-doc"><section><aside><p>Keepers do.</p>
 </aside>
 <p>He read the letter twice.</p>
 </section>
-<section><aside><p> Keepers do. </p>
+<section><aside><p>Keepers do.</p>
 </aside>
 <p>    He read the letter twice.</p>
 </section>

@@ -1,127 +1,170 @@
 === html (exit 0) ===
 <article class="wit-doc"><h1>A thesis to a print-ready PDF</h1>
 <p>Turn one <code>.wit</code> file into a print-ready PDF essay — title, byline,
-epigraph, numbered sections, a data table, a captioned figure, and a Works Cited
-list — with no LaTeX preamble and no toolchain to set up. It is the whole
-academic spine in plain text, and every piece of it is core vocabulary, so
-nothing here needs a definition.</p>
+epigraph, sections, a data table, a captioned figure and a Works Cited list.
+Steps 1–7 use only core vocabulary; step 8 splits the essay into chapter files.</p>
 <h2>Step 1 — Title and byline</h2>
-<p>Give the paper an <strong>h1</strong> title, then a byline whose lines are joined
-by the void <code>br</code> node so they stack inside one paragraph.</p>
-<pre>@h1 Let Them Sleep: The Case for Later School Start Times h1@
+<p>Give the paper an <strong>h1</strong> title, then a byline whose lines end in the
+void <code>br</code> node so they stack inside one paragraph.</p>
+<pre>(h1 Let Them Sleep: The Case for Later School Start Times h1)
 
-Jordan Ellis @br br@
-Ms. Rivera — English 11 @br br@
+Jordan Ellis@br
+Ms. Rivera — English 11@br
 5 July 2026</pre>
-<p>The three byline lines collapse into a single <code>&lt;p&gt;Jordan Ellis &lt;br&gt;Ms. Rivera …&lt;/p&gt;</code> — consecutive non-blank
-lines are one paragraph, and <code>@br br@</code> forces the visible break.</p>
+<p>The three lines become one <code>&lt;p&gt;Jordan Ellis&lt;br&gt; Ms. Rivera …&lt;/p&gt;</code> — consecutive non-blank
+lines are one paragraph, and <code>@br</code> glued to the word forces the
+visible break. It is void, so it never takes a close.</p>
 <h2>Step 2 — Epigraph</h2>
 <p>A <strong>blockquote</strong> holds the quotation and its attribution.</p>
-<pre>@blockquote &quot;Sleep is the golden chain that ties health and our bodies together.&quot; — Thomas Dekker blockquote@</pre>
+<pre>(blockquote &quot;Sleep is the golden chain that ties health and our bodies together.&quot; — Thomas Dekker blockquote)</pre>
 <h2>Step 3 — Thesis and sections</h2>
-<p>Body text is just prose — no indentation, a blank line between paragraphs. Open
-each section with an <strong>h2</strong> and mark emphasis with <code><em>italics</em></code> or <code><strong>bold</strong></code> (or the <strong>em</strong> and <strong>strong</strong> nodes).</p>
-<pre>@h2 The Teenage Clock Runs Late h2@
+<p>Body text is prose — no indentation, a blank line between paragraphs. Open each
+section with an <strong>h2</strong> and mark emphasis with <code>_italics_</code>, <code>*bold*</code> or the <strong>em</strong> node.</p>
+<pre>(h2 The Teenage Clock Runs Late h2)
 
 The heart of the problem is not attitude but chemistry — teenagers lose an hour
-or more of the rest their developing brain requires @em every single night em@.</pre>
+or more of the rest their developing brain requires (em every single night em).</pre>
 <h2>Step 4 — A data table</h2>
-<p>Pass the rows inline. The <strong>first</strong> inner array is the header row and
-becomes <code>th</code> cells; every later array is a <code>tr</code> of <code>td</code>.</p>
-<pre>@table |caption Recommended versus actual sleep for adolescents| |rows [[Group, Recommended sleep, Typical school night], [Teens 13 to 18, 8 to 10 hours, 6.5 to 7 hours]]|</pre>
-<p>Cells are comma-separated <em>within a row array</em> — that is safe. The comma
-restriction is on record fields inside <code>{ }</code>, not on table rows.</p>
+<p>Pass the rows inline, one row per line. The first row is the header and becomes <code>th</code> cells; every later row is a <code>tr</code> of <code>td</code>.</p>
+<pre>@table(caption: Recommended versus actual sleep for adolescents, rows: [
+  [Group, Recommended sleep, Typical school night]
+  [Teens 13 to 18, 8 to 10 hours, 6.5 to 7 hours]
+])</pre>
 <h2>Step 5 — A captioned figure</h2>
-<p><strong>figure</strong> wraps an <strong>img</strong> and a <strong>figcaption</strong>.
-Figures centre by default; <code>size</code> is a preset — <code>small</code> (220px), <code>medium</code> (380px), <code>large</code> (600px), <code>full</code> (100%) — or a
-number or percentage.</p>
+<p><strong>figure</strong> wraps an <strong>img</strong> and a <strong>figcaption</strong>. Figures centre by default; <code>size</code> is a
+preset — <code>small</code> (220px), <code>medium</code> (380px), <code>large</code> (600px), <code>full</code> (100%) — or a number or percentage.</p>
 <pre>@figure
-  @img |src assets/attendance.svg| |alt Bar chart: attendance rising from 82 to 94 percent after a later start| |size medium|
-  @figcaption Figure 1. On-time attendance before and after a district shifted its start from 7:30 to 8:35. figcaption@
+@img(src: assets/attendance.svg, alt: Bar chart: attendance rising from 82 to 94 percent after a later start, size: medium)
+(figcaption Figure 1. On-time attendance before and after a district shifted its start from 7:30 to 8:35. figcaption)
 figure@</pre>
-<p>The <code>src</code> path is relative to the <code>.wit</code> file, and <code>alt</code> text is required for accessibility.</p>
+<p>The <code>alt</code> value may hold colons and commas: it runs to the next
+declared parameter. The <code>src</code> path is relative to the <code>.wit</code> file.</p>
 <h2>Step 6 — Works Cited</h2>
 <p>An ordered list of entries; italicise source titles with <strong>em</strong>.</p>
-<pre>@h2 Works Cited h2@
+<pre>(h2 Works Cited h2)
 
 @ol
-  @li American Academy of Pediatrics. &quot;School Start Times for Adolescents.&quot; @em Pediatrics em@, vol. 134, no. 3, 2014, pp. 642–649. li@
-  @li Dekker, Thomas. @em The Pleasant Comedy of Patient Grissell em@. 1603. li@
+(li American Academy of Pediatrics. &quot;School Start Times for Adolescents.&quot; (em Pediatrics em), vol. 134, no. 3, 2014, pp. 642–649. li)
+(li Dekker, Thomas. (em The Pleasant Comedy of Patient Grissell em). 1603. li)
 ol@</pre>
+<p>For a list that each chapter adds to, see <a href="/docs/recipes/bibliography/">A bibliography across files</a>.</p>
 <h2>Step 7 — Render to PDF</h2>
 <pre>wit build essay.wit -o essay.pdf</pre>
-<p><strong>Result.</strong> A three-page PDF with the title, byline, epigraph, five sections, the sleep
-table, the attendance figure, and the four-entry Works Cited list. PDF output
-paginates the default HTML theme through a headless system Chrome — swap <code>-o essay.html</code> for a styled web page, or add <code>--fragment</code> to
-inspect the raw markup.</p>
+<p><strong>Result.</strong> A PDF with the title, byline, epigraph, sections, the
+sleep table, the attendance figure and the Works Cited list. PDF output
+paginates the default HTML theme through a headless system Chrome, so Chrome
+must be installed. Use <code>-o essay.html</code> for a styled web page, or <code>--fragment</code> to inspect the markup.</p>
+<h2>Step 8 — Split into chapters</h2>
+<p>When the essay grows, give each chapter its own file. A chapter is a block
+definition without <code>::body::</code>, so its use in the master file is
+just its name on a line — no close. Each chapter adds its own sources with <code>+#bibliography</code>, and the master renders the collected list with a
+loop. Citations use a header, so values go by position.</p>
+<pre>~ shared/schema.wit
+#cite(author, year): ::author:: (::year::) !!</pre>
+<pre>~ chapters/01-intro.wit
+reference ../shared/schema.wit
+
++#bibliography: Dekker, Thomas. _The Pleasant Comedy of Patient Grissell_. 1603. !!
+
+#chapter_one
+(h2 The Teenage Clock Runs Late h2)
+
+Sleep, as @cite(Dekker, 1603) put it, is a golden chain.
+chapter_one#</pre>
+<pre>~ essay.wit
+reference ./chapters/01-intro.wit
+reference ./chapters/02-evidence.wit
+
+(h1 Let Them Sleep h1)
+
+@chapter_one
+
+@chapter_two
+
+(h2 Works Cited h2)
+
+@ol
+(each @bibliography as entry)
+(li @entry li)
+(end)
+ol@</pre>
+<p><strong>Result.</strong> <code>chapters/02-evidence.wit</code> follows the same
+shape. The build prints both chapters, then</p>
+<pre>&lt;h2&gt;Works Cited&lt;/h2&gt;&lt;ol&gt;
+&lt;li&gt;Dekker, Thomas. &lt;em&gt;The Pleasant Comedy of Patient Grissell&lt;/em&gt;. 1603.&lt;/li&gt;
+&lt;li&gt;Wahlstrom, Kyla. &amp;quot;Changing Times.&amp;quot; &lt;em&gt;NASSP Bulletin&lt;/em&gt;, 2002.&lt;/li&gt;&lt;/ol&gt;</pre>
+<p>Entries arrive in the order the files are referenced, each once however many
+files reference it. Build the master file; <code>wit build</code> scans the whole
+reference graph first, so it knows <code>chapter_one</code> needs no close.</p>
 <h2>Pitfalls</h2>
-<ul><li><strong>Use real headings.</strong> Don&#39;t reach for the older thesis example&#39;s <code>##</code>-style templates — those emit literal text in HTML, not headings.
-Write <code>@h2 … h2@</code> directly, as this recipe does.</li>
-<li><strong>Nest emphasis outer-italic.</strong> <code>_*x*_</code> leaves the
+<ul><li><strong>Nest emphasis bold-outside.</strong> <code>_*x*_</code> leaves the
 inner <code>*</code> literal; write <code>*_x_*</code> instead.</li>
-<li><strong>No commas inside a record.</strong> A value like <code>Attention, Perception</code> inside <code>{ }</code> splits into two
-fields. Inline table rows are fine — the comma there is a cell separator.</li>
+<li><strong>Don&#39;t close a chapter.</strong> <code>@chapter_one … chapter_one@</code> raises <code>E_BODY_WITHOUT_SLOT</code>: the definition has no <code>::body::</code>.</li>
+<li><strong>Don&#39;t close a void node.</strong> Write <code>@br</code>, <code>@hr</code> and <code>@img(…)</code> alone.</li>
+<li><strong>Alt text with a key in it.</strong> A value ends at the next <code>, key:</code> the node declares, so <code>alt: A dial, size: large</code> sets the size. Escape the colon to keep
+it as text: <code>alt: A dial, size\: large</code>.</li>
 </ul>
 <h2>Variations</h2>
-<ul><li><strong>In-text citations.</strong> Define a short cite template and named-idea
-definitions once, then cite by idea in prose — see <a href="/docs/recipes/bibliography/">A bibliography across files</a>.</li>
+<ul><li><strong>Citation with a page.</strong> Add a parameter: <code>#citepage(author, year, page): ::author:: (::year::, p. ::page::) !!</code> and write <code>@citepage(Weil, 1952, 117)</code>. See <a href="/docs/recipes/bibliography/">A bibliography across files</a>.</li>
 <li><strong>Web instead of print.</strong> <code>-o essay.html</code> gives the
 styled document; <code>--raw</code> gives a reset-only page you style yourself.</li>
+<li><strong>Chapters with parameters.</strong> Number and title each chapter from
+one definition, as in <a href="/docs/recipes/manuscript-chapters/">A manuscript in chapters</a>.</li>
 </ul>
 <h2>See also</h2>
-<p><a href="/docs/recipes/annotated-essay/">The annotated essay</a> walks this exact
-file line by line; <a href="/docs/recipes/creative-writing/">Creative writing</a> covers flat prose;
-the <a href="/docs/reference/core-vocabulary/">core vocabulary reference</a> lists
-every built-in node used here.</p>
+<p><a href="/docs/recipes/annotated-essay/">The annotated essay</a> walks a full
+file block by block; <a href="/docs/reference/core-vocabulary/">Core vocabulary</a> lists every
+built-in node used here.</p>
 </article>
 
 === md (exit 0) ===
 # A thesis to a print-ready PDF
 
-Turn one `.wit` file into a print-ready PDF essay — title, byline, epigraph, numbered sections, a data table, a captioned figure, and a Works Cited list — with no LaTeX preamble and no toolchain to set up. It is the whole academic spine in plain text, and every piece of it is core vocabulary, so nothing here needs a definition.
+Turn one `.wit` file into a print-ready PDF essay — title, byline, epigraph, sections, a data table, a captioned figure and a Works Cited list. Steps 1–7 use only core vocabulary; step 8 splits the essay into chapter files.
 
 ## Step 1 — Title and byline
 
-Give the paper an **h1** title, then a byline whose lines are joined by the void `br` node so they stack inside one paragraph.
+Give the paper an **h1** title, then a byline whose lines end in the void `br` node so they stack inside one paragraph.
 
 ```
-@h1 Let Them Sleep: The Case for Later School Start Times h1@
+(h1 Let Them Sleep: The Case for Later School Start Times h1)
 
-Jordan Ellis @br br@
-Ms. Rivera — English 11 @br br@
+Jordan Ellis@br
+Ms. Rivera — English 11@br
 5 July 2026
 ```
 
-The three byline lines collapse into a single `<p>Jordan Ellis <br>Ms. Rivera …</p>` — consecutive non-blank lines are one paragraph, and `@br br@` forces the visible break.
+The three lines become one `<p>Jordan Ellis<br> Ms. Rivera …</p>` — consecutive non-blank lines are one paragraph, and `@br` glued to the word forces the visible break. It is void, so it never takes a close.
 
 ## Step 2 — Epigraph
 
 A **blockquote** holds the quotation and its attribution.
 
 ```
-@blockquote "Sleep is the golden chain that ties health and our bodies together." — Thomas Dekker blockquote@
+(blockquote "Sleep is the golden chain that ties health and our bodies together." — Thomas Dekker blockquote)
 ```
 
 ## Step 3 — Thesis and sections
 
-Body text is just prose — no indentation, a blank line between paragraphs. Open each section with an **h2** and mark emphasis with `_italics_` or `*bold*` (or the **em** and **strong** nodes).
+Body text is prose — no indentation, a blank line between paragraphs. Open each section with an **h2** and mark emphasis with `_italics_`, `*bold*` or the **em** node.
 
 ```
-@h2 The Teenage Clock Runs Late h2@
+(h2 The Teenage Clock Runs Late h2)
 
 The heart of the problem is not attitude but chemistry — teenagers lose an hour
-or more of the rest their developing brain requires @em every single night em@.
+or more of the rest their developing brain requires (em every single night em).
 ```
 
 ## Step 4 — A data table
 
-Pass the rows inline. The **first** inner array is the header row and becomes `th` cells; every later array is a `tr` of `td`.
+Pass the rows inline, one row per line. The first row is the header and becomes `th` cells; every later row is a `tr` of `td`.
 
 ```
-@table |caption Recommended versus actual sleep for adolescents| |rows [[Group, Recommended sleep, Typical school night], [Teens 13 to 18, 8 to 10 hours, 6.5 to 7 hours]]|
+@table(caption: Recommended versus actual sleep for adolescents, rows: [
+  [Group, Recommended sleep, Typical school night]
+  [Teens 13 to 18, 8 to 10 hours, 6.5 to 7 hours]
+])
 ```
-
-Cells are comma-separated *within a row array* — that is safe. The comma restriction is on record fields inside `{ }`, not on table rows.
 
 ## Step 5 — A captioned figure
 
@@ -129,25 +172,27 @@ Cells are comma-separated *within a row array* — that is safe. The comma restr
 
 ```
 @figure
-  @img |src assets/attendance.svg| |alt Bar chart: attendance rising from 82 to 94 percent after a later start| |size medium|
-  @figcaption Figure 1. On-time attendance before and after a district shifted its start from 7:30 to 8:35. figcaption@
+@img(src: assets/attendance.svg, alt: Bar chart: attendance rising from 82 to 94 percent after a later start, size: medium)
+(figcaption Figure 1. On-time attendance before and after a district shifted its start from 7:30 to 8:35. figcaption)
 figure@
 ```
 
-The `src` path is relative to the `.wit` file, and `alt` text is required for accessibility.
+The `alt` value may hold colons and commas: it runs to the next declared parameter. The `src` path is relative to the `.wit` file.
 
 ## Step 6 — Works Cited
 
 An ordered list of entries; italicise source titles with **em**.
 
 ```
-@h2 Works Cited h2@
+(h2 Works Cited h2)
 
 @ol
-  @li American Academy of Pediatrics. "School Start Times for Adolescents." @em Pediatrics em@, vol. 134, no. 3, 2014, pp. 642–649. li@
-  @li Dekker, Thomas. @em The Pleasant Comedy of Patient Grissell em@. 1603. li@
+(li American Academy of Pediatrics. "School Start Times for Adolescents." (em Pediatrics em), vol. 134, no. 3, 2014, pp. 642–649. li)
+(li Dekker, Thomas. (em The Pleasant Comedy of Patient Grissell em). 1603. li)
 ol@
 ```
+
+For a list that each chapter adds to, see [A bibliography across files](/docs/recipes/bibliography/).
 
 ## Step 7 — Render to PDF
 
@@ -155,19 +200,73 @@ ol@
 wit build essay.wit -o essay.pdf
 ```
 
-**Result.** A three-page PDF with the title, byline, epigraph, five sections, the sleep table, the attendance figure, and the four-entry Works Cited list. PDF output paginates the default HTML theme through a headless system Chrome — swap `-o essay.html` for a styled web page, or add `--fragment` to inspect the raw markup.
+**Result.** A PDF with the title, byline, epigraph, sections, the sleep table, the attendance figure and the Works Cited list. PDF output paginates the default HTML theme through a headless system Chrome, so Chrome must be installed. Use `-o essay.html` for a styled web page, or `--fragment` to inspect the markup.
+
+## Step 8 — Split into chapters
+
+When the essay grows, give each chapter its own file. A chapter is a block definition without `::body::`, so its use in the master file is just its name on a line — no close. Each chapter adds its own sources with `+#bibliography`, and the master renders the collected list with a loop. Citations use a header, so values go by position.
+
+```
+~ shared/schema.wit
+#cite(author, year): ::author:: (::year::) !!
+```
+
+```
+~ chapters/01-intro.wit
+reference ../shared/schema.wit
+
++#bibliography: Dekker, Thomas. _The Pleasant Comedy of Patient Grissell_. 1603. !!
+
+#chapter_one
+(h2 The Teenage Clock Runs Late h2)
+
+Sleep, as @cite(Dekker, 1603) put it, is a golden chain.
+chapter_one#
+```
+
+```
+~ essay.wit
+reference ./chapters/01-intro.wit
+reference ./chapters/02-evidence.wit
+
+(h1 Let Them Sleep h1)
+
+@chapter_one
+
+@chapter_two
+
+(h2 Works Cited h2)
+
+@ol
+(each @bibliography as entry)
+(li @entry li)
+(end)
+ol@
+```
+
+**Result.** `chapters/02-evidence.wit` follows the same shape. The build prints both chapters, then
+
+```
+<h2>Works Cited</h2><ol>
+<li>Dekker, Thomas. <em>The Pleasant Comedy of Patient Grissell</em>. 1603.</li>
+<li>Wahlstrom, Kyla. &quot;Changing Times.&quot; <em>NASSP Bulletin</em>, 2002.</li></ol>
+```
+
+Entries arrive in the order the files are referenced, each once however many files reference it. Build the master file; `wit build` scans the whole reference graph first, so it knows `chapter_one` needs no close.
 
 ## Pitfalls
 
-- **Use real headings.** Don't reach for the older thesis example's `##`-style templates — those emit literal text in HTML, not headings. Write `@h2 … h2@` directly, as this recipe does.
-- **Nest emphasis outer-italic.** `_*x*_` leaves the inner `*` literal; write `*_x_*` instead.
-- **No commas inside a record.** A value like `Attention, Perception` inside `{ }` splits into two fields. Inline table rows are fine — the comma there is a cell separator.
+- **Nest emphasis bold-outside.** `_*x*_` leaves the inner `*` literal; write `*_x_*` instead.
+- **Don't close a chapter.** `@chapter_one … chapter_one@` raises `E_BODY_WITHOUT_SLOT`: the definition has no `::body::`.
+- **Don't close a void node.** Write `@br`, `@hr` and `@img(…)` alone.
+- **Alt text with a key in it.** A value ends at the next `, key:` the node declares, so `alt: A dial, size: large` sets the size. Escape the colon to keep it as text: `alt: A dial, size\: large`.
 
 ## Variations
 
-- **In-text citations.** Define a short cite template and named-idea definitions once, then cite by idea in prose — see [A bibliography across files](/docs/recipes/bibliography/).
+- **Citation with a page.** Add a parameter: `#citepage(author, year, page): ::author:: (::year::, p. ::page::) !!` and write `@citepage(Weil, 1952, 117)`. See [A bibliography across files](/docs/recipes/bibliography/).
 - **Web instead of print.** `-o essay.html` gives the styled document; `--raw` gives a reset-only page you style yourself.
+- **Chapters with parameters.** Number and title each chapter from one definition, as in [A manuscript in chapters](/docs/recipes/manuscript-chapters/).
 
 ## See also
 
-[The annotated essay](/docs/recipes/annotated-essay/) walks this exact file line by line; [Creative writing](/docs/recipes/creative-writing/) covers flat prose; the [core vocabulary reference](/docs/reference/core-vocabulary/) lists every built-in node used here.
+[The annotated essay](/docs/recipes/annotated-essay/) walks a full file block by block; [Core vocabulary](/docs/reference/core-vocabulary/) lists every built-in node used here.

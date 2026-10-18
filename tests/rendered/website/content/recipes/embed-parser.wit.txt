@@ -1,15 +1,13 @@
 === html (exit 0) ===
 <article class="wit-doc"><h1>Embed the Wit parser</h1>
-<p>Run the Wit pipeline inside your own program — parse a document, feed it your own
-data, get HTML back — with no CLI, no subprocess, and no config file. This is for
-developers.</p>
+<p>Run the Wit pipeline inside your own program — parse a document, feed it your
+own data, get HTML back — with no CLI, no subprocess and no config file.</p>
 <h2>Step 1 — Install</h2>
-<p>Add the three packages you need:</p>
 <pre>npm install @witlang/parser @witlang/runtime @witlang/render-html</pre>
 <h2>Step 2 — Run the whole pipeline</h2>
-<p>The pipeline is <code>parse</code>, then <code>loadExternalData</code> (only if the
-document loads external data), then <code>resolve</code>, <code>expand</code>, and
-finally a renderer. Verified end to end:</p>
+<p><code>parse</code>, then <code>loadExternalData</code> (only if the
+document loads data), then <code>resolve</code>, <code>expand</code> and a
+renderer.</p>
 <pre>import { parse } from &#39;@witlang/parser&#39;;
 import { loadExternalData, resolve, expand } from &#39;@witlang/runtime&#39;;
 import { renderHtml } from &#39;@witlang/render-html&#39;;
@@ -17,55 +15,76 @@ import { renderHtml } from &#39;@witlang/render-html&#39;;
 const src = `@load meta load@
 @load sales load@
 
-@h1 Release @meta.version h1@
+(h1 Release @meta.version h1)
+
 Cut @meta.date.
 
-@table |rows @sales|
+@table(rows: @sales)
 `;
 
-// Feed data through the same seam the CLI uses. A plain dictionary pairs each
-// alias with an already-resolved value; keys must match the @load aliases.
+// A plain dictionary pairs each @load alias with its data.
 const doc = loadExternalData(parse(src, &#39;report.wit&#39;), {
   meta:  { version: &#39;0.4.0&#39;, date: &#39;2026-07-05&#39; },
   sales: [{ site: &#39;Dunmore&#39;, lit: &#39;yes&#39; }, { site: &#39;Harbour&#39;, lit: &#39;no&#39; }],
 });
 
 const html = renderHtml(expand(resolve(doc)), { mode: &#39;document&#39;, title: &#39;Release&#39; });</pre>
-<p><strong>Result.</strong> <code>html</code> is a full page whose body contains <code>&lt;h1&gt;Release 0.4.0&lt;/h1&gt;&lt;p&gt;Cut 2026-07-05.&lt;/p&gt;</code> and a table with the
-two sales rows — verified. Pass <code>mode: &#39;fragment&#39;</code> for embedding, or
-supply <code>css</code> to override the inlined theme.</p>
+<p><strong>Result.</strong> <code>html</code> is a full page whose article holds</p>
+<pre>&lt;h1&gt;Release 0.4.0&lt;/h1&gt;&lt;p&gt;Cut 2026-07-05.&lt;/p&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;site&lt;/th&gt;&lt;th&gt;lit&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;Dunmore&lt;/td&gt;&lt;td&gt;yes&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Harbour&lt;/td&gt;&lt;td&gt;no&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;</pre>
+<p>Omit <code>mode</code> (or pass <code>&#39;fragment&#39;</code>) for just the <code>&lt;article class=&quot;wit-doc&quot;&gt;</code> element; pass <code>css</code> to
+replace the inlined theme.</p>
 <h2>The data seam</h2>
-<p>A data source is either a plain dictionary or a loader function. The dictionary
-form is simplest; a function of the shape <code>(req) =&gt; value</code> — where <code>req</code> carries the alias, its
-arguments, and a source location — fetches lazily per alias.</p>
-<aside class="note"><p> 💡 <code>loadExternalData</code> <strong>only rewrites <code>@load</code> uses.</strong> The document must contain the <code>@load</code> lines, and the dictionary keys must match those aliases.
-Omit the <code>@load meta load@</code> line and <code>@meta.version</code> throws an unresolved-reference error. </p>
+<p>A data source is a plain dictionary or a loader function <code>(req) =&gt; value</code>, where <code>req</code> carries <code>alias</code>, <code>args</code> (the use&#39;s other named parameters)
+and <code>loc</code>. A thrown error becomes <code>E_LOAD_FAILED</code> at
+the <code>@load</code> line. Strings from the loader are literal text — never
+read as Wit markup.</p>
+<pre>const doc = loadExternalData(parse(src, &#39;report.wit&#39;), (req) =&gt; {
+  if (req.alias === &#39;meta&#39;) return { version: &#39;0.4.0&#39;, date: &#39;2026-07-05&#39; };
+  throw new Error(`unknown alias ${req.alias}`);
+});</pre>
+<aside class="note"><p>💡 <strong><code>loadExternalData</code> only rewrites <code>@load</code> uses.</strong> The document must contain the <code>@load</code> lines, and the keys must match their aliases. Without <code>@load meta load@</code>, <code>@meta.version</code> is an <code>E_UNRESOLVED_REFERENCE</code>.</p>
 </aside>
 <h2>Multi-file documents</h2>
-<p>If the source uses <code>reference</code>, pass resolve options with a <code>rootPath</code> and a <strong>synchronous</strong> <code>fileReader</code> that
-takes an absolute path and returns the file&#39;s text. A single-file document needs
-no options.</p>
-<aside class="note"><p> 💡 Older reference prose shows an async <code>readFile</code> option — the current signature is a <strong>sync</strong> <code>fileReader</code>.
-Use the current one. </p>
-</aside>
+<p>If the source uses <code>reference</code>, pass <code>resolve</code> a <code>rootPath</code> (the root file&#39;s absolute path) and optionally a
+synchronous <code>fileReader: (absPath) =&gt; string</code>. Referenced files
+are parsed by the resolver; pass <code>prepare</code> to run <code>loadExternalData</code> on each of them too.</p>
+<p>A use of a body-less definition from another file needs no close, but the parser
+only learns those names if you scan the graph first. Do what the CLI does:</p>
+<pre>import { parse } from &#39;@witlang/parser&#39;;
+import { scanCloseless, loadExternalData, resolve, expand } from &#39;@witlang/runtime&#39;;
+import { renderHtml } from &#39;@witlang/render-html&#39;;
+
+const closeless = scanCloseless(rootPath, source);          // Set&lt;string&gt;
+const doc = loadExternalData(parse(source, rootPath, { closeless }), data);
+const resolved = resolve(doc, {
+  rootPath,
+  closeless,
+  prepare: (d) =&gt; loadExternalData(d, data),
+});
+const html = renderHtml(expand(resolved));</pre>
 <h2>Pitfalls</h2>
-<ul><li><strong>No <code>load</code> line, no data.</strong> Without the matching <code>@load</code> line the dictionary key is never consulted, and the reference stays unresolved.</li>
-<li><strong>References need a root.</strong> Calling <code>resolve</code> on a document that uses <code>reference</code> without a <code>rootPath</code> throws — the resolver refuses to silently drop references.</li>
+<ul><li><strong>No <code>@load</code> line, no data.</strong> The dictionary key is
+never consulted, and the reference stays unresolved.</li>
+<li><strong>References need a root.</strong> Resolving a document that uses <code>reference</code> without <code>rootPath</code> throws — the resolver
+never silently drops a reference.</li>
+<li><strong>Skipping <code>scanCloseless</code>.</strong> A use such as <code>@sig</code>, defined in another file and followed by more text in its
+paragraph, then reads as an unclosed container
+(<code>E_UNCLOSED_NODE</code>).</li>
 </ul>
 <h2>See also</h2>
-<p><a href="/docs/recipes/custom-renderer/">Write a custom renderer</a> shares this
+<p><a href="/docs/build/embed/">Embed Wit in an app</a> has the full API; <a href="/docs/recipes/custom-renderer/">Write a custom renderer</a> shares this
 front half of the pipeline; <a href="/docs/recipes/report-live-data/">A report with live data</a> crosses the
-same seam through the CLI; <a href="/docs/build/architecture/">Architecture</a> diagrams every stage.</p>
+same seam through the CLI.</p>
 </article>
 
 === md (exit 0) ===
 # Embed the Wit parser
 
-Run the Wit pipeline inside your own program — parse a document, feed it your own data, get HTML back — with no CLI, no subprocess, and no config file. This is for developers.
+Run the Wit pipeline inside your own program — parse a document, feed it your own data, get HTML back — with no CLI, no subprocess and no config file.
 
 ## Step 1 — Install
-
-Add the three packages you need:
 
 ```
 npm install @witlang/parser @witlang/runtime @witlang/render-html
@@ -73,7 +92,7 @@ npm install @witlang/parser @witlang/runtime @witlang/render-html
 
 ## Step 2 — Run the whole pipeline
 
-The pipeline is `parse`, then `loadExternalData` (only if the document loads external data), then `resolve`, `expand`, and finally a renderer. Verified end to end:
+`parse`, then `loadExternalData` (only if the document loads data), then `resolve`, `expand` and a renderer.
 
 ```
 import { parse } from '@witlang/parser';
@@ -83,14 +102,14 @@ import { renderHtml } from '@witlang/render-html';
 const src = `@load meta load@
 @load sales load@
 
-@h1 Release @meta.version h1@
+(h1 Release @meta.version h1)
+
 Cut @meta.date.
 
-@table |rows @sales|
+@table(rows: @sales)
 `;
 
-// Feed data through the same seam the CLI uses. A plain dictionary pairs each
-// alias with an already-resolved value; keys must match the @load aliases.
+// A plain dictionary pairs each @load alias with its data.
 const doc = loadExternalData(parse(src, 'report.wit'), {
   meta:  { version: '0.4.0', date: '2026-07-05' },
   sales: [{ site: 'Dunmore', lit: 'yes' }, { site: 'Harbour', lit: 'no' }],
@@ -99,25 +118,56 @@ const doc = loadExternalData(parse(src, 'report.wit'), {
 const html = renderHtml(expand(resolve(doc)), { mode: 'document', title: 'Release' });
 ```
 
-**Result.** `html` is a full page whose body contains `<h1>Release 0.4.0</h1><p>Cut 2026-07-05.</p>` and a table with the two sales rows — verified. Pass `mode: 'fragment'` for embedding, or supply `css` to override the inlined theme.
+**Result.** `html` is a full page whose article holds
+
+```
+<h1>Release 0.4.0</h1><p>Cut 2026-07-05.</p>
+<table><thead><tr><th>site</th><th>lit</th></tr></thead>
+<tbody><tr><td>Dunmore</td><td>yes</td></tr><tr><td>Harbour</td><td>no</td></tr></tbody></table>
+```
+
+Omit `mode` (or pass `'fragment'`) for just the `<article class="wit-doc">` element; pass `css` to replace the inlined theme.
 
 ## The data seam
 
-A data source is either a plain dictionary or a loader function. The dictionary form is simplest; a function of the shape `(req) => value` — where `req` carries the alias, its arguments, and a source location — fetches lazily per alias.
+A data source is a plain dictionary or a loader function `(req) => value`, where `req` carries `alias`, `args` (the use's other named parameters) and `loc`. A thrown error becomes `E_LOAD_FAILED` at the `@load` line. Strings from the loader are literal text — never read as Wit markup.
 
-> 💡 `loadExternalData` **only rewrites `@load` uses.** The document must contain the `@load` lines, and the dictionary keys must match those aliases. Omit the `@load meta load@` line and `@meta.version` throws an unresolved-reference error.
+```
+const doc = loadExternalData(parse(src, 'report.wit'), (req) => {
+  if (req.alias === 'meta') return { version: '0.4.0', date: '2026-07-05' };
+  throw new Error(`unknown alias ${req.alias}`);
+});
+```
+
+> 💡 **`loadExternalData` only rewrites `@load` uses.** The document must contain the `@load` lines, and the keys must match their aliases. Without `@load meta load@`, `@meta.version` is an `E_UNRESOLVED_REFERENCE`.
 
 ## Multi-file documents
 
-If the source uses `reference`, pass resolve options with a `rootPath` and a **synchronous** `fileReader` that takes an absolute path and returns the file's text. A single-file document needs no options.
+If the source uses `reference`, pass `resolve` a `rootPath` (the root file's absolute path) and optionally a synchronous `fileReader: (absPath) => string`. Referenced files are parsed by the resolver; pass `prepare` to run `loadExternalData` on each of them too.
 
-> 💡 Older reference prose shows an async `readFile` option — the current signature is a **sync** `fileReader`. Use the current one.
+A use of a body-less definition from another file needs no close, but the parser only learns those names if you scan the graph first. Do what the CLI does:
+
+```
+import { parse } from '@witlang/parser';
+import { scanCloseless, loadExternalData, resolve, expand } from '@witlang/runtime';
+import { renderHtml } from '@witlang/render-html';
+
+const closeless = scanCloseless(rootPath, source);          // Set<string>
+const doc = loadExternalData(parse(source, rootPath, { closeless }), data);
+const resolved = resolve(doc, {
+  rootPath,
+  closeless,
+  prepare: (d) => loadExternalData(d, data),
+});
+const html = renderHtml(expand(resolved));
+```
 
 ## Pitfalls
 
-- **No `load` line, no data.** Without the matching `@load` line the dictionary key is never consulted, and the reference stays unresolved.
-- **References need a root.** Calling `resolve` on a document that uses `reference` without a `rootPath` throws — the resolver refuses to silently drop references.
+- **No `@load` line, no data.** The dictionary key is never consulted, and the reference stays unresolved.
+- **References need a root.** Resolving a document that uses `reference` without `rootPath` throws — the resolver never silently drops a reference.
+- **Skipping `scanCloseless`.** A use such as `@sig`, defined in another file and followed by more text in its paragraph, then reads as an unclosed container (`E_UNCLOSED_NODE`).
 
 ## See also
 
-[Write a custom renderer](/docs/recipes/custom-renderer/) shares this front half of the pipeline; [A report with live data](/docs/recipes/report-live-data/) crosses the same seam through the CLI; [Architecture](/docs/build/architecture/) diagrams every stage.
+[Embed Wit in an app](/docs/build/embed/) has the full API; [Write a custom renderer](/docs/recipes/custom-renderer/) shares this front half of the pipeline; [A report with live data](/docs/recipes/report-live-data/) crosses the same seam through the CLI.

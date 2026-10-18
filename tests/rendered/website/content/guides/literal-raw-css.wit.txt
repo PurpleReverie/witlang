@@ -1,118 +1,128 @@
 === html (exit 0) ===
 <article class="wit-doc"><h1>Literal &amp; raw nodes; custom CSS</h1>
-<p>A raw node embeds content <strong>verbatim</strong> — code, foreign markup, a
-themed stylesheet. Doubling the marker to <code>@@name</code> freezes Wit
-syntax inside the body; tripling it to <code>@@@name</code> freezes even the <code>{{…}}</code> interpolation holes. The freeze level is how you choose how
-much processing the body receives.</p>
-<h2>A literal body</h2>
-<p>Inside <code>@@name … name@@</code>, every Wit construct is inert — an <code>@</code>, <code>#</code>, <code>_</code>, <code>*</code>, or <code>::hole::</code> is just text:</p>
+<p>A raw node holds its body verbatim — code samples, maths, foreign markup, a
+stylesheet. Two <code>@</code> signs keep Wit syntax inert but let <code>{{…}}</code> holes fill from data; three freeze everything.</p>
+<h2>Verbatim bodies</h2>
+<p>Inside <code>@@name … name@@</code>, <code>@</code>, <code>#</code>, emphasis marks and <code>::holes::</code> are plain text.</p>
 <pre>@@code
-let x = @not_a_node;
-code@@</pre>
-<p>That renders the line literally, <code>@not_a_node</code> and all.</p>
-<h2>Block or inline</h2>
-<p>A raw node is a <strong>block</strong> when a newline directly follows the opening <code>@@name</code>, and <strong>inline</strong> otherwise. The first literal <code>name@@</code> closes it; if none appears, that is <code>E_UNCLOSED_RAW_NODE</code>. One whitespace character at each boundary is
-trimmed.</p>
-<h2>Names map to elements</h2>
-<p>A raw node named after a known HTML tag emits that element — <code>@@@code</code> becomes <code>&lt;code&gt;</code>, <code>@@pre</code> becomes <code>&lt;pre&gt;</code>. A custom name becomes a <code>&lt;div&gt;</code> carrying <code>class=&quot;wit-node&quot;</code> and a <code>data-wit-name</code> attribute. Bodies
-are HTML-escaped, <strong>except</strong> for <code>@@style</code> and <code>@@script</code>, which are emitted as raw text (with a break-out guard
-against a stray closing tag).</p>
-<h2>The three freeze levels</h2>
-<ul><li><strong>One marker</strong> — <code>@name</code> — is an ordinary node:
-live Wit, and no interpolation (prose is not an interpolation context).</li>
-<li><strong>Two markers</strong> — <code>@@name</code> — freezes Wit but keeps <code>{{…}}</code> <strong>live</strong>.</li>
-<li><strong>Three markers</strong> — <code>@@@name</code> — freezes both.</li>
+let total = @items.length; // _not_ italic
+code@@
+
+Inline: @@code @user.name code@@ is shown as typed.</pre>
+<pre>&lt;code&gt;let total = @items.length; // _not_ italic&lt;/code&gt;
+&lt;p&gt;Inline: &lt;code&gt;@user.name&lt;/code&gt; is shown as typed.&lt;/p&gt;</pre>
+<p>A raw node is a block when a line break follows the opener and inline
+otherwise. The first <code>name@@</code> closes it; none is <code>E_UNCLOSED_RAW_NODE</code>. Use <code>@@pre</code> for a preformatted
+block.</p>
+<h2>What each name becomes</h2>
+<ul><li><code>code</code>, <code>pre</code> — the HTML element, body
+escaped.</li>
+<li><code>math</code>, <code>mathblock</code> — AsciiMath rendered to
+MathML: <code>@@math x^2 + y^2 = z^2 math@@</code>.</li>
+<li><code>style</code>, <code>script</code> — emitted unescaped, always as
+a block.</li>
+<li>Any other name — a <code>&lt;div class=&quot;wit-node&quot; data-wit-name=&quot;…&quot;&gt;</code> with the escaped body, for custom renderers.</li>
 </ul>
-<p>This is why <code>{{path}}</code> is <strong>live only inside a raw node
-body</strong> — it is the one place interpolation resolves.</p>
-<h2>Themed CSS with interpolation</h2>
-<p>The flagship use: drive a stylesheet from a data definition.</p>
-<pre>#theme: { accent - green }
+<h2>Themed CSS from data</h2>
+<p><code>{{path}}</code> in a <code>@@</code> body reads a field or a
+single-value definition, so one record can drive a stylesheet:</p>
+<pre>#brand: { ink: navy, accent: #e4572e, radius: 4 } !!
 
 @@style
-.badge { color: {{theme.accent}}; }
+.masthead { color: {{brand.ink}}; }
+.button { background: {{brand.accent}}; border-radius: {{brand.radius}}px; }
 style@@</pre>
-<p>That renders <code>.badge { color: green; }</code> — the <code>{{theme.accent}}</code> resolves because <code>@@style</code> is a
-two-marker raw node. Triple it and the hole stays literal:</p>
-<pre>@@@code {{x}} code@@@   ~ renders the literal text {{x}}</pre>
-<aside class="note"><p> 💡 Freezing has a cost: a frozen <code>@@table</code> will <strong>not</strong> resolve <code>@ref</code> rows from data. When a table reads from your data, use a plain <code>@table</code> instead. </p>
-</aside>
-<h2>Not shipped: component defs</h2>
-<p>You may see <code>##name … name##</code> raw-component definitions in older
-notes. They are <strong>roadmap, not shipped</strong> — there is no <code>##</code> token today. Do not rely on them.</p>
+<pre>&lt;style&gt;.masthead { color: navy; }
+.button { background: #e4572e; border-radius: 4px; }&lt;/style&gt;</pre>
+<p>An unknown path, or one that names a whole record, is <code>E_UNRESOLVED_REFERENCE</code>.</p>
+<h2>Frozen bodies</h2>
+<p>Three <code>@</code> signs freeze the holes too — for showing template syntax,
+or CSS that really contains double braces:</p>
+<pre>@@@style
+.note::before { content: &quot;{{ not a hole }}&quot;; }
+style@@@</pre>
+<p>That renders <code>&lt;style&gt;.note::before { content: &quot;{{ not a hole }}&quot;; }&lt;/style&gt;</code>.
+This site shows every Wit example in a frozen <code>@@@pre</code> for the same
+reason.</p>
 <h2>Common mistakes</h2>
-<ul><li>Expecting <code>{{…}}</code> to be live in prose — it is live only inside
-a raw node body.</li>
-<li>Freezing a table you want resolved from data.</li>
-<li>Documenting <code>##</code> component defs as if they shipped.</li>
+<ul><li>Expecting <code>{{…}}</code> to work in prose — it is live only in <code>@@</code> bodies; in prose use <code>@brand.ink</code>.</li>
+<li>Writing a loop or condition inside <code>@@style</code> — the body is
+verbatim. Interpolate named fields.</li>
+<li>Escaping with a backslash inside a raw body — it stays in the output.</li>
 </ul>
 <h2>See also</h2>
-<p><a href="/docs/guides/interpolation-captures/">Interpolation &amp; captures</a> · <a href="/docs/guides/derived-content/">Derived content</a> · <a href="/docs/guides/escapes/">Escapes</a></p>
+<p><a href="/docs/guides/interpolation-captures/">Interpolation &amp; captures</a> · <a href="/docs/guides/escapes/">Escapes</a> · <a href="/docs/write/rendering/">Rendering &amp; styling</a> · <a href="/docs/guides/derived-content/">Derived content</a></p>
 </article>
 
 === md (exit 0) ===
 # Literal & raw nodes; custom CSS
 
-A raw node embeds content **verbatim** — code, foreign markup, a themed stylesheet. Doubling the marker to `@@name` freezes Wit syntax inside the body; tripling it to `@@@name` freezes even the `{{…}}` interpolation holes. The freeze level is how you choose how much processing the body receives.
+A raw node holds its body verbatim — code samples, maths, foreign markup, a stylesheet. Two `@` signs keep Wit syntax inert but let `{{…}}` holes fill from data; three freeze everything.
 
-## A literal body
+## Verbatim bodies
 
-Inside `@@name … name@@`, every Wit construct is inert — an `@`, `#`, `_`, `*`, or `::hole::` is just text:
+Inside `@@name … name@@`, `@`, `#`, emphasis marks and `::holes::` are plain text.
 
 ```
 @@code
-let x = @not_a_node;
+let total = @items.length; // _not_ italic
 code@@
+
+Inline: @@code @user.name code@@ is shown as typed.
 ```
 
-That renders the line literally, `@not_a_node` and all.
+```
+<code>let total = @items.length; // _not_ italic</code>
+<p>Inline: <code>@user.name</code> is shown as typed.</p>
+```
 
-## Block or inline
+A raw node is a block when a line break follows the opener and inline otherwise. The first `name@@` closes it; none is `E_UNCLOSED_RAW_NODE`. Use `@@pre` for a preformatted block.
 
-A raw node is a **block** when a newline directly follows the opening `@@name`, and **inline** otherwise. The first literal `name@@` closes it; if none appears, that is `E_UNCLOSED_RAW_NODE`. One whitespace character at each boundary is trimmed.
+## What each name becomes
 
-## Names map to elements
+- `code`, `pre` — the HTML element, body escaped.
+- `math`, `mathblock` — AsciiMath rendered to MathML: `@@math x^2 + y^2 = z^2 math@@`.
+- `style`, `script` — emitted unescaped, always as a block.
+- Any other name — a `<div class="wit-node" data-wit-name="…">` with the escaped body, for custom renderers.
 
-A raw node named after a known HTML tag emits that element — `@@@code` becomes `<code>`, `@@pre` becomes `<pre>`. A custom name becomes a `<div>` carrying `class="wit-node"` and a `data-wit-name` attribute. Bodies are HTML-escaped, **except** for `@@style` and `@@script`, which are emitted as raw text (with a break-out guard against a stray closing tag).
+## Themed CSS from data
 
-## The three freeze levels
-
-- **One marker** — `@name` — is an ordinary node: live Wit, and no interpolation (prose is not an interpolation context).
-- **Two markers** — `@@name` — freezes Wit but keeps `{{…}}` **live**.
-- **Three markers** — `@@@name` — freezes both.
-
-This is why `{{path}}` is **live only inside a raw node body** — it is the one place interpolation resolves.
-
-## Themed CSS with interpolation
-
-The flagship use: drive a stylesheet from a data definition.
+`{{path}}` in a `@@` body reads a field or a single-value definition, so one record can drive a stylesheet:
 
 ```
-#theme: { accent - green }
+#brand: { ink: navy, accent: #e4572e, radius: 4 } !!
 
 @@style
-.badge { color: {{theme.accent}}; }
+.masthead { color: {{brand.ink}}; }
+.button { background: {{brand.accent}}; border-radius: {{brand.radius}}px; }
 style@@
 ```
 
-That renders `.badge { color: green; }` — the `{{theme.accent}}` resolves because `@@style` is a two-marker raw node. Triple it and the hole stays literal:
+```
+<style>.masthead { color: navy; }
+.button { background: #e4572e; border-radius: 4px; }</style>
+```
+
+An unknown path, or one that names a whole record, is `E_UNRESOLVED_REFERENCE`.
+
+## Frozen bodies
+
+Three `@` signs freeze the holes too — for showing template syntax, or CSS that really contains double braces:
 
 ```
-@@@code {{x}} code@@@   ~ renders the literal text {{x}}
+@@@style
+.note::before { content: "{{ not a hole }}"; }
+style@@@
 ```
 
-> 💡 Freezing has a cost: a frozen `@@table` will **not** resolve `@ref` rows from data. When a table reads from your data, use a plain `@table` instead.
-
-## Not shipped: component defs
-
-You may see `##name … name##` raw-component definitions in older notes. They are **roadmap, not shipped** — there is no `##` token today. Do not rely on them.
+That renders `<style>.note::before { content: "{{ not a hole }}"; }</style>`. This site shows every Wit example in a frozen `@@@pre` for the same reason.
 
 ## Common mistakes
 
-- Expecting `{{…}}` to be live in prose — it is live only inside a raw node body.
-- Freezing a table you want resolved from data.
-- Documenting `##` component defs as if they shipped.
+- Expecting `{{…}}` to work in prose — it is live only in `@@` bodies; in prose use `@brand.ink`.
+- Writing a loop or condition inside `@@style` — the body is verbatim. Interpolate named fields.
+- Escaping with a backslash inside a raw body — it stays in the output.
 
 ## See also
 
-[Interpolation & captures](/docs/guides/interpolation-captures/) · [Derived content](/docs/guides/derived-content/) · [Escapes](/docs/guides/escapes/)
+[Interpolation & captures](/docs/guides/interpolation-captures/) · [Escapes](/docs/guides/escapes/) · [Rendering & styling](/docs/write/rendering/) · [Derived content](/docs/guides/derived-content/)

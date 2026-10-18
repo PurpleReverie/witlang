@@ -1,69 +1,78 @@
 === html (exit 0) ===
 <article class="wit-doc"><h1>The spec</h1>
-<p>A note on where the authoritative description of Wit lives, and where it is
-going.</p>
-<aside class="note"><p> 💡 The standalone spec document in the repository is <strong>stale</strong> and is not authoritative. Do not treat it as the source of
-truth for current behaviour. </p>
-</aside>
-<h2>What is authoritative instead</h2>
-<p>When two descriptions of Wit disagree, believe them in this order:</p>
-<ul><li><strong>The code</strong> — the parser, runtime, and renderers as they build
-today.</li>
-<li><strong>The fixtures</strong> — verified input-and-snapshot pairs that pin every
-behaviour.</li>
-<li><strong>The examples</strong> — whole documents that build green.</li>
-<li><strong>The project docs</strong> — the README, plan, and changelog.</li>
+<p>The normative description of Wit 0.3 is <code>docs/spec.md</code> in the
+repository. It is also a test suite: every example in it is built and compared
+with its expected output on every test run.</p>
+<h2>How it is checked</h2>
+<ul><li>Each <code>wit</code> example followed by an <code>html expected</code>, <code>md expected</code> or <code>text expected-error</code> block is run by <code>tests/runner/spec.test.ts</code>. An error block names a code, optionally
+with <code>at L:C</code>.</li>
+<li>Edge cases that would clutter the text live in <code>tests/spec/</code> as <code>case.wit</code> plus <code>case.expected.html</code>, <code>.expected.md</code> or <code>.expected-error</code>; a folder with <code>main.wit</code> is a
+multi-file case.</li>
+<li><code>tests/spec/pending.txt</code> lists cases not implemented yet. They must
+still fail; one that starts passing fails the run until its line is deleted.</li>
+<li>Expected HTML is compared without the <code>&lt;article class=&quot;wit-doc&quot;&gt;</code> wrapper, ignoring whitespace between tags and just inside block tags.</li>
 </ul>
-<p>The old spec sits below all of these. Anything it claims must be confirmed
-against a fixture or a real build before you rely on it.</p>
-<h2>Reference is the new spec</h2>
-<p>The site&#39;s Reference section is built directly from code and fixtures and kept
-honest by live examples. As it fills out, it supersedes the standalone spec
-document: the plan is to deprecate and redirect the old spec once Reference is
-complete.</p>
-<h2>Interim guidance</h2>
-<p>If you must consult the old spec in the meantime, cross-check every claim. A
-one-line <code>wit build</code> or <code>wit check</code> settles most questions
-faster than reading prose that may have drifted.</p>
-<h2>The spec PDF</h2>
-<p>A spec PDF also lives in the repository under its own version tag. Like the
-Markdown spec, it is pending regeneration and carries the same caveat — verify
-against the fixtures.</p>
+<p>The run prints <code>N of M cases pass</code>.</p>
+<h2>What it covers</h2>
+<p>Lexical structure, the prose layer, nodes and parameters, the parenthesis form,
+closing rules, definitions and headers, records, collections, data access,
+conditionals, iteration, scripting, composition, the core vocabulary, tables,
+scalars, the removed 0.2 forms, the error-code table, the AST kinds and the CLI.</p>
+<h2>Where to look</h2>
+<table><caption>Sources of truth</caption><thead><tr><th>Question</th><th>Look in</th></tr>
+</thead>
+<tbody><tr><td>what the language means</td><td>docs/spec.md</td></tr>
+<tr><td>one edge case</td><td>tests/spec/</td></tr>
+<tr><td>every page renders as before</td><td>tests/rendered/ snapshots</td></tr>
+<tr><td>AST types</td><td>packages/parser/src/ast.ts</td></tr>
+<tr><td>an error code</td><td>packages/parser/src/errors.ts and packages/runtime/src/errors.ts</td></tr>
+</tbody>
+</table>
+<p>These docs follow the spec. Where a page and the spec disagree, the spec wins —
+please report the page.</p>
+<h2>Adding to it</h2>
+<p>Write the spec case first, add it to <code>pending.txt</code>, implement, then
+delete the pending line. See <a href="/docs/project/extending/">Extending</a>.</p>
 <h2>See also</h2>
-<p><a href="/docs/build/architecture/">Architecture</a> describes the pipeline the
-fixtures test; <a href="/docs/project/changelog/">Changelog</a> tracks released behaviour.</p>
+<p><a href="/docs/reference/syntax/">Syntax reference</a> · <a href="/docs/reference/errors/">Errors</a> · <a href="/docs/project/changelog/">Changelog</a>.</p>
 </article>
 
 === md (exit 0) ===
 # The spec
 
-A note on where the authoritative description of Wit lives, and where it is going.
+The normative description of Wit 0.3 is `docs/spec.md` in the repository. It is also a test suite: every example in it is built and compared with its expected output on every test run.
 
-> 💡 The standalone spec document in the repository is **stale** and is not authoritative. Do not treat it as the source of truth for current behaviour.
+## How it is checked
 
-## What is authoritative instead
+- Each `wit` example followed by an `html expected`, `md expected` or `text expected-error` block is run by `tests/runner/spec.test.ts`. An error block names a code, optionally with `at L:C`.
+- Edge cases that would clutter the text live in `tests/spec/` as `case.wit` plus `case.expected.html`, `.expected.md` or `.expected-error`; a folder with `main.wit` is a multi-file case.
+- `tests/spec/pending.txt` lists cases not implemented yet. They must still fail; one that starts passing fails the run until its line is deleted.
+- Expected HTML is compared without the `<article class="wit-doc">` wrapper, ignoring whitespace between tags and just inside block tags.
 
-When two descriptions of Wit disagree, believe them in this order:
+The run prints `N of M cases pass`.
 
-- **The code** — the parser, runtime, and renderers as they build today.
-- **The fixtures** — verified input-and-snapshot pairs that pin every behaviour.
-- **The examples** — whole documents that build green.
-- **The project docs** — the README, plan, and changelog.
+## What it covers
 
-The old spec sits below all of these. Anything it claims must be confirmed against a fixture or a real build before you rely on it.
+Lexical structure, the prose layer, nodes and parameters, the parenthesis form, closing rules, definitions and headers, records, collections, data access, conditionals, iteration, scripting, composition, the core vocabulary, tables, scalars, the removed 0.2 forms, the error-code table, the AST kinds and the CLI.
 
-## Reference is the new spec
+## Where to look
 
-The site's Reference section is built directly from code and fixtures and kept honest by live examples. As it fills out, it supersedes the standalone spec document: the plan is to deprecate and redirect the old spec once Reference is complete.
+**Sources of truth**
 
-## Interim guidance
+| Question | Look in |
+| --- | --- |
+| what the language means | docs/spec.md |
+| one edge case | tests/spec/ |
+| every page renders as before | tests/rendered/ snapshots |
+| AST types | packages/parser/src/ast.ts |
+| an error code | packages/parser/src/errors.ts and packages/runtime/src/errors.ts |
 
-If you must consult the old spec in the meantime, cross-check every claim. A one-line `wit build` or `wit check` settles most questions faster than reading prose that may have drifted.
+These docs follow the spec. Where a page and the spec disagree, the spec wins — please report the page.
 
-## The spec PDF
+## Adding to it
 
-A spec PDF also lives in the repository under its own version tag. Like the Markdown spec, it is pending regeneration and carries the same caveat — verify against the fixtures.
+Write the spec case first, add it to `pending.txt`, implement, then delete the pending line. See [Extending](/docs/project/extending/).
 
 ## See also
 
-[Architecture](/docs/build/architecture/) describes the pipeline the fixtures test; [Changelog](/docs/project/changelog/) tracks released behaviour.
+[Syntax reference](/docs/reference/syntax/) · [Errors](/docs/reference/errors/) · [Changelog](/docs/project/changelog/).

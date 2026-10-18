@@ -1,177 +1,216 @@
 === html (exit 0) ===
 <article class="wit-doc"><h1>Data model</h1>
-<p>The value system that data-defs, records, collections, captures, and <code>load</code> all share: six value kinds, their JSON mapping, access paths,
-conditions, and text coercion. Source: <code>packages/parser/src/ast.ts</code>.</p>
-<h2>The six DataValue kinds</h2>
-<table><caption>DataValue kinds</caption><thead><tr><th>Kind</th><th>Literal form</th><th>Standalone render</th></tr>
+<p>The values records, collections, parameters and <code>@load</code> share: six
+kinds, how to reach into them, how conditions test them, and how they map to
+JSON. Types: <code>packages/parser/src/ast.ts</code>.</p>
+<h2>Value kinds</h2>
+<table><caption>DataValue</caption><thead><tr><th>Kind</th><th>Written as</th><th>AST extras</th></tr>
 </thead>
-<tbody><tr><td>stringValue</td><td>prose or a quoted string</td><td>escaped text</td></tr>
-<tr><td>numberValue</td><td>42 or 3.14</td><td>the number as text</td></tr>
-<tr><td>booleanValue</td><td>true or false</td><td>true or false as text</td></tr>
-<tr><td>nullValue</td><td></td><td>empty in a table cell</td></tr>
-<tr><td>record</td><td>a brace map</td><td>a wit-record table</td></tr>
-<tr><td>collection</td><td>a bracket list</td><td>a wit-collection list</td></tr>
+<tbody><tr><td>stringValue</td><td>any other text</td><td>literal — quoted or loaded; never read as markup</td></tr>
+<tr><td>numberValue</td><td>42 or 0.050 or -3</td><td>raw — the number as written</td></tr>
+<tr><td>booleanValue</td><td>exactly true or false</td><td>—</td></tr>
+<tr><td>nullValue</td><td>exactly null</td><td>—</td></tr>
+<tr><td>record</td><td>a brace map of key and value pairs</td><td>fields — ordered key and value</td></tr>
+<tr><td>collection</td><td>a bracket list</td><td>items — ordered values</td></tr>
 </tbody>
 </table>
-<pre>#title: Field notes          ~ stringValue
-#count: 42                    ~ numberValue
-#draft: true                  ~ booleanValue
-#note: null                   ~ nullValue
-#site: { name - Docs, year - 2026 }   ~ record
-#tags: [ ref, spec, wit ]     ~ collection</pre>
-<p>Records carry an ordered <code>fields</code> list of key/value pairs; collections
-carry an ordered <code>items</code> list. Data-def records need the <strong>hyphen</strong> delimiter; the colon form is call-site only.</p>
-<h2>Access paths</h2>
-<p>A dotted lookup selects a field. Access is <strong>fuzzy</strong>: camelCase,
-snake_case, and spaced keys all match.</p>
-<pre>#person: { firstName - Ada, role - Author }
+<pre>#site: { name: Docs, founded: 2026, live: true, logo: null } !!
+#tags: [ ref, spec, wit ] !!
+#stats: { p: 0.050, isbn: 0262033844 } !!
+#cite: { title: &quot;a _raw_ title&quot;, note: an _emphasised_ note } !!
 
-Name is @person.first_name → Name is Ada</pre>
-<aside class="note"><p><strong>Numeric index access renders unresolved.</strong> Verified: <code>@tags.0</code> and <code>@findings.0.claim</code> both emit <code>&lt;span class=&quot;wit-unresolved&quot;&gt;</code> in the current build. Reach into a
-collection with <code>(each)</code> (below) or feed it to <code>@table |rows @ref|</code> instead. See <a href="/docs/reference/limitations/">limitations</a>.</p>
-</aside>
-<h2>Iteration</h2>
-<p><code>(each @collection as item) … (end)</code> binds each element to <code>item</code>. Inside the loop, reference it with <code>@item</code> (a
-bare reference), or <code>@item.field</code> for a record field — <strong>not</strong> <code>::item::</code> (that is capture interpolation, a
-different mechanism).</p>
-<pre>#hands: [ { name - Marlow }, { name - Singleton } ]
+@site.name (@site.founded) · @tags.1 · p = @stats.p, ISBN @stats.isbn ·
+@cite.title · @cite.note</pre>
+<p>Renders <code>Docs (2026) · spec · p = 0.050, ISBN 0262033844 · a _raw_ title · an &lt;em&gt;emphasised&lt;/em&gt; note</code>.</p>
+<ul><li>Numbers match <code>-?[0-9]+(\.[0-9]+)?</code> and render as written.</li>
+<li>A quoted value is always text and is used exactly as written; so is every
+string loaded through <code>@load</code>.</li>
+<li>A record value runs until the next <code>key:</code>, so it may hold
+commas. Records and collections may span lines (commas then optional) and
+nest.</li>
+<li><code>index</code>, <code>count</code> and <code>last</code> are
+reserved field names (<code>E_RESERVED_FIELD</code>).</li>
+</ul>
+<h2>Access paths</h2>
+<p><code>@name.field.0</code> walks records by key and collections by index from
+0. Keys match loosely: <code>first name</code>, <code>first_name</code> and <code>firstName</code> are one key (two such keys in one record is <code>E_AMBIGUOUS_RECORD_KEY</code>). A missing field renders a marker:</p>
+<pre>#keeper: { first name: Aldous, posts: [ Dunmore, Carrick ] } !!
+
+@keeper.firstName kept @keeper.posts.1, not @keeper.nickname.</pre>
+<pre>&lt;p&gt;Aldous kept Carrick, not &lt;span class=&quot;wit-unresolved&quot;&gt;@keeper.nickname&lt;/span&gt;.&lt;/p&gt;</pre>
+<p>A bare <code>@name</code> for a record or collection renders an empty <code>&lt;div class=&quot;wit-node&quot;&gt;</code> placeholder — read a field, loop, or pass
+it to <code>@table(rows: @name)</code>.</p>
+<h2>Loops</h2>
+<p><code>(each @list as item) … (end)</code> binds each element. Read it as <code>@item</code> or <code>@item.field</code>. Each item also carries <code>@item.index</code> (from 0), <code>@item.count</code> and <code>@item.last</code>. Looping a non-collection is <code>E_NOT_ITERABLE</code>.</p>
+<pre>#crew: [ { name: Marlow }, { name: Singleton } ] !!
 
 @ul
-(each @hands as item) @li @item.name li@ (end)
+(each @crew as c)
+@li @c.name (@c.index of @c.count) li@
+(end)
 ul@</pre>
-<p>Iterating a non-collection raises <code>E_NOT_ITERABLE</code>. <strong>Fixture:</strong> <code>13-iteration/*</code>.</p>
 <h2>Conditions</h2>
-<p>The test in an <code>(if …)</code> is either existence or a comparison.</p>
 <table><caption>Condition forms</caption><thead><tr><th>Form</th><th>True when</th></tr>
 </thead>
-<tbody><tr><td>if path</td><td>the path resolves to a value</td></tr>
-<tr><td>if path is X</td><td>the value equals X — identity</td></tr>
-<tr><td>if path equals X</td><td>the value equals X — comparison</td></tr>
+<tbody><tr><td>if @path</td><td>the value is truthy</td></tr>
+<tr><td>if @path is VALUE</td><td>the value equals VALUE — compared as written; a quoted VALUE compares its text</td></tr>
+<tr><td>if ::param::</td><td>inside a definition — the parameter&#39;s value is truthy</td></tr>
 </tbody>
 </table>
-<pre>(if @author) By @author.name (end)
-(if @status is shipped) Live (else) Draft (end)</pre>
-<p><strong>Fixture:</strong> <code>12-conditionals/*</code>.</p>
-<h2>JSON to Wit mapping</h2>
-<p>The only shape that crosses the <code>load</code> seam.</p>
-<table><caption>JSON to Wit</caption><thead><tr><th>JSON</th><th>Wit value</th></tr>
+<p>Truthy: defined, non-empty, not <code>false</code>, not <code>null</code>,
+not <code>0</code>. A parameter whose value is a lone data reference
+(<code>@m.met</code>) is tested against that data, not the reference text.</p>
+<pre>#site: { name: Docs, live: false, visits: 0 } !!
+
+(if @site.live)
+Live.
+(else)
+Offline.
+(end)
+
+(if @site.name is Docs)
+Named Docs; (if @site.visits)visited.(else)no visits yet.(end)
+(end)</pre>
+<h2>JSON mapping</h2>
+<p>What <code>@load</code> and <code>toDataValue</code> produce.</p>
+<table><caption>JSON to Wit</caption><thead><tr><th>JSON</th><th>Wit</th></tr>
 </thead>
 <tbody><tr><td>object</td><td>record</td></tr>
 <tr><td>array</td><td>collection</td></tr>
-<tr><td>string</td><td>stringValue</td></tr>
+<tr><td>string</td><td>stringValue — literal</td></tr>
 <tr><td>number</td><td>numberValue</td></tr>
 <tr><td>boolean</td><td>booleanValue</td></tr>
 <tr><td>null or undefined</td><td>nullValue</td></tr>
 </tbody>
 </table>
-<h2>Text coercion</h2>
-<p>When a value is placed in text (a table cell or inline), it is coerced:
-number and boolean → their string form; <code>nullValue</code> → an empty string.</p>
-<h2>typedValue</h2>
-<p>A capture param carries a shape-probed <code>typedValue</code> when it <strong>looks like</strong> a collection, record, or scalar literal; pure prose
-keeps only its string value. This is what lets <code>|rows @ref|</code> and
-typed captures work — the table renderer reads <code>typedValue</code>.</p>
+<p>Numbers and booleans render as their text; in a table cell <code>null</code> is empty.</p>
+<h2>Parameters as data</h2>
+<p>A use&#39;s parameters are <code>Param</code> objects: <code>{ name, value, typedValue? }</code>,
+with <code>name: null</code> for a positional value. <code>typedValue</code> is set
+when the value looks like a collection, record or scalar — that is how <code>@table(rows: [[a, b], [1, 2]])</code> gets a table. A value that names a
+record or collection (<code>rows: @sites</code>) carries that data, so a
+definition can loop over a parameter.</p>
+<p>On the <code>NodeUse</code>: <code>paramsSource</code> is <code>&#39;parens&#39; | &#39;none&#39;</code>, and <code>argsRaw</code> keeps the text inside <code>(…)</code> so the expander can re-split it against the definition&#39;s
+declared parameters. A <code>DataDef</code> made by <code>@load</code> records
+the alias in <code>loadedFrom</code>.</p>
 <h2>See also</h2>
-<p><a href="/docs/reference/syntax/">Syntax</a> · <a href="/docs/write/tables/">Tables</a> · <a href="/docs/reference/config/">Config</a> · <a href="/docs/reference/limitations/">Limitations</a>.</p>
+<p><a href="/docs/reference/syntax/">Syntax</a> · <a href="/docs/guides/data/">Data guide</a> · <a href="/docs/reference/config/">Config</a> · <a href="/docs/reference/api/">API</a>.</p>
 </article>
 
 === md (exit 0) ===
 # Data model
 
-The value system that data-defs, records, collections, captures, and `load` all share: six value kinds, their JSON mapping, access paths, conditions, and text coercion. Source: `packages/parser/src/ast.ts`.
+The values records, collections, parameters and `@load` share: six kinds, how to reach into them, how conditions test them, and how they map to JSON. Types: `packages/parser/src/ast.ts`.
 
-## The six DataValue kinds
+## Value kinds
 
-**DataValue kinds**
+**DataValue**
 
-| Kind | Literal form | Standalone render |
+| Kind | Written as | AST extras |
 | --- | --- | --- |
-| stringValue | prose or a quoted string | escaped text |
-| numberValue | 42 or 3.14 | the number as text |
-| booleanValue | true or false | true or false as text |
-| nullValue |  | empty in a table cell |
-| record | a brace map | a wit-record table |
-| collection | a bracket list | a wit-collection list |
+| stringValue | any other text | literal — quoted or loaded; never read as markup |
+| numberValue | 42 or 0.050 or -3 | raw — the number as written |
+| booleanValue | exactly true or false | — |
+| nullValue | exactly null | — |
+| record | a brace map of key and value pairs | fields — ordered key and value |
+| collection | a bracket list | items — ordered values |
 
 ```
-#title: Field notes          ~ stringValue
-#count: 42                    ~ numberValue
-#draft: true                  ~ booleanValue
-#note: null                   ~ nullValue
-#site: { name - Docs, year - 2026 }   ~ record
-#tags: [ ref, spec, wit ]     ~ collection
+#site: { name: Docs, founded: 2026, live: true, logo: null } !!
+#tags: [ ref, spec, wit ] !!
+#stats: { p: 0.050, isbn: 0262033844 } !!
+#cite: { title: "a _raw_ title", note: an _emphasised_ note } !!
+
+@site.name (@site.founded) · @tags.1 · p = @stats.p, ISBN @stats.isbn ·
+@cite.title · @cite.note
 ```
 
-Records carry an ordered `fields` list of key/value pairs; collections carry an ordered `items` list. Data-def records need the **hyphen** delimiter; the colon form is call-site only.
+Renders `Docs (2026) · spec · p = 0.050, ISBN 0262033844 · a _raw_ title · an <em>emphasised</em> note`.
+
+- Numbers match `-?[0-9]+(\.[0-9]+)?` and render as written.
+- A quoted value is always text and is used exactly as written; so is every string loaded through `@load`.
+- A record value runs until the next `key:`, so it may hold commas. Records and collections may span lines (commas then optional) and nest.
+- `index`, `count` and `last` are reserved field names (`E_RESERVED_FIELD`).
 
 ## Access paths
 
-A dotted lookup selects a field. Access is **fuzzy**: camelCase, snake_case, and spaced keys all match.
+`@name.field.0` walks records by key and collections by index from 0. Keys match loosely: `first name`, `first_name` and `firstName` are one key (two such keys in one record is `E_AMBIGUOUS_RECORD_KEY`). A missing field renders a marker:
 
 ```
-#person: { firstName - Ada, role - Author }
+#keeper: { first name: Aldous, posts: [ Dunmore, Carrick ] } !!
 
-Name is @person.first_name → Name is Ada
+@keeper.firstName kept @keeper.posts.1, not @keeper.nickname.
 ```
 
-> **Numeric index access renders unresolved.** Verified: `@tags.0` and `@findings.0.claim` both emit `<span class="wit-unresolved">` in the current build. Reach into a collection with `(each)` (below) or feed it to `@table |rows @ref|` instead. See [limitations](/docs/reference/limitations/).
+```
+<p>Aldous kept Carrick, not <span class="wit-unresolved">@keeper.nickname</span>.</p>
+```
 
-## Iteration
+A bare `@name` for a record or collection renders an empty `<div class="wit-node">` placeholder — read a field, loop, or pass it to `@table(rows: @name)`.
 
-`(each @collection as item) … (end)` binds each element to `item`. Inside the loop, reference it with `@item` (a bare reference), or `@item.field` for a record field — **not** `::item::` (that is capture interpolation, a different mechanism).
+## Loops
+
+`(each @list as item) … (end)` binds each element. Read it as `@item` or `@item.field`. Each item also carries `@item.index` (from 0), `@item.count` and `@item.last`. Looping a non-collection is `E_NOT_ITERABLE`.
 
 ```
-#hands: [ { name - Marlow }, { name - Singleton } ]
+#crew: [ { name: Marlow }, { name: Singleton } ] !!
 
 @ul
-(each @hands as item) @li @item.name li@ (end)
+(each @crew as c)
+@li @c.name (@c.index of @c.count) li@
+(end)
 ul@
 ```
 
-Iterating a non-collection raises `E_NOT_ITERABLE`. **Fixture:** `13-iteration/*`.
-
 ## Conditions
-
-The test in an `(if …)` is either existence or a comparison.
 
 **Condition forms**
 
 | Form | True when |
 | --- | --- |
-| if path | the path resolves to a value |
-| if path is X | the value equals X — identity |
-| if path equals X | the value equals X — comparison |
+| if @path | the value is truthy |
+| if @path is VALUE | the value equals VALUE — compared as written; a quoted VALUE compares its text |
+| if ::param:: | inside a definition — the parameter's value is truthy |
+
+Truthy: defined, non-empty, not `false`, not `null`, not `0`. A parameter whose value is a lone data reference (`@m.met`) is tested against that data, not the reference text.
 
 ```
-(if @author) By @author.name (end)
-(if @status is shipped) Live (else) Draft (end)
+#site: { name: Docs, live: false, visits: 0 } !!
+
+(if @site.live)
+Live.
+(else)
+Offline.
+(end)
+
+(if @site.name is Docs)
+Named Docs; (if @site.visits)visited.(else)no visits yet.(end)
+(end)
 ```
 
-**Fixture:** `12-conditionals/*`.
+## JSON mapping
 
-## JSON to Wit mapping
-
-The only shape that crosses the `load` seam.
+What `@load` and `toDataValue` produce.
 
 **JSON to Wit**
 
-| JSON | Wit value |
+| JSON | Wit |
 | --- | --- |
 | object | record |
 | array | collection |
-| string | stringValue |
+| string | stringValue — literal |
 | number | numberValue |
 | boolean | booleanValue |
 | null or undefined | nullValue |
 
-## Text coercion
+Numbers and booleans render as their text; in a table cell `null` is empty.
 
-When a value is placed in text (a table cell or inline), it is coerced: number and boolean → their string form; `nullValue` → an empty string.
+## Parameters as data
 
-## typedValue
+A use's parameters are `Param` objects: `{ name, value, typedValue? }`, with `name: null` for a positional value. `typedValue` is set when the value looks like a collection, record or scalar — that is how `@table(rows: [[a, b], [1, 2]])` gets a table. A value that names a record or collection (`rows: @sites`) carries that data, so a definition can loop over a parameter.
 
-A capture param carries a shape-probed `typedValue` when it **looks like** a collection, record, or scalar literal; pure prose keeps only its string value. This is what lets `|rows @ref|` and typed captures work — the table renderer reads `typedValue`.
+On the `NodeUse`: `paramsSource` is `'parens' | 'none'`, and `argsRaw` keeps the text inside `(…)` so the expander can re-split it against the definition's declared parameters. A `DataDef` made by `@load` records the alias in `loadedFrom`.
 
 ## See also
 
-[Syntax](/docs/reference/syntax/) · [Tables](/docs/write/tables/) · [Config](/docs/reference/config/) · [Limitations](/docs/reference/limitations/).
+[Syntax](/docs/reference/syntax/) · [Data guide](/docs/guides/data/) · [Config](/docs/reference/config/) · [API](/docs/reference/api/).

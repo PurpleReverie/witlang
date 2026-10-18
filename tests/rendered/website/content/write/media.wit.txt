@@ -1,180 +1,170 @@
 === html (exit 0) ===
 <article class="wit-doc"><h1>Images &amp; media</h1>
-<p>Drop in a picture, caption it, size it, align it, and embed audio or video —
-all with writer-friendly parameters, no CSS. Sizing and alignment compile to
-inline styles, so they travel intact into HTML, raw output, and PDF.</p>
+<p>Drop in a picture, caption it, size it, align it, and embed audio or video — all
+with parameters, no CSS. Sizing and alignment compile to inline styles, so they
+travel intact into HTML, raw output, and PDF.</p>
 <h2>A plain image</h2>
 <p>An image needs a source and, for anyone who can&#39;t see it, alternative text:</p>
-<pre>@img |src ./harbour.jpg| |alt The harbour&#39;s east jetty|</pre>
-<p>The <code>src</code> is a path or URL; <code>alt</code> describes the image. Keep
-the whole description on one parameter — an apostrophe inside it is fine.</p>
+<pre>@img(src: ./harbour.jpg, alt: The harbour&#39;s east jetty, at low tide)</pre>
+<pre>&lt;img src=&quot;./harbour.jpg&quot; alt=&quot;The harbour&#39;s east jetty, at low tide&quot;&gt;</pre>
+<p>The <code>src</code> is a path or URL; <code>alt</code> describes the image.
+A value runs to the next parameter name, so it can hold commas and apostrophes
+without quotes. An image takes no body and no closer.</p>
 <h2>A captioned figure</h2>
-<p>Wrap the image in a figure and add a caption to pair a picture with its label:</p>
+<p>Wrap the image in a figure and add a caption:</p>
 <pre>@figure
-@img |src ./chart.svg| |alt Downloads by platform| |size large|
-@figcaption Figure 1. Downloads by platform, this cycle. figcaption@
+@img(src: ./chart.svg, alt: Downloads by platform, size: large)
+(figcaption Figure 1. Downloads by platform, this cycle. figcaption)
 figure@</pre>
 <p>You get a semantic <code>&lt;figure&gt;</code> around the <code>&lt;img&gt;</code> and
 its <code>&lt;figcaption&gt;</code>. A figure centres itself and its caption by
-default, so it drops into a column and looks right with no further fuss.</p>
+default.</p>
 <h2>Sizing</h2>
-<p>The <code>size</code> parameter takes a named preset, a raw pixel number, or a
-percentage. Presets and pixel values <em>cap</em> the width and never enlarge a small
-source; <code>full</code> or a percentage <em>fills</em> the available width:</p>
+<p><code>size</code> takes a named preset, a pixel number, or a percentage. Presets
+and pixel values <em>cap</em> the width and never enlarge a small source; <code>full</code> or a percentage <em>fills</em> the available width:</p>
 <table><thead><tr><th>You write</th><th>Emitted style</th><th>Behaviour</th></tr>
 </thead>
-<tbody><tr><td>size small</td><td>max-width 220px</td><td>caps the width</td></tr>
-<tr><td>size medium</td><td>max-width 380px</td><td>caps the width</td></tr>
-<tr><td>size large</td><td>max-width 600px</td><td>caps the width</td></tr>
-<tr><td>size full</td><td>width 100%</td><td>fills the column</td></tr>
-<tr><td>size 240</td><td>max-width 240px</td><td>caps at that many pixels</td></tr>
-<tr><td>size 50%</td><td>width 50%</td><td>fills that fraction</td></tr>
+<tbody><tr><td>size: small</td><td>max-width 220px</td><td>caps the width</td></tr>
+<tr><td>size: medium</td><td>max-width 380px</td><td>caps the width</td></tr>
+<tr><td>size: large</td><td>max-width 600px</td><td>caps the width</td></tr>
+<tr><td>size: full</td><td>width 100%</td><td>fills the column</td></tr>
+<tr><td>size: 240</td><td>max-width 240px</td><td>caps at that many pixels</td></tr>
+<tr><td>size: 50%</td><td>width 50%</td><td>fills that fraction</td></tr>
 </tbody>
 </table>
-<p>So a preset guarantees an image never balloons past a comfortable width, while <code>full</code> or a percentage lets a chart stretch to the column. A source
-smaller than the cap keeps its natural size — presets only shrink.</p>
 <h2>Alignment</h2>
-<p>The <code>align</code> parameter takes <code>left</code>, <code>center</code>, or <code>right</code> — with a small difference between an image and a figure:</p>
-<ul><li><em>On an image</em>, it block-positions the image itself: centred, pushed right,
-or pushed left within its line.</li>
-<li><em>On a figure</em>, it sets the alignment of the figure&#39;s <em>contents</em> — the image
-and caption together.</li>
-</ul>
-<p>Size and alignment compose. Asking for medium and centred emits both the width
-cap and the centring margins in one style attribute:</p>
-<pre>@img |src ./map.png| |alt Coast survey| |size medium| |align center|</pre>
+<p><code>align</code> takes <code>left</code>, <code>center</code>, or <code>right</code>. On an image it positions the image within its line; on a
+figure it aligns the figure&#39;s contents — image and caption together.</p>
+<p>Size and alignment compose into one style attribute:</p>
+<pre>@img(src: ./map.png, alt: Coast survey, size: medium, align: center)</pre>
+<pre>&lt;img src=&quot;./map.png&quot; alt=&quot;Coast survey&quot; style=&quot;max-width:380px;height:auto;display:block;margin-left:auto;margin-right:auto&quot;&gt;</pre>
 <h2>Links</h2>
-<p>The link text is the body; the address rides in a parameter:</p>
-<pre>Visit @a |href https://example.org| the Example archive a@ for the back issues.</pre>
-<p>That renders &quot;Visit&quot; followed by a link reading &quot;the Example archive&quot;, then the
-rest of the sentence. Omit the address and the link falls back to a harmless
-placeholder, so a half-written link never breaks the build — but fill it in
-before you publish.</p>
-<p>To open a link in a new tab, add a <code>target</code> parameter:</p>
-<pre>@a |href https://example.org| |target _blank| the archive, in a new tab a@</pre>
+<p>The link text is the body; the address is a parameter:</p>
+<pre>Visit (a(href: https://example.org/archive) the back issues a) before Friday.</pre>
+<p>Parentheses inside an address balance, so a URL like <code>https://en.wikipedia.org/wiki/Mercury_(planet)</code> keeps its own. To
+open a link in a new tab, add <code>target: _blank</code>:</p>
+<pre>(a(href: https://example.org, target: _blank) the archive, in a new tab a)</pre>
 <h2>Audio and video</h2>
-<p>Embed a media file with the audio or video node. Give it a source and turn on
-the player controls:</p>
-<pre>@audio |src ./bell.mp3| |controls true| audio@
+<p>Give a media node a source and turn on the player controls:</p>
+<pre>@audio(src: ./bell.mp3, controls: true)
 
-@video |src ./tour.mp4| |controls true| video@</pre>
-<p>Each renders the matching HTML media element with controls shown — a play
-button, a scrubber, a volume control in the browser.</p>
-<aside class="note"><p> 💡 The controls flag needs a value. A bare <code>|controls|</code> is read as a positional parameter and emits <em>no</em> controls; write <code>|controls true|</code> (any value works) to get the player. </p>
-</aside>
+@video(src: ./tour.mp4, controls: true)</pre>
+<pre>&lt;audio src=&quot;./bell.mp3&quot; controls&gt;&lt;/audio&gt;&lt;video src=&quot;./tour.mp4&quot; controls&gt;&lt;/video&gt;</pre>
+<p>Each renders the browser&#39;s player — play button, scrubber, volume.</p>
 <h2>Where media degrades</h2>
-<p>Links survive every output format. Audio and video are HTML-only: Markdown has
-no media element, and a PDF can&#39;t play a video. Treat embedded media as an
-HTML enhancement and make sure the surrounding prose stands without it.</p>
+<p>Links and images survive every output format. Audio and video are HTML-only:
+Markdown has no media element, and a PDF can&#39;t play a video. Make sure the
+surrounding prose stands without them.</p>
 <h2>Paths</h2>
 <p>Keep <code>src</code> paths relative to your document. HTML resolves them
-against wherever the finished file sits. For PDF, the build renders through a
-headless browser and injects a base URL pointing back at your document&#39;s
-directory, so a relative path like <code>./assets/chart.svg</code> still
-resolves. Either way, relative paths are the safe habit.</p>
+against wherever the finished file sits. For PDF, the build points the headless
+browser back at your document&#39;s folder, so <code>./assets/chart.svg</code> still resolves.</p>
 <h2>See also</h2>
-<ul><li><a href="/docs/write/structure/">Structure</a> — an image beside text with rows and columns.</li>
-<li><a href="/docs/write/tables/">Tables</a> — the other construct that carries data in a parameter.</li>
-<li><a href="/docs/write/rendering/">Rendering</a> — how each output format handles media.</li>
+<ul><li><a href="/docs/write/structure/">Structure &amp; layout</a> — an image beside text with rows and columns.</li>
+<li><a href="/docs/write/tables/">Tables</a> — the other node that takes its content as a parameter.</li>
+<li><a href="/docs/write/rendering/">Rendering &amp; styling</a> — how each output format handles media.</li>
 </ul>
 </article>
 
 === md (exit 0) ===
 # Images & media
 
-Drop in a picture, caption it, size it, align it, and embed audio or video — all with writer-friendly parameters, no CSS. Sizing and alignment compile to inline styles, so they travel intact into HTML, raw output, and PDF.
+Drop in a picture, caption it, size it, align it, and embed audio or video — all with parameters, no CSS. Sizing and alignment compile to inline styles, so they travel intact into HTML, raw output, and PDF.
 
 ## A plain image
 
 An image needs a source and, for anyone who can't see it, alternative text:
 
 ```
-@img |src ./harbour.jpg| |alt The harbour's east jetty|
+@img(src: ./harbour.jpg, alt: The harbour's east jetty, at low tide)
 ```
 
-The `src` is a path or URL; `alt` describes the image. Keep the whole description on one parameter — an apostrophe inside it is fine.
+```
+<img src="./harbour.jpg" alt="The harbour's east jetty, at low tide">
+```
+
+The `src` is a path or URL; `alt` describes the image. A value runs to the next parameter name, so it can hold commas and apostrophes without quotes. An image takes no body and no closer.
 
 ## A captioned figure
 
-Wrap the image in a figure and add a caption to pair a picture with its label:
+Wrap the image in a figure and add a caption:
 
 ```
 @figure
-@img |src ./chart.svg| |alt Downloads by platform| |size large|
-@figcaption Figure 1. Downloads by platform, this cycle. figcaption@
+@img(src: ./chart.svg, alt: Downloads by platform, size: large)
+(figcaption Figure 1. Downloads by platform, this cycle. figcaption)
 figure@
 ```
 
-You get a semantic `<figure>` around the `<img>` and its `<figcaption>`. A figure centres itself and its caption by default, so it drops into a column and looks right with no further fuss.
+You get a semantic `<figure>` around the `<img>` and its `<figcaption>`. A figure centres itself and its caption by default.
 
 ## Sizing
 
-The `size` parameter takes a named preset, a raw pixel number, or a percentage. Presets and pixel values *cap* the width and never enlarge a small source; `full` or a percentage *fills* the available width:
+`size` takes a named preset, a pixel number, or a percentage. Presets and pixel values *cap* the width and never enlarge a small source; `full` or a percentage *fills* the available width:
 
 | You write | Emitted style | Behaviour |
 | --- | --- | --- |
-| size small | max-width 220px | caps the width |
-| size medium | max-width 380px | caps the width |
-| size large | max-width 600px | caps the width |
-| size full | width 100% | fills the column |
-| size 240 | max-width 240px | caps at that many pixels |
-| size 50% | width 50% | fills that fraction |
-
-So a preset guarantees an image never balloons past a comfortable width, while `full` or a percentage lets a chart stretch to the column. A source smaller than the cap keeps its natural size — presets only shrink.
+| size: small | max-width 220px | caps the width |
+| size: medium | max-width 380px | caps the width |
+| size: large | max-width 600px | caps the width |
+| size: full | width 100% | fills the column |
+| size: 240 | max-width 240px | caps at that many pixels |
+| size: 50% | width 50% | fills that fraction |
 
 ## Alignment
 
-The `align` parameter takes `left`, `center`, or `right` — with a small difference between an image and a figure:
+`align` takes `left`, `center`, or `right`. On an image it positions the image within its line; on a figure it aligns the figure's contents — image and caption together.
 
-- *On an image*, it block-positions the image itself: centred, pushed right, or pushed left within its line.
-- *On a figure*, it sets the alignment of the figure's *contents* — the image and caption together.
-
-Size and alignment compose. Asking for medium and centred emits both the width cap and the centring margins in one style attribute:
+Size and alignment compose into one style attribute:
 
 ```
-@img |src ./map.png| |alt Coast survey| |size medium| |align center|
+@img(src: ./map.png, alt: Coast survey, size: medium, align: center)
+```
+
+```
+<img src="./map.png" alt="Coast survey" style="max-width:380px;height:auto;display:block;margin-left:auto;margin-right:auto">
 ```
 
 ## Links
 
-The link text is the body; the address rides in a parameter:
+The link text is the body; the address is a parameter:
 
 ```
-Visit @a |href https://example.org| the Example archive a@ for the back issues.
+Visit (a(href: https://example.org/archive) the back issues a) before Friday.
 ```
 
-That renders "Visit" followed by a link reading "the Example archive", then the rest of the sentence. Omit the address and the link falls back to a harmless placeholder, so a half-written link never breaks the build — but fill it in before you publish.
-
-To open a link in a new tab, add a `target` parameter:
+Parentheses inside an address balance, so a URL like `https://en.wikipedia.org/wiki/Mercury_(planet)` keeps its own. To open a link in a new tab, add `target: _blank`:
 
 ```
-@a |href https://example.org| |target _blank| the archive, in a new tab a@
+(a(href: https://example.org, target: _blank) the archive, in a new tab a)
 ```
 
 ## Audio and video
 
-Embed a media file with the audio or video node. Give it a source and turn on the player controls:
+Give a media node a source and turn on the player controls:
 
 ```
-@audio |src ./bell.mp3| |controls true| audio@
+@audio(src: ./bell.mp3, controls: true)
 
-@video |src ./tour.mp4| |controls true| video@
+@video(src: ./tour.mp4, controls: true)
 ```
 
-Each renders the matching HTML media element with controls shown — a play button, a scrubber, a volume control in the browser.
+```
+<audio src="./bell.mp3" controls></audio><video src="./tour.mp4" controls></video>
+```
 
-> 💡 The controls flag needs a value. A bare `|controls|` is read as a positional parameter and emits *no* controls; write `|controls true|` (any value works) to get the player.
+Each renders the browser's player — play button, scrubber, volume.
 
 ## Where media degrades
 
-Links survive every output format. Audio and video are HTML-only: Markdown has no media element, and a PDF can't play a video. Treat embedded media as an HTML enhancement and make sure the surrounding prose stands without it.
+Links and images survive every output format. Audio and video are HTML-only: Markdown has no media element, and a PDF can't play a video. Make sure the surrounding prose stands without them.
 
 ## Paths
 
-Keep `src` paths relative to your document. HTML resolves them against wherever the finished file sits. For PDF, the build renders through a headless browser and injects a base URL pointing back at your document's directory, so a relative path like `./assets/chart.svg` still resolves. Either way, relative paths are the safe habit.
+Keep `src` paths relative to your document. HTML resolves them against wherever the finished file sits. For PDF, the build points the headless browser back at your document's folder, so `./assets/chart.svg` still resolves.
 
 ## See also
 
-- [Structure](/docs/write/structure/) — an image beside text with rows and columns.
-- [Tables](/docs/write/tables/) — the other construct that carries data in a parameter.
-- [Rendering](/docs/write/rendering/) — how each output format handles media.
+- [Structure & layout](/docs/write/structure/) — an image beside text with rows and columns.
+- [Tables](/docs/write/tables/) — the other node that takes its content as a parameter.
+- [Rendering & styling](/docs/write/rendering/) — how each output format handles media.

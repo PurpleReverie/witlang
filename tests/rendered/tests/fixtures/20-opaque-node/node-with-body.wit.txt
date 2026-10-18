@@ -1,5 +1,5 @@
 === html (exit 0) ===
-<article class="wit-doc"><figure><p>  An inline body that the renderer treats opaquely.</p>
+<article class="wit-doc"><figure><p>An inline body that the renderer treats opaquely.</p>
 </figure>
 </article>
 

@@ -1,80 +1,79 @@
 === html (exit 0) ===
 <article class="wit-doc"><h1>Rendering &amp; styling</h1>
-<p>One <code>.wit</code> source builds to four outputs. The <code>-o</code> extension
-picks the format; two flags shape the HTML; three levels of styling take you from
-zero effort to full art direction.</p>
+<p>One <code>.wit</code> source builds to HTML, Markdown, or PDF. The <code>-o</code> extension picks the format; two flags shape the HTML; three levels of styling take
+you from zero effort to full art direction.</p>
 <h2>Pick a format with -o</h2>
-<p>The extension on <code>-o</code> decides what you get:</p>
-<pre>wit build doc.wit -o doc.html    ~ complete self-contained styled page
-wit build doc.wit -o doc.md      ~ GitHub-flavoured Markdown
-wit build doc.wit -o doc.pdf     ~ paginated print-ready PDF</pre>
+<pre>wit build doc.wit -o doc.html    # complete self-contained styled page
+wit build doc.wit -o doc.md      # GitHub-flavoured Markdown
+wit build doc.wit -o doc.pdf     # paginated print-ready PDF</pre>
 <p>With no <code>-o</code>, the HTML prints to stdout — handy for piping:</p>
 <pre>wit build doc.wit | grep &#39;&lt;h1&gt;&#39;</pre>
 <p>&quot;Self-contained&quot; means the theme&#39;s CSS is inlined into the page head: one file
-you can open in any browser or email with no stylesheet shipped alongside. An
+you can open in any browser or email with nothing shipped alongside. An
 unrecognised extension is an error, not a guess.</p>
 <h2>HTML variants: --fragment and --raw</h2>
 <p>To drop the content into a page you already have — a blog template, a CMS — ask
 for a fragment. You get just the bare <code>&lt;article&gt;</code>, no page head and
 no theme:</p>
 <pre>wit build doc.wit --fragment</pre>
-<p>To keep the full page shell but drop the built-in theme, use <code>--raw</code>.
-It leaves a minimal reset instead, so you bring your own CSS:</p>
+<p>To keep the full page but drop the built-in theme, use <code>--raw</code>. It
+leaves a minimal reset, so you bring your own CSS:</p>
 <pre>wit build doc.wit --raw -o doc.html</pre>
 <h2>Styling, three levels</h2>
-<p><strong>Level 1 — the default theme, no work.</strong> Out of the box a built
-document looks like a clean word-processor page: a sans-serif body, a comfortable
-reading measure, an inch of margin on a soft grey canvas. It follows dark-mode
-preference and carries print rules so PDFs paginate sensibly — headings, figures,
-and tables kept from breaking across pages. You write no CSS.</p>
-<p><strong>Level 2 — small overrides with a style block.</strong> To change one
-thing, drop a <code>@@style … style@@</code> literal into the document. Its CSS
-cascades <em>over</em> the theme, touching only what you name. The theme scopes its rules
-to the document&#39;s own <code>.wit-doc</code> class, so scope your overrides there
-too:</p>
+<p><strong>Level 1 — the default theme.</strong> A built document looks like a clean
+word-processor page: a sans-serif body, a comfortable reading measure, a soft grey
+canvas. It follows dark-mode preference and carries print rules so headings,
+figures, and tables don&#39;t break across PDF pages. You write no CSS.</p>
+<p><strong>Level 2 — small overrides with a style block.</strong> To change one thing,
+add a <code>@@style … style@@</code> block. Its body is CSS, kept exactly as
+typed, and it cascades over the theme. The theme scopes its rules to the
+document&#39;s <code>.wit-doc</code> class, so scope your overrides there too:</p>
 <pre>@@style
 .wit-doc { --wit-accent: #2b6a4f; }
+.wit-doc .callout-card { border-left: 3px solid var(--wit-accent); }
 style@@</pre>
-<p><strong>Level 3 — full control with --raw.</strong> Build with <code>--raw</code> for a blank canvas, then style everything with your own style blocks and wrapping
-nodes. The same CSS drives HTML and PDF, so your print rules carry straight into
-the PDF.</p>
-<p>Inside a raw <code>@@</code>@ node body you can inject a value with <code>{{path}}</code> interpolation — useful when a colour or size lives in your
-data:</p>
-<pre>@@style
-.wit-doc { --wit-accent: {{theme.accent}}; }
+<p>Hang your own classes on nodes with a parameter — <code>@div(class: callout-card)</code> — and target them from the style block.</p>
+<p><strong>Level 3 — full control with --raw.</strong> Build with <code>--raw</code> for a
+blank canvas, then style everything yourself. The same CSS drives HTML and PDF, so
+your print rules carry straight into the PDF.</p>
+<h3>Data in a style block</h3>
+<p>Inside a <code>@@</code> block, <code>{{path}}</code> inserts a value — useful
+when a colour or size lives in your data:</p>
+<pre>#brand: { accent: #2b6a4f } !!
+
+@@style
+.wit-doc { --wit-accent: {{brand.accent}}; }
 style@@</pre>
-<aside class="note"><p> 💡 <code>{{path}}</code> is live <em>only</em> inside a raw <code>@@</code>@ block&#39;s body or string — never in ordinary prose, where it stays
-literal. To put a value into running text, define it and reference it by name. </p>
+<p>That emits <code>&lt;style&gt;.wit-doc { --wit-accent: #2b6a4f; }&lt;/style&gt;</code>.</p>
+<aside class="note"><p>💡 <code>{{path}}</code> works only inside a <code>@@</code> block. In prose it stays literal; use <code>@brand.accent</code> there.</p>
 </aside>
 <h2>Markdown, briefly</h2>
 <p>Markdown output is GitHub-flavoured: headings, bold and italic, lists, pipe
 tables, blockquotes. Right for a README, an issue, or any portable plain text.
-A few HTML-only features degrade — a hard line break becomes a space, and embedded
-audio or video has no Markdown equivalent.</p>
+HTML-only features degrade: a hard line break becomes a space, a figure becomes an
+image with its caption as alt text, and audio or video has no equivalent.</p>
 <h2>PDF needs a browser</h2>
 <p>PDF paginates the HTML through a headless Chrome, so a system Chrome or Chromium
 must be installed (or point <code>WIT_CHROME</code> at a browser executable).
 Without one, the build stops and names the fix. HTML and Markdown need no browser.</p>
 <h2>See also</h2>
-<ul><li><a href="/docs/start/install/">Install</a> — set up <code>wit</code> and build your first document.</li>
+<ul><li><a href="/docs/start/install/">Install &amp; your first document</a> — set up <code>wit</code> and build your first document.</li>
 <li><a href="/docs/reference/cli/">CLI reference</a> — every <code>build</code> flag in full.</li>
-<li><a href="/docs/write/components/">Components</a> — the wrapping nodes you hang classes on.</li>
+<li><a href="/docs/guides/literal-raw-css/">Literal, raw &amp; CSS</a> — the raw block forms in depth.</li>
 </ul>
 </article>
 
 === md (exit 0) ===
 # Rendering & styling
 
-One `.wit` source builds to four outputs. The `-o` extension picks the format; two flags shape the HTML; three levels of styling take you from zero effort to full art direction.
+One `.wit` source builds to HTML, Markdown, or PDF. The `-o` extension picks the format; two flags shape the HTML; three levels of styling take you from zero effort to full art direction.
 
 ## Pick a format with -o
 
-The extension on `-o` decides what you get:
-
 ```
-wit build doc.wit -o doc.html    ~ complete self-contained styled page
-wit build doc.wit -o doc.md      ~ GitHub-flavoured Markdown
-wit build doc.wit -o doc.pdf     ~ paginated print-ready PDF
+wit build doc.wit -o doc.html    # complete self-contained styled page
+wit build doc.wit -o doc.md      # GitHub-flavoured Markdown
+wit build doc.wit -o doc.pdf     # paginated print-ready PDF
 ```
 
 With no `-o`, the HTML prints to stdout — handy for piping:
@@ -83,7 +82,7 @@ With no `-o`, the HTML prints to stdout — handy for piping:
 wit build doc.wit | grep '<h1>'
 ```
 
-"Self-contained" means the theme's CSS is inlined into the page head: one file you can open in any browser or email with no stylesheet shipped alongside. An unrecognised extension is an error, not a guess.
+"Self-contained" means the theme's CSS is inlined into the page head: one file you can open in any browser or email with nothing shipped alongside. An unrecognised extension is an error, not a guess.
 
 ## HTML variants: --fragment and --raw
 
@@ -93,7 +92,7 @@ To drop the content into a page you already have — a blog template, a CMS — 
 wit build doc.wit --fragment
 ```
 
-To keep the full page shell but drop the built-in theme, use `--raw`. It leaves a minimal reset instead, so you bring your own CSS:
+To keep the full page but drop the built-in theme, use `--raw`. It leaves a minimal reset, so you bring your own CSS:
 
 ```
 wit build doc.wit --raw -o doc.html
@@ -101,31 +100,40 @@ wit build doc.wit --raw -o doc.html
 
 ## Styling, three levels
 
-**Level 1 — the default theme, no work.** Out of the box a built document looks like a clean word-processor page: a sans-serif body, a comfortable reading measure, an inch of margin on a soft grey canvas. It follows dark-mode preference and carries print rules so PDFs paginate sensibly — headings, figures, and tables kept from breaking across pages. You write no CSS.
+**Level 1 — the default theme.** A built document looks like a clean word-processor page: a sans-serif body, a comfortable reading measure, a soft grey canvas. It follows dark-mode preference and carries print rules so headings, figures, and tables don't break across PDF pages. You write no CSS.
 
-**Level 2 — small overrides with a style block.** To change one thing, drop a `@@style … style@@` literal into the document. Its CSS cascades *over* the theme, touching only what you name. The theme scopes its rules to the document's own `.wit-doc` class, so scope your overrides there too:
+**Level 2 — small overrides with a style block.** To change one thing, add a `@@style … style@@` block. Its body is CSS, kept exactly as typed, and it cascades over the theme. The theme scopes its rules to the document's `.wit-doc` class, so scope your overrides there too:
 
 ```
 @@style
 .wit-doc { --wit-accent: #2b6a4f; }
+.wit-doc .callout-card { border-left: 3px solid var(--wit-accent); }
 style@@
 ```
 
-**Level 3 — full control with --raw.** Build with `--raw` for a blank canvas, then style everything with your own style blocks and wrapping nodes. The same CSS drives HTML and PDF, so your print rules carry straight into the PDF.
+Hang your own classes on nodes with a parameter — `@div(class: callout-card)` — and target them from the style block.
 
-Inside a raw `@@`@ node body you can inject a value with `{{path}}` interpolation — useful when a colour or size lives in your data:
+**Level 3 — full control with --raw.** Build with `--raw` for a blank canvas, then style everything yourself. The same CSS drives HTML and PDF, so your print rules carry straight into the PDF.
+
+### Data in a style block
+
+Inside a `@@` block, `{{path}}` inserts a value — useful when a colour or size lives in your data:
 
 ```
+#brand: { accent: #2b6a4f } !!
+
 @@style
-.wit-doc { --wit-accent: {{theme.accent}}; }
+.wit-doc { --wit-accent: {{brand.accent}}; }
 style@@
 ```
 
-> 💡 `{{path}}` is live *only* inside a raw `@@`@ block's body or string — never in ordinary prose, where it stays literal. To put a value into running text, define it and reference it by name.
+That emits `<style>.wit-doc { --wit-accent: #2b6a4f; }</style>`.
+
+> 💡 `{{path}}` works only inside a `@@` block. In prose it stays literal; use `@brand.accent` there.
 
 ## Markdown, briefly
 
-Markdown output is GitHub-flavoured: headings, bold and italic, lists, pipe tables, blockquotes. Right for a README, an issue, or any portable plain text. A few HTML-only features degrade — a hard line break becomes a space, and embedded audio or video has no Markdown equivalent.
+Markdown output is GitHub-flavoured: headings, bold and italic, lists, pipe tables, blockquotes. Right for a README, an issue, or any portable plain text. HTML-only features degrade: a hard line break becomes a space, a figure becomes an image with its caption as alt text, and audio or video has no equivalent.
 
 ## PDF needs a browser
 
@@ -133,6 +141,6 @@ PDF paginates the HTML through a headless Chrome, so a system Chrome or Chromium
 
 ## See also
 
-- [Install](/docs/start/install/) — set up `wit` and build your first document.
+- [Install & your first document](/docs/start/install/) — set up `wit` and build your first document.
 - [CLI reference](/docs/reference/cli/) — every `build` flag in full.
-- [Components](/docs/write/components/) — the wrapping nodes you hang classes on.
+- [Literal, raw & CSS](/docs/guides/literal-raw-css/) — the raw block forms in depth.

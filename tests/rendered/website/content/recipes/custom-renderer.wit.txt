@@ -1,146 +1,185 @@
 === html (exit 0) ===
 <article class="wit-doc"><h1>Write a custom renderer</h1>
-<p>Walk the expanded Wit AST and emit <strong>your own</strong> target format — LaTeX,
-plain text, RTF, a Slack payload, a JSON intermediate. The two shipped renderers
-(HTML and Markdown) are working references for exactly this. For developers.</p>
+<p>Walk the expanded Wit AST and emit your own format — LaTeX, plain text, a Slack
+payload, a JSON intermediate. The shipped HTML and Markdown renderers are working
+references.</p>
 <h2>Step 1 — Get an expanded document</h2>
-<p>Run <code>parse</code>, <code>resolve</code>, <code>expand</code> (add <code>loadExternalData</code> first if the document loads data), then walk the
-children of the expanded document.</p>
+<p>Run <code>parse</code>, <code>resolve</code> and <code>expand</code> (add <code>loadExternalData</code> after parsing if the document loads data),
+then walk <code>expanded.children</code>.</p>
 <h2>Step 2 — Recurse on <code>node.kind</code></h2>
-<p>This walk produced correct plain-text output when verified:</p>
+<p>A plain-text renderer:</p>
 <pre>import { parse } from &#39;@witlang/parser&#39;;
 import { resolve, expand, isCoreVocabName, RESERVED_OPAQUE } from &#39;@witlang/runtime&#39;;
 
 const expanded = expand(resolve(parse(src, &#39;doc.wit&#39;)));
-const param = (use, n) =&gt; use.params.find(p =&gt; p.name === n)?.value;
+const param = (use, n) =&gt; use.params.find((p) =&gt; p.name === n)?.value;
 
-function renderInline(node) {
+function render(node) {
   switch (node.kind) {
-    case &#39;text&#39;:    return node.value;
-    case &#39;italic&#39;:  return &#39;_&#39;  + node.children.map(renderInline).join(&#39;&#39;) + &#39;_&#39;;
-    case &#39;bold&#39;:    return &#39;**&#39; + node.children.map(renderInline).join(&#39;&#39;) + &#39;**&#39;;
-    case &#39;nodeUse&#39;: return renderUse(node);
-    default:        return &#39;&#39;;
+    case &#39;paragraph&#39;: return node.children.map(render).join(&#39;&#39;) + &#39;\n\n&#39;;
+    case &#39;text&#39;:      return node.value;
+    case &#39;italic&#39;:    return &#39;_&#39;  + node.children.map(render).join(&#39;&#39;) + &#39;_&#39;;
+    case &#39;bold&#39;:      return &#39;**&#39; + node.children.map(render).join(&#39;&#39;) + &#39;**&#39;;
+    case &#39;nodeUse&#39;:   return renderUse(node);
+    default:          return &#39;&#39;;
   }
 }
 
 function renderUse(use) {
   if (use.name === RESERVED_OPAQUE) return `[node type=${param(use, &#39;type&#39;)}]`;
-  const body = (use.body ?? []).map(renderInline).join(&#39;&#39;);
-  if (use.name === &#39;h1&#39;) return `\n# ${body}\n`;
-  if (use.name === &#39;li&#39;) return `  - ${body}`;
-  if (isCoreVocabName(use.name)) return body;  // generic core-vocab branch
-  return body;                                 // user def already inlined by expand
-}</pre>
+  const body = (use.body ?? []).map(render).join(&#39;&#39;).trim();
+  if (use.name === &#39;h1&#39;) return `# ${body}\n\n`;
+  if (use.name === &#39;li&#39;) return `- ${body}\n`;
+  if (use.name === &#39;ul&#39;) return body + &#39;\n\n&#39;;
+  if (isCoreVocabName(use.name)) return body;  // other built-ins: body only
+  return body;
+}
+
+console.log(expanded.children.map(render).join(&#39;&#39;));</pre>
+<p>For this source:</p>
+<pre>(h1 A Tiny Report h1)
+
+Some _emphasised_ and *strong* prose.
+
+@ul
+(li one li)
+(li two li)
+ul@</pre>
+<p>it prints</p>
+<pre># A Tiny Report
+
+Some _emphasised_ and **strong** prose.
+
+- one
+- two</pre>
 <h2>Step 3 — Dispatch a node use three ways</h2>
-<ul><li><strong>The opaque node.</strong> When the name equals <code>RESERVED_OPAQUE</code> (the reserved <code>node</code>), you&#39;re at the <code>@node(type X)</code> extension point — read the <code>type</code> parameter and emit your widget.</li>
-<li><strong>Core vocabulary.</strong> When <code>isCoreVocabName</code> is true,
-take your built-in branch for <code>h1</code>, <code>table</code>, and the rest.</li>
-<li><strong>A user definition.</strong> Otherwise it&#39;s a definition that <code>expand</code> has already inlined — pass the body straight through.</li>
+<ul><li><strong>The opaque node.</strong> When the name is <code>RESERVED_OPAQUE</code> (<code>&#39;node&#39;</code>), you&#39;re at the <code>@node(type: x, …)</code> extension point — read the <code>type</code> parameter and emit your widget.</li>
+<li><strong>Core vocabulary.</strong> When <code>isCoreVocabName(name)</code> is true, take your built-in branch for <code>h1</code>, <code>table</code> and the rest.</li>
+<li><strong>Anything else.</strong> User definitions are already inlined by <code>expand</code>, so what remains is core vocabulary or an unknown name —
+render its body.</li>
 </ul>
 <h2>Step 4 — Read parameters</h2>
-<p>Each node use carries a list of parameters; find one by name and read its value,
-as the <code>param</code> helper above does.</p>
-<h2>Step 5 — Know what <code>expand</code> removes</h2>
-<p>A surviving definition, conditional, iteration, interpolation, or body slot in
-the tree you&#39;re walking signals a pre-expansion tree or an expansion failure —
-error on it or drop it, don&#39;t render it.</p>
-<p><strong>Result.</strong> The walk above turned an <strong>h1</strong>, a paragraph
-with italic and bold runs, and a small list into <code># A Tiny Report</code>, <code>Some <em>emphasised</em> and *<strong>strong</strong>* prose.</code>,
-and two <code>-</code> bullets — verified as plain text.</p>
+<p><code>use.params</code> is a list of <code>{ name, value }</code> entries,
+with <code>value</code> the text as written. When it looks like data, <code>typedValue</code> holds the parsed record, collection or scalar. Find
+one by name, as the <code>param</code> helper does.</p>
+<h2>Step 5 — Know what expand removes</h2>
+<p>Definitions, data definitions, <code>(if)</code>, <code>(each)</code>,
+interpolations and body slots never reach you, and <code>&lt;% %&gt;</code> scripts
+have already run. Seeing one means you were handed an unexpanded tree.</p>
+<h2>Pitfalls</h2>
+<ul><li><strong>Trim bodies.</strong> A body keeps the spaces next to its tags: <code>(em truly em)</code> has the text <code>&quot; truly &quot;</code>. The
+shipped renderers trim at the edges; so should yours.</li>
+<li><strong>Bodies hold blocks.</strong> A container&#39;s body is a list of blocks
+(paragraphs, nested uses), an inline use&#39;s body a list of inlines. Handle <code>paragraph</code> inside <code>render</code>, as above.</li>
+<li><strong>Closeless uses.</strong> <code>use.body</code> is <code>null</code> for a use with no body — <code>@hr</code>, <code>@img(…)</code>.</li>
+<li><strong>Comments and raw nodes.</strong> Comments survive expansion; drop
+them. A raw use (<code>use.raw</code>) has one verbatim text child — emit it
+as is.</li>
+</ul>
 <h2>The AST surface</h2>
 <p>A block is a paragraph, comment, node use, definition, data definition,
-reference, conditional, iteration, or script block. An inline is text, italic,
-bold, interpolation, body slot, node use, script call, or comment. A node use
-carries its name, parameters, body, and flags. Inspect any file&#39;s tree first with <code>wit parse path/to/file.wit</code>, which prints the AST as JSON.</p>
-<h2>Pitfalls</h2>
-<ul><li><strong>Sync <code>fileReader</code>.</strong> As in embedding, <code>resolve</code> takes a synchronous <code>fileReader</code>, not an async <code>readFile</code> —
-older prose is stale here.</li>
-<li><strong>Handle scripts and comments.</strong> Decide explicitly what to do with
-a script block (evaluate it if you ship a script runtime, else drop it) — the
-shipped Markdown renderer drops comments and scripts.</li>
-</ul>
-<h2>Grounding</h2>
-<p>The two shipped renderers are the working reference — the HTML renderer and the
-Markdown renderer, each with a green test suite. The Markdown renderer&#39;s dispatch
-— hand-rolled mappings for <code>h1</code> through <code>table</code>, transparent
-sectioning wrappers, and unknown uses passed through unwrapped — is the model to
-copy.</p>
+reference, conditional, iteration or script block; after expansion you see
+paragraphs, comments and node uses. An inline is text, italic, bold or a node
+use. Print any file&#39;s tree with <code>wit parse file.wit</code>. Types: <a href="/docs/build/ast-reference/">AST reference</a>.</p>
 <h2>See also</h2>
-<p><a href="/docs/recipes/embed-parser/">Embed the Wit parser</a> shares the front
-half of the pipeline; <a href="/docs/project/extending/">How to add a node or renderer</a> covers the
-extension seams; <a href="/docs/build/architecture/">Architecture</a> maps the AST boundaries.</p>
+<p><a href="/docs/build/custom-renderer/">Build your own renderer</a> has the full
+contract; <a href="/docs/recipes/embed-parser/">Embed the Wit parser</a> shares the
+front half of the pipeline; <a href="/docs/build/architecture/">Architecture</a> maps the stages.</p>
 </article>
 
 === md (exit 0) ===
 # Write a custom renderer
 
-Walk the expanded Wit AST and emit **your own** target format — LaTeX, plain text, RTF, a Slack payload, a JSON intermediate. The two shipped renderers (HTML and Markdown) are working references for exactly this. For developers.
+Walk the expanded Wit AST and emit your own format — LaTeX, plain text, a Slack payload, a JSON intermediate. The shipped HTML and Markdown renderers are working references.
 
 ## Step 1 — Get an expanded document
 
-Run `parse`, `resolve`, `expand` (add `loadExternalData` first if the document loads data), then walk the children of the expanded document.
+Run `parse`, `resolve` and `expand` (add `loadExternalData` after parsing if the document loads data), then walk `expanded.children`.
 
 ## Step 2 — Recurse on `node.kind`
 
-This walk produced correct plain-text output when verified:
+A plain-text renderer:
 
 ```
 import { parse } from '@witlang/parser';
 import { resolve, expand, isCoreVocabName, RESERVED_OPAQUE } from '@witlang/runtime';
 
 const expanded = expand(resolve(parse(src, 'doc.wit')));
-const param = (use, n) => use.params.find(p => p.name === n)?.value;
+const param = (use, n) => use.params.find((p) => p.name === n)?.value;
 
-function renderInline(node) {
+function render(node) {
   switch (node.kind) {
-    case 'text':    return node.value;
-    case 'italic':  return '_'  + node.children.map(renderInline).join('') + '_';
-    case 'bold':    return '**' + node.children.map(renderInline).join('') + '**';
-    case 'nodeUse': return renderUse(node);
-    default:        return '';
+    case 'paragraph': return node.children.map(render).join('') + '\n\n';
+    case 'text':      return node.value;
+    case 'italic':    return '_'  + node.children.map(render).join('') + '_';
+    case 'bold':      return '**' + node.children.map(render).join('') + '**';
+    case 'nodeUse':   return renderUse(node);
+    default:          return '';
   }
 }
 
 function renderUse(use) {
   if (use.name === RESERVED_OPAQUE) return `[node type=${param(use, 'type')}]`;
-  const body = (use.body ?? []).map(renderInline).join('');
-  if (use.name === 'h1') return `\n# ${body}\n`;
-  if (use.name === 'li') return `  - ${body}`;
-  if (isCoreVocabName(use.name)) return body;  // generic core-vocab branch
-  return body;                                 // user def already inlined by expand
+  const body = (use.body ?? []).map(render).join('').trim();
+  if (use.name === 'h1') return `# ${body}\n\n`;
+  if (use.name === 'li') return `- ${body}\n`;
+  if (use.name === 'ul') return body + '\n\n';
+  if (isCoreVocabName(use.name)) return body;  // other built-ins: body only
+  return body;
 }
+
+console.log(expanded.children.map(render).join(''));
+```
+
+For this source:
+
+```
+(h1 A Tiny Report h1)
+
+Some _emphasised_ and *strong* prose.
+
+@ul
+(li one li)
+(li two li)
+ul@
+```
+
+it prints
+
+```
+# A Tiny Report
+
+Some _emphasised_ and **strong** prose.
+
+- one
+- two
 ```
 
 ## Step 3 — Dispatch a node use three ways
 
-- **The opaque node.** When the name equals `RESERVED_OPAQUE` (the reserved `node`), you're at the `@node(type X)` extension point — read the `type` parameter and emit your widget.
-- **Core vocabulary.** When `isCoreVocabName` is true, take your built-in branch for `h1`, `table`, and the rest.
-- **A user definition.** Otherwise it's a definition that `expand` has already inlined — pass the body straight through.
+- **The opaque node.** When the name is `RESERVED_OPAQUE` (`'node'`), you're at the `@node(type: x, …)` extension point — read the `type` parameter and emit your widget.
+- **Core vocabulary.** When `isCoreVocabName(name)` is true, take your built-in branch for `h1`, `table` and the rest.
+- **Anything else.** User definitions are already inlined by `expand`, so what remains is core vocabulary or an unknown name — render its body.
 
 ## Step 4 — Read parameters
 
-Each node use carries a list of parameters; find one by name and read its value, as the `param` helper above does.
+`use.params` is a list of `{ name, value }` entries, with `value` the text as written. When it looks like data, `typedValue` holds the parsed record, collection or scalar. Find one by name, as the `param` helper does.
 
-## Step 5 — Know what `expand` removes
+## Step 5 — Know what expand removes
 
-A surviving definition, conditional, iteration, interpolation, or body slot in the tree you're walking signals a pre-expansion tree or an expansion failure — error on it or drop it, don't render it.
-
-**Result.** The walk above turned an **h1**, a paragraph with italic and bold runs, and a small list into `# A Tiny Report`, `Some _emphasised_ and **strong** prose.`, and two `-` bullets — verified as plain text.
-
-## The AST surface
-
-A block is a paragraph, comment, node use, definition, data definition, reference, conditional, iteration, or script block. An inline is text, italic, bold, interpolation, body slot, node use, script call, or comment. A node use carries its name, parameters, body, and flags. Inspect any file's tree first with `wit parse path/to/file.wit`, which prints the AST as JSON.
+Definitions, data definitions, `(if)`, `(each)`, interpolations and body slots never reach you, and `<% %>` scripts have already run. Seeing one means you were handed an unexpanded tree.
 
 ## Pitfalls
 
-- **Sync `fileReader`.** As in embedding, `resolve` takes a synchronous `fileReader`, not an async `readFile` — older prose is stale here.
-- **Handle scripts and comments.** Decide explicitly what to do with a script block (evaluate it if you ship a script runtime, else drop it) — the shipped Markdown renderer drops comments and scripts.
+- **Trim bodies.** A body keeps the spaces next to its tags: `(em truly em)` has the text `" truly "`. The shipped renderers trim at the edges; so should yours.
+- **Bodies hold blocks.** A container's body is a list of blocks (paragraphs, nested uses), an inline use's body a list of inlines. Handle `paragraph` inside `render`, as above.
+- **Closeless uses.** `use.body` is `null` for a use with no body — `@hr`, `@img(…)`.
+- **Comments and raw nodes.** Comments survive expansion; drop them. A raw use (`use.raw`) has one verbatim text child — emit it as is.
 
-## Grounding
+## The AST surface
 
-The two shipped renderers are the working reference — the HTML renderer and the Markdown renderer, each with a green test suite. The Markdown renderer's dispatch — hand-rolled mappings for `h1` through `table`, transparent sectioning wrappers, and unknown uses passed through unwrapped — is the model to copy.
+A block is a paragraph, comment, node use, definition, data definition, reference, conditional, iteration or script block; after expansion you see paragraphs, comments and node uses. An inline is text, italic, bold or a node use. Print any file's tree with `wit parse file.wit`. Types: [AST reference](/docs/build/ast-reference/).
 
 ## See also
 
-[Embed the Wit parser](/docs/recipes/embed-parser/) shares the front half of the pipeline; [How to add a node or renderer](/docs/project/extending/) covers the extension seams; [Architecture](/docs/build/architecture/) maps the AST boundaries.
+[Build your own renderer](/docs/build/custom-renderer/) has the full contract; [Embed the Wit parser](/docs/recipes/embed-parser/) shares the front half of the pipeline; [Architecture](/docs/build/architecture/) maps the stages.

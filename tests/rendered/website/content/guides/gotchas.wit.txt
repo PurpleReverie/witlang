@@ -1,278 +1,141 @@
 === html (exit 0) ===
 <article class="wit-doc"><h1>Gotchas &amp; anti-patterns</h1>
-<p>The page to read when you feel like you are fighting the parser. Most of the time
-Wit gets out of your way — natural prose that resembles syntax stays prose. But a
-handful of constructs <strong>do</strong> mis-fire, a few are outright bugs to
-route around, and the last section is the do/avoid checklist. Each item is
-re-verified against the current build.</p>
+<p>Read this when Wit does something you did not expect. Ordinary prose stays
+prose; the surprises are a short list, each with its fix.</p>
 <h2>Prose that safely looks like syntax</h2>
-<p>These all <strong>stay prose</strong> — the parser is careful not to fire by
-accident:</p>
-<ul><li><strong>Em-dash is not the parameter separator.</strong> The separator is the
-exact three bytes space-hyphen-space; an em-dash and numeric ranges stay prose: <code>The key — value pair, 1995 — 2010.</code> (em-dash-vs-hyphen).</li>
-<li><strong>A leading greater-than is not a blockquote.</strong> A line beginning <code>&gt;</code> is ordinary text (blockquote-leader).</li>
-<li><strong>A mid-sentence &quot;digit-period-space&quot; is not an ordered list.</strong> <code>It happened in 1970. It was quiet.</code> stays one paragraph
-(year-period-space).</li>
-<li><strong>Digit-flanked asterisks are arithmetic, not emphasis.</strong> <code>5*6*7</code> and <code>2*3*4*5</code> stay literal (mid-line-arithmetic).</li>
-<li><strong>A home path is not a comment.</strong> <code>~/Documents/notes.txt</code> in prose is text; a line comment needs a tilde <em>then a space</em> (tilde-home-path).</li>
-<li><strong>An apostrophe after italic is safe.</strong> <code><em>word</em>&#39;s</code> closes the italic and keeps the <code>&#39;s</code> (apostrophe-after-italic).</li>
-<li><strong>Nesting has no depth cap</strong> (deep-nesting), and <strong>multiple
-blank lines collapse</strong> to a single paragraph break (multi-blank-line).</li>
+<p>None of these needs an escape — each renders exactly as typed:</p>
+<pre>Contact jane.doe@uni.edu about C# and F#, see https://x.org/docs#intro, or
+tweet #MeToo. Report effects (if any) in the table. The result was
+surprising!! The data [...] were incomplete. We compute P(A|B) and |x|.
+It took ~5 minutes to reach ~/data. I multiplied 5*6*7 in snake_case_names.</pre>
+<p>Also prose: a line starting with the word &quot;reference&quot; and no path, <code>doi:10.1/abc</code>-style identifiers, and label lines such as <code>Interviewer: How was it?</code> — inside node bodies too.</p>
+<h2>Parentheses must touch the name</h2>
+<p><code>@weil (1952)</code> is a reference followed by a year in parentheses; <code>@weil(1952)</code> passes a parameter. For a use to take parameters,
+the <code>(</code> must be glued to the name.</p>
+<h2>A glued statement after a letter is prose</h2>
+<p><code>Done(end)</code> reads like a function call, so the <code>(end)</code> never closes its statement and you get <code>E_UNCLOSED_STATEMENT</code>. Put punctuation or a space before it — <code>Done.(end)</code>, <code>Done (end)</code>. After a reference or
+another statement, gluing is fine: <code>@a(if @a.last)(else), (end)</code>.</p>
+<h2>A close pairs with the nearest open</h2>
+<pre>See @a(href: a.org) here, and @a(href: b.org) the second site a@.</pre>
+<pre>&lt;p&gt;See &lt;a href=&quot;a.org&quot;&gt;&lt;/a&gt; here, and &lt;a href=&quot;b.org&quot;&gt;the second site&lt;/a&gt;.&lt;/p&gt;</pre>
+<p>The first link has no body. Close each use, or use the parenthesis form: <code>(a(href: a.org) here a)</code>.</p>
+<h2>Values run to the next declared key</h2>
+<p>A <code>word:</code> inside a value is part of the value unless <code>word</code> is a parameter of that node. So a misspelt key does not
+fail — <code>@card(title: Alpha, colour: red)</code> gives <code>title</code> the value <code>Alpha, colour: red</code> when <code>#card(title)</code> declares only <code>title</code>. Only an unknown <em>first</em> key is <code>E_UNKNOWN_PARAM</code>. A positional value cannot start with <code>word:</code> — it reads as a key. Pass it by name.</p>
+<h2>Typos: errors versus markers</h2>
+<p>An undefined name — <code>@weill</code>, <code>@boook.title</code> — is <code>E_UNRESOLVED_REFERENCE</code>. A missing field on a defined record — <code>@book.isbn</code> — renders an unresolved marker and the build goes on.
+Search the output for <code>wit-unresolved</code> before publishing.</p>
+<h2>Data traps</h2>
+<ul><li><code>[ red green blue ]</code> is one item. Separate items with commas or
+newlines.</li>
+<li>A space ends a data path: <code>@keeper.years at post</code> reads only <code>@keeper.years</code>. Use <code>@keeper.yearsAtPost</code> or <code>@keeper.years_at_post</code>.</li>
+<li><code>index</code>, <code>count</code> and <code>last</code> are reserved
+field names — <code>E_RESERVED_FIELD</code>.</li>
+<li>In prose use <code>@book.title</code>. <code>{{book.title}}</code> works only in raw bodies, and <code>::title::</code> only inside
+definitions.</li>
 </ul>
-<h2>The one that surprises everyone: an email in prose</h2>
-<p>An <code>@</code> that follows a word character is <strong>not</strong> read as
-opening a node — but <code>word@</code> (a word pressed against a following <code>@</code>) <strong>is read as a node close</strong>. So an email address
-written plainly in prose splits the paragraph and drops the local part:</p>
-<pre>Contact keeper@example.org for archive access.</pre>
-<p>That renders as two paragraphs — <code>Contact</code> and <code>example.org for
-archive access.</code> — because <code>keeper@</code> was consumed as a close
-token. To show an address literally, wrap it in frozen inline code.</p>
-<h2>The colon-scatter false positive</h2>
-<p>A space-free <code id="value"></code> token buried in real prose still lifts as a
-parameter:</p>
-<pre>@thing the variable name:Tauraj is bad thing@</pre>
-<p><code>name</code> is lifted even though you meant it as prose. Fix by escaping the colon
-(<code>name:</code>) or adding a space (<code>name: …</code>). The same bites
-URLs, ratios, and clock times written inside a scatter body.</p>
-<h2>The record comma trap</h2>
-<p>An unquoted comma inside a record value splits the field — <code>E_MALFORMED_RECORD</code>:</p>
-<pre>#cite: { author - Boud, D., year - 2024 }    ~ splits into a keyless field
-#cite: { author: &quot;Boud, D.&quot;, year: 2024 }    ~ quote to keep the comma</pre>
-<h2>Glued statements are not recognised</h2>
-<p>A <code>(if …)</code>, <code>(each …)</code>, or <code>(end)</code> is
-recognised only when its <code>(</code> follows whitespace or a line start. Glue
-one to a preceding <code>)</code> and it renders literally:</p>
-<pre>(each @xs as x)(if @x is a)Y(end)(end)      ~ inner (if …) prints as text
-(each @xs as x) (if @x is a) Y (end) (end)  ~ works</pre>
-<p> Keep a space or newline between adjacent statements.</p>
-<h2>The greedy-bind and mixing traps</h2>
-<p>A bodyless pipes call greedily swallows forward to the next matching close — <code>E_UNCLOSED_NODE</code>. Give it an explicit <code>name@</code>, a blank
-line after it, or place it last. And record-arg is exclusive: combining <code>{ … }</code> with parens or pipes collected before it is <code>E_MIXED_PARAM_SOURCE</code>. Both are covered in <a href="/docs/guides/parameters/">Parameters</a>.</p>
-<h2>A comment as a container&#39;s first line</h2>
-<p>A <code>~comment</code> on the <strong>first</strong> line of a container body,
-with content right after, collapses the following blocks into one paragraph:</p>
-<pre>@section
-~ note
-@h2 T h2@
-Body
-section@</pre>
-<p>Emits the heading wrongly nested in a paragraph — <code>&lt;section&gt;&lt;p&gt;&lt;h2&gt;T&lt;/h2&gt;Body&lt;/p&gt;&lt;/section&gt;</code>. <strong>Fix:</strong> a
-blank line after the comment → <code>&lt;section&gt;&lt;h2&gt;T&lt;/h2&gt;&lt;p&gt;Body&lt;/p&gt;&lt;/section&gt;</code> (see <a href="/docs/write/comments/">Comments</a>; block comments close with the exact <code>~~/</code> fence).</p>
-<h2>Multi-word key access via spaces fails</h2>
-<p>A data-access segment ends at a space, so a multi-word key written with spaces
-does not resolve — <code>@keeper.years at post</code> reads only <code>@keeper.years</code>. Reach multi-word keys through the space-free camel
-or snake spelling (see <a href="/docs/guides/data/">Data access</a>).</p>
-<h2>Index access renders unresolved</h2>
-<p><code>@list.0</code> and <code>@rec.0.field</code> currently emit <code>&lt;span class=&quot;wit-unresolved&quot;&gt;</code> rather than the element. <strong>Fix:</strong> reach into collections with <code>(each)</code> or <code>@table |rows @ref|</code>.</p>
-<h2>The loop variable is a reference not a capture</h2>
-<p>Inside <code>(each @c as item)</code>, reference the element with <code>@item</code> — <strong>not</strong> <code>::item::</code>, which is
-capture interpolation and stays unresolved in a loop.</p>
-<h2>A single-line def with captures</h2>
-<p>A single-line <code>#def</code> that declares <code>||captures||</code> renders the literal capture list. <strong>Fix:</strong> use the block form for any
-def with captures.</p>
-<h2>Form-fill needs two or more lines</h2>
-<p>A bare opener with a single <code>key: value</code> line is read as prose, not
-a form-fill call. <strong>Fix:</strong> add a second field, or use the record-arg
-form. A <code>key:</code> with an empty same-line value consumes the block
-beneath; continuation must be <strong>strictly deeper</strong> indented.</p>
-<h2>The multi-line-call bugs and two cosmetic quirks</h2>
-<ul><li>A parens call across a newline breaks — the remainder leaks into the text
-. Keep parens calls on one line.</li>
-<li>A newline inside a single <code>|…|</code> pipe value does not span lines
-— <code>E_UNCLOSED_NODE</code> (06-parameters-pipes/multi-line-value). Use a body
-form for multi-line values.</li>
-<li>Following a template that has no body slot with body content silently drops
-that body (05-nodes-parens/parens-then-body). Pass bodies with pipes.</li>
-<li><strong>Cosmetic:</strong> <code>@figure</code> can wrap a block <code>@figcaption</code> in a <code>&lt;p&gt;</code>, and a frozen <code>@@table</code> will not resolve <code>@ref</code> rows — use a plain <code>@table</code> when rows read from data.</li>
+<h2>Known issues</h2>
+<p>These misbehave in the current build; use the workaround.</p>
+<ul><li><strong>A forgotten <code>!!</code> loses text.</strong> A <code>#name:</code> value block with no <code>!!</code> silently swallows
+everything up to the next blank line. Check that every value block closes.</li>
+<li><strong>Inline statement holding a node.</strong> In a paragraph, <code>(if @x) (em hi em) (end)</code> splits the paragraph in three. Move
+the condition into a definition that tests a parameter.</li>
+<li><strong>Parenthesis form glued after <code>)</code>.</strong> <code>(em hot em)(em sweet em)</code> leaves the second as text. Put a space
+between them, or use <code>@em … em@</code>.</li>
+<li><strong><code>span</code> on its own line.</strong> It wraps a paragraph
+inside the span. Keep <code>span</code> inside a sentence, or use another
+inline node.</li>
+<li><strong>Quotes in collections.</strong> <code>[ &quot;Came, H.&quot;, Weil ]</code> splits at the comma and keeps the quotes. Use a list of records.</li>
 </ul>
-<h2>Delimiter and param traps</h2>
-<table><caption>Delimiter and param traps</caption><thead><tr><th>Trap</th><th>What happens</th><th>Fix</th></tr>
-</thead>
-<tbody><tr><td>colon delimiter in a data-def record</td><td>LSP rejects it as E_MALFORMED_RECORD</td><td>use the hyphen delimiter</td></tr>
-<tr><td>multi-word colon value in parens</td><td>breaks the call</td><td>quote it or use space style</td></tr>
-<tr><td>a dotted path inside parens or record values</td><td>confuses close detection</td><td>use pipes or form-fill for path values</td></tr>
-<tr><td>an at-sign inside record values like an email</td><td>breaks parsing</td><td>keep at-strings out of record values</td></tr>
-</tbody>
-</table>
-<h2>Anti-patterns</h2>
+<h2>Do and avoid</h2>
 <table><caption>Do / avoid</caption><thead><tr><th>Do</th><th>Avoid</th></tr>
 </thead>
-<tbody><tr><td>content in the body — metadata in params</td><td>stuffing content into params</td></tr>
-<tr><td>lift duplicated lists into data plus each</td><td>hand-repeating list items</td></tr>
-<tr><td>wrap opaque nodes in named defs</td><td>scattering raw node type X calls</td></tr>
-<tr><td>name citations by idea</td><td>numbering citations by hand</td></tr>
-<tr><td>hyphen delimiter in data-defs</td><td>colon delimiter in data-defs</td></tr>
-<tr><td>conditionals and each over scripts</td><td>reaching for scripts first</td></tr>
-<tr><td>place pipes-form calls last</td><td>leaving an open pipes call before a body use</td></tr>
-<tr><td>schema-array tables</td><td>inline CSV for structured data</td></tr>
+<tbody><tr><td>content in the body and metadata in parameters</td><td>stuffing content into parameters</td></tr>
+<tr><td>lift repeated lists into data plus each</td><td>hand-repeating list items</td></tr>
+<tr><td>name definitions for what they mean</td><td>naming them for how they look</td></tr>
+<tr><td>conditionals and loops over data</td><td>reaching for scripts first</td></tr>
+<tr><td>one definition per repeated shape</td><td>copy-pasting markup</td></tr>
 </tbody>
 </table>
-<aside class="note"><p>The LSP is <strong>stricter</strong> than the CLI in spots — a file can <code>wit check</code> clean yet show IDE squiggles (notably the colon-delimiter
-record). Prefer the portable form so both agree.</p>
-</aside>
-<h2>The fixes, at a glance</h2>
-<ul><li>Email or <code>word@</code> in prose → wrap it in frozen inline code.</li>
-<li>Colon false positive → <code>:</code> or a space.</li>
-<li>Record comma → quote the value.</li>
-<li>Leading comment in a container → blank line after it.</li>
-<li>Bodyless pipes → explicit <code>name@</code>, blank line, or last.</li>
-<li>Glued statements → keep a space.</li>
-<li>Spaced multi-word access → camel or snake spelling.</li>
-<li>Index access → <code>(each)</code> or a data-driven <code>@table</code>.</li>
-<li>Loop element → <code>@item</code>, not <code>::item::</code>.</li>
-<li>Def with captures → block form.</li>
-<li>Single-line form-fill → add a field or use record-arg.</li>
-<li>Data in prose → <code>@field</code>, not <code>{{…}}</code>.</li>
-</ul>
 <h2>See also</h2>
-<p><a href="/docs/guides/parameters/">Parameters</a> · <a href="/docs/guides/parameters/">Colon-scatter</a> · <a href="/docs/guides/escapes/">Escapes</a> · <a href="/docs/guides/data/">Data access</a> · <a href="/docs/guides/conditionals/">Conditionals</a> · <a href="/docs/guides/iteration/">Iteration</a> · <a href="/docs/reference/errors/">Errors</a></p>
+<p><a href="/docs/guides/escapes/">Escapes</a> · <a href="/docs/guides/parameters/">Parameters</a> · <a href="/docs/guides/data/">Data</a> · <a href="/docs/guides/conditionals/">Conditionals</a> · <a href="/docs/reference/errors/">Errors</a></p>
 </article>
 
 === md (exit 0) ===
 # Gotchas & anti-patterns
 
-The page to read when you feel like you are fighting the parser. Most of the time Wit gets out of your way — natural prose that resembles syntax stays prose. But a handful of constructs **do** mis-fire, a few are outright bugs to route around, and the last section is the do/avoid checklist. Each item is re-verified against the current build.
+Read this when Wit does something you did not expect. Ordinary prose stays prose; the surprises are a short list, each with its fix.
 
 ## Prose that safely looks like syntax
 
-These all **stay prose** — the parser is careful not to fire by accident:
-
-- **Em-dash is not the parameter separator.** The separator is the exact three bytes space-hyphen-space; an em-dash and numeric ranges stay prose: `The key — value pair, 1995 — 2010.` (em-dash-vs-hyphen).
-- **A leading greater-than is not a blockquote.** A line beginning `>` is ordinary text (blockquote-leader).
-- **A mid-sentence "digit-period-space" is not an ordered list.** `It happened in 1970. It was quiet.` stays one paragraph (year-period-space).
-- **Digit-flanked asterisks are arithmetic, not emphasis.** `5*6*7` and `2*3*4*5` stay literal (mid-line-arithmetic).
-- **A home path is not a comment.** `~/Documents/notes.txt` in prose is text; a line comment needs a tilde *then a space* (tilde-home-path).
-- **An apostrophe after italic is safe.** `_word_'s` closes the italic and keeps the `'s` (apostrophe-after-italic).
-- **Nesting has no depth cap** (deep-nesting), and **multiple blank lines collapse** to a single paragraph break (multi-blank-line).
-
-## The one that surprises everyone: an email in prose
-
-An `@` that follows a word character is **not** read as opening a node — but `word@` (a word pressed against a following `@`) **is read as a node close**. So an email address written plainly in prose splits the paragraph and drops the local part:
+None of these needs an escape — each renders exactly as typed:
 
 ```
-Contact keeper@example.org for archive access.
+Contact jane.doe@uni.edu about C# and F#, see https://x.org/docs#intro, or
+tweet #MeToo. Report effects (if any) in the table. The result was
+surprising!! The data [...] were incomplete. We compute P(A|B) and |x|.
+It took ~5 minutes to reach ~/data. I multiplied 5*6*7 in snake_case_names.
 ```
 
-That renders as two paragraphs — `Contact` and `example.org for archive access.` — because `keeper@` was consumed as a close token. To show an address literally, wrap it in frozen inline code.
+Also prose: a line starting with the word "reference" and no path, `doi:10.1/abc`-style identifiers, and label lines such as `Interviewer: How was it?` — inside node bodies too.
 
-## The colon-scatter false positive
+## Parentheses must touch the name
 
-A space-free `` token buried in real prose still lifts as a parameter:
+`@weil (1952)` is a reference followed by a year in parentheses; `@weil(1952)` passes a parameter. For a use to take parameters, the `(` must be glued to the name.
 
-```
-@thing the variable name:Tauraj is bad thing@
-```
+## A glued statement after a letter is prose
 
-`name` is lifted even though you meant it as prose. Fix by escaping the colon (`name:`) or adding a space (`name: …`). The same bites URLs, ratios, and clock times written inside a scatter body.
+`Done(end)` reads like a function call, so the `(end)` never closes its statement and you get `E_UNCLOSED_STATEMENT`. Put punctuation or a space before it — `Done.(end)`, `Done (end)`. After a reference or another statement, gluing is fine: `@a(if @a.last)(else), (end)`.
 
-## The record comma trap
-
-An unquoted comma inside a record value splits the field — `E_MALFORMED_RECORD`:
+## A close pairs with the nearest open
 
 ```
-#cite: { author - Boud, D., year - 2024 }    ~ splits into a keyless field
-#cite: { author: "Boud, D.", year: 2024 }    ~ quote to keep the comma
+See @a(href: a.org) here, and @a(href: b.org) the second site a@.
 ```
 
-## Glued statements are not recognised
-
-A `(if …)`, `(each …)`, or `(end)` is recognised only when its `(` follows whitespace or a line start. Glue one to a preceding `)` and it renders literally:
-
 ```
-(each @xs as x)(if @x is a)Y(end)(end)      ~ inner (if …) prints as text
-(each @xs as x) (if @x is a) Y (end) (end)  ~ works
+<p>See <a href="a.org"></a> here, and <a href="b.org">the second site</a>.</p>
 ```
 
-Keep a space or newline between adjacent statements.
+The first link has no body. Close each use, or use the parenthesis form: `(a(href: a.org) here a)`.
 
-## The greedy-bind and mixing traps
+## Values run to the next declared key
 
-A bodyless pipes call greedily swallows forward to the next matching close — `E_UNCLOSED_NODE`. Give it an explicit `name@`, a blank line after it, or place it last. And record-arg is exclusive: combining `{ … }` with parens or pipes collected before it is `E_MIXED_PARAM_SOURCE`. Both are covered in [Parameters](/docs/guides/parameters/).
+A `word:` inside a value is part of the value unless `word` is a parameter of that node. So a misspelt key does not fail — `@card(title: Alpha, colour: red)` gives `title` the value `Alpha, colour: red` when `#card(title)` declares only `title`. Only an unknown *first* key is `E_UNKNOWN_PARAM`. A positional value cannot start with `word:` — it reads as a key. Pass it by name.
 
-## A comment as a container's first line
+## Typos: errors versus markers
 
-A `~comment` on the **first** line of a container body, with content right after, collapses the following blocks into one paragraph:
+An undefined name — `@weill`, `@boook.title` — is `E_UNRESOLVED_REFERENCE`. A missing field on a defined record — `@book.isbn` — renders an unresolved marker and the build goes on. Search the output for `wit-unresolved` before publishing.
 
-```
-@section
-~ note
-@h2 T h2@
-Body
-section@
-```
+## Data traps
 
-Emits the heading wrongly nested in a paragraph — `<section><p><h2>T</h2>Body</p></section>`. **Fix:** a blank line after the comment → `<section><h2>T</h2><p>Body</p></section>` (see [Comments](/docs/write/comments/); block comments close with the exact `~~/` fence).
+- `[ red green blue ]` is one item. Separate items with commas or newlines.
+- A space ends a data path: `@keeper.years at post` reads only `@keeper.years`. Use `@keeper.yearsAtPost` or `@keeper.years_at_post`.
+- `index`, `count` and `last` are reserved field names — `E_RESERVED_FIELD`.
+- In prose use `@book.title`. `{{book.title}}` works only in raw bodies, and `::title::` only inside definitions.
 
-## Multi-word key access via spaces fails
+## Known issues
 
-A data-access segment ends at a space, so a multi-word key written with spaces does not resolve — `@keeper.years at post` reads only `@keeper.years`. Reach multi-word keys through the space-free camel or snake spelling (see [Data access](/docs/guides/data/)).
+These misbehave in the current build; use the workaround.
 
-## Index access renders unresolved
+- **A forgotten `!!` loses text.** A `#name:` value block with no `!!` silently swallows everything up to the next blank line. Check that every value block closes.
+- **Inline statement holding a node.** In a paragraph, `(if @x) (em hi em) (end)` splits the paragraph in three. Move the condition into a definition that tests a parameter.
+- **Parenthesis form glued after `)`.** `(em hot em)(em sweet em)` leaves the second as text. Put a space between them, or use `@em … em@`.
+- **`span` on its own line.** It wraps a paragraph inside the span. Keep `span` inside a sentence, or use another inline node.
+- **Quotes in collections.** `[ "Came, H.", Weil ]` splits at the comma and keeps the quotes. Use a list of records.
 
-`@list.0` and `@rec.0.field` currently emit `<span class="wit-unresolved">` rather than the element. **Fix:** reach into collections with `(each)` or `@table |rows @ref|`.
-
-## The loop variable is a reference not a capture
-
-Inside `(each @c as item)`, reference the element with `@item` — **not** `::item::`, which is capture interpolation and stays unresolved in a loop.
-
-## A single-line def with captures
-
-A single-line `#def` that declares `||captures||` renders the literal capture list. **Fix:** use the block form for any def with captures.
-
-## Form-fill needs two or more lines
-
-A bare opener with a single `key: value` line is read as prose, not a form-fill call. **Fix:** add a second field, or use the record-arg form. A `key:` with an empty same-line value consumes the block beneath; continuation must be **strictly deeper** indented.
-
-## The multi-line-call bugs and two cosmetic quirks
-
-- A parens call across a newline breaks — the remainder leaks into the text . Keep parens calls on one line.
-- A newline inside a single `|…|` pipe value does not span lines — `E_UNCLOSED_NODE` (06-parameters-pipes/multi-line-value). Use a body form for multi-line values.
-- Following a template that has no body slot with body content silently drops that body (05-nodes-parens/parens-then-body). Pass bodies with pipes.
-- **Cosmetic:** `@figure` can wrap a block `@figcaption` in a `<p>`, and a frozen `@@table` will not resolve `@ref` rows — use a plain `@table` when rows read from data.
-
-## Delimiter and param traps
-
-**Delimiter and param traps**
-
-| Trap | What happens | Fix |
-| --- | --- | --- |
-| colon delimiter in a data-def record | LSP rejects it as E_MALFORMED_RECORD | use the hyphen delimiter |
-| multi-word colon value in parens | breaks the call | quote it or use space style |
-| a dotted path inside parens or record values | confuses close detection | use pipes or form-fill for path values |
-| an at-sign inside record values like an email | breaks parsing | keep at-strings out of record values |
-
-## Anti-patterns
+## Do and avoid
 
 **Do / avoid**
 
 | Do | Avoid |
 | --- | --- |
-| content in the body — metadata in params | stuffing content into params |
-| lift duplicated lists into data plus each | hand-repeating list items |
-| wrap opaque nodes in named defs | scattering raw node type X calls |
-| name citations by idea | numbering citations by hand |
-| hyphen delimiter in data-defs | colon delimiter in data-defs |
-| conditionals and each over scripts | reaching for scripts first |
-| place pipes-form calls last | leaving an open pipes call before a body use |
-| schema-array tables | inline CSV for structured data |
-
-> The LSP is **stricter** than the CLI in spots — a file can `wit check` clean yet show IDE squiggles (notably the colon-delimiter record). Prefer the portable form so both agree.
-
-## The fixes, at a glance
-
-- Email or `word@` in prose → wrap it in frozen inline code.
-- Colon false positive → `:` or a space.
-- Record comma → quote the value.
-- Leading comment in a container → blank line after it.
-- Bodyless pipes → explicit `name@`, blank line, or last.
-- Glued statements → keep a space.
-- Spaced multi-word access → camel or snake spelling.
-- Index access → `(each)` or a data-driven `@table`.
-- Loop element → `@item`, not `::item::`.
-- Def with captures → block form.
-- Single-line form-fill → add a field or use record-arg.
-- Data in prose → `@field`, not `{{…}}`.
+| content in the body and metadata in parameters | stuffing content into parameters |
+| lift repeated lists into data plus each | hand-repeating list items |
+| name definitions for what they mean | naming them for how they look |
+| conditionals and loops over data | reaching for scripts first |
+| one definition per repeated shape | copy-pasting markup |
 
 ## See also
 
-[Parameters](/docs/guides/parameters/) · [Colon-scatter](/docs/guides/parameters/) · [Escapes](/docs/guides/escapes/) · [Data access](/docs/guides/data/) · [Conditionals](/docs/guides/conditionals/) · [Iteration](/docs/guides/iteration/) · [Errors](/docs/reference/errors/)
+[Escapes](/docs/guides/escapes/) · [Parameters](/docs/guides/parameters/) · [Data](/docs/guides/data/) · [Conditionals](/docs/guides/conditionals/) · [Errors](/docs/reference/errors/)

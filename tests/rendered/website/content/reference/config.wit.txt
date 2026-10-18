@@ -1,180 +1,181 @@
 === html (exit 0) ===
 <article class="wit-doc"><h1>Config reference</h1>
-<p>The <code>wit.sources.json</code> schema, the built-in <code>env</code> source, the
-format catalogue, and the security model behind <code>--allow-exec</code>. Source: <code>packages/cli/src/data-sources.ts</code>, <code>packages/runtime/src/data-loader.ts</code>.</p>
+<p>The <code>wit.sources.json</code> schema, the formats a source can return, the
+built-in <code>env</code> source, and the <code>--allow-exec</code> rules.
+Source: <code>packages/cli/src/data-sources.ts</code>, <code>packages/runtime/src/data-loader.ts</code>.</p>
 <h2>wit.sources.json</h2>
 <pre>{
   &quot;sources&quot;: {
-    &quot;&lt;alias&gt;&quot;: {
-      &quot;run&quot;: [&quot;program&quot;, &quot;arg&quot;, &quot;{{capture}}&quot;],
-      &quot;format&quot;: &quot;json&quot;,
+    &quot;sales&quot;: {
+      &quot;run&quot;: [&quot;python3&quot;, &quot;scripts/sales.py&quot;, &quot;{{region}}&quot;],
+      &quot;format&quot;: &quot;csv&quot;,
       &quot;timeoutMs&quot;: 30000
     }
   }
 }</pre>
-<table><caption>Schema fields</caption><thead><tr><th>Field</th><th>Required</th><th>Meaning</th><th>Default</th></tr>
+<table><caption>Fields</caption><thead><tr><th>Field</th><th>Required</th><th>Meaning</th><th>Default</th></tr>
 </thead>
-<tbody><tr><td>sources</td><td>yes</td><td>top-level object of aliases</td><td>—</td></tr>
-<tr><td>alias.run</td><td>yes</td><td>non-empty argv array; first element is the program</td><td>—</td></tr>
-<tr><td>alias.format</td><td>no</td><td>one of the seven formats</td><td>json</td></tr>
-<tr><td>alias.timeoutMs</td><td>no</td><td>spawn timeout in ms</td><td>30000</td></tr>
+<tbody><tr><td>sources</td><td>yes</td><td>object of aliases</td><td>—</td></tr>
+<tr><td>ALIAS.run</td><td>yes</td><td>non-empty argv array; the first element is the program</td><td>—</td></tr>
+<tr><td>ALIAS.format</td><td>no</td><td>one of the seven formats below</td><td>json</td></tr>
+<tr><td>ALIAS.timeoutMs</td><td>no</td><td>kill the program after this many ms</td><td>30000</td></tr>
 </tbody>
 </table>
-<p>A missing or non-object <code>sources</code> → <code>expected a top-level &quot;sources&quot; object</code>. An empty or non-array <code>run</code> → <code>source &quot;run&quot; must be a non-empty argv array</code>.
-Any <code>{{name}}</code> token in <code>run</code> is replaced by the matching
-capture value (missing → empty string). Output cap: 16 MB.</p>
-<h2>Formats — 7</h2>
-<p>The value that crosses the seam from a program&#39;s stdout.</p>
-<table><caption>Formats</caption><thead><tr><th>Format</th><th>stdout becomes</th></tr>
+<ul><li>Pass it with <code>--sources wit.sources.json</code> to <code>wit build</code> or <code>wit check</code>.</li>
+<li><code>run</code> is resolved relative to the sources file, and the program
+runs in that file&#39;s directory.</li>
+<li><code>{{name}}</code> in a <code>run</code> token becomes that <code>@load</code> parameter&#39;s value; a missing one becomes empty.</li>
+<li>Output is capped at 16 MB. A non-zero exit, a timeout or a parse failure is <code>E_LOAD_FAILED</code> at the <code>@load</code>.</li>
+<li>Config errors: <code>expected a top-level &quot;sources&quot; object</code>, <code>source &quot;run&quot; must be a non-empty argv array</code>. JSON only.</li>
+</ul>
+<h2>Formats</h2>
+<table><caption>What stdout becomes</caption><thead><tr><th>Format</th><th>Value</th></tr>
 </thead>
-<tbody><tr><td>json</td><td>parsed JSON — empty is null</td></tr>
-<tr><td>csv</td><td>array of records; first row is the header</td></tr>
-<tr><td>tsv</td><td>same but tab-delimited</td></tr>
-<tr><td>lines</td><td>array of non-empty lines</td></tr>
-<tr><td>text</td><td>the raw string</td></tr>
-<tr><td>svg</td><td>the raw string</td></tr>
-<tr><td>html</td><td>the raw string</td></tr>
+<tbody><tr><td>json</td><td>parsed JSON; empty output is null</td></tr>
+<tr><td>csv</td><td>a collection of records keyed by the first row</td></tr>
+<tr><td>tsv</td><td>the same with tabs</td></tr>
+<tr><td>lines</td><td>a collection of the non-empty lines</td></tr>
+<tr><td>text</td><td>the output as one string</td></tr>
+<tr><td>svg</td><td>the output as one string</td></tr>
+<tr><td>html</td><td>the output as one string</td></tr>
 </tbody>
 </table>
-<aside class="note"><p><strong>CSV/TSV have no quoted-field handling:</strong> a comma or tab inside a
-field breaks the row. Pre-clean the data or emit JSON. See <a href="/docs/reference/limitations/">limitations</a>.</p>
-</aside>
-<h2>The built-in env source</h2>
-<p>No config needed. <code>@load env load@</code> returns <code>process.env</code> merged with the <code>--env</code> dotenv file, as a
-record; access it with dotted paths.</p>
+<p>CSV and TSV follow RFC 4180: a quoted field may hold the separator, a doubled
+quote is a quote, and a quoted field may span lines. Loaded strings are text —
+never read as Wit markup.</p>
+<h2>Using a source</h2>
+<pre>@load(as: rows, region: North) sales load@
+
+@table(rows: @rows)</pre>
+<table><caption>load parameters</caption><thead><tr><th>Form</th><th>Effect</th></tr>
+</thead>
+<tbody><tr><td>body text</td><td>the alias to load</td></tr>
+<tr><td>from: ALIAS</td><td>the alias when there is no body</td></tr>
+<tr><td>as: NAME</td><td>name the resulting data definition; default is the alias</td></tr>
+<tr><td>any other KEY: VALUE</td><td>passed to the program</td></tr>
+</tbody>
+</table>
+<p><code>@load(from: sales, as: rows, region: North)</code> needs no close. A <code>@load</code> works at the top level, in a node body and in referenced
+files; it must stand on its own lines, not inside a sentence. Several files may
+load the same alias — that is one definition, not a duplicate. No alias at all is <code>E_LOAD_FAILED</code> (<code>@load needs an alias</code>).</p>
+<h2>The env source</h2>
+<p>Built in; needs no config and no <code>--allow-exec</code>. It returns the
+process environment merged with the <code>--env</code> dotenv file, as a
+record.</p>
 <pre>@load env load@
 
-User is @env.USER</pre>
-<p>The dotenv parser reads <code>KEY=value</code> lines, treats <code>#</code> as
-a comment, strips optional surrounding quotes, and skips blank or key-less lines.
-The <code>env</code> source needs <strong>no</strong> <code>--allow-exec</code>.</p>
-<h2>Binding forms for load</h2>
-<table><caption>Binding forms</caption><thead><tr><th>Form</th><th>Effect</th></tr>
+Built by @env.USER.</pre>
+<p>The dotenv reader takes <code>KEY=value</code> lines, treats <code>#</code> lines as comments, strips surrounding quotes and skips blank or key-less lines.</p>
+<h2>Security</h2>
+<table><caption>Rules</caption><thead><tr><th>Rule</th><th>Behaviour</th></tr>
 </thead>
-<tbody><tr><td>body prose alias</td><td>names the source to load</td></tr>
-<tr><td>from alias pipe</td><td>names the source explicitly</td></tr>
-<tr><td>as name pipe</td><td>renames the resulting data def</td></tr>
-<tr><td>any other named pipe</td><td>becomes a capture passed to the program</td></tr>
+<tbody><tr><td>no --allow-exec</td><td>any source other than env fails: running programs is disabled; pass --allow-exec</td></tr>
+<tr><td>unknown alias</td><td>no source configured for alias NAME</td></tr>
+<tr><td>working directory</td><td>the sources file&#39;s directory</td></tr>
+<tr><td>child environment</td><td>the process environment plus --env</td></tr>
+<tr><td>parameters</td><td>substituted into run tokens and sent on stdin as JSON</td></tr>
 </tbody>
 </table>
-<pre>@load results load@
-@load sales |from warehouse| |as rows| |region West| load@</pre>
-<p>A <code>@load</code> with no resolvable alias → <code>E_LOAD_FAILED</code> (<code>@load needs an alias</code>). The def is named for the alias unless <code>as</code> renames it.</p>
-<h2>Security and capture-passing</h2>
-<table><caption>Security model</caption><thead><tr><th>Rule</th><th>Behaviour</th></tr>
-</thead>
-<tbody><tr><td>--allow-exec required</td><td>without it any non-env load throws</td></tr>
-<tr><td>unknown alias</td><td>no source configured for that alias</td></tr>
-<tr><td>child cwd</td><td>the document&#39;s directory</td></tr>
-<tr><td>child env</td><td>the merged environment</td></tr>
-<tr><td>captures via argv</td><td>name tokens substituted into run</td></tr>
-<tr><td>captures via stdin</td><td>the full args object as JSON</td></tr>
-<tr><td>non-zero exit or spawn error</td><td>surfaces as E_LOAD_FAILED at the load site</td></tr>
-</tbody>
-</table>
-<aside class="note"><p>Programs run <strong>only</strong> with <code>--allow-exec</code>; without it any
-non-env <code>@load</code> throws
-(<code>running programs is disabled; pass --allow-exec</code>). The <code>env</code> source is exempt. Config is JSON-only for now; TOML is a possible
-future swap.</p>
-</aside>
+<p>A document can never run a program unless the person building it passes <code>--allow-exec</code>.</p>
 <h2>See also</h2>
-<p><a href="/docs/reference/cli/">CLI</a> · <a href="/docs/reference/data-model/">Data model</a> · <a href="/docs/write/tables/">Tables</a> · <a href="/docs/reference/errors/">Errors</a>.</p>
+<p><a href="/docs/reference/cli/">CLI</a> · <a href="/docs/build/external-data/">External data</a> · <a href="/docs/reference/data-model/">Data model</a> · <a href="/docs/reference/errors/">Errors</a>.</p>
 </article>
 
 === md (exit 0) ===
 # Config reference
 
-The `wit.sources.json` schema, the built-in `env` source, the format catalogue, and the security model behind `--allow-exec`. Source: `packages/cli/src/data-sources.ts`, `packages/runtime/src/data-loader.ts`.
+The `wit.sources.json` schema, the formats a source can return, the built-in `env` source, and the `--allow-exec` rules. Source: `packages/cli/src/data-sources.ts`, `packages/runtime/src/data-loader.ts`.
 
 ## wit.sources.json
 
 ```
 {
   "sources": {
-    "<alias>": {
-      "run": ["program", "arg", "{{capture}}"],
-      "format": "json",
+    "sales": {
+      "run": ["python3", "scripts/sales.py", "{{region}}"],
+      "format": "csv",
       "timeoutMs": 30000
     }
   }
 }
 ```
 
-**Schema fields**
+**Fields**
 
 | Field | Required | Meaning | Default |
 | --- | --- | --- | --- |
-| sources | yes | top-level object of aliases | — |
-| alias.run | yes | non-empty argv array; first element is the program | — |
-| alias.format | no | one of the seven formats | json |
-| alias.timeoutMs | no | spawn timeout in ms | 30000 |
+| sources | yes | object of aliases | — |
+| ALIAS.run | yes | non-empty argv array; the first element is the program | — |
+| ALIAS.format | no | one of the seven formats below | json |
+| ALIAS.timeoutMs | no | kill the program after this many ms | 30000 |
 
-A missing or non-object `sources` → `expected a top-level "sources" object`. An empty or non-array `run` → `source "run" must be a non-empty argv array`. Any `{{name}}` token in `run` is replaced by the matching capture value (missing → empty string). Output cap: 16 MB.
+- Pass it with `--sources wit.sources.json` to `wit build` or `wit check`.
+- `run` is resolved relative to the sources file, and the program runs in that file's directory.
+- `{{name}}` in a `run` token becomes that `@load` parameter's value; a missing one becomes empty.
+- Output is capped at 16 MB. A non-zero exit, a timeout or a parse failure is `E_LOAD_FAILED` at the `@load`.
+- Config errors: `expected a top-level "sources" object`, `source "run" must be a non-empty argv array`. JSON only.
 
-## Formats — 7
+## Formats
 
-The value that crosses the seam from a program's stdout.
+**What stdout becomes**
 
-**Formats**
-
-| Format | stdout becomes |
+| Format | Value |
 | --- | --- |
-| json | parsed JSON — empty is null |
-| csv | array of records; first row is the header |
-| tsv | same but tab-delimited |
-| lines | array of non-empty lines |
-| text | the raw string |
-| svg | the raw string |
-| html | the raw string |
+| json | parsed JSON; empty output is null |
+| csv | a collection of records keyed by the first row |
+| tsv | the same with tabs |
+| lines | a collection of the non-empty lines |
+| text | the output as one string |
+| svg | the output as one string |
+| html | the output as one string |
 
-> **CSV/TSV have no quoted-field handling:** a comma or tab inside a field breaks the row. Pre-clean the data or emit JSON. See [limitations](/docs/reference/limitations/).
+CSV and TSV follow RFC 4180: a quoted field may hold the separator, a doubled quote is a quote, and a quoted field may span lines. Loaded strings are text — never read as Wit markup.
 
-## The built-in env source
+## Using a source
 
-No config needed. `@load env load@` returns `process.env` merged with the `--env` dotenv file, as a record; access it with dotted paths.
+```
+@load(as: rows, region: North) sales load@
+
+@table(rows: @rows)
+```
+
+**load parameters**
+
+| Form | Effect |
+| --- | --- |
+| body text | the alias to load |
+| from: ALIAS | the alias when there is no body |
+| as: NAME | name the resulting data definition; default is the alias |
+| any other KEY: VALUE | passed to the program |
+
+`@load(from: sales, as: rows, region: North)` needs no close. A `@load` works at the top level, in a node body and in referenced files; it must stand on its own lines, not inside a sentence. Several files may load the same alias — that is one definition, not a duplicate. No alias at all is `E_LOAD_FAILED` (`@load needs an alias`).
+
+## The env source
+
+Built in; needs no config and no `--allow-exec`. It returns the process environment merged with the `--env` dotenv file, as a record.
 
 ```
 @load env load@
 
-User is @env.USER
+Built by @env.USER.
 ```
 
-The dotenv parser reads `KEY=value` lines, treats `#` as a comment, strips optional surrounding quotes, and skips blank or key-less lines. The `env` source needs **no** `--allow-exec`.
+The dotenv reader takes `KEY=value` lines, treats `#` lines as comments, strips surrounding quotes and skips blank or key-less lines.
 
-## Binding forms for load
+## Security
 
-**Binding forms**
-
-| Form | Effect |
-| --- | --- |
-| body prose alias | names the source to load |
-| from alias pipe | names the source explicitly |
-| as name pipe | renames the resulting data def |
-| any other named pipe | becomes a capture passed to the program |
-
-```
-@load results load@
-@load sales |from warehouse| |as rows| |region West| load@
-```
-
-A `@load` with no resolvable alias → `E_LOAD_FAILED` (`@load needs an alias`). The def is named for the alias unless `as` renames it.
-
-## Security and capture-passing
-
-**Security model**
+**Rules**
 
 | Rule | Behaviour |
 | --- | --- |
-| --allow-exec required | without it any non-env load throws |
-| unknown alias | no source configured for that alias |
-| child cwd | the document's directory |
-| child env | the merged environment |
-| captures via argv | name tokens substituted into run |
-| captures via stdin | the full args object as JSON |
-| non-zero exit or spawn error | surfaces as E_LOAD_FAILED at the load site |
+| no --allow-exec | any source other than env fails: running programs is disabled; pass --allow-exec |
+| unknown alias | no source configured for alias NAME |
+| working directory | the sources file's directory |
+| child environment | the process environment plus --env |
+| parameters | substituted into run tokens and sent on stdin as JSON |
 
-> Programs run **only** with `--allow-exec`; without it any non-env `@load` throws (`running programs is disabled; pass --allow-exec`). The `env` source is exempt. Config is JSON-only for now; TOML is a possible future swap.
+A document can never run a program unless the person building it passes `--allow-exec`.
 
 ## See also
 
-[CLI](/docs/reference/cli/) · [Data model](/docs/reference/data-model/) · [Tables](/docs/write/tables/) · [Errors](/docs/reference/errors/).
+[CLI](/docs/reference/cli/) · [External data](/docs/build/external-data/) · [Data model](/docs/reference/data-model/) · [Errors](/docs/reference/errors/).

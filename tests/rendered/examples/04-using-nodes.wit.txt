@@ -4,7 +4,7 @@
 <p>She crossed the <mark>last threshold</mark> alone.</p>
 <p>She crossed the <mark>last threshold</mark> alone.</p>
 <section><p>The bell began to ring.</p>
-<aside><p> Keepers do not flinch. </p>
+<aside><p>Keepers do not flinch.</p>
 </aside>
 <p>He turned the lamp by hand.</p>
 </section>

@@ -1,108 +1,112 @@
 === html (exit 0) ===
 <article class="wit-doc"><h1>Escapes &amp; special characters</h1>
-<p>A backslash keeps a literal character where Wit would otherwise read syntax —
-a colon that should not lift a parameter, a brace that should not open a record,
-a comma inside a value. And quoting is the companion tool: it is how you carry
-spaces, commas, and newlines through a value untouched. The recognised set
-depends on context, so this page is organised by where you are writing.</p>
-<h2>Why escapes exist</h2>
-<p>Wit reads certain punctuation as structure — <code>:</code> lifts a
-colon-scatter parameter, <code>{</code> opens a record, <code>,</code> separates
-fields. When you want the character itself, escape it; when a value carries
-whitespace, quote it.</p>
-<h2>The escape set by context</h2>
-<ul><li><strong>Prose text</strong> recognises <code>\@</code>, <code>\#</code>, <code>\*</code>, <code>\_</code>, <code>\~</code>, and <code>\|</code> — the six characters that lead a structural reader (a node or definition opener,
-an emphasis mark, a line comment, a parameter pipe). The backslash is dropped and
-the character stays literal, so <code>\@handle</code> renders a plain <code>@handle</code> and <code>\*star\*</code> keeps its asterisks. Any
-other character is already literal in prose, so it needs no escape.</li>
-<li><strong>Pipe values</strong> recognise <code>\|</code>, which carries a
-literal pipe through the value (<code>|href a\|b|</code> yields <code>a|b</code>).</li>
-<li><strong>Colon-scatter</strong> uses <code>\:</code> as the opt-out: it
-suppresses the lift and the backslash is stripped from the output
-.</li>
-<li><strong>Quoted strings</strong> (in records and parameters) recognise only <code>\&quot;</code> and <code>\\</code>.</li>
-<li><strong>Form-fill values</strong> carry text through as-is. The inline parser
-does not run on them, so emphasis markers like <code>_</code> and <code>*</code> are already literal — no escape needed or consumed.</li>
-</ul>
-<h2>Quoting is the whitespace tool</h2>
-<p>For a value that contains spaces, commas, or newlines, prefer a quoted string
-over escaping each character:</p>
-<pre>#cite: { author: &quot;Boud, D.&quot;, year: 2024 }
-@thing mode:&quot;complex value&quot; thing@</pre>
-<p>The quotes protect the comma and the space and force a string type.</p>
-<h2>The delimiter hole in parens</h2>
-<p>There is one honest gap: <strong>parens have no escape for their own
-delimiters</strong>. A literal <code>,</code> or <code>)</code> inside a
-parens value cannot be escaped away. Pipes do not share this gap — a pipe value
-escapes its own delimiter with <code>\|</code> — so when you need a comma or a
-close-paren in a value, switch to a pipe, or to a body form (form-fill or
-record-arg) that supports quoting.</p>
-<h2>The colon-scatter sharp edge</h2>
-<p>Because the scatter contract is strict, a stray <code id="value"></code> in prose
-lifts a parameter you did not intend:</p>
-<pre>@thing the variable name:Tauraj is bad thing@</pre>
-<p><code>name</code> is lifted. Fix
-it with the escape — <code>name:Tauraj</code> — or a space — <code>name: Tauraj</code>.</p>
+<p>Most of the time you need no escape: characters that only look like markup stay
+prose. When you do want a marker shown as itself, put a backslash before it.</p>
+<h2>One rule</h2>
+<p>A backslash before any punctuation character makes that character literal,
+everywhere, and the backslash is removed. Before a letter, digit or space it is
+an ordinary character, so paths keep theirs.</p>
+<pre>Use \@weil, \#tag, \*not bold\*, \_not italic\_ and \~ here.
+Write \(if \@x) or \&lt;% in docs. C:\Users\mara stays as typed.</pre>
+<pre>&lt;p&gt;Use @weil, #tag, *not bold*, _not italic_ and ~ here.
+Write (if @x) or &amp;lt;% in docs. C:\Users\mara stays as typed.&lt;/p&gt;</pre>
+<p>A doubled backslash <code>\\</code> gives one backslash.</p>
+<h2>In parameter values</h2>
+<p>The same rule works inside parentheses. Escape a comma to keep a positional
+value whole, or a parenthesis that would otherwise close the list:</p>
+<pre>#cite(author, year)
+::author:: (::year::)
+cite#
+
+@cite(Weil\, S., 1952) — @img(src: wink.png, alt: a wink \;\))</pre>
+<pre>&lt;p&gt;Weil, S. (1952) — &lt;img src=&quot;wink.png&quot; alt=&quot;a wink ;)&quot;&gt;&lt;/p&gt;</pre>
+<p>Named values rarely need it: a value already runs to the next declared key, so <code>@cite(author: Weil, S., year: 1952)</code> works as written. In a record,
+a value in double quotes is always text: <code>{ author: &quot;Boud, D.&quot; }</code>.</p>
+<h2>What needs no escape</h2>
+<p>Prose stays prose wherever no construct can use a character. None of these need
+a backslash:</p>
+<pre>Email jane.doe@uni.edu about C# and F#, see https://x.org/docs#intro, or tweet
+#MeToo. It took ~5 minutes (if any) to compute 5*6*7 in snake_case_names.
+The result was surprising!! See doi:10.1/abc.</pre>
+<p>That renders as one paragraph, exactly as typed. Escape only when the text
+really would open something — a <code>@name</code> that is a defined node, a
+line starting <code>~</code>, an <code>_emphasis_</code> pair, a <code>(name … name)</code> pair with a known name.</p>
+<h2>Raw bodies</h2>
+<p>Inside <code>@@name … name@@</code> and <code>@@@name … name@@@</code>,
+Wit syntax is inert and backslashes are kept verbatim — CSS and code escapes
+survive. To show a <code>{{…}}</code> hole as text, use the frozen three-@<code>@</code>@ form (see <a href="/docs/guides/literal-raw-css/">Literal &amp; raw nodes</a>).</p>
 <h2>Common mistakes</h2>
-<ul><li>Reaching for <code>\_</code> or <code>\*</code> in a form-fill value —
-the marker is already literal there, so the backslash just adds a stray
-character. (In prose those escapes are real and do strip.)</li>
-<li>Expecting a paren delimiter to be escapable — rephrase, switch to a pipe, or
-use a body form.</li>
-<li>Forgetting that quotes force a string type.</li>
+<ul><li>Escaping things that are already prose — harmless before punctuation, but
+noise.</li>
+<li>Expecting <code>\n</code> or <code>\t</code> to mean newline or tab —
+before a letter the backslash is just a character.</li>
+<li>Escaping inside a raw body — the backslash stays in the output.</li>
 </ul>
 <h2>See also</h2>
-<p><a href="/docs/guides/parameters/">Colon-scatter</a> · <a href="/docs/guides/parameters/">Form-fill</a> · <a href="/docs/guides/data/">Data (quoting)</a> · <a href="/docs/guides/parameters/">Record-arg</a> · <a href="/docs/guides/data/">Type-classified scalars</a> · <a href="/docs/guides/gotchas/">Gotchas</a></p>
+<p><a href="/docs/guides/gotchas/">Gotchas</a> · <a href="/docs/guides/parameters/">Parameters</a> · <a href="/docs/guides/data/">Data</a> · <a href="/docs/guides/literal-raw-css/">Literal &amp; raw nodes</a></p>
 </article>
 
 === md (exit 0) ===
 # Escapes & special characters
 
-A backslash keeps a literal character where Wit would otherwise read syntax — a colon that should not lift a parameter, a brace that should not open a record, a comma inside a value. And quoting is the companion tool: it is how you carry spaces, commas, and newlines through a value untouched. The recognised set depends on context, so this page is organised by where you are writing.
+Most of the time you need no escape: characters that only look like markup stay prose. When you do want a marker shown as itself, put a backslash before it.
 
-## Why escapes exist
+## One rule
 
-Wit reads certain punctuation as structure — `:` lifts a colon-scatter parameter, `{` opens a record, `,` separates fields. When you want the character itself, escape it; when a value carries whitespace, quote it.
-
-## The escape set by context
-
-- **Prose text** recognises `\@`, `\#`, `\*`, `\_`, `\~`, and `\|` — the six characters that lead a structural reader (a node or definition opener, an emphasis mark, a line comment, a parameter pipe). The backslash is dropped and the character stays literal, so `\@handle` renders a plain `@handle` and `\*star\*` keeps its asterisks. Any other character is already literal in prose, so it needs no escape.
-- **Pipe values** recognise `\|`, which carries a literal pipe through the value (`|href a\|b|` yields `a|b`).
-- **Colon-scatter** uses `\:` as the opt-out: it suppresses the lift and the backslash is stripped from the output .
-- **Quoted strings** (in records and parameters) recognise only `\"` and `\\`.
-- **Form-fill values** carry text through as-is. The inline parser does not run on them, so emphasis markers like `_` and `*` are already literal — no escape needed or consumed.
-
-## Quoting is the whitespace tool
-
-For a value that contains spaces, commas, or newlines, prefer a quoted string over escaping each character:
+A backslash before any punctuation character makes that character literal, everywhere, and the backslash is removed. Before a letter, digit or space it is an ordinary character, so paths keep theirs.
 
 ```
-#cite: { author: "Boud, D.", year: 2024 }
-@thing mode:"complex value" thing@
+Use \@weil, \#tag, \*not bold\*, \_not italic\_ and \~ here.
+Write \(if \@x) or \<% in docs. C:\Users\mara stays as typed.
 ```
 
-The quotes protect the comma and the space and force a string type.
-
-## The delimiter hole in parens
-
-There is one honest gap: **parens have no escape for their own delimiters**. A literal `,` or `)` inside a parens value cannot be escaped away. Pipes do not share this gap — a pipe value escapes its own delimiter with `\|` — so when you need a comma or a close-paren in a value, switch to a pipe, or to a body form (form-fill or record-arg) that supports quoting.
-
-## The colon-scatter sharp edge
-
-Because the scatter contract is strict, a stray `` in prose lifts a parameter you did not intend:
-
 ```
-@thing the variable name:Tauraj is bad thing@
+<p>Use @weil, #tag, *not bold*, _not italic_ and ~ here.
+Write (if @x) or &lt;% in docs. C:\Users\mara stays as typed.</p>
 ```
 
-`name` is lifted. Fix it with the escape — `name:Tauraj` — or a space — `name: Tauraj`.
+A doubled backslash `\\` gives one backslash.
+
+## In parameter values
+
+The same rule works inside parentheses. Escape a comma to keep a positional value whole, or a parenthesis that would otherwise close the list:
+
+```
+#cite(author, year)
+::author:: (::year::)
+cite#
+
+@cite(Weil\, S., 1952) — @img(src: wink.png, alt: a wink \;\))
+```
+
+```
+<p>Weil, S. (1952) — <img src="wink.png" alt="a wink ;)"></p>
+```
+
+Named values rarely need it: a value already runs to the next declared key, so `@cite(author: Weil, S., year: 1952)` works as written. In a record, a value in double quotes is always text: `{ author: "Boud, D." }`.
+
+## What needs no escape
+
+Prose stays prose wherever no construct can use a character. None of these need a backslash:
+
+```
+Email jane.doe@uni.edu about C# and F#, see https://x.org/docs#intro, or tweet
+#MeToo. It took ~5 minutes (if any) to compute 5*6*7 in snake_case_names.
+The result was surprising!! See doi:10.1/abc.
+```
+
+That renders as one paragraph, exactly as typed. Escape only when the text really would open something — a `@name` that is a defined node, a line starting `~`, an `_emphasis_` pair, a `(name … name)` pair with a known name.
+
+## Raw bodies
+
+Inside `@@name … name@@` and `@@@name … name@@@`, Wit syntax is inert and backslashes are kept verbatim — CSS and code escapes survive. To show a `{{…}}` hole as text, use the frozen three-@`@`@ form (see [Literal & raw nodes](/docs/guides/literal-raw-css/)).
 
 ## Common mistakes
 
-- Reaching for `\_` or `\*` in a form-fill value — the marker is already literal there, so the backslash just adds a stray character. (In prose those escapes are real and do strip.)
-- Expecting a paren delimiter to be escapable — rephrase, switch to a pipe, or use a body form.
-- Forgetting that quotes force a string type.
+- Escaping things that are already prose — harmless before punctuation, but noise.
+- Expecting `\n` or `\t` to mean newline or tab — before a letter the backslash is just a character.
+- Escaping inside a raw body — the backslash stays in the output.
 
 ## See also
 
-[Colon-scatter](/docs/guides/parameters/) · [Form-fill](/docs/guides/parameters/) · [Data (quoting)](/docs/guides/data/) · [Record-arg](/docs/guides/parameters/) · [Type-classified scalars](/docs/guides/data/) · [Gotchas](/docs/guides/gotchas/)
+[Gotchas](/docs/guides/gotchas/) · [Parameters](/docs/guides/parameters/) · [Data](/docs/guides/data/) · [Literal & raw nodes](/docs/guides/literal-raw-css/)

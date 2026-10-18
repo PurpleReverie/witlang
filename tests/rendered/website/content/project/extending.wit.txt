@@ -1,93 +1,103 @@
 === html (exit 0) ===
 <article class="wit-doc"><h1>How to add a node or renderer</h1>
-<p>A practical guide to extending Wit&#39;s vocabulary and emitting new output formats.
-For developers.</p>
+<p>Extending Wit&#39;s vocabulary and output formats. For developers.</p>
 <h2>Three ways to get a new node</h2>
-<ul><li><strong>A user definition</strong> — no code. Write <code>#name … name#</code> and use it. This is the right answer for almost every &quot;new node.&quot;</li>
-<li><strong>A core-vocabulary addition</strong> — code in the runtime and every
-renderer. Reserve this for shapes that belong to the language itself.</li>
-<li><strong>The opaque pass-through</strong> — <code>@node(type …)</code> carries
-its parameters straight to the renderer, which dispatches on the <code>type</code> convention. This is the seam for renderer-specific widgets.</li>
+<ul><li><strong>A definition</strong> — no code. Write <code>#name(…) … name#</code> and use it. The right answer for almost every new node.</li>
+<li><strong>The opaque node</strong> — <code>@node(type: x, …)</code> passes
+every parameter to the renderer, which dispatches on <code>type</code>. The
+seam for renderer-specific widgets.</li>
+<li><strong>A core name</strong> — code in the parser, runtime and every
+renderer. Only for shapes that belong to the language.</li>
 </ul>
-<h2>Adding to the core vocabulary</h2>
-<p>A core node is a commitment: every renderer must handle it. The cadence is
-test-first.</p>
-<ul><li>Register the name in <code>core-vocab.ts</code> so the resolver stops requiring
-a definition for it.</li>
-<li>Add a handler in each renderer — the HTML and Markdown renderers both need a
-branch.</li>
-<li>Add a fixture under the core-vocab fixtures, with its snapshot, <strong>before</strong> the change — the fixtures are the executable spec, and a core node without one
-breaks that contract.</li>
+<p>A definition can give the opaque node a friendly name, so writers type <code>@chart(…)</code> and the renderer receives the raw payload:</p>
+<pre>#chart(literal src, kind)
+@node(type: chart, src: ::src::, kind: ::kind::) node@
+chart#
+
+@chart(src: data/q3.csv, kind: bar)</pre>
+<pre>&lt;div data-type=&quot;chart&quot; data-src=&quot;data/q3.csv&quot; data-kind=&quot;bar&quot;&gt;&lt;/div&gt;</pre>
+<h2>Adding a core name</h2>
+<p>A core name is a commitment every renderer must keep. Test first:</p>
+<ul><li>Write the case in <code>docs/spec.md</code> or <code>tests/spec/</code>, and
+add it to <code>tests/spec/pending.txt</code>.</li>
+<li>Add the name to <code>CORE_VOCAB_NAMES</code>, and any parameter it reads
+to <code>CORE_PARAMS</code>, in <code>packages/parser/src/core-names.ts</code>.
+The parser splits a core use&#39;s parens against <code>CORE_PARAMS</code>.</li>
+<li>Add a handler to the HTML and Markdown renderers.</li>
+<li>Add prose-safety cases to <code>packages/render-html/src/prose-safety.test.ts</code> — a new name must not
+turn ordinary sentences into structure (a known name glues to a word, and opens
+the parenthesis form).</li>
+<li>Delete the pending line; refresh snapshots with <code>WIT_SNAPSHOT_UPDATE=1 pnpm test</code> and read <code>git diff tests/rendered</code>.</li>
 </ul>
-<h2>Writing a custom renderer</h2>
-<p>Walk the expanded AST and dispatch on each node&#39;s <code>kind</code>. The kinds form
-a stable, serializable, exhaustive union — you can enumerate them with <code>wit tour</code>. A minimal skeleton switches on <code>kind</code>, recurses
-into children, and handles a node use by its name.</p>
-<aside class="note"><p> 💡 The full walkthrough, with a verified plain-text renderer,
-is <a href="/docs/recipes/custom-renderer/">Write a custom renderer</a>. This page
-is the map; that recipe is the territory. </p>
+<h2>Writing a renderer</h2>
+<p>Walk the expanded AST and switch on each node&#39;s <code>kind</code>; handle a <code>nodeUse</code> by its <code>name</code> and <code>params</code>. The kinds
+are a closed, serialisable union — <code>wit tour</code> lists the 24 and shows
+which a document uses.</p>
+<aside class="note"><p>💡 A full walkthrough with a working plain-text renderer is <a href="/docs/recipes/custom-renderer/">Custom renderer</a>.</p>
 </aside>
-<h2>The opaque escape valve</h2>
-<p>When you need a renderer-specific widget — a chart, a map, a game-state panel — <code>@node(type …)</code> passes its parameters through untouched. The
-resolver skips binding lookup and the expander emits the node intact, so your
-renderer sees every parameter and can build whatever it likes. User-defined
-wrappers compose over it cleanly, so authors get a friendly name and the renderer
-gets the raw payload.</p>
 <h2>Wiring it in</h2>
-<p>Whether you drive the CLI or your own program, the shape is the same: <code>parse</code>, <code>resolve</code>, <code>expand</code>, then your renderer. A
-document that loads external data adds <code>loadExternalData</code> before <code>resolve</code>.</p>
+<p>The CLI and your own program run the same steps: <code>scanCloseless</code>, <code>parse</code>, <code>loadExternalData</code> if the document loads data, <code>resolve</code>, <code>expand</code>, then your renderer. See <a href="/docs/reference/api/">API</a>.</p>
 <h2>Common mistakes</h2>
-<ul><li><strong>A core node without a fixture.</strong> It breaks the executable-spec
-contract — add the fixture and snapshot first.</li>
-<li><strong>Lifting stale prose.</strong> Older reference files predate recent
-features; verify any snippet against current renderer code and a real build
-before copying it.</li>
+<ul><li><strong>A core name without a spec case.</strong> Write the case first.</li>
+<li><strong>A parameter missing from CORE_PARAMS.</strong> Without it, the
+previous value does not stop at that key and swallows it.</li>
+<li><strong>Copying 0.2 snippets.</strong> Pipes, <code>{ … }</code> calls and <code>...</code> are gone; run <code>wit migrate</code> on old examples.</li>
 </ul>
 <h2>See also</h2>
-<p><a href="/docs/build/architecture/">Architecture</a> maps the stages you hook
-into; <a href="/docs/recipes/custom-renderer/">Write a custom renderer</a> and <a href="/docs/recipes/embed-parser/">Embed the Wit parser</a> are the worked
-versions; <a href="/docs/project/principles/">Design principles</a> explains why the core
-stays small.</p>
+<p><a href="/docs/build/architecture/">Architecture</a> · <a href="/docs/recipes/custom-renderer/">Custom renderer</a> · <a href="/docs/recipes/embed-parser/">Embed the parser</a> · <a href="/docs/project/principles/">Design principles</a>.</p>
 </article>
 
 === md (exit 0) ===
 # How to add a node or renderer
 
-A practical guide to extending Wit's vocabulary and emitting new output formats. For developers.
+Extending Wit's vocabulary and output formats. For developers.
 
 ## Three ways to get a new node
 
-- **A user definition** — no code. Write `#name … name#` and use it. This is the right answer for almost every "new node."
-- **A core-vocabulary addition** — code in the runtime and every renderer. Reserve this for shapes that belong to the language itself.
-- **The opaque pass-through** — `@node(type …)` carries its parameters straight to the renderer, which dispatches on the `type` convention. This is the seam for renderer-specific widgets.
+- **A definition** — no code. Write `#name(…) … name#` and use it. The right answer for almost every new node.
+- **The opaque node** — `@node(type: x, …)` passes every parameter to the renderer, which dispatches on `type`. The seam for renderer-specific widgets.
+- **A core name** — code in the parser, runtime and every renderer. Only for shapes that belong to the language.
 
-## Adding to the core vocabulary
+A definition can give the opaque node a friendly name, so writers type `@chart(…)` and the renderer receives the raw payload:
 
-A core node is a commitment: every renderer must handle it. The cadence is test-first.
+```
+#chart(literal src, kind)
+@node(type: chart, src: ::src::, kind: ::kind::) node@
+chart#
 
-- Register the name in `core-vocab.ts` so the resolver stops requiring a definition for it.
-- Add a handler in each renderer — the HTML and Markdown renderers both need a branch.
-- Add a fixture under the core-vocab fixtures, with its snapshot, **before** the change — the fixtures are the executable spec, and a core node without one breaks that contract.
+@chart(src: data/q3.csv, kind: bar)
+```
 
-## Writing a custom renderer
+```
+<div data-type="chart" data-src="data/q3.csv" data-kind="bar"></div>
+```
 
-Walk the expanded AST and dispatch on each node's `kind`. The kinds form a stable, serializable, exhaustive union — you can enumerate them with `wit tour`. A minimal skeleton switches on `kind`, recurses into children, and handles a node use by its name.
+## Adding a core name
 
-> 💡 The full walkthrough, with a verified plain-text renderer, is [Write a custom renderer](/docs/recipes/custom-renderer/). This page is the map; that recipe is the territory.
+A core name is a commitment every renderer must keep. Test first:
 
-## The opaque escape valve
+- Write the case in `docs/spec.md` or `tests/spec/`, and add it to `tests/spec/pending.txt`.
+- Add the name to `CORE_VOCAB_NAMES`, and any parameter it reads to `CORE_PARAMS`, in `packages/parser/src/core-names.ts`. The parser splits a core use's parens against `CORE_PARAMS`.
+- Add a handler to the HTML and Markdown renderers.
+- Add prose-safety cases to `packages/render-html/src/prose-safety.test.ts` — a new name must not turn ordinary sentences into structure (a known name glues to a word, and opens the parenthesis form).
+- Delete the pending line; refresh snapshots with `WIT_SNAPSHOT_UPDATE=1 pnpm test` and read `git diff tests/rendered`.
 
-When you need a renderer-specific widget — a chart, a map, a game-state panel — `@node(type …)` passes its parameters through untouched. The resolver skips binding lookup and the expander emits the node intact, so your renderer sees every parameter and can build whatever it likes. User-defined wrappers compose over it cleanly, so authors get a friendly name and the renderer gets the raw payload.
+## Writing a renderer
+
+Walk the expanded AST and switch on each node's `kind`; handle a `nodeUse` by its `name` and `params`. The kinds are a closed, serialisable union — `wit tour` lists the 24 and shows which a document uses.
+
+> 💡 A full walkthrough with a working plain-text renderer is [Custom renderer](/docs/recipes/custom-renderer/).
 
 ## Wiring it in
 
-Whether you drive the CLI or your own program, the shape is the same: `parse`, `resolve`, `expand`, then your renderer. A document that loads external data adds `loadExternalData` before `resolve`.
+The CLI and your own program run the same steps: `scanCloseless`, `parse`, `loadExternalData` if the document loads data, `resolve`, `expand`, then your renderer. See [API](/docs/reference/api/).
 
 ## Common mistakes
 
-- **A core node without a fixture.** It breaks the executable-spec contract — add the fixture and snapshot first.
-- **Lifting stale prose.** Older reference files predate recent features; verify any snippet against current renderer code and a real build before copying it.
+- **A core name without a spec case.** Write the case first.
+- **A parameter missing from CORE_PARAMS.** Without it, the previous value does not stop at that key and swallows it.
+- **Copying 0.2 snippets.** Pipes, `{ … }` calls and `...` are gone; run `wit migrate` on old examples.
 
 ## See also
 
-[Architecture](/docs/build/architecture/) maps the stages you hook into; [Write a custom renderer](/docs/recipes/custom-renderer/) and [Embed the Wit parser](/docs/recipes/embed-parser/) are the worked versions; [Design principles](/docs/project/principles/) explains why the core stays small.
+[Architecture](/docs/build/architecture/) · [Custom renderer](/docs/recipes/custom-renderer/) · [Embed the parser](/docs/recipes/embed-parser/) · [Design principles](/docs/project/principles/).

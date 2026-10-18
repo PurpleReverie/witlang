@@ -1,6 +1,5 @@
 === html (exit 0) ===
-<article class="wit-doc"><p>
-The sea does not forgive forgetting.
+<article class="wit-doc"><p>The sea does not forgive forgetting.
 — coastal proverb</p>
 </article>
 

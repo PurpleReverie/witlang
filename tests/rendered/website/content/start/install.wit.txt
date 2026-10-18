@@ -6,7 +6,7 @@ from an empty file — prose first, structure added one piece at a time.</p>
 <pre>npm install -g @witlang/cli</pre>
 <p>Check it landed:</p>
 <pre>wit --version</pre>
-<p>That prints <code>0.2.0</code>. The <code>wit</code> command has no runtime
+<p>That prints the installed version. The <code>wit</code> command has no runtime
 dependencies, so the install is quick. Below Node 20 the tool won&#39;t run — upgrade
 Node, not Wit.</p>
 <h2>Write some prose</h2>
@@ -22,73 +22,81 @@ the talking.</pre>
 wrote no CSS, because the default HTML output is a complete, self-contained styled
 page.</p>
 <h2>Add a heading and emphasis</h2>
-<p>Put a title on top and mark two words. <code><strong>stars</strong></code> make bold, <code><em>underscores</em></code> make italic:</p>
-<pre>@h1 Weekend hike: Cairn Loop h1@
+<p>Put a title on top and mark a few words. <code>*stars*</code> make bold, <code>_underscores_</code> make italic:</p>
+<pre>(h1 Weekend hike: Cairn Loop h1)
 
 We reached Cairn Loop *just after seven*, ahead of the heat.
 The ridge was _completely_ silent.</pre>
-<p>Rebuild and refresh. The <code>@h1 … h1@</code> is a real heading, the starred
-words are bold, the underscored words italic. Everything you didn&#39;t mark stayed
-exactly as typed — the marks wrap a single token, so <code>5*6*7</code> and <code>file_name</code> are never touched.</p>
+<p>Rebuild and refresh. The <code>(h1 … h1)</code> is a real heading, the starred
+words are bold, the underscored word italic. Everything you didn&#39;t mark stayed
+exactly as typed — <code>5*6*7</code> and <code>file_name</code> are never touched.</p>
 <h2>Add a list</h2>
-<pre>@h2 What we packed h2@
+<p>A list runs over several lines, so it uses the block form: <code>@ul</code> opens it and <code>ul@</code> closes it. Each item fits on a line, so it uses
+the parenthesis form.</p>
+<pre>(h2 What we packed h2)
 
 @ul
-  @li Two litres of water each li@
-  @li Windshell and gloves li@
-  @li Trail bars li@
+(li Two litres of water each li)
+(li Windshell and gloves li)
+(li Trail bars li)
 ul@</pre>
-<p>That renders a <code>&lt;ul&gt;</code> of three items. The indentation is for your
-eyes only — a node&#39;s scope comes from its <code>@ul … ul@</code> pair, not from
-columns. Swap <code>@ul</code> for <code>@ol</code> to number them.</p>
+<p>That renders a <code>&lt;ul&gt;</code> of three items. Indent the items if you like —
+indentation is for your eyes only. Swap <code>@ul</code> for <code>@ol</code> to number them.</p>
 <h2>Add a table</h2>
-<p>Something Markdown can&#39;t do without dropping into HTML — a captioned table,
-written inline:</p>
-<pre>@table |rows [[Segment, Distance, Time], [Trailhead to ridge, 4.2 km, 1h10], [Ridge to summit, 2.8 km, 55m]]| |caption Splits|</pre>
+<p>A captioned table, written in place:</p>
+<pre>@table(caption: Splits, rows: [
+  [Segment, Distance, Time]
+  [Trailhead to ridge, 4.2 km, 1h10]
+  [Ridge to summit, 2.8 km, 55m]
+])</pre>
 <p>Wit builds a full <code>&lt;table&gt;</code>: a <code>&lt;caption&gt;</code>, a <code>&lt;thead&gt;</code> from the first row, and a <code>&lt;tbody&gt;</code> from the
-rest. The rows ride in a parameter because they&#39;re structured metadata.</p>
-<aside class="note"><p> 💡 Cells in <code>|rows [[…]]|</code> split on commas, and a
-comma inside a cell can&#39;t be escaped — keep cell text comma-free, or build the
-table from a <a href="/docs/guides/data/">data collection</a> instead. </p>
+rest. Each row is one line in square brackets; commas separate the cells.</p>
+<aside class="note"><p>💡 A comma always starts a new cell, so keep cell text
+comma-free here. <a href="/docs/write/tables/">Tables</a> shows the forms that can
+hold commas, links and emphasis.</p>
 </aside>
 <h2>Add a figure</h2>
 <p>A picture with a real caption (any <code>.png</code> beside the file works for <code>src</code>):</p>
 <pre>@figure
-  @img |src ./ridge.png| |alt The ridge at dawn|
-  @figcaption First light on the ridge. figcaption@
+@img(src: ./ridge.png, alt: The ridge at dawn)
+(figcaption First light on the ridge. figcaption)
 figure@</pre>
 <p>You get a semantic <code>&lt;figure&gt;</code> wrapping the <code>&lt;img&gt;</code> and
-its <code>&lt;figcaption&gt;</code> — the <code>src</code> and <code>alt</code> are
-metadata in parameters; the caption is content in the body.</p>
+its <code>&lt;figcaption&gt;</code>. The <code>src</code> and <code>alt</code> go in
+parentheses because they describe the image; the caption is text the reader
+reads, so it is the body.</p>
 <h2>The whole file</h2>
-<pre>@h1 Weekend hike: Cairn Loop h1@
+<pre>(h1 Weekend hike: Cairn Loop h1)
 
 We reached Cairn Loop *just after seven*, ahead of the heat.
 The ridge was _completely_ silent.
 
-@h2 What we packed h2@
+(h2 What we packed h2)
 
 @ul
-  @li Two litres of water each li@
-  @li Windshell and gloves li@
-  @li Trail bars li@
+(li Two litres of water each li)
+(li Windshell and gloves li)
+(li Trail bars li)
 ul@
 
-@table |rows [[Segment, Distance, Time], [Trailhead to ridge, 4.2 km, 1h10], [Ridge to summit, 2.8 km, 55m]]| |caption Splits|
+@table(caption: Splits, rows: [
+  [Segment, Distance, Time]
+  [Trailhead to ridge, 4.2 km, 1h10]
+  [Ridge to summit, 2.8 km, 55m]
+])
 
 @figure
-  @img |src ./ridge.png| |alt The ridge at dawn|
-  @figcaption First light on the ridge. figcaption@
+@img(src: ./ridge.png, alt: The ridge at dawn)
+(figcaption First light on the ridge. figcaption)
 figure@</pre>
-<p>One plain-text file — prose, a heading, emphasis, a list, a table, a figure — and
-it built to HTML at every step.</p>
 <h2>The edit loop</h2>
-<p>Editing Wit is three beats: <strong>edit</strong> the file, run <strong>build</strong>, <strong>refresh</strong> the output. Two commands help alongside <code>build</code>:</p>
+<p>Edit the file, run <strong>build</strong>, refresh the output. Two commands help
+alongside <code>build</code>:</p>
 <ul><li><code>wit check hike.wit</code> — report parse and reference errors without building.</li>
 <li><code>wit fmt hike.wit</code> — tidy indentation without changing meaning (<code>-w</code> writes it back).</li>
 </ul>
-<aside class="note"><p> 💡 There&#39;s no <code>--watch</code> flag yet. Builds are fast
-enough to re-run on save, or wrap one in a loop: <code>while true; do wit build hike.wit -o hike.html; sleep 1; done</code>. </p>
+<aside class="note"><p>💡 There&#39;s no <code>--watch</code> flag yet. Builds are fast
+enough to re-run on save, or wrap one in a loop: <code>while true; do wit build hike.wit -o hike.html; sleep 1; done</code>.</p>
 </aside>
 <h2>Build to PDF, Markdown, or a fragment</h2>
 <p>The <code>-o</code> extension picks the format:</p>
@@ -103,10 +111,9 @@ headless Chrome, so a system Chrome or Chromium must be installed. If none is
 found, the build says so and names the fix:</p>
 <pre>wit build: no headless Chrome/Chromium found for PDF output.
 Install Google Chrome, or point WIT_CHROME at a browser executable.</pre>
-<p>HTML and Markdown never need a browser; only PDF does.</p>
 <h2>See also</h2>
-<ul><li><a href="/docs/start/mental-model/">Nodes &amp; the mental model</a> — the one shape behind every structure, and how the pieces layer up.</li>
-<li><a href="/docs/write/prose/">Writing prose</a> — text, emphasis, comments, and escapes in depth.</li>
+<ul><li><a href="/docs/start/mental-model/">Nodes &amp; the mental model</a> — the one shape behind every structure.</li>
+<li><a href="/docs/write/prose/">Writing text</a> — text, emphasis, comments, and escapes in depth.</li>
 <li><a href="/docs/write/tables/">Tables</a> and <a href="/docs/write/media/">Images &amp; media</a> — the constructs you just used, in full.</li>
 </ul>
 </article>
@@ -128,7 +135,7 @@ Check it landed:
 wit --version
 ```
 
-That prints `0.2.0`. The `wit` command has no runtime dependencies, so the install is quick. Below Node 20 the tool won't run — upgrade Node, not Wit.
+That prints the installed version. The `wit` command has no runtime dependencies, so the install is quick. Below Node 20 the tool won't run — upgrade Node, not Wit.
 
 ## Write some prose
 
@@ -151,42 +158,48 @@ Open `hike.html`. Two clean paragraphs in a finished-looking theme — you wrote
 
 ## Add a heading and emphasis
 
-Put a title on top and mark two words. `*stars*` make bold, `_underscores_` make italic:
+Put a title on top and mark a few words. `*stars*` make bold, `_underscores_` make italic:
 
 ```
-@h1 Weekend hike: Cairn Loop h1@
+(h1 Weekend hike: Cairn Loop h1)
 
 We reached Cairn Loop *just after seven*, ahead of the heat.
 The ridge was _completely_ silent.
 ```
 
-Rebuild and refresh. The `@h1 … h1@` is a real heading, the starred words are bold, the underscored words italic. Everything you didn't mark stayed exactly as typed — the marks wrap a single token, so `5*6*7` and `file_name` are never touched.
+Rebuild and refresh. The `(h1 … h1)` is a real heading, the starred words are bold, the underscored word italic. Everything you didn't mark stayed exactly as typed — `5*6*7` and `file_name` are never touched.
 
 ## Add a list
 
+A list runs over several lines, so it uses the block form: `@ul` opens it and `ul@` closes it. Each item fits on a line, so it uses the parenthesis form.
+
 ```
-@h2 What we packed h2@
+(h2 What we packed h2)
 
 @ul
-  @li Two litres of water each li@
-  @li Windshell and gloves li@
-  @li Trail bars li@
+(li Two litres of water each li)
+(li Windshell and gloves li)
+(li Trail bars li)
 ul@
 ```
 
-That renders a `<ul>` of three items. The indentation is for your eyes only — a node's scope comes from its `@ul … ul@` pair, not from columns. Swap `@ul` for `@ol` to number them.
+That renders a `<ul>` of three items. Indent the items if you like — indentation is for your eyes only. Swap `@ul` for `@ol` to number them.
 
 ## Add a table
 
-Something Markdown can't do without dropping into HTML — a captioned table, written inline:
+A captioned table, written in place:
 
 ```
-@table |rows [[Segment, Distance, Time], [Trailhead to ridge, 4.2 km, 1h10], [Ridge to summit, 2.8 km, 55m]]| |caption Splits|
+@table(caption: Splits, rows: [
+  [Segment, Distance, Time]
+  [Trailhead to ridge, 4.2 km, 1h10]
+  [Ridge to summit, 2.8 km, 55m]
+])
 ```
 
-Wit builds a full `<table>`: a `<caption>`, a `<thead>` from the first row, and a `<tbody>` from the rest. The rows ride in a parameter because they're structured metadata.
+Wit builds a full `<table>`: a `<caption>`, a `<thead>` from the first row, and a `<tbody>` from the rest. Each row is one line in square brackets; commas separate the cells.
 
-> 💡 Cells in `|rows [[…]]|` split on commas, and a comma inside a cell can't be escaped — keep cell text comma-free, or build the table from a [data collection](/docs/guides/data/) instead.
+> 💡 A comma always starts a new cell, so keep cell text comma-free here. [Tables](/docs/write/tables/) shows the forms that can hold commas, links and emphasis.
 
 ## Add a figure
 
@@ -194,42 +207,44 @@ A picture with a real caption (any `.png` beside the file works for `src`):
 
 ```
 @figure
-  @img |src ./ridge.png| |alt The ridge at dawn|
-  @figcaption First light on the ridge. figcaption@
+@img(src: ./ridge.png, alt: The ridge at dawn)
+(figcaption First light on the ridge. figcaption)
 figure@
 ```
 
-You get a semantic `<figure>` wrapping the `<img>` and its `<figcaption>` — the `src` and `alt` are metadata in parameters; the caption is content in the body.
+You get a semantic `<figure>` wrapping the `<img>` and its `<figcaption>`. The `src` and `alt` go in parentheses because they describe the image; the caption is text the reader reads, so it is the body.
 
 ## The whole file
 
 ```
-@h1 Weekend hike: Cairn Loop h1@
+(h1 Weekend hike: Cairn Loop h1)
 
 We reached Cairn Loop *just after seven*, ahead of the heat.
 The ridge was _completely_ silent.
 
-@h2 What we packed h2@
+(h2 What we packed h2)
 
 @ul
-  @li Two litres of water each li@
-  @li Windshell and gloves li@
-  @li Trail bars li@
+(li Two litres of water each li)
+(li Windshell and gloves li)
+(li Trail bars li)
 ul@
 
-@table |rows [[Segment, Distance, Time], [Trailhead to ridge, 4.2 km, 1h10], [Ridge to summit, 2.8 km, 55m]]| |caption Splits|
+@table(caption: Splits, rows: [
+  [Segment, Distance, Time]
+  [Trailhead to ridge, 4.2 km, 1h10]
+  [Ridge to summit, 2.8 km, 55m]
+])
 
 @figure
-  @img |src ./ridge.png| |alt The ridge at dawn|
-  @figcaption First light on the ridge. figcaption@
+@img(src: ./ridge.png, alt: The ridge at dawn)
+(figcaption First light on the ridge. figcaption)
 figure@
 ```
 
-One plain-text file — prose, a heading, emphasis, a list, a table, a figure — and it built to HTML at every step.
-
 ## The edit loop
 
-Editing Wit is three beats: **edit** the file, run **build**, **refresh** the output. Two commands help alongside `build`:
+Edit the file, run **build**, refresh the output. Two commands help alongside `build`:
 
 - `wit check hike.wit` — report parse and reference errors without building.
 - `wit fmt hike.wit` — tidy indentation without changing meaning (`-w` writes it back).
@@ -254,10 +269,8 @@ wit build: no headless Chrome/Chromium found for PDF output.
 Install Google Chrome, or point WIT_CHROME at a browser executable.
 ```
 
-HTML and Markdown never need a browser; only PDF does.
-
 ## See also
 
-- [Nodes & the mental model](/docs/start/mental-model/) — the one shape behind every structure, and how the pieces layer up.
-- [Writing prose](/docs/write/prose/) — text, emphasis, comments, and escapes in depth.
+- [Nodes & the mental model](/docs/start/mental-model/) — the one shape behind every structure.
+- [Writing text](/docs/write/prose/) — text, emphasis, comments, and escapes in depth.
 - [Tables](/docs/write/tables/) and [Images & media](/docs/write/media/) — the constructs you just used, in full.

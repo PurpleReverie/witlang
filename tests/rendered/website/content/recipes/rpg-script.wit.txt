@@ -1,152 +1,140 @@
 === html (exit 0) ===
 <article class="wit-doc"><h1>An interactive script</h1>
-<p>Author a branching game or gamebook page where character stats, a wounded-check,
-and an inventory are <strong>data and logic in the document</strong> — not
-hand-edited for every state. This whole file builds green.</p>
+<p>Author a gamebook page where character stats, a wounded check and an inventory
+are data and logic in the document — not hand-edited for every state.</p>
 <h2>Step 1 — Character state as data</h2>
-<p>A comma-free single-line record holds the scalars; a separate collection holds
-the inventory, because list items can&#39;t live inside a record field (the commas
-would split them).</p>
-<pre>#hero: { name - Vera, gold - 12, status - wounded } !!
-#pack: [torch, rope, a letter you should have burned] !!</pre>
+<p>A record holds the stats; a collection holds the inventory. A record value may
+hold commas and may itself be a list.</p>
+<pre>#hero: { name: Vera, gold: 12, status: wounded } !!
+#pack: [ torch, rope, a letter you should have burned ] !!</pre>
 <h2>Step 2 — Scene vocabulary as definitions</h2>
-<p>Block-form definitions with captures. Pass display text as a <strong>capture</strong>,
-not as a body splice — a splice wraps inline content in stray paragraphs inside
-your list items.</p>
-<pre>#scene ||title||
-@h2 ::title:: h2@
+<p>Each definition declares its parameters in a header, so a use can pass them by
+position. None has a <code>::body::</code> slot, so uses need no close.</p>
+<pre>#scene(title)
+(h2 ::title:: h2)
 scene#
 
-#warn ||text||
-@aside ⚔ ::text:: aside@
+#warn(text)
+(aside ⚔ ::text:: aside)
 warn#
 
-#choice ||goto, text||
-@li → ::text:: (to ::goto::) li@
+#choice(goto, text)
+(li → ::text:: (to ::goto::) li)
 choice#</pre>
 <h2>Step 3 — Scene heading and prose</h2>
-<p>Splice a stat into a sentence with dotted access.</p>
-<pre>@scene |title The Crossroads|
+<p>Put a stat into a sentence with a dot path.</p>
+<pre>@scene(The Crossroads)
 
 @hero.name, the road forks beneath a broken signpost. You are carrying @hero.gold gold.</pre>
 <h2>Step 4 — A conditional beat</h2>
-<p>Compare a <strong>string</strong> field to a literal with <code>is</code>.</p>
 <pre>(if @hero.status is wounded)
-@warn |text You are wounded — the dark path may kill you.|
+@warn(You are wounded — the dark path may kill you.)
 (end)</pre>
 <h2>Step 5 — Choices and inventory</h2>
-<p>Build the choices from the <code>choice</code> definition, then iterate the pack.</p>
-<pre>@strong Choose: strong@
+<pre>*Choose:*
+
 @ul
-  @choice |goto village| |text Take the lit path|
-  @choice |goto tower| |text Take the dark path|
+@choice(village, Take the lit path)
+@choice(tower, Take the dark path)
 ul@
 
-@strong Pack: strong@
+*Pack:*
+
 @ul
 (each @pack as item)
-@li @item li@
+(li @item li)
 (end)
 ul@</pre>
 <h2>Build</h2>
 <pre>wit build scene.wit --fragment</pre>
-<p><strong>Result.</strong> The heading and prose splice <code>Vera</code> and <code>12</code> into place; the wounded-check fires and prints the warning aside;
-the two choices render as list items; and the pack iterates to three items — all
-verified.</p>
+<p><strong>Result.</strong></p>
+<pre>&lt;h2&gt;The Crossroads&lt;/h2&gt;
+&lt;p&gt;Vera, the road forks beneath a broken signpost. You are carrying 12 gold.&lt;/p&gt;
+&lt;aside&gt;&lt;p&gt;⚔ You are wounded — the dark path may kill you.&lt;/p&gt;&lt;/aside&gt;
+&lt;p&gt;&lt;strong&gt;Choose:&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;&lt;li&gt;→ Take the lit path (to village)&lt;/li&gt;&lt;li&gt;→ Take the dark path (to tower)&lt;/li&gt;&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Pack:&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;&lt;li&gt;torch&lt;/li&gt;&lt;li&gt;rope&lt;/li&gt;&lt;li&gt;a letter you should have burned&lt;/li&gt;&lt;/ul&gt;</pre>
 <h2>Pitfalls</h2>
-<ul><li><strong>Conditionals compare strings only.</strong> The operators are <code>is</code> and <code>equals</code> (synonyms) — there is no less-than,
-greater-than, <code>not</code>, <code>and</code>, <code>or</code>, or <code>contains</code>.</li>
-<li><strong>Model status as a string, not a number.</strong> A check for <code>low</code> compares against the literal text <code>low</code>; it will not
-match the number <code>8</code>. Use a status string like <code>wounded</code>, or
-an existence flag that fires when a field is present.</li>
-<li><strong>Prose interpolation is a mirage.</strong> A capture hole written in
-ordinary prose renders literally. Use dotted access
-(<code>@hero.name</code>) in prose; a capture hole is live only inside a
-definition body.</li>
-<li><strong>Pass display text as a capture.</strong> Feeding it through a body
-splice fragments it into paragraphs inside your list items — a <code>|text …|</code> capture stays clean.</li>
+<ul><li><strong>One comparison: <code>is</code>.</strong> A condition is a bare
+subject (true when defined, non-empty, not <code>false</code>, <code>null</code> or <code>0</code>) or <code>@x is value</code>. There is no less-than, <code>not</code>, <code>and</code> or <code>or</code> — put such logic in a <code>&lt;% … %&gt;</code> script, or store the result as a field.</li>
+<li><strong>Model status as text.</strong> <code>(if @hero.hp is low)</code> compares against the text <code>low</code>; it will never match the number <code>8</code>. Store <code>status: wounded</code>, or a flag.</li>
+<li><strong>Placeholders live in definitions.</strong> <code>::name::</code> fills only inside a definition body. In prose, use a
+dot path: <code>@hero.name</code>.</li>
+<li><strong>A comma in a positional value.</strong> <code>@choice(tower, Climb, then wait)</code> is <code>E_TOO_MANY_ARGUMENTS</code>. Name the values: <code>@choice(goto: tower, text: Climb, then wait)</code>.</li>
 </ul>
 <h2>Variations</h2>
-<p>Use an existence-flag conditional; emit several scenes from a master file, as in <a href="/docs/recipes/manuscript-chapters/">A manuscript in chapters</a>; group
-the choices in a wrapper definition.</p>
-<aside class="note"><p> 💡 The shipped conditional and iteration examples are the
-intended canonical grounding but currently fail to build, so treat them as
-concept illustrations until repaired. Everything on this page was built from
-first principles and is green. </p>
-</aside>
+<p>Gate a choice on a flag such as <code>(if @hero.has_key)</code>; emit several scenes from a master
+file, as in <a href="/docs/recipes/manuscript-chapters/">A manuscript in chapters</a>.</p>
 <h2>See also</h2>
-<p><a href="/docs/recipes/creative-writing/">Creative writing</a> covers flat scenes
-without logic; <a href="/docs/reference/core-vocabulary/">Core vocabulary</a> lists the nodes
-used here.</p>
+<p><a href="/docs/guides/conditionals/">Conditionals</a> and <a href="/docs/guides/iteration/">Iteration</a> cover the logic in full; <a href="/docs/recipes/creative-writing/">Creative writing</a> covers flat scenes.</p>
 </article>
 
 === md (exit 0) ===
 # An interactive script
 
-Author a branching game or gamebook page where character stats, a wounded-check, and an inventory are **data and logic in the document** — not hand-edited for every state. This whole file builds green.
+Author a gamebook page where character stats, a wounded check and an inventory are data and logic in the document — not hand-edited for every state.
 
 ## Step 1 — Character state as data
 
-A comma-free single-line record holds the scalars; a separate collection holds the inventory, because list items can't live inside a record field (the commas would split them).
+A record holds the stats; a collection holds the inventory. A record value may hold commas and may itself be a list.
 
 ```
-#hero: { name - Vera, gold - 12, status - wounded } !!
-#pack: [torch, rope, a letter you should have burned] !!
+#hero: { name: Vera, gold: 12, status: wounded } !!
+#pack: [ torch, rope, a letter you should have burned ] !!
 ```
 
 ## Step 2 — Scene vocabulary as definitions
 
-Block-form definitions with captures. Pass display text as a **capture**, not as a body splice — a splice wraps inline content in stray paragraphs inside your list items.
+Each definition declares its parameters in a header, so a use can pass them by position. None has a `::body::` slot, so uses need no close.
 
 ```
-#scene ||title||
-@h2 ::title:: h2@
+#scene(title)
+(h2 ::title:: h2)
 scene#
 
-#warn ||text||
-@aside ⚔ ::text:: aside@
+#warn(text)
+(aside ⚔ ::text:: aside)
 warn#
 
-#choice ||goto, text||
-@li → ::text:: (to ::goto::) li@
+#choice(goto, text)
+(li → ::text:: (to ::goto::) li)
 choice#
 ```
 
 ## Step 3 — Scene heading and prose
 
-Splice a stat into a sentence with dotted access.
+Put a stat into a sentence with a dot path.
 
 ```
-@scene |title The Crossroads|
+@scene(The Crossroads)
 
 @hero.name, the road forks beneath a broken signpost. You are carrying @hero.gold gold.
 ```
 
 ## Step 4 — A conditional beat
 
-Compare a **string** field to a literal with `is`.
-
 ```
 (if @hero.status is wounded)
-@warn |text You are wounded — the dark path may kill you.|
+@warn(You are wounded — the dark path may kill you.)
 (end)
 ```
 
 ## Step 5 — Choices and inventory
 
-Build the choices from the `choice` definition, then iterate the pack.
-
 ```
-@strong Choose: strong@
+*Choose:*
+
 @ul
-  @choice |goto village| |text Take the lit path|
-  @choice |goto tower| |text Take the dark path|
+@choice(village, Take the lit path)
+@choice(tower, Take the dark path)
 ul@
 
-@strong Pack: strong@
+*Pack:*
+
 @ul
 (each @pack as item)
-@li @item li@
+(li @item li)
 (end)
 ul@
 ```
@@ -157,21 +145,29 @@ ul@
 wit build scene.wit --fragment
 ```
 
-**Result.** The heading and prose splice `Vera` and `12` into place; the wounded-check fires and prints the warning aside; the two choices render as list items; and the pack iterates to three items — all verified.
+**Result.**
+
+```
+<h2>The Crossroads</h2>
+<p>Vera, the road forks beneath a broken signpost. You are carrying 12 gold.</p>
+<aside><p>⚔ You are wounded — the dark path may kill you.</p></aside>
+<p><strong>Choose:</strong></p>
+<ul><li>→ Take the lit path (to village)</li><li>→ Take the dark path (to tower)</li></ul>
+<p><strong>Pack:</strong></p>
+<ul><li>torch</li><li>rope</li><li>a letter you should have burned</li></ul>
+```
 
 ## Pitfalls
 
-- **Conditionals compare strings only.** The operators are `is` and `equals` (synonyms) — there is no less-than, greater-than, `not`, `and`, `or`, or `contains`.
-- **Model status as a string, not a number.** A check for `low` compares against the literal text `low`; it will not match the number `8`. Use a status string like `wounded`, or an existence flag that fires when a field is present.
-- **Prose interpolation is a mirage.** A capture hole written in ordinary prose renders literally. Use dotted access (`@hero.name`) in prose; a capture hole is live only inside a definition body.
-- **Pass display text as a capture.** Feeding it through a body splice fragments it into paragraphs inside your list items — a `|text …|` capture stays clean.
+- **One comparison: `is`.** A condition is a bare subject (true when defined, non-empty, not `false`, `null` or `0`) or `@x is value`. There is no less-than, `not`, `and` or `or` — put such logic in a `<% … %>` script, or store the result as a field.
+- **Model status as text.** `(if @hero.hp is low)` compares against the text `low`; it will never match the number `8`. Store `status: wounded`, or a flag.
+- **Placeholders live in definitions.** `::name::` fills only inside a definition body. In prose, use a dot path: `@hero.name`.
+- **A comma in a positional value.** `@choice(tower, Climb, then wait)` is `E_TOO_MANY_ARGUMENTS`. Name the values: `@choice(goto: tower, text: Climb, then wait)`.
 
 ## Variations
 
-Use an existence-flag conditional; emit several scenes from a master file, as in [A manuscript in chapters](/docs/recipes/manuscript-chapters/); group the choices in a wrapper definition.
-
-> 💡 The shipped conditional and iteration examples are the intended canonical grounding but currently fail to build, so treat them as concept illustrations until repaired. Everything on this page was built from first principles and is green.
+Gate a choice on a flag such as `(if @hero.has_key)`; emit several scenes from a master file, as in [A manuscript in chapters](/docs/recipes/manuscript-chapters/).
 
 ## See also
 
-[Creative writing](/docs/recipes/creative-writing/) covers flat scenes without logic; [Core vocabulary](/docs/reference/core-vocabulary/) lists the nodes used here.
+[Conditionals](/docs/guides/conditionals/) and [Iteration](/docs/guides/iteration/) cover the logic in full; [Creative writing](/docs/recipes/creative-writing/) covers flat scenes.

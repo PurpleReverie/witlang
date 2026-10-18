@@ -3,6 +3,63 @@
 <p>Release history for Wit. The format follows Keep a Changelog and is driven by
 Changesets; pre-1.0, the version stays in the 0.x range and breaking changes are
 allowed with notes.</p>
+<h2>0.3.0 — unreleased</h2>
+<p>A syntax redesign: one way to pass parameters, a real body slot, and prose that
+never turns into structure by accident. Breaking — run <code>wit migrate &lt;dir&gt; -w</code> on 0.2 sources.</p>
+<h3>Language</h3>
+<ul><li>Parameters live only in glued parens, <code>@img(src: a.png, alt: A lamp)</code>.
+A value runs to the next <code>key:</code> the node declares, so commas and
+colons need no quoting; parentheses inside a value balance; parameters may span
+lines, and a blank line before <code>)</code> is <code>E_UNCLOSED_PAREN</code>.</li>
+<li>Definition headers <code>#cite(author, year)</code>: positional values <code>@cite(Weil, 1952)</code>, <code>literal</code> parameters, and <code>E_UNKNOWN_PARAM</code>, <code>E_MISSING_PARAM</code>, <code>E_TOO_MANY_ARGUMENTS</code>, <code>E_POSITIONAL_WITHOUT_HEADER</code>.</li>
+<li><code>::body::</code> is the body slot; <code>...</code> is always prose.
+A use&#39;s body is always content.</li>
+<li>Closeless uses: a definition without <code>::body::</code> takes no body
+and its uses need no close, across referenced files; closing one is <code>E_BODY_WITHOUT_SLOT</code>. A close pairs with the nearest open of its
+name.</li>
+<li>The parenthesis form <code>(name … name)</code> for any known node.</li>
+<li>Value-block uses <code>@name(…):</code> … <code>!!</code>.</li>
+<li>Loop positions <code>@x.index</code>, <code>@x.count</code>, <code>@x.last</code>; those field names are reserved
+(<code>E_RESERVED_FIELD</code>).</li>
+<li><code>+#name</code> entries form a list, collected once from every file
+and rendered with a loop.</li>
+<li>Conditions test simple definitions and parameters
+(<code>(if ::met::)</code>); quoted values compare their text; statements
+inside a line stay inline. A definition inside <code>(if)</code> or <code>(each)</code> is <code>E_CONDITIONAL_DEFINITION</code>.</li>
+<li>A known node may follow a word: <code>H@sub 2 sub@O</code>.</li>
+<li>Numbers render as written (<code>0.050</code>); quoted and loaded values
+are literal text.</li>
+</ul>
+<h3>Removed</h3>
+<p>Pipe parameters <code>|k v|</code> and capture lists <code>||a, b||</code> (<code>E_PIPE_SYNTAX_REMOVED</code>); <code>{ … }</code> calls and
+space-separated parens (<code>E_REMOVED_SYNTAX</code>); colon-scatter and
+form-fill use bodies (now prose); the <code>...</code> body slot; <code>key - value</code> (<code>E_MALFORMED_RECORD</code>); <code>equals</code> (<code>E_MALFORMED_STATEMENT</code>); mid-body
+parameter switching. See the <a href="/docs/reference/syntax/">removed-syntax table</a>.</p>
+<h3>Tooling</h3>
+<ul><li><code>wit migrate &lt;file|dir&gt;… [-w]</code> rewrites 0.2 sources, reading the
+definitions of every referenced file.</li>
+<li><code>wit fmt --check</code>; <code>wit fmt</code> never changes what a
+document renders.</li>
+<li><code>wit check</code> runs the full build pipeline over several files;
+errors name the file they are in.</li>
+<li><code>wit tokens [--parser]</code> shows how a snippet lexes.</li>
+<li>Strict arguments for parse, tokens and fmt. CSV/TSV sources read quoted
+fields; a source&#39;s <code>run</code> is relative to the sources file; <code>@load</code> works in referenced files and node bodies; asset paths in
+referenced files are rebased; a PDF build fails rather than keep a stale PDF.</li>
+<li>VS Code: 0.3 highlighting, errors from referenced files, <code>::</code> completion of the enclosing definition&#39;s parameters.</li>
+</ul>
+<h3>Fixed</h3>
+<ul><li>Ordinary prose keeps every character: <code>(if any)</code>, <code>[...]</code>, <code>!!</code>, <code>P(A|B)</code>, a line starting
+with &quot;reference&quot;, <code>Word: text</code> lines, emails and <code>C#</code>.</li>
+<li>Emphasis works next to non-ASCII letters; <code>\</code> escapes any
+punctuation; a leading byte-order mark is dropped.</li>
+<li>Scripts run inside node bodies; the <code>lh</code> bridge&#39;s word count, <code>lh.set</code> and <code>lh.inject</code> work.</li>
+<li>Tables: sections, <code>schema</code> labels, rows from a parameter;
+figure parameters, <code>id</code> and <code>class</code> render.</li>
+<li>Markdown: nested lists indent, prose is escaped, math is delimited.</li>
+<li>A one-line definition without <code>!!</code> ends at its line; <code>pre</code> and <code>code</code> keep their lines; a flag set to <code>false</code> is off; references in any letter case resolve; readable
+highlighting in dark mode.</li>
+</ul>
 <h2>0.2.1</h2>
 <p>A bug-fix release. <code>wit --version</code> reports <code>0.2.1</code>.</p>
 <h3>Fixed</h3>
@@ -28,7 +85,7 @@ JSON/CSV/TSV/lines/text result from a configured program
 (<code>wit.sources.json</code>) into a def.</li>
 <li><code>@table |rows @data|</code> — build a table from a referenced data
 collection.</li>
-<li>Image sizing and placement (<code></code>, <code></code>) plus
+<li>Image sizing and placement (<code>size</code>, <code>align</code>) plus
 invisible <code>@row</code> / <code>@col</code> layout containers.</li>
 <li>Core vocabulary grew to 52 names (adds <code>div</code>, <code>span</code>, <code>cite</code>, <code>row</code>, <code>col</code>).</li>
 <li>Typed parameters and iterable captures; emphasis and escape fixes — a
@@ -70,6 +127,46 @@ full list.</li>
 
 Release history for Wit. The format follows Keep a Changelog and is driven by Changesets; pre-1.0, the version stays in the 0.x range and breaking changes are allowed with notes.
 
+## 0.3.0 — unreleased
+
+A syntax redesign: one way to pass parameters, a real body slot, and prose that never turns into structure by accident. Breaking — run `wit migrate <dir> -w` on 0.2 sources.
+
+### Language
+
+- Parameters live only in glued parens, `@img(src: a.png, alt: A lamp)`. A value runs to the next `key:` the node declares, so commas and colons need no quoting; parentheses inside a value balance; parameters may span lines, and a blank line before `)` is `E_UNCLOSED_PAREN`.
+- Definition headers `#cite(author, year)`: positional values `@cite(Weil, 1952)`, `literal` parameters, and `E_UNKNOWN_PARAM`, `E_MISSING_PARAM`, `E_TOO_MANY_ARGUMENTS`, `E_POSITIONAL_WITHOUT_HEADER`.
+- `::body::` is the body slot; `...` is always prose. A use's body is always content.
+- Closeless uses: a definition without `::body::` takes no body and its uses need no close, across referenced files; closing one is `E_BODY_WITHOUT_SLOT`. A close pairs with the nearest open of its name.
+- The parenthesis form `(name … name)` for any known node.
+- Value-block uses `@name(…):` … `!!`.
+- Loop positions `@x.index`, `@x.count`, `@x.last`; those field names are reserved (`E_RESERVED_FIELD`).
+- `+#name` entries form a list, collected once from every file and rendered with a loop.
+- Conditions test simple definitions and parameters (`(if ::met::)`); quoted values compare their text; statements inside a line stay inline. A definition inside `(if)` or `(each)` is `E_CONDITIONAL_DEFINITION`.
+- A known node may follow a word: `H@sub 2 sub@O`.
+- Numbers render as written (`0.050`); quoted and loaded values are literal text.
+
+### Removed
+
+Pipe parameters `|k v|` and capture lists `||a, b||` (`E_PIPE_SYNTAX_REMOVED`); `{ … }` calls and space-separated parens (`E_REMOVED_SYNTAX`); colon-scatter and form-fill use bodies (now prose); the `...` body slot; `key - value` (`E_MALFORMED_RECORD`); `equals` (`E_MALFORMED_STATEMENT`); mid-body parameter switching. See the [removed-syntax table](/docs/reference/syntax/).
+
+### Tooling
+
+- `wit migrate <file|dir>… [-w]` rewrites 0.2 sources, reading the definitions of every referenced file.
+- `wit fmt --check`; `wit fmt` never changes what a document renders.
+- `wit check` runs the full build pipeline over several files; errors name the file they are in.
+- `wit tokens [--parser]` shows how a snippet lexes.
+- Strict arguments for parse, tokens and fmt. CSV/TSV sources read quoted fields; a source's `run` is relative to the sources file; `@load` works in referenced files and node bodies; asset paths in referenced files are rebased; a PDF build fails rather than keep a stale PDF.
+- VS Code: 0.3 highlighting, errors from referenced files, `::` completion of the enclosing definition's parameters.
+
+### Fixed
+
+- Ordinary prose keeps every character: `(if any)`, `[...]`, `!!`, `P(A|B)`, a line starting with "reference", `Word: text` lines, emails and `C#`.
+- Emphasis works next to non-ASCII letters; `\` escapes any punctuation; a leading byte-order mark is dropped.
+- Scripts run inside node bodies; the `lh` bridge's word count, `lh.set` and `lh.inject` work.
+- Tables: sections, `schema` labels, rows from a parameter; figure parameters, `id` and `class` render.
+- Markdown: nested lists indent, prose is escaped, math is delimited.
+- A one-line definition without `!!` ends at its line; `pre` and `code` keep their lines; a flag set to `false` is off; references in any letter case resolve; readable highlighting in dark mode.
+
 ## 0.2.1
 
 A bug-fix release. `wit --version` reports `0.2.1`.
@@ -92,7 +189,7 @@ A bug-fix release. `wit --version` reports `0.2.1`.
 - A styled render target and a Word/Docs-style default theme.
 - External data: the `@load` node pulls a JSON/CSV/TSV/lines/text result from a configured program (`wit.sources.json`) into a def.
 - `@table |rows @data|` — build a table from a referenced data collection.
-- Image sizing and placement (``, ``) plus invisible `@row` / `@col` layout containers.
+- Image sizing and placement (`size`, `align`) plus invisible `@row` / `@col` layout containers.
 - Core vocabulary grew to 52 names (adds `div`, `span`, `cite`, `row`, `col`).
 - Typed parameters and iterable captures; emphasis and escape fixes — a backslash now escapes `@`, `#`, `|`, and the emphasis marks in prose.
 

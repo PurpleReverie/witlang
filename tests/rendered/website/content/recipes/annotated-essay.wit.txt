@@ -1,180 +1,169 @@
 === html (exit 0) ===
 <article class="wit-doc"><h1>The annotated essay</h1>
-<p>Read one complete, verified document end to end and understand every construct in
-it. This is the payoff page that ties the thesis, table, and creative-writing
-recipes together — a real 53-line essay that builds to a three-page PDF, walked
-block by block.</p>
-<aside class="note"><p> 💡 The whole file is core vocabulary. Nothing here needs a
-definition, because every construct — headings, emphasis, a table, a figure, a
-list — is a built-in node. This is the smallest realistic document that exercises
-a writer&#39;s whole toolkit. </p>
-</aside>
-<h2>The title</h2>
-<pre>@h1 Let Them Sleep: The Case for Later School Start Times h1@</pre>
-<p>The opening <strong>h1</strong> becomes the document title. The colon and the rest
-of the line are ordinary text inside it.</p>
-<h2>The byline</h2>
-<p>Three source lines, each ending in the void break node:</p>
-<pre>Jordan Ellis @br br@
-Ms. Rivera — English 11 @br br@
-5 July 2026</pre>
-<p>These collapse into <strong>one</strong> paragraph joined by line breaks.
-Consecutive non-blank lines are a single paragraph; the break node is how you
-force a visible line break inside one. It is a void element — it has no body.</p>
-<h2>The epigraph</h2>
-<pre>@blockquote &quot;Sleep is the golden chain that ties health…&quot; — Thomas Dekker blockquote@</pre>
-<p>A <strong>blockquote</strong> sets the quotation apart. The straight quotes and the
-em dash pass through exactly as typed.</p>
-<h2>The thesis statement</h2>
-<p>A plain paragraph — no wrapping node, no indentation. This is the core Wit move:
-prose is prose. It closes with the argument&#39;s three-part roadmap in ordinary
-sentences.</p>
-<h2>A section heading</h2>
-<pre>@h2 The Teenage Clock Runs Late h2@</pre>
-<p>Every section uses the same shape. Body paragraphs follow, and one of them ends
-with an inline emphasis:</p>
-<pre>… the rest their developing brain requires @em every single night em@.</pre>
-<p>The <strong>em</strong> node and the <code><em>…</em></code> mark are interchangeable;
-this file uses the node form here and a <strong>strong</strong> node a few lines
-later.</p>
-<h2>The data table</h2>
-<pre>@table |caption Recommended versus actual sleep for adolescents| |rows [[Group, Recommended sleep, Typical school night], [Teens 13 to 18, 8 to 10 hours, 6.5 to 7 hours]]|</pre>
-<p>The <strong>first</strong> inner array is the header row and becomes <code>th</code> cells; each later array is a table row of <code>td</code>. Caption and rows ride in
-parameters; cells are comma-separated <em>within a row array</em> — which is safe.
-The comma restriction applies only to record fields inside braces, never to table
-rows.</p>
-<h2>The captioned figure</h2>
-<pre>@figure
-  @img |src assets/attendance.svg| |alt Bar chart showing attendance rising from 82 to 94 percent| |size medium|
-  @figcaption Figure 1. On-time attendance before and after a later start. figcaption@
-figure@</pre>
-<p><strong>figure</strong> centres its contents by default. <code>size medium</code> maps to a 380-pixel maximum width (the presets are <code>small</code>, <code>medium</code>, <code>large</code>, and <code>full</code>, or a number or
-percentage). The <code>alt</code> text is required, and the <code>src</code> path is
-relative to the essay file.</p>
-<h2>The conclusion</h2>
-<p>Another <strong>h2</strong> and a single closing paragraph. No new construct — a
-reminder that most of a document is just prose under headings.</p>
-<h2>The Works Cited list</h2>
-<pre>@ol
-  @li American Academy of Pediatrics. &quot;School Start Times…&quot; @em Pediatrics em@, vol. 134, no. 3, 2014. li@
-  @li Dekker, Thomas. @em The Pleasant Comedy of Patient Grissell em@. 1603. li@
+<p>One complete document, then every construct in it. The file is core vocabulary
+only — headings, emphasis, a table, a figure, a list — so nothing needs a
+definition.</p>
+<h2>The whole file</h2>
+<pre>(h1 Let Them Sleep: The Case for Later School Start Times h1)
+
+Jordan Ellis@br
+Ms. Rivera — English 11@br
+5 July 2026
+
+(blockquote &quot;Sleep is the golden chain that ties health and our bodies together.&quot; — Thomas Dekker blockquote)
+
+American high schools start too early. Later start times would improve
+students&#39; health, their grades and their safety on the road.
+
+(h2 The Teenage Clock Runs Late h2)
+
+The heart of the problem is not attitude but chemistry — teenagers lose an hour
+or more of the rest their developing brain requires (em every single night em).
+
+@table(caption: Recommended versus actual sleep for adolescents, rows: [
+  [Group, Recommended sleep, Typical school night]
+  [Teens 13 to 18, 8 to 10 hours, 6.5 to 7 hours]
+])
+
+(h2 The Evidence from Districts h2)
+
+@figure
+@img(src: assets/attendance.svg, alt: Bar chart: attendance rising from 82 to 94 percent, size: medium)
+(figcaption Figure 1. On-time attendance before and after a later start. figcaption)
+figure@
+
+(h2 Conclusion h2)
+
+An hour of sleep is the cheapest reform a district will ever make.
+
+(h2 Works Cited h2)
+
+@ol
+(li American Academy of Pediatrics. &quot;School Start Times for Adolescents.&quot; (em Pediatrics em), vol. 134, no. 3, 2014. li)
+(li Dekker, Thomas. (em The Pleasant Comedy of Patient Grissell em). 1603. li)
 ol@</pre>
-<p>Each <strong>li</strong> is one entry; <strong>em</strong> italicises the source
-title inside it. Straight quotes render as entities and the en dash passes
-through.</p>
-<h2>Build and open</h2>
+<h2>The title</h2>
+<p><code>(h1 … h1)</code> is the parenthesis form of <code>@h1 … h1@</code> —
+shorter to type for one line. The colon inside is ordinary text.</p>
+<h2>The byline</h2>
+<p>Three lines with no blank between are one paragraph. <code>@br</code> glued to
+the end of a word forces a visible break; it is void, so it never closes. Output: <code>&lt;p&gt;Jordan Ellis&lt;br&gt; Ms. Rivera — English 11&lt;br&gt; 5 July 2026&lt;/p&gt;</code>.</p>
+<h2>The epigraph</h2>
+<p>A <strong>blockquote</strong> sets the quotation apart. Straight quotes and the
+em dash pass through as typed (quotes are escaped to <code>&amp;quot;</code> in HTML).</p>
+<h2>The thesis statement</h2>
+<p>A plain paragraph — no node, no indentation. Prose is the default.</p>
+<h2>Sections and emphasis</h2>
+<p>Every section is an <code>(h2 … h2)</code> and the paragraphs under it. <code>(em every single night em)</code> and <code>_every single night_</code> give the same <code>&lt;em&gt;</code>.</p>
+<h2>The data table</h2>
+<p><code>rows</code> takes a list of rows, one per line; the first row becomes <code>th</code> header cells, the rest <code>td</code> rows. <code>caption</code> becomes the table&#39;s <code>&lt;caption&gt;</code>. A cell
+may not contain a comma — the comma separates cells. Use child <code>@row</code> / <code>@col</code> nodes for rich cells (see <a href="/docs/write/tables/">Tables</a>).</p>
+<h2>The figure</h2>
+<p><strong>figure</strong> centres its contents. <code>size: medium</code> caps
+the image at 380px (presets: <code>small</code>, <code>medium</code>, <code>large</code>, <code>full</code>, or a number or percentage). The <code>alt</code> value holds a colon without quoting: it runs to the next
+declared parameter, <code>size</code>. The <code>src</code> path is relative to
+the essay file.</p>
+<h2>Works Cited</h2>
+<p>Each <code>(li … li)</code> is one entry; <code>(em … em)</code> italicises the source title inside it.</p>
+<h2>Build</h2>
 <pre>wit build essay.wit -o essay.pdf</pre>
-<p>The finished file builds to a three-page, 158,820-byte PDF. For HTML
-instead, use <code>-o essay.html</code>; to inspect the raw markup, add <code>--fragment</code>.</p>
-<h2>What the whole file teaches</h2>
-<p>Flat prose is the default. Headings, emphasis, a table, a figure, and a list are
-each <strong>one node</strong>. Nothing needs a definition because every construct
-is core vocabulary — and that is the whole point.</p>
+<p>Use <code>-o essay.html</code> for a web page, or <code>--fragment</code> to see
+the bare markup.</p>
 <h2>See also</h2>
-<p><a href="/docs/recipes/thesis/">A thesis to a print-ready PDF</a> is the how-to
-version of this walk; <a href="/docs/recipes/csv-table/">Load a CSV into a table</a> deepens the table; <a href="/docs/recipes/creative-writing/">Creative writing</a> deepens the flat
-prose.</p>
+<p><a href="/docs/recipes/thesis/">A thesis to a print-ready PDF</a> is the step-by-step
+version; <a href="/docs/recipes/csv-table/">Load a CSV into a table</a> goes further
+with tables; <a href="/docs/recipes/creative-writing/">Creative writing</a> covers
+flat prose.</p>
 </article>
 
 === md (exit 0) ===
 # The annotated essay
 
-Read one complete, verified document end to end and understand every construct in it. This is the payoff page that ties the thesis, table, and creative-writing recipes together — a real 53-line essay that builds to a three-page PDF, walked block by block.
+One complete document, then every construct in it. The file is core vocabulary only — headings, emphasis, a table, a figure, a list — so nothing needs a definition.
 
-> 💡 The whole file is core vocabulary. Nothing here needs a definition, because every construct — headings, emphasis, a table, a figure, a list — is a built-in node. This is the smallest realistic document that exercises a writer's whole toolkit.
-
-## The title
+## The whole file
 
 ```
-@h1 Let Them Sleep: The Case for Later School Start Times h1@
-```
+(h1 Let Them Sleep: The Case for Later School Start Times h1)
 
-The opening **h1** becomes the document title. The colon and the rest of the line are ordinary text inside it.
-
-## The byline
-
-Three source lines, each ending in the void break node:
-
-```
-Jordan Ellis @br br@
-Ms. Rivera — English 11 @br br@
+Jordan Ellis@br
+Ms. Rivera — English 11@br
 5 July 2026
-```
 
-These collapse into **one** paragraph joined by line breaks. Consecutive non-blank lines are a single paragraph; the break node is how you force a visible line break inside one. It is a void element — it has no body.
+(blockquote "Sleep is the golden chain that ties health and our bodies together." — Thomas Dekker blockquote)
 
-## The epigraph
+American high schools start too early. Later start times would improve
+students' health, their grades and their safety on the road.
 
-```
-@blockquote "Sleep is the golden chain that ties health…" — Thomas Dekker blockquote@
-```
+(h2 The Teenage Clock Runs Late h2)
 
-A **blockquote** sets the quotation apart. The straight quotes and the em dash pass through exactly as typed.
+The heart of the problem is not attitude but chemistry — teenagers lose an hour
+or more of the rest their developing brain requires (em every single night em).
 
-## The thesis statement
+@table(caption: Recommended versus actual sleep for adolescents, rows: [
+  [Group, Recommended sleep, Typical school night]
+  [Teens 13 to 18, 8 to 10 hours, 6.5 to 7 hours]
+])
 
-A plain paragraph — no wrapping node, no indentation. This is the core Wit move: prose is prose. It closes with the argument's three-part roadmap in ordinary sentences.
+(h2 The Evidence from Districts h2)
 
-## A section heading
-
-```
-@h2 The Teenage Clock Runs Late h2@
-```
-
-Every section uses the same shape. Body paragraphs follow, and one of them ends with an inline emphasis:
-
-```
-… the rest their developing brain requires @em every single night em@.
-```
-
-The **em** node and the `_…_` mark are interchangeable; this file uses the node form here and a **strong** node a few lines later.
-
-## The data table
-
-```
-@table |caption Recommended versus actual sleep for adolescents| |rows [[Group, Recommended sleep, Typical school night], [Teens 13 to 18, 8 to 10 hours, 6.5 to 7 hours]]|
-```
-
-The **first** inner array is the header row and becomes `th` cells; each later array is a table row of `td`. Caption and rows ride in parameters; cells are comma-separated *within a row array* — which is safe. The comma restriction applies only to record fields inside braces, never to table rows.
-
-## The captioned figure
-
-```
 @figure
-  @img |src assets/attendance.svg| |alt Bar chart showing attendance rising from 82 to 94 percent| |size medium|
-  @figcaption Figure 1. On-time attendance before and after a later start. figcaption@
+@img(src: assets/attendance.svg, alt: Bar chart: attendance rising from 82 to 94 percent, size: medium)
+(figcaption Figure 1. On-time attendance before and after a later start. figcaption)
 figure@
-```
 
-**figure** centres its contents by default. `size medium` maps to a 380-pixel maximum width (the presets are `small`, `medium`, `large`, and `full`, or a number or percentage). The `alt` text is required, and the `src` path is relative to the essay file.
+(h2 Conclusion h2)
 
-## The conclusion
+An hour of sleep is the cheapest reform a district will ever make.
 
-Another **h2** and a single closing paragraph. No new construct — a reminder that most of a document is just prose under headings.
+(h2 Works Cited h2)
 
-## The Works Cited list
-
-```
 @ol
-  @li American Academy of Pediatrics. "School Start Times…" @em Pediatrics em@, vol. 134, no. 3, 2014. li@
-  @li Dekker, Thomas. @em The Pleasant Comedy of Patient Grissell em@. 1603. li@
+(li American Academy of Pediatrics. "School Start Times for Adolescents." (em Pediatrics em), vol. 134, no. 3, 2014. li)
+(li Dekker, Thomas. (em The Pleasant Comedy of Patient Grissell em). 1603. li)
 ol@
 ```
 
-Each **li** is one entry; **em** italicises the source title inside it. Straight quotes render as entities and the en dash passes through.
+## The title
 
-## Build and open
+`(h1 … h1)` is the parenthesis form of `@h1 … h1@` — shorter to type for one line. The colon inside is ordinary text.
+
+## The byline
+
+Three lines with no blank between are one paragraph. `@br` glued to the end of a word forces a visible break; it is void, so it never closes. Output: `<p>Jordan Ellis<br> Ms. Rivera — English 11<br> 5 July 2026</p>`.
+
+## The epigraph
+
+A **blockquote** sets the quotation apart. Straight quotes and the em dash pass through as typed (quotes are escaped to `&quot;` in HTML).
+
+## The thesis statement
+
+A plain paragraph — no node, no indentation. Prose is the default.
+
+## Sections and emphasis
+
+Every section is an `(h2 … h2)` and the paragraphs under it. `(em every single night em)` and `_every single night_` give the same `<em>`.
+
+## The data table
+
+`rows` takes a list of rows, one per line; the first row becomes `th` header cells, the rest `td` rows. `caption` becomes the table's `<caption>`. A cell may not contain a comma — the comma separates cells. Use child `@row` / `@col` nodes for rich cells (see [Tables](/docs/write/tables/)).
+
+## The figure
+
+**figure** centres its contents. `size: medium` caps the image at 380px (presets: `small`, `medium`, `large`, `full`, or a number or percentage). The `alt` value holds a colon without quoting: it runs to the next declared parameter, `size`. The `src` path is relative to the essay file.
+
+## Works Cited
+
+Each `(li … li)` is one entry; `(em … em)` italicises the source title inside it.
+
+## Build
 
 ```
 wit build essay.wit -o essay.pdf
 ```
 
-The finished file builds to a three-page, 158,820-byte PDF. For HTML instead, use `-o essay.html`; to inspect the raw markup, add `--fragment`.
-
-## What the whole file teaches
-
-Flat prose is the default. Headings, emphasis, a table, a figure, and a list are each **one node**. Nothing needs a definition because every construct is core vocabulary — and that is the whole point.
+Use `-o essay.html` for a web page, or `--fragment` to see the bare markup.
 
 ## See also
 
-[A thesis to a print-ready PDF](/docs/recipes/thesis/) is the how-to version of this walk; [Load a CSV into a table](/docs/recipes/csv-table/) deepens the table; [Creative writing](/docs/recipes/creative-writing/) deepens the flat prose.
+[A thesis to a print-ready PDF](/docs/recipes/thesis/) is the step-by-step version; [Load a CSV into a table](/docs/recipes/csv-table/) goes further with tables; [Creative writing](/docs/recipes/creative-writing/) covers flat prose.

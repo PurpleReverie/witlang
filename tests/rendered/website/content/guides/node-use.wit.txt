@@ -1,156 +1,202 @@
 === html (exit 0) ===
 <article class="wit-doc"><h1>Node use &amp; the bare reference</h1>
-<p>Every structure in Wit is a <strong>node</strong> — a name that wraps content.
-This page is the atom the rest of the language builds on: how a node opens and
-closes, where its name ends, and how the same handle reaches into data. Read it
-before parameters, before definitions.</p>
-<h2>Opening, closing, and the body</h2>
-<p>An opening handle is <code>@name</code>; the matching close is <code>name@</code>; the <strong>body</strong> is everything between them.</p>
+<p>Every structure in Wit is a <strong>node</strong>: a name that wraps content.
+This page covers how a use opens and closes, the parenthesis form, uses that
+need no close, and how the same handle reaches into data.</p>
+<h2>Open, close, body</h2>
+<p><code>@name</code> opens, <code>name@</code> closes, and everything
+between is the body. Indentation is cosmetic; only the open and close count.</p>
 <pre>@aside
-A note set apart from the main text.
-aside@</pre>
-<p>Scope comes from the open/close pair, never from indentation — you may indent
-for your eye, but the parser only counts handles. Nodes nest, and two uses of
-the same name pair <strong>last-in-first-out</strong>, like brackets:</p>
-<pre>@quote @cite Weil cite@ wrote of attention. quote@</pre>
-<p>The inner <code>@cite … cite@</code> closes before the outer <code>@quote … quote@</code>.</p>
-<h2>Block or inline is decided by position</h2>
-<p>Whether a node renders as a block or inline is a <strong>renderer decision from
-position</strong>, never something you mark. A node that stands alone on its
-own line becomes a block; a node sitting inside a run of prose stays inline.</p>
-<pre>@aside
-This is a block — it sits on its own line.
+Every recipe serves four unless noted.
 aside@
 
-The lamp was @highlight still burning highlight@ at dawn.</pre>
-<p>The first is a block aside; the second keeps <code>@highlight … highlight@</code> inline in the sentence.</p>
+Fold in the @em cold em@ butter.</pre>
+<pre>&lt;aside&gt;&lt;p&gt;Every recipe serves four unless noted.&lt;/p&gt;&lt;/aside&gt;
+&lt;p&gt;Fold in the &lt;em&gt;cold&lt;/em&gt; butter.&lt;/p&gt;</pre>
+<p>A use that fills its own lines is a block; inside a sentence it stays inline.
+You never mark which.</p>
+<h2>The parenthesis form</h2>
+<p><code>(name … name)</code> is the same use, easier to type. Parameters glue
+to the name as usual. Prefer it for one-line uses.</p>
+<pre>(h2 Ingredients h2)
+
+Fold in the (em cold em) butter, then see (a(href: /recipes/pastry/) the pastry guide a).</pre>
+<pre>&lt;h2&gt;Ingredients&lt;/h2&gt;
+&lt;p&gt;Fold in the &lt;em&gt;cold&lt;/em&gt; butter, then see &lt;a href=&quot;/recipes/pastry/&quot;&gt;the pastry guide&lt;/a&gt;.&lt;/p&gt;</pre>
+<p>It also works around a block — <code>(section</code> on one line, <code>section)</code> on a later one. It opens only when a known node name
+and a space, line break or its params follow the <code>(</code>, and the
+matching <code>name)</code> closes it in the same paragraph. Every other
+parenthesis is prose:</p>
+<pre>Bake (about 20 minutes) until (a) golden or (b) crisp.</pre>
+<p>That stays one plain paragraph.</p>
 <h2>The bare reference</h2>
-<p>A handle with no body and no closer is a <strong>bare reference</strong> — a
-pointer to a defined entity, resolved when the document expands. It is how you
-cite named content mid-sentence.</p>
-<pre>Attention, as @weil argued, is a moral act.</pre>
-<p>Here <code>@weil</code> stands in for whatever <code>#weil</code> defines
-.</p>
-<h2>Where the handle ends</h2>
-<p>The handle name is the character class <code>[A-Za-z0-9_-]</code> — letters,
-digits, underscore, and hyphen. The <strong>first byte that is not in that
-class ends the handle</strong>. A leading dot instead opens a data-access path
-(see below); anything else — a space, comma, or period — closes the name.</p>
-<pre>@paper-stats      ~ hyphen is part of the name
-@chapter_one      ~ underscore is part of the name
-@h2               ~ a trailing digit is fine
-@weil, the writer ~ the comma ends the handle</pre>
-<p>These are fixtures 04-nodes-use/hyphenated-name, underscored-name,
-numeric-suffix, and bare-reference. A following space or comma simply ends the
-name and returns to prose (bare-reference-adjacent-prose).</p>
-<aside class="note"><p> 💡 Handles are matched <strong>exactly and case-sensitively</strong>. <code>@Weil</code> does not resolve <code>#weil</code>. Only data-access segments fuzzy-match — see the Data access guide. </p>
-</aside>
-<h2>Access paths in prose</h2>
-<p>Wherever a bare reference is legal, so is a <strong>data-access path</strong>: <code>@name.field</code> reaches into a record or collection and drops the
-value straight into your sentence.</p>
-<pre>The title is @book.title for this edition.</pre>
-<p>The chain follows dots until it hits a byte that is not part of a segment — the
-sentence-final period ends it cleanly. This
-is the verified way to put data into prose; <code>{{book.title}}</code> does <strong>not</strong> interpolate in a paragraph.</p>
-<h2>Empty bodies and nesting</h2>
-<p>An empty pair <code>@x x@</code> is a real node with an <strong>empty
-children array</strong> — not null, and the single space between the markers is
-not counted as a child. Nesting has no depth
-limit; the pairing is purely lexical.</p>
+<p>A handle with nothing attached inserts a definition — the usual way to reuse a
+named phrase or cite a source mid-sentence.</p>
+<pre>#weil: Weil (1952) !!
+
+Attention, as @weil argued, is a moral act.</pre>
+<p>That renders <code>&lt;p&gt;Attention, as Weil (1952) argued, is a moral act.&lt;/p&gt;</code>.
+A bare reference with no definition is <code>E_UNRESOLVED_REFERENCE</code>.</p>
+<h2>Uses that need no close</h2>
+<p>A definition without <code>::body::</code> takes no body, so its uses are
+closeless wherever they sit:</p>
+<pre>#signoff
+— The editors, Ledbury Gazette
+signoff#
+
+Thanks for reading.
+@signoff</pre>
+<pre>&lt;p&gt;Thanks for reading. — The editors, Ledbury Gazette&lt;/p&gt;</pre>
+<p>Closing one anyway — <code>@signoff See you next week. signoff@</code> — is <code>E_BODY_WITHOUT_SLOT</code>, not a silently dropped body. The void core
+names <code>br</code>, <code>hr</code> and <code>img</code> never take a
+body either.</p>
+<p>A use whose definition has <code>::body::</code>, or a core container such as <code>section</code> or <code>aside</code>, must be closed when it opens a
+block; otherwise you get <code>E_UNCLOSED_NODE</code>. A close pairs with the
+nearest open of the same name, so nested uses pair like brackets.</p>
+<h2>Attaching a node to a word</h2>
+<p><code>@name</code> may follow a letter directly when the name is a known
+node — for formulas, units and footnote marks. Email addresses stay prose.</p>
+<pre>CO@sub 2 sub@ levels rose to 420 ppm@sup † sup@. Write to ed@gazette.org.</pre>
+<pre>&lt;p&gt;CO&lt;sub&gt;2&lt;/sub&gt; levels rose to 420 ppm&lt;sup&gt;†&lt;/sup&gt;. Write to ed@gazette.org.&lt;/p&gt;</pre>
+<h2>Where the name ends</h2>
+<p>A name is letters, digits, <code>_</code> and <code>-</code>. The first other
+character ends it, so a comma or a sentence-final period stays prose: <code>@paper-stats, @chapter_one, and @weil.</code> resolves three
+definitions. Names are case-sensitive — <code>@Weil</code> does not find <code>#weil</code>.</p>
+<h2>Data in prose</h2>
+<p>Wherever a bare reference works, so does a dotted path into data:</p>
+<pre>#book: { title: The Salt Road, edition: 2 } !!
+
+You are reading edition @book.edition of @book.title.</pre>
+<p>That renders <code>You are reading edition 2 of The Salt Road.</code> A missing
+field renders an unresolved marker instead of failing the build (see <a href="/docs/guides/data/">Data</a>).</p>
 <h2>Common mistakes</h2>
-<ul><li><strong>Expecting a period to stay in the name.</strong> <code>@weil.</code> ends the handle at the period; the sentence keeps its full stop. Only a
-dot <em>followed by</em> an identifier opens an access path.</li>
-<li><strong>Assuming the name is case-insensitive.</strong> <code>@Weil</code> and <code>@weil</code> are different handles.</li>
-<li><strong>Writing an email address in prose.</strong> A word immediately
-followed by <code>@</code> — as in <code>keeper@host</code> — reads as a <em>close</em> token and splits your paragraph. To show one literally, wrap it in
-frozen code. See the Gotchas guide.</li>
+<ul><li>Leaving a container open — <code>@aside</code> with no <code>aside@</code> is <code>E_UNCLOSED_NODE</code>.</li>
+<li>Giving a body to a definition with no <code>::body::</code> slot — add the
+slot, or drop the close.</li>
+<li>Expecting <code>@Weil</code> to match <code>#weil</code> — names are
+exact.</li>
+<li>Expecting a typo to always fail the build — an undefined name is <code>E_UNRESOLVED_REFERENCE</code>, but a missing field on a defined record
+(<code>@book.isbn</code>) only renders a marker.</li>
 </ul>
 <h2>See also</h2>
-<p><a href="/docs/guides/parameters/">Parameters: choosing a form</a> · <a href="/docs/guides/defining-nodes/">Defining nodes</a> · <a href="/docs/guides/data/">Data access</a> · <a href="/docs/guides/gotchas/">Gotchas &amp; ambiguity</a> · <a href="/docs/reference/core-vocabulary/">Core vocabulary</a></p>
+<p><a href="/docs/guides/parameters/">Parameters</a> · <a href="/docs/guides/defining-nodes/">Defining nodes</a> · <a href="/docs/guides/data/">Data access</a> · <a href="/docs/guides/gotchas/">Gotchas</a> · <a href="/docs/reference/core-vocabulary/">Core vocabulary</a></p>
 </article>
 
 === md (exit 0) ===
 # Node use & the bare reference
 
-Every structure in Wit is a **node** — a name that wraps content. This page is the atom the rest of the language builds on: how a node opens and closes, where its name ends, and how the same handle reaches into data. Read it before parameters, before definitions.
+Every structure in Wit is a **node**: a name that wraps content. This page covers how a use opens and closes, the parenthesis form, uses that need no close, and how the same handle reaches into data.
 
-## Opening, closing, and the body
+## Open, close, body
 
-An opening handle is `@name`; the matching close is `name@`; the **body** is everything between them.
-
-```
-@aside
-A note set apart from the main text.
-aside@
-```
-
-Scope comes from the open/close pair, never from indentation — you may indent for your eye, but the parser only counts handles. Nodes nest, and two uses of the same name pair **last-in-first-out**, like brackets:
-
-```
-@quote @cite Weil cite@ wrote of attention. quote@
-```
-
-The inner `@cite … cite@` closes before the outer `@quote … quote@`.
-
-## Block or inline is decided by position
-
-Whether a node renders as a block or inline is a **renderer decision from position**, never something you mark. A node that stands alone on its own line becomes a block; a node sitting inside a run of prose stays inline.
+`@name` opens, `name@` closes, and everything between is the body. Indentation is cosmetic; only the open and close count.
 
 ```
 @aside
-This is a block — it sits on its own line.
+Every recipe serves four unless noted.
 aside@
 
-The lamp was @highlight still burning highlight@ at dawn.
+Fold in the @em cold em@ butter.
 ```
 
-The first is a block aside; the second keeps `@highlight … highlight@` inline in the sentence.
+```
+<aside><p>Every recipe serves four unless noted.</p></aside>
+<p>Fold in the <em>cold</em> butter.</p>
+```
+
+A use that fills its own lines is a block; inside a sentence it stays inline. You never mark which.
+
+## The parenthesis form
+
+`(name … name)` is the same use, easier to type. Parameters glue to the name as usual. Prefer it for one-line uses.
+
+```
+(h2 Ingredients h2)
+
+Fold in the (em cold em) butter, then see (a(href: /recipes/pastry/) the pastry guide a).
+```
+
+```
+<h2>Ingredients</h2>
+<p>Fold in the <em>cold</em> butter, then see <a href="/recipes/pastry/">the pastry guide</a>.</p>
+```
+
+It also works around a block — `(section` on one line, `section)` on a later one. It opens only when a known node name and a space, line break or its params follow the `(`, and the matching `name)` closes it in the same paragraph. Every other parenthesis is prose:
+
+```
+Bake (about 20 minutes) until (a) golden or (b) crisp.
+```
+
+That stays one plain paragraph.
 
 ## The bare reference
 
-A handle with no body and no closer is a **bare reference** — a pointer to a defined entity, resolved when the document expands. It is how you cite named content mid-sentence.
+A handle with nothing attached inserts a definition — the usual way to reuse a named phrase or cite a source mid-sentence.
 
 ```
+#weil: Weil (1952) !!
+
 Attention, as @weil argued, is a moral act.
 ```
 
-Here `@weil` stands in for whatever `#weil` defines .
+That renders `<p>Attention, as Weil (1952) argued, is a moral act.</p>`. A bare reference with no definition is `E_UNRESOLVED_REFERENCE`.
 
-## Where the handle ends
+## Uses that need no close
 
-The handle name is the character class `[A-Za-z0-9_-]` — letters, digits, underscore, and hyphen. The **first byte that is not in that class ends the handle**. A leading dot instead opens a data-access path (see below); anything else — a space, comma, or period — closes the name.
-
-```
-@paper-stats      ~ hyphen is part of the name
-@chapter_one      ~ underscore is part of the name
-@h2               ~ a trailing digit is fine
-@weil, the writer ~ the comma ends the handle
-```
-
-These are fixtures 04-nodes-use/hyphenated-name, underscored-name, numeric-suffix, and bare-reference. A following space or comma simply ends the name and returns to prose (bare-reference-adjacent-prose).
-
-> 💡 Handles are matched **exactly and case-sensitively**. `@Weil` does not resolve `#weil`. Only data-access segments fuzzy-match — see the Data access guide.
-
-## Access paths in prose
-
-Wherever a bare reference is legal, so is a **data-access path**: `@name.field` reaches into a record or collection and drops the value straight into your sentence.
+A definition without `::body::` takes no body, so its uses are closeless wherever they sit:
 
 ```
-The title is @book.title for this edition.
+#signoff
+— The editors, Ledbury Gazette
+signoff#
+
+Thanks for reading.
+@signoff
 ```
 
-The chain follows dots until it hits a byte that is not part of a segment — the sentence-final period ends it cleanly. This is the verified way to put data into prose; `{{book.title}}` does **not** interpolate in a paragraph.
+```
+<p>Thanks for reading. — The editors, Ledbury Gazette</p>
+```
 
-## Empty bodies and nesting
+Closing one anyway — `@signoff See you next week. signoff@` — is `E_BODY_WITHOUT_SLOT`, not a silently dropped body. The void core names `br`, `hr` and `img` never take a body either.
 
-An empty pair `@x x@` is a real node with an **empty children array** — not null, and the single space between the markers is not counted as a child. Nesting has no depth limit; the pairing is purely lexical.
+A use whose definition has `::body::`, or a core container such as `section` or `aside`, must be closed when it opens a block; otherwise you get `E_UNCLOSED_NODE`. A close pairs with the nearest open of the same name, so nested uses pair like brackets.
+
+## Attaching a node to a word
+
+`@name` may follow a letter directly when the name is a known node — for formulas, units and footnote marks. Email addresses stay prose.
+
+```
+CO@sub 2 sub@ levels rose to 420 ppm@sup † sup@. Write to ed@gazette.org.
+```
+
+```
+<p>CO<sub>2</sub> levels rose to 420 ppm<sup>†</sup>. Write to ed@gazette.org.</p>
+```
+
+## Where the name ends
+
+A name is letters, digits, `_` and `-`. The first other character ends it, so a comma or a sentence-final period stays prose: `@paper-stats, @chapter_one, and @weil.` resolves three definitions. Names are case-sensitive — `@Weil` does not find `#weil`.
+
+## Data in prose
+
+Wherever a bare reference works, so does a dotted path into data:
+
+```
+#book: { title: The Salt Road, edition: 2 } !!
+
+You are reading edition @book.edition of @book.title.
+```
+
+That renders `You are reading edition 2 of The Salt Road.` A missing field renders an unresolved marker instead of failing the build (see [Data](/docs/guides/data/)).
 
 ## Common mistakes
 
-- **Expecting a period to stay in the name.** `@weil.` ends the handle at the period; the sentence keeps its full stop. Only a dot *followed by* an identifier opens an access path.
-- **Assuming the name is case-insensitive.** `@Weil` and `@weil` are different handles.
-- **Writing an email address in prose.** A word immediately followed by `@` — as in `keeper@host` — reads as a *close* token and splits your paragraph. To show one literally, wrap it in frozen code. See the Gotchas guide.
+- Leaving a container open — `@aside` with no `aside@` is `E_UNCLOSED_NODE`.
+- Giving a body to a definition with no `::body::` slot — add the slot, or drop the close.
+- Expecting `@Weil` to match `#weil` — names are exact.
+- Expecting a typo to always fail the build — an undefined name is `E_UNRESOLVED_REFERENCE`, but a missing field on a defined record (`@book.isbn`) only renders a marker.
 
 ## See also
 
-[Parameters: choosing a form](/docs/guides/parameters/) · [Defining nodes](/docs/guides/defining-nodes/) · [Data access](/docs/guides/data/) · [Gotchas & ambiguity](/docs/guides/gotchas/) · [Core vocabulary](/docs/reference/core-vocabulary/)
+[Parameters](/docs/guides/parameters/) · [Defining nodes](/docs/guides/defining-nodes/) · [Data access](/docs/guides/data/) · [Gotchas](/docs/guides/gotchas/) · [Core vocabulary](/docs/reference/core-vocabulary/)

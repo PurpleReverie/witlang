@@ -1,7 +1,6 @@
 === html (exit 0) ===
 <article class="wit-doc"><p>He was Aldous Vane at Dunmore Head. The year was 1923.</p>
-<p>
-The sea does not forgive forgetting.
+<p>The sea does not forgive forgetting.
 — coastal proverb</p>
 <p>Simone Weil (1952). <em>Gravity and Grace</em>.</p>
 </article>

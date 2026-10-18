@@ -1,260 +1,268 @@
 === html (exit 0) ===
 <article class="wit-doc"><h1>Glossary &amp; cross-references</h1>
-<p>Every Wit term, defined once, grounded in the AST kinds and source symbols so
-guide and reference prose can link a word to its precise meaning. Below the
-terms: how to build a glossary or cross-reference set from your own data.</p>
+<p>Every Wit term, defined once and tied to its AST kind or source symbol. Below
+the terms: building a glossary or cross-references from your own data.</p>
 <h2>Nodes and definitions</h2>
 <dl><dt>Node</dt>
-<dd>A reusable content unit invoked with <code>@name</code>; either a
-core-vocab built-in or an author definition.</dd>
+<dd>A named structure used with <code>@name</code>: a core name or an author
+definition.</dd>
 <dt>Node use</dt>
-<dd>An invocation of a node (AST <code>nodeUse</code>); carries a <code>paramsSource</code>, a <code>closeStyle</code>, an optional body, and an <code>inline</code> flag.</dd>
+<dd>One use of a node (AST <code>nodeUse</code>), with its <code>params</code>, an optional <code>body</code> (<code>null</code> when closeless) and an <code>inline</code> flag.</dd>
+<dt>Parenthesis form</dt>
+<dd><code>(name … name)</code> — the same use as <code>@name … name@</code>, for any known node.</dd>
+<dt>Closeless use</dt>
+<dd>A use of a definition without <code>::body::</code>, or of <code>br</code>, <code>hr</code> or <code>img</code>: it takes no
+body and needs no close.</dd>
+<dt>Value-block use</dt>
+<dd><code>@name(…):</code> … <code>!!</code> — a use whose long body is
+closed by <code>!!</code> alone on its line.</dd>
 <dt>Definition</dt>
-<dd>A named template declared with <code>#name</code> (AST <code>nodeDef</code>); three shapes — single-line, value-block, block.</dd>
-<dt>Data def</dt>
-<dd>A named value declared with <code>#name: value</code> (AST <code>dataDef</code>); its value is a DataValue.</dd>
+<dd>A named template declared with <code>#name</code> (AST <code>nodeDef</code>); shapes <code>block</code>, <code>single-line</code>, <code>value-block</code>.</dd>
+<dt>Header</dt>
+<dd><code>#name(a, literal b)</code> — the definition&#39;s parameters in order
+(AST <code>HeaderParam</code>). Optional; without it parameters are inferred
+from the placeholders.</dd>
+<dt>Data definition</dt>
+<dd>A definition whose value is a record, collection or scalar (AST <code>dataDef</code>).</dd>
 <dt>Core vocabulary</dt>
-<dd>The 52 reserved node names that need no definition
-(<code>CORE_VOCAB_NAMES</code>) and ship built-in renderers.</dd>
-<dt>Reserved name</dt>
-<dd>A core-vocab name <strong>or</strong> the opaque <code>node</code> (<code>isReservedNodeName</code>); the resolver skips binding lookup for these.</dd>
+<dd>The 52 names that need no definition (<code>CORE_VOCAB_NAMES</code>).</dd>
 <dt>Opaque node</dt>
-<dd><code>@node(type X …)</code> — a universal pass-through: dispatches to
-core vocab if <code>type</code> is one, else a <code>&lt;div data-*&gt;</code>.</dd>
-<dt>Partial (additive)</dt>
-<dd>A <code>+#name</code> definition that <strong>contributes to</strong> a
-merged def across the file or project instead of redefining it.</dd>
+<dd><code>@node(type: x, …)</code> — passes every parameter to the renderer
+(<code>RESERVED_OPAQUE</code>).</dd>
+<dt>Entry list</dt>
+<dd>The list built by <code>+#name: … !!</code> entries across every file,
+in the order met, each once; render it with a loop.</dd>
 </dl>
-<h2>Parameters and calls</h2>
-<dl><dt>Param</dt>
-<dd>A named or positional argument to a node use (AST <code>Param</code>);
-optionally carries a <code>typedValue</code>.</dd>
-<dt>paramsSource</dt>
-<dd>How a use&#39;s params were written: <code>parens</code>, <code>pipes</code>, <code>record</code>, <code>form-fill</code>, <code>none</code>, or <code>mixed</code>.</dd>
-<dt>closeStyle</dt>
-<dd>How a use terminates: <code>named</code> (a matching close), <code>parens</code> (self-closing), or <code>bare</code>.</dd>
-<dt>Form-fill</dt>
-<dd>The bare-opener plus <code>key: value</code> lines call form
-(<code>paramsSource: form-fill</code>); needs two or more content lines.</dd>
-<dt>Colon-scatter</dt>
-<dd>A single-line <code>@name k:v k2:v2 name@</code> body form; classified
-internally as <code>paramsSource: pipes</code>.</dd>
-<dt>Flag param</dt>
-<dd>A valueless param: a trailing bang in a pipe or a bare flag in parens.</dd>
-</dl>
-<h2>Data and access</h2>
-<dl><dt>Record</dt>
-<dd>An ordered key/value map, a brace literal (AST <code>record</code>); hyphen
-delimiter in data-defs, hyphen or colon at call sites.</dd>
-<dt>Collection</dt>
-<dd>An ordered list, a bracket literal (AST <code>collection</code>).</dd>
-<dt>DataValue</dt>
-<dd>The six-kind value union — string, number, boolean, null, record,
-collection — shared by defs, captures, and <code>load</code>.</dd>
-<dt>Access path</dt>
-<dd>A dotted lookup <code>@a.b.c</code> (AST <code>AccessPath</code>) with
-fuzzy key matching; numeric indexing currently renders unresolved.</dd>
-<dt>Condition</dt>
-<dd>The test in <code>(if …)</code>: existence (a path) or a comparison
-(<code>is</code> / <code>equals</code>).</dd>
-<dt>Iteration</dt>
-<dd><code>(each @collection as item) … (end)</code> (AST <code>eachStatement</code>); the element is referenced with <code>@item</code>.</dd>
-</dl>
-<h2>Templating and holes</h2>
-<dl><dt>Capture</dt>
-<dd>A named hole a def declares (<code>#name ||a, b||</code>), filled by the
-caller&#39;s params and referenced with <code>::a::</code>.</dd>
-<dt>Interpolation</dt>
-<dd><code>::name::</code> (AST <code>interpolation</code>), the substitution
-point for a capture. Distinct from the raw hole.</dd>
-<dt>Raw-body interpolation</dt>
-<dd><code>{{path}}</code> — an expand-time hole valid only inside <code>@@</code> raw bodies; supports dotted access; frozen <code>@@@</code> disables it.</dd>
+<h2>Parameters</h2>
+<dl><dt>Parameter</dt>
+<dd>A <code>key: value</code> in a use&#39;s glued parens (AST <code>Param</code>); <code>name</code> is <code>null</code> for a
+positional value.</dd>
+<dt>Positional value</dt>
+<dd>A value without a key, bound in header order: <code>@cite(Weil, 1952)</code>. Cannot hold a comma.</dd>
+<dt>Literal parameter</dt>
+<dd>A header parameter marked <code>literal</code> — its value is used
+exactly as written. <code>href</code> and <code>src</code> are literal.</dd>
+<dt>Placeholder</dt>
+<dd><code>::name::</code> (AST <code>interpolation</code>) — where a
+parameter&#39;s value goes in a definition body.</dd>
 <dt>Body slot</dt>
-<dd><code>...</code> (AST <code>bodySlot</code>), the placeholder in a block
-def where the invocation&#39;s body is inserted.</dd>
+<dd><code>::body::</code> (AST <code>bodySlot</code>) — where a use&#39;s body
+goes. A definition without one takes no body.</dd>
+<dt>paramsSource</dt>
+<dd>How a use&#39;s parameters were written: <code>parens</code> or <code>none</code>.</dd>
+<dt>argsRaw</dt>
+<dd>The text inside a use&#39;s <code>(…)</code>, kept so the expander can split
+it against the definition&#39;s declared parameters.</dd>
 </dl>
-<h2>Raw and reference</h2>
+<h2>Data</h2>
+<dl><dt>Record</dt>
+<dd><code>{ key: value }</code> (AST <code>record</code>); a value runs to
+the next <code>key:</code>.</dd>
+<dt>Form-fill record</dt>
+<dd>A value-block definition whose lines are all <code>key: value</code>.</dd>
+<dt>Collection</dt>
+<dd><code>[ a, b ]</code> (AST <code>collection</code>).</dd>
+<dt>DataValue</dt>
+<dd>String, number, boolean, null, record or collection — shared by data
+definitions, parameters and <code>@load</code>.</dd>
+<dt>Access path</dt>
+<dd><code>@a.b.0</code> (AST <code>AccessPath</code>); keys match loosely,
+numbers index from 0.</dd>
+<dt>Loop position</dt>
+<dd><code>@item.index</code>, <code>@item.count</code>, <code>@item.last</code> inside <code>(each … as item)</code>.</dd>
+<dt>Condition</dt>
+<dd>The test in <code>(if …)</code>: a truthy path, or <code>@path is value</code>.</dd>
+</dl>
+<h2>Raw, files, scripts</h2>
 <dl><dt>Raw node</dt>
-<dd><code>@@name … name@@</code> (<code>raw</code>): body is one verbatim Text
-node, re-interpolated only for <code>{{…}}</code>.</dd>
+<dd><code>@@name … name@@</code> — a verbatim body; <code>{{path}}</code> holes still fill.</dd>
 <dt>Frozen node</dt>
-<dd><code>@@@name … name@@@</code> (<code>raw + frozen</code>): even <code>{{…}}</code> passes through untouched.</dd>
-<dt>Reference directive</dt>
-<dd><code>reference &quot;path&quot;</code> — pulls definitions from another file into
-the current one.</dd>
+<dd><code>@@@name … name@@@</code> — verbatim, nothing fills.</dd>
+<dt>Reference</dt>
+<dd><code>reference ./file.wit</code> (AST <code>reference</code>) — pull
+in another file&#39;s definitions and entries.</dd>
 <dt>Script</dt>
-<dd>A <code>&lt;% … %&gt;</code> block or call; effects run at expand, output is
-omitted; <code>lh</code> is the data bridge.</dd>
+<dd><code>&lt;% … %&gt;</code> or <code>@scriptCall(fn, …)</code> — JavaScript run
+at expand time; inline, the value is inserted. <code>lh</code> is the bridge
+to the document&#39;s data.</dd>
 <dt>load</dt>
-<dd>The external-data directive <code>@load … load@</code>; rewritten into a
-data def by the load pass before resolve.</dd>
+<dd><code>@load alias load@</code> — external data, turned into a data
+definition before resolve.</dd>
 <dt>DataLoader / DataSource</dt>
-<dd>The host-supplied seam <code>load</code> calls — a function or a plain <code>{ alias: value }</code> dictionary.</dd>
+<dd>The host function, or plain <code>{ alias: value }</code> object, that <code>@load</code> reads from.</dd>
+<dt>Stray marker</dt>
+<dd>A structural character no open construct can use; it is turned back into
+prose (<code>parser-stray.ts</code>).</dd>
 </dl>
-<h2>Rendering and pipeline</h2>
-<dl><dt>Inline-context element</dt>
-<dd>A core element that strips a single leading paragraph from its body
-(<code>flattenIfInline</code>).</dd>
-<dt>Void element</dt>
-<dd>A core element with no body or close — <code>br</code>, <code>hr</code>, <code>img</code>.</dd>
-<dt>Unresolved fallback</dt>
-<dd>The <code>&lt;span class=&quot;wit-unresolved&quot;&gt;</code> a renderer emits for a
-name or capture that bound to nothing.</dd>
-<dt>Pipeline stages</dt>
-<dd><code>lex → parse → resolve → expand → render</code>; the <code>load</code> pass sits between parse and resolve.</dd>
-<dt>Output pathways</dt>
-<dd>The three HTML shapes: <code>--fragment</code> (bare article), <code>--raw</code> (reset-only page), default (styled document).</dd>
+<h2>Pipeline</h2>
+<dl><dt>Stages</dt>
+<dd>lex → parse → load → resolve → expand → render.</dd>
+<dt>Closeless scan</dt>
+<dd>Before parsing, the definitions in every referenced file are scanned for
+names without <code>::body::</code> (<code>scanCloseless</code>).</dd>
+<dt>Unresolved marker</dt>
+<dd><code>&lt;span class=&quot;wit-unresolved&quot;&gt;</code> for a missing field.</dd>
+<dt>Output modes</dt>
+<dd><code>--fragment</code> (the article only), <code>--raw</code> (reset-only page), default (styled page).</dd>
 </dl>
 <h2>Build a glossary from data</h2>
-<p>Define terms <strong>once</strong> as data, then render the list from that source.
-Model the glossary as a collection of records and iterate it into a <code>&lt;dl&gt;</code>:</p>
+<p>Keep the terms as a collection of records and loop them into a <code>dl</code>:</p>
 <pre>#glossary: [
-  { term - Attention, gloss - A moral faculty of focus. },
-  { term - Fresnel, gloss - A stepped lens for lighthouses. }
-]
+  { term: Attention, gloss: A moral faculty of focus. }
+  { term: Fresnel, gloss: A stepped lens for lighthouses. }
+] !!
 
 @dl
-(each @glossary as g) @dt @g.term dt@ @dd @g.gloss dd@ (end)
+(each @glossary as g)
+(dt @g.term dt)
+(dd @g.gloss dd)
+(end)
 dl@</pre>
-<p>Read each field with data access — <code>@g.term</code> — not a capture hole.
-Edit the data and every view that reads it updates.</p>
-<h2>Cross-references and a shared bibliography</h2>
-<p>Give each referenced thing a unique <code>id</code> field and read it wherever you
-cite it. Keep the citation call shape uniform so every reference reads the same
-way. For a bibliography that assembles across chapter files, combine data with <a href="/docs/guides/additive-partials/">additive partials</a>: each chapter
-contributes with <code>+#bibliography</code> and the master renders the merged
-node.</p>
-<h2>What is not built in</h2>
-<p><strong>Automatic numbering</strong> (&quot;Figure 3&quot;) and <strong>back-links</strong> (&quot;see above&quot;) are <em>not</em> core features. Either carry the numbers in your
-data, or compute them in a <code>&lt;% %&gt;</code> script (see <a href="/docs/guides/derived-content/">Derived content</a>). The core language
-gives the single source of truth and the views; numbering is a renderer or
-script concern.</p>
-<h2>Common mistakes</h2>
-<ul><li>Mixing <code>::term::</code> and <code>@g.term</code> for the same read
-— use data access <code>@g.term</code> outside a definition body.</li>
-<li>Assuming numbering and back-links are automatic — they are not.</li>
-</ul>
+<p>Edit the data and every view that reads it changes.</p>
+<h2>Cross-references</h2>
+<p>Give each thing an <code>id</code> field and link to it with <code>(a(href: #fig-lamp) … a)</code>. For a bibliography that collects across
+chapter files, each chapter adds <code>+#sources: … !!</code> entries and the
+main file loops <code>@sources</code> — see <a href="/docs/guides/additive-partials/">additive partials</a>.</p>
+<pre>#figs: [ { id: fig-lamp, caption: The lamp } ] !!
+
+(each @figs as f)
+@figure(id: @f.id)
+(figcaption @f.caption figcaption)
+figure@
+(end)
+
+See (a(href: #fig-lamp) the lamp a).</pre>
+<p>Numbering (&quot;Figure 3&quot;) and back-links are not automatic: carry numbers in the
+data, use loop positions, or compute them in a script (see <a href="/docs/guides/derived-content/">derived content</a>).</p>
 <h2>See also</h2>
-<p><a href="/docs/reference/syntax/">Syntax</a> · <a href="/docs/reference/core-vocabulary/">Core vocabulary</a> · <a href="/docs/reference/data-model/">Data model</a> · <a href="/docs/reference/cheatsheet/">Cheatsheet</a> · <a href="/docs/guides/self-organising/">Self-organising documents</a> · <a href="/docs/guides/iteration/">Iteration</a>.</p>
+<p><a href="/docs/reference/syntax/">Syntax</a> · <a href="/docs/reference/core-vocabulary/">Core vocabulary</a> · <a href="/docs/reference/data-model/">Data model</a> · <a href="/docs/reference/cheatsheet/">Cheatsheet</a> · <a href="/docs/guides/iteration/">Iteration</a>.</p>
 </article>
 
 === md (exit 0) ===
 # Glossary & cross-references
 
-Every Wit term, defined once, grounded in the AST kinds and source symbols so guide and reference prose can link a word to its precise meaning. Below the terms: how to build a glossary or cross-reference set from your own data.
+Every Wit term, defined once and tied to its AST kind or source symbol. Below the terms: building a glossary or cross-references from your own data.
 
 ## Nodes and definitions
 
-**Node**: A reusable content unit invoked with `@name`; either a core-vocab built-in or an author definition.
+**Node**: A named structure used with `@name`: a core name or an author definition.
 
-**Node use**: An invocation of a node (AST `nodeUse`); carries a `paramsSource`, a `closeStyle`, an optional body, and an `inline` flag.
+**Node use**: One use of a node (AST `nodeUse`), with its `params`, an optional `body` (`null` when closeless) and an `inline` flag.
 
-**Definition**: A named template declared with `#name` (AST `nodeDef`); three shapes — single-line, value-block, block.
+**Parenthesis form**: `(name … name)` — the same use as `@name … name@`, for any known node.
 
-**Data def**: A named value declared with `#name: value` (AST `dataDef`); its value is a DataValue.
+**Closeless use**: A use of a definition without `::body::`, or of `br`, `hr` or `img`: it takes no body and needs no close.
 
-**Core vocabulary**: The 52 reserved node names that need no definition (`CORE_VOCAB_NAMES`) and ship built-in renderers.
+**Value-block use**: `@name(…):` … `!!` — a use whose long body is closed by `!!` alone on its line.
 
-**Reserved name**: A core-vocab name **or** the opaque `node` (`isReservedNodeName`); the resolver skips binding lookup for these.
+**Definition**: A named template declared with `#name` (AST `nodeDef`); shapes `block`, `single-line`, `value-block`.
 
-**Opaque node**: `@node(type X …)` — a universal pass-through: dispatches to core vocab if `type` is one, else a `<div data-*>`.
+**Header**: `#name(a, literal b)` — the definition's parameters in order (AST `HeaderParam`). Optional; without it parameters are inferred from the placeholders.
 
-**Partial (additive)**: A `+#name` definition that **contributes to** a merged def across the file or project instead of redefining it.
+**Data definition**: A definition whose value is a record, collection or scalar (AST `dataDef`).
 
-## Parameters and calls
+**Core vocabulary**: The 52 names that need no definition (`CORE_VOCAB_NAMES`).
 
-**Param**: A named or positional argument to a node use (AST `Param`); optionally carries a `typedValue`.
+**Opaque node**: `@node(type: x, …)` — passes every parameter to the renderer (`RESERVED_OPAQUE`).
 
-**paramsSource**: How a use's params were written: `parens`, `pipes`, `record`, `form-fill`, `none`, or `mixed`.
+**Entry list**: The list built by `+#name: … !!` entries across every file, in the order met, each once; render it with a loop.
 
-**closeStyle**: How a use terminates: `named` (a matching close), `parens` (self-closing), or `bare`.
+## Parameters
 
-**Form-fill**: The bare-opener plus `key: value` lines call form (`paramsSource: form-fill`); needs two or more content lines.
+**Parameter**: A `key: value` in a use's glued parens (AST `Param`); `name` is `null` for a positional value.
 
-**Colon-scatter**: A single-line `@name k:v k2:v2 name@` body form; classified internally as `paramsSource: pipes`.
+**Positional value**: A value without a key, bound in header order: `@cite(Weil, 1952)`. Cannot hold a comma.
 
-**Flag param**: A valueless param: a trailing bang in a pipe or a bare flag in parens.
+**Literal parameter**: A header parameter marked `literal` — its value is used exactly as written. `href` and `src` are literal.
 
-## Data and access
+**Placeholder**: `::name::` (AST `interpolation`) — where a parameter's value goes in a definition body.
 
-**Record**: An ordered key/value map, a brace literal (AST `record`); hyphen delimiter in data-defs, hyphen or colon at call sites.
+**Body slot**: `::body::` (AST `bodySlot`) — where a use's body goes. A definition without one takes no body.
 
-**Collection**: An ordered list, a bracket literal (AST `collection`).
+**paramsSource**: How a use's parameters were written: `parens` or `none`.
 
-**DataValue**: The six-kind value union — string, number, boolean, null, record, collection — shared by defs, captures, and `load`.
+**argsRaw**: The text inside a use's `(…)`, kept so the expander can split it against the definition's declared parameters.
 
-**Access path**: A dotted lookup `@a.b.c` (AST `AccessPath`) with fuzzy key matching; numeric indexing currently renders unresolved.
+## Data
 
-**Condition**: The test in `(if …)`: existence (a path) or a comparison (`is` / `equals`).
+**Record**: `{ key: value }` (AST `record`); a value runs to the next `key:`.
 
-**Iteration**: `(each @collection as item) … (end)` (AST `eachStatement`); the element is referenced with `@item`.
+**Form-fill record**: A value-block definition whose lines are all `key: value`.
 
-## Templating and holes
+**Collection**: `[ a, b ]` (AST `collection`).
 
-**Capture**: A named hole a def declares (`#name ||a, b||`), filled by the caller's params and referenced with `::a::`.
+**DataValue**: String, number, boolean, null, record or collection — shared by data definitions, parameters and `@load`.
 
-**Interpolation**: `::name::` (AST `interpolation`), the substitution point for a capture. Distinct from the raw hole.
+**Access path**: `@a.b.0` (AST `AccessPath`); keys match loosely, numbers index from 0.
 
-**Raw-body interpolation**: `{{path}}` — an expand-time hole valid only inside `@@` raw bodies; supports dotted access; frozen `@@@` disables it.
+**Loop position**: `@item.index`, `@item.count`, `@item.last` inside `(each … as item)`.
 
-**Body slot**: `...` (AST `bodySlot`), the placeholder in a block def where the invocation's body is inserted.
+**Condition**: The test in `(if …)`: a truthy path, or `@path is value`.
 
-## Raw and reference
+## Raw, files, scripts
 
-**Raw node**: `@@name … name@@` (`raw`): body is one verbatim Text node, re-interpolated only for `{{…}}`.
+**Raw node**: `@@name … name@@` — a verbatim body; `{{path}}` holes still fill.
 
-**Frozen node**: `@@@name … name@@@` (`raw + frozen`): even `{{…}}` passes through untouched.
+**Frozen node**: `@@@name … name@@@` — verbatim, nothing fills.
 
-**Reference directive**: `reference "path"` — pulls definitions from another file into the current one.
+**Reference**: `reference ./file.wit` (AST `reference`) — pull in another file's definitions and entries.
 
-**Script**: A `<% … %>` block or call; effects run at expand, output is omitted; `lh` is the data bridge.
+**Script**: `<% … %>` or `@scriptCall(fn, …)` — JavaScript run at expand time; inline, the value is inserted. `lh` is the bridge to the document's data.
 
-**load**: The external-data directive `@load … load@`; rewritten into a data def by the load pass before resolve.
+**load**: `@load alias load@` — external data, turned into a data definition before resolve.
 
-**DataLoader / DataSource**: The host-supplied seam `load` calls — a function or a plain `{ alias: value }` dictionary.
+**DataLoader / DataSource**: The host function, or plain `{ alias: value }` object, that `@load` reads from.
 
-## Rendering and pipeline
+**Stray marker**: A structural character no open construct can use; it is turned back into prose (`parser-stray.ts`).
 
-**Inline-context element**: A core element that strips a single leading paragraph from its body (`flattenIfInline`).
+## Pipeline
 
-**Void element**: A core element with no body or close — `br`, `hr`, `img`.
+**Stages**: lex → parse → load → resolve → expand → render.
 
-**Unresolved fallback**: The `<span class="wit-unresolved">` a renderer emits for a name or capture that bound to nothing.
+**Closeless scan**: Before parsing, the definitions in every referenced file are scanned for names without `::body::` (`scanCloseless`).
 
-**Pipeline stages**: `lex → parse → resolve → expand → render`; the `load` pass sits between parse and resolve.
+**Unresolved marker**: `<span class="wit-unresolved">` for a missing field.
 
-**Output pathways**: The three HTML shapes: `--fragment` (bare article), `--raw` (reset-only page), default (styled document).
+**Output modes**: `--fragment` (the article only), `--raw` (reset-only page), default (styled page).
 
 ## Build a glossary from data
 
-Define terms **once** as data, then render the list from that source. Model the glossary as a collection of records and iterate it into a `<dl>`:
+Keep the terms as a collection of records and loop them into a `dl`:
 
 ```
 #glossary: [
-  { term - Attention, gloss - A moral faculty of focus. },
-  { term - Fresnel, gloss - A stepped lens for lighthouses. }
-]
+  { term: Attention, gloss: A moral faculty of focus. }
+  { term: Fresnel, gloss: A stepped lens for lighthouses. }
+] !!
 
 @dl
-(each @glossary as g) @dt @g.term dt@ @dd @g.gloss dd@ (end)
+(each @glossary as g)
+(dt @g.term dt)
+(dd @g.gloss dd)
+(end)
 dl@
 ```
 
-Read each field with data access — `@g.term` — not a capture hole. Edit the data and every view that reads it updates.
+Edit the data and every view that reads it changes.
 
-## Cross-references and a shared bibliography
+## Cross-references
 
-Give each referenced thing a unique `id` field and read it wherever you cite it. Keep the citation call shape uniform so every reference reads the same way. For a bibliography that assembles across chapter files, combine data with [additive partials](/docs/guides/additive-partials/): each chapter contributes with `+#bibliography` and the master renders the merged node.
+Give each thing an `id` field and link to it with `(a(href: #fig-lamp) … a)`. For a bibliography that collects across chapter files, each chapter adds `+#sources: … !!` entries and the main file loops `@sources` — see [additive partials](/docs/guides/additive-partials/).
 
-## What is not built in
+```
+#figs: [ { id: fig-lamp, caption: The lamp } ] !!
 
-**Automatic numbering** ("Figure 3") and **back-links** ("see above") are *not* core features. Either carry the numbers in your data, or compute them in a `<% %>` script (see [Derived content](/docs/guides/derived-content/)). The core language gives the single source of truth and the views; numbering is a renderer or script concern.
+(each @figs as f)
+@figure(id: @f.id)
+(figcaption @f.caption figcaption)
+figure@
+(end)
 
-## Common mistakes
+See (a(href: #fig-lamp) the lamp a).
+```
 
-- Mixing `::term::` and `@g.term` for the same read — use data access `@g.term` outside a definition body.
-- Assuming numbering and back-links are automatic — they are not.
+Numbering ("Figure 3") and back-links are not automatic: carry numbers in the data, use loop positions, or compute them in a script (see [derived content](/docs/guides/derived-content/)).
 
 ## See also
 
-[Syntax](/docs/reference/syntax/) · [Core vocabulary](/docs/reference/core-vocabulary/) · [Data model](/docs/reference/data-model/) · [Cheatsheet](/docs/reference/cheatsheet/) · [Self-organising documents](/docs/guides/self-organising/) · [Iteration](/docs/guides/iteration/).
+[Syntax](/docs/reference/syntax/) · [Core vocabulary](/docs/reference/core-vocabulary/) · [Data model](/docs/reference/data-model/) · [Cheatsheet](/docs/reference/cheatsheet/) · [Iteration](/docs/guides/iteration/).

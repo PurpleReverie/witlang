@@ -3,103 +3,86 @@
 <p>Type sentences. Separate paragraphs with a blank line. That is a complete Wit
 document — everything on this page is what to add when plain prose isn&#39;t enough.</p>
 <h2>Paragraphs</h2>
-<p>A blank line starts a new paragraph. A single newline inside a block is a soft
-wrap: HTML collapses it to a space, so the sentence flows on.</p>
+<p>A blank line starts a new paragraph. A single line break inside a paragraph is a
+soft wrap: HTML shows it as a space, so the sentence flows on.</p>
 <pre>The reactor logged a coolant spike at 03:12.
 
 Two operators were on shift; neither
 had left the control room.</pre>
-<p>That renders two paragraphs — the first line, then the two soft-wrapped lines as a
-single flowing paragraph. One blank line or several makes no difference, and
-extra blank lines never produce empty paragraphs. A &quot;blank&quot; line counts even if
-it holds only spaces or tabs, so text pasted from an editor that leaves trailing
-whitespace still splits correctly.</p>
-<p>Leading indentation, line length, and line endings (CRLF, CR, LF) carry no
-meaning — they are normalised before paragraphs are split. Wit has no
-Markdown-style block syntax, so a line that opens with <code>-</code>, <code>*</code>, <code>&gt;</code>, or <code>1.</code> is literal prose, not a list or
-quote. Punctuation is never reserved: em-dashes, apostrophes, ampersands, and
-percent signs render as themselves, and quotes stay straight (no smart-quote
-substitution).</p>
+<p>That renders two paragraphs. One blank line or several makes no difference, and a
+line holding only spaces or tabs counts as blank, so text pasted from an editor
+that leaves trailing whitespace still splits correctly.</p>
+<p>Indentation and line endings (CRLF, CR, LF) carry no meaning. Wit has no
+Markdown-style block syntax, so a line that opens with <code>-</code>, <code>&gt;</code>, or <code>1970.</code> is prose, not a list or a quote. Quotes stay
+straight (no smart-quote substitution).</p>
 <h2>Bold and italic</h2>
-<p>Two inline marks: <code><strong>asterisks</strong></code> for <strong>bold</strong>, <code><em>underscores</em></code> for <em>italic</em>. Each wraps a run of text and can span several words.</p>
+<p>Two inline marks: <code>*asterisks*</code> for <strong>bold</strong>, <code>_underscores_</code> for <em>italic</em>. Each wraps a run of text and can span
+several words, even a line break.</p>
 <pre>The lens held _the last of the evening light_, and the flame *never wavered*.</pre>
-<p>A mark only fires when the character flanks the text from the outside. Pressed
-against a digit or a letter it stays literal, which is why arithmetic and
-identifiers are safe with emphasis left on:</p>
-<pre>The product 5*6*7 and the path file_name_here both stay plain text.</pre>
-<p>Nest them with <strong>bold on the outside</strong>: <code>*_both_*</code> gives
-bold-and-italic. The reverse, <code>_*x*_</code>, leaves the inner asterisks
-literal — the parser resolves the outer mark first, and italic-outside consumes
-its span before the inner bold is seen.</p>
-<aside class="note"><p> 💡 A mark refuses to touch a token containing its own
-character — the underscore mark will not italicise <code>snake_case</code>. For
-that, use the node form: <code>@em snake_case em@</code> (italic) or <code>@strong … strong@</code> (bold). An empty pair like <code>__</code> also
-stays literal. </p>
-</aside>
+<p>A mark needs a space or punctuation outside it and a non-space character inside.
+Pressed between letters or digits it stays literal, so arithmetic and identifiers
+are safe:</p>
+<pre>The product 5*6*7 and the name file_name_here both stay plain text.</pre>
+<p>Nest them with bold on the outside: <code>*_both_*</code> gives
+bold-and-italic. The reverse, <code>_*x*_</code>, italicises and leaves the
+asterisks literal.</p>
 <h2>Inline mark nodes</h2>
-<p>For anything past bold and italic, call the mark by name. Each is an inline node
-mapping to the same-named HTML element:</p>
-<pre>@code … code@    inline code: commands, identifiers, paths
-@u … u@       underline (reads as a link online — use sparingly)
-@s … s@       strike-through: retractions, &quot;was X, now Y&quot;
-@sub … sub@     subscript: chemical formulae, footnote marks
-@sup … sup@     superscript: exponents, ordinals, note refs
-@mark … mark@    highlight: draw the eye to a phrase
-@small … small@   small print, fine print
-@br         a hard line break inside one paragraph</pre>
-<p>In a single run:</p>
-<pre>Call @code shutdown() code@ to scram; water is H@sub 2 sub@O, the area is
-4@sup 2 sup@, an @s old figure s@ became a @mark new one mark@, with
-@small caveats small@ in the footnotes.</pre>
-<p><code>@br</code> is self-closing and needs no body. A lone newline is a soft
-break; use <code>@br</code> for a real one — an address block, a line of verse,
-a signature:</p>
-<pre>Ada Lovelace @br
-12 Analytical Way @br
+<p>For anything past bold and italic, use the mark by name. Each maps to the
+same-named HTML element:</p>
+<table><thead><tr><th>You write</th><th>For</th></tr>
+</thead>
+<tbody><tr><td><code>(code x code)</code></td><td>inline code: commands, paths</td></tr>
+<tr><td><code>(u x u)</code></td><td>underline (reads as a link online)</td></tr>
+<tr><td><code>(s x s)</code></td><td>strike-through: was X, now Y</td></tr>
+<tr><td><code>(sub x sub)</code>, <code>(sup x sup)</code></td><td>subscript, superscript</td></tr>
+<tr><td><code>(mark x mark)</code></td><td>highlight</td></tr>
+<tr><td><code>(small x small)</code></td><td>small print</td></tr>
+<tr><td><code>@br</code></td><td>a hard line break</td></tr>
+</tbody>
+</table>
+<p>In a run of prose:</p>
+<pre>Call (code shutdown() code) to scram; an (s old figure s) became a
+(mark new one mark), with (small caveats small) in the footnotes.</pre>
+<p>Glue a node straight to a word for formulas and units — this is where the <code>@name … name@</code> spelling earns its keep:</p>
+<pre>Water is H@sub 2 sub@O and the area is 12 km@sup 2 sup@.</pre>
+<p>That renders &quot;Water is H<sub>2</sub>O and the area is 12 km<sup>2</sup>.&quot;</p>
+<p><code>@br</code> takes no body or closer. A lone newline is a soft break; use <code>@br</code> for a real one — an address, a line of verse, a signature:</p>
+<pre>Ada Lovelace@br
+12 Analytical Way@br
 London</pre>
-<p>Markdown output has no reliable inline break, so <code>@br</code> degrades to a
-space there. Keep to HTML or PDF when hard breaks matter.</p>
+<p>Markdown has no reliable inline break, so <code>@br</code> becomes a space
+there. Keep to HTML or PDF when hard breaks matter.</p>
 <h2>Comments</h2>
-<p>A comment is a note that never reaches the reader — stripped before any output.
-A tilde followed by a space starts a line comment to end-of-line:</p>
+<p>A comment is a note that never reaches the reader. A tilde followed by a space
+starts a line comment:</p>
 <pre>~ verify the coolant spike time against the incident log
-
 The reactor logged a spike at 03:12.</pre>
-<p>Two tildes open a block comment; the fence <code>~~/</code> closes it. It can
-vanish mid-sentence or span many lines:</p>
+<p>Two tildes open a block comment and <code>~~/</code> closes it. It can vanish
+mid-sentence or span many lines:</p>
 <pre>The bell ~~ TODO: confirm the year ~~/ rang on the hour.
 
 ~~
 Draft note: this passage may move to chapter two.
 Ask the editor before cutting it.
 ~~/</pre>
-<p>Only the exact closing fence ends a block, so a home path like <code>~/Documents</code> or a lone doubled tilde inside the block is safe content.</p>
-<aside class="note"><p> 💡 Put a blank line on each side of a standalone comment.
-A line comment wedged between two prose lines eats the newlines around it and
-runs the paragraphs together; a comment as the first line of a container body can
-fold the next block into a paragraph. A blank line each side prevents both. </p>
-</aside>
-<h2>Escaping edge characters</h2>
-<p>Six characters lead a structural reader: <code>@</code>, <code>#</code>, <code>|</code>, <code>*</code>, <code>_</code>, and <code>~</code>. A
-backslash keeps any of them literal — the backslash is dropped, the character
-stays.</p>
-<pre>Email me at ada\@example.org today.
-Write \#tag for a literal hash, C\# for the key.
-The range is 4\|8 amps, a literal \*asterisk\*, and \~ leads a line.</pre>
-<p>The escape is only needed when the character is glued to a letter (or leads a
-line, for <code>#</code> and <code>~</code>). A character before a space or a digit
-is already safe: &quot;Meet me @ home&quot;, &quot;in @2024&quot;, &quot;it took ~6 hours&quot;, and
-&quot;x ~ y&quot; all render as typed, no backslash required. Most prose needs no escapes
-at all.</p>
-<aside class="note"><p> 💡 An email won&#39;t survive inside an inline <code>@code … code@</code> node — the <code>@</code> reads as the node&#39;s close.
-Escape it in prose (<code>ada\@example.org</code>), or open a frozen code
-node with <code>@@@code</code> and close it with the matching triple-fence: it
-renders its body verbatim, at-signs and all. </p>
-</aside>
+<p>A tilde glued to something else stays prose: &quot;~5 minutes&quot; and <code>~/Documents</code> render as typed. A comment line between two lines of one
+paragraph disappears without joining the words around it.</p>
+<h2>Escapes</h2>
+<p>Put a backslash before any punctuation character to make it literal; the
+backslash is dropped. You need it when something would otherwise read as markup
+— most often an <code>@word</code> that isn&#39;t a definition, which is an error:</p>
+<pre>Ask \@ada on the forum. Write \*not bold\* and \_not italic\_.
+Type \(em by hand em) to show the syntax.</pre>
+<p>That renders &quot;Ask @ada on the forum. Write *not bold* and _not italic_.&quot; and
+&quot;Type (em by hand em) to show the syntax.&quot; A backslash before a letter, digit or
+space is an ordinary character, so a Windows path like <code>C:\Users\ada</code> stays as typed.</p>
+<p>Most prose needs no escapes. Email addresses, <code>C#</code>, URL fragments, a <code>#hashtag</code>, an @ followed by a space, and parentheses that don&#39;t start
+with a node name all stay prose:</p>
+<pre>Mail ada@example.org about C# (and the #release tag) — meet @ noon.</pre>
 <h2>See also</h2>
-<ul><li><a href="/docs/write/structure/">Structure</a> — headings, lists, blocks, and how nodes nest.</li>
-<li><a href="/docs/write/components/">Components</a> — the node form behind every mark, and defining your own.</li>
-<li><a href="/docs/start/mental-model/">Mental model</a> — the one node shape and the five layers above prose.</li>
+<ul><li><a href="/docs/write/structure/">Structure &amp; layout</a> — headings, lists, blocks, and how nodes nest.</li>
+<li><a href="/docs/write/components/">Reuse</a> — defining your own nodes.</li>
+<li><a href="/docs/guides/escapes/">Escapes</a> — every escape case in detail.</li>
 </ul>
 </article>
 
@@ -110,7 +93,7 @@ Type sentences. Separate paragraphs with a blank line. That is a complete Wit do
 
 ## Paragraphs
 
-A blank line starts a new paragraph. A single newline inside a block is a soft wrap: HTML collapses it to a space, so the sentence flows on.
+A blank line starts a new paragraph. A single line break inside a paragraph is a soft wrap: HTML shows it as a space, so the sentence flows on.
 
 ```
 The reactor logged a coolant spike at 03:12.
@@ -119,72 +102,75 @@ Two operators were on shift; neither
 had left the control room.
 ```
 
-That renders two paragraphs — the first line, then the two soft-wrapped lines as a single flowing paragraph. One blank line or several makes no difference, and extra blank lines never produce empty paragraphs. A "blank" line counts even if it holds only spaces or tabs, so text pasted from an editor that leaves trailing whitespace still splits correctly.
+That renders two paragraphs. One blank line or several makes no difference, and a line holding only spaces or tabs counts as blank, so text pasted from an editor that leaves trailing whitespace still splits correctly.
 
-Leading indentation, line length, and line endings (CRLF, CR, LF) carry no meaning — they are normalised before paragraphs are split. Wit has no Markdown-style block syntax, so a line that opens with `-`, `*`, `>`, or `1.` is literal prose, not a list or quote. Punctuation is never reserved: em-dashes, apostrophes, ampersands, and percent signs render as themselves, and quotes stay straight (no smart-quote substitution).
+Indentation and line endings (CRLF, CR, LF) carry no meaning. Wit has no Markdown-style block syntax, so a line that opens with `-`, `>`, or `1970.` is prose, not a list or a quote. Quotes stay straight (no smart-quote substitution).
 
 ## Bold and italic
 
-Two inline marks: `*asterisks*` for **bold**, `_underscores_` for *italic*. Each wraps a run of text and can span several words.
+Two inline marks: `*asterisks*` for **bold**, `_underscores_` for *italic*. Each wraps a run of text and can span several words, even a line break.
 
 ```
 The lens held _the last of the evening light_, and the flame *never wavered*.
 ```
 
-A mark only fires when the character flanks the text from the outside. Pressed against a digit or a letter it stays literal, which is why arithmetic and identifiers are safe with emphasis left on:
+A mark needs a space or punctuation outside it and a non-space character inside. Pressed between letters or digits it stays literal, so arithmetic and identifiers are safe:
 
 ```
-The product 5*6*7 and the path file_name_here both stay plain text.
+The product 5*6*7 and the name file_name_here both stay plain text.
 ```
 
-Nest them with **bold on the outside**: `*_both_*` gives bold-and-italic. The reverse, `_*x*_`, leaves the inner asterisks literal — the parser resolves the outer mark first, and italic-outside consumes its span before the inner bold is seen.
-
-> 💡 A mark refuses to touch a token containing its own character — the underscore mark will not italicise `snake_case`. For that, use the node form: `@em snake_case em@` (italic) or `@strong … strong@` (bold). An empty pair like `__` also stays literal.
+Nest them with bold on the outside: `*_both_*` gives bold-and-italic. The reverse, `_*x*_`, italicises and leaves the asterisks literal.
 
 ## Inline mark nodes
 
-For anything past bold and italic, call the mark by name. Each is an inline node mapping to the same-named HTML element:
+For anything past bold and italic, use the mark by name. Each maps to the same-named HTML element:
+
+| You write | For |
+| --- | --- |
+| `(code x code)` | inline code: commands, paths |
+| `(u x u)` | underline (reads as a link online) |
+| `(s x s)` | strike-through: was X, now Y |
+| `(sub x sub)`, `(sup x sup)` | subscript, superscript |
+| `(mark x mark)` | highlight |
+| `(small x small)` | small print |
+| `@br` | a hard line break |
+
+In a run of prose:
 
 ```
-@code … code@    inline code: commands, identifiers, paths
-@u … u@       underline (reads as a link online — use sparingly)
-@s … s@       strike-through: retractions, "was X, now Y"
-@sub … sub@     subscript: chemical formulae, footnote marks
-@sup … sup@     superscript: exponents, ordinals, note refs
-@mark … mark@    highlight: draw the eye to a phrase
-@small … small@   small print, fine print
-@br         a hard line break inside one paragraph
+Call (code shutdown() code) to scram; an (s old figure s) became a
+(mark new one mark), with (small caveats small) in the footnotes.
 ```
 
-In a single run:
+Glue a node straight to a word for formulas and units — this is where the `@name … name@` spelling earns its keep:
 
 ```
-Call @code shutdown() code@ to scram; water is H@sub 2 sub@O, the area is
-4@sup 2 sup@, an @s old figure s@ became a @mark new one mark@, with
-@small caveats small@ in the footnotes.
+Water is H@sub 2 sub@O and the area is 12 km@sup 2 sup@.
 ```
 
-`@br` is self-closing and needs no body. A lone newline is a soft break; use `@br` for a real one — an address block, a line of verse, a signature:
+That renders "Water is H<sub>2</sub>O and the area is 12 km<sup>2</sup>."
+
+`@br` takes no body or closer. A lone newline is a soft break; use `@br` for a real one — an address, a line of verse, a signature:
 
 ```
-Ada Lovelace @br
-12 Analytical Way @br
+Ada Lovelace@br
+12 Analytical Way@br
 London
 ```
 
-Markdown output has no reliable inline break, so `@br` degrades to a space there. Keep to HTML or PDF when hard breaks matter.
+Markdown has no reliable inline break, so `@br` becomes a space there. Keep to HTML or PDF when hard breaks matter.
 
 ## Comments
 
-A comment is a note that never reaches the reader — stripped before any output. A tilde followed by a space starts a line comment to end-of-line:
+A comment is a note that never reaches the reader. A tilde followed by a space starts a line comment:
 
 ```
 ~ verify the coolant spike time against the incident log
-
 The reactor logged a spike at 03:12.
 ```
 
-Two tildes open a block comment; the fence `~~/` closes it. It can vanish mid-sentence or span many lines:
+Two tildes open a block comment and `~~/` closes it. It can vanish mid-sentence or span many lines:
 
 ```
 The bell ~~ TODO: confirm the year ~~/ rang on the hour.
@@ -195,26 +181,27 @@ Ask the editor before cutting it.
 ~~/
 ```
 
-Only the exact closing fence ends a block, so a home path like `~/Documents` or a lone doubled tilde inside the block is safe content.
+A tilde glued to something else stays prose: "~5 minutes" and `~/Documents` render as typed. A comment line between two lines of one paragraph disappears without joining the words around it.
 
-> 💡 Put a blank line on each side of a standalone comment. A line comment wedged between two prose lines eats the newlines around it and runs the paragraphs together; a comment as the first line of a container body can fold the next block into a paragraph. A blank line each side prevents both.
+## Escapes
 
-## Escaping edge characters
-
-Six characters lead a structural reader: `@`, `#`, `|`, `*`, `_`, and `~`. A backslash keeps any of them literal — the backslash is dropped, the character stays.
+Put a backslash before any punctuation character to make it literal; the backslash is dropped. You need it when something would otherwise read as markup — most often an `@word` that isn't a definition, which is an error:
 
 ```
-Email me at ada\@example.org today.
-Write \#tag for a literal hash, C\# for the key.
-The range is 4\|8 amps, a literal \*asterisk\*, and \~ leads a line.
+Ask \@ada on the forum. Write \*not bold\* and \_not italic\_.
+Type \(em by hand em) to show the syntax.
 ```
 
-The escape is only needed when the character is glued to a letter (or leads a line, for `#` and `~`). A character before a space or a digit is already safe: "Meet me @ home", "in @2024", "it took ~6 hours", and "x ~ y" all render as typed, no backslash required. Most prose needs no escapes at all.
+That renders "Ask @ada on the forum. Write \*not bold\* and \_not italic\_." and "Type (em by hand em) to show the syntax." A backslash before a letter, digit or space is an ordinary character, so a Windows path like `C:\Users\ada` stays as typed.
 
-> 💡 An email won't survive inside an inline `@code … code@` node — the `@` reads as the node's close. Escape it in prose (`ada\@example.org`), or open a frozen code node with `@@@code` and close it with the matching triple-fence: it renders its body verbatim, at-signs and all.
+Most prose needs no escapes. Email addresses, `C#`, URL fragments, a `#hashtag`, an @ followed by a space, and parentheses that don't start with a node name all stay prose:
+
+```
+Mail ada@example.org about C# (and the #release tag) — meet @ noon.
+```
 
 ## See also
 
-- [Structure](/docs/write/structure/) — headings, lists, blocks, and how nodes nest.
-- [Components](/docs/write/components/) — the node form behind every mark, and defining your own.
-- [Mental model](/docs/start/mental-model/) — the one node shape and the five layers above prose.
+- [Structure & layout](/docs/write/structure/) — headings, lists, blocks, and how nodes nest.
+- [Reuse](/docs/write/components/) — defining your own nodes.
+- [Escapes](/docs/guides/escapes/) — every escape case in detail.

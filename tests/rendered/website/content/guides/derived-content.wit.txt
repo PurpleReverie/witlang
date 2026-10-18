@@ -1,107 +1,139 @@
 === html (exit 0) ===
 <article class="wit-doc"><h1>Derived content</h1>
-<p>Some content is computed from the document itself — a word count, a reading
-time, findings sorted by strength, a &quot;3 of 7 done&quot; badge. Wit&#39;s script bridge, <code>&lt;% %&gt;</code>, post-processes a rendered document through an <code>lh</code> object. This page is a cookbook; the full <code>lh</code> API lives in the
-Build track.</p>
-<aside class="note"><p> 💡 Reach for a script last. If <code>(each)</code> over a data collection can produce the view, prefer that — it is declarative, verifiable, and needs no renderer support. Scripts are for genuinely <strong>derived</strong> values. </p>
+<p>Some content is computed from the document itself — a reading time, a
+&quot;2 of 3 supported&quot; badge, a list sorted by a key. <code>&lt;% … %&gt;</code> runs
+JavaScript against the expanded document through an <code>lh</code> object.
+The full API is in <a href="/docs/build/scripting/">Scripting &amp; the lh bridge</a>.</p>
+<aside class="note"><p>💡 Reach for a script last. If a loop over data can produce
+the view, use the loop — it needs no JavaScript and every renderer understands
+it.</p>
 </aside>
-<h2>The surface to rely on</h2>
-<p>These members are stable enough to build on:</p>
-<ul><li><code>lh.data</code> — the document&#39;s data definitions.</li>
-<li><code>lh.query(name)</code> — nodes of a given kind.</li>
-<li><code>lh.sort(name, fn)</code> — reorder a collection.</li>
-<li><code>lh.inject(id, src)</code> — insert rendered content at a marker.</li>
-<li><code>lh.prose().wordCount()</code> — a word count of the prose.</li>
-<li>A node exposes <code>params</code> and <code>content</code>.</li>
-</ul>
-<h2>Recipes</h2>
-<p><strong>Word count and reading time:</strong></p>
+<h2>Inline values</h2>
+<p>An inline <code>&lt;% expr %&gt;</code> inserts the expression&#39;s value, inside
+node bodies too:</p>
+<pre>#findings: [
+  { claim: Tides follow the moon, supported: true }
+  { claim: Gulls predict storms, supported: false }
+  { claim: Fog lifts by noon, supported: true }
+] !!
+
+&lt;% lh.data.findings.filter((f) =&gt; f.supported).length %&gt; of &lt;% lh.data.findings.length %&gt; claims supported.</pre>
+<p>That renders <code>2 of 3 claims supported.</code> <code>lh.data</code> gives
+plain JavaScript values: numbers, real booleans, strings, arrays, and records
+whose keys match loosely (<code>lh.data.paper.word_target</code> reaches <code>word target</code>).</p>
+<h2>Word count and reading time</h2>
+<p><code>lh.prose().wordCount()</code> counts the document&#39;s prose; <code>lh.inject(id, source)</code> fills the node whose <code>id</code> matches
+with new Wit:</p>
 <pre>&lt;%
   const words = lh.prose().wordCount();
   lh.inject(&#39;stats&#39;, `${words} words · ${Math.ceil(words / 200)} min read`);
-%&gt;</pre>
-<p><strong>Sort findings by strength, then a &quot;X of Y&quot; badge:</strong></p>
+%&gt;
+
+(p(id: stats) p)
+
+The keeper trimmed the wick at dusk and logged the weather before the tide.</pre>
+<pre>&lt;p id=&quot;stats&quot;&gt;14 words · 1 min read&lt;/p&gt;
+&lt;p&gt;The keeper trimmed the wick at dusk and logged the weather before the tide.&lt;/p&gt;</pre>
+<h2>Sorting</h2>
+<p><code>lh.sort(kind, compare)</code> reorders siblings of one AST kind — for node
+uses, <code>&#39;nodeUse&#39;</code> — comparing on their parameters:</p>
 <pre>&lt;%
-  lh.sort(&#39;findings&#39;, (a, b) =&gt; b.strength - a.strength);
-  const done = lh.data.findings.filter(f =&gt; f.supported === &#39;true&#39;).length;
-  lh.inject(&#39;badge&#39;, `${done} of ${lh.data.findings.length} supported`);
-%&gt;</pre>
-<p>Note the <strong>boolean-as-string quirk</strong>: a value typed as a boolean
-compares as the string <code>&#39;true&#39;</code> here, so write <code>f.supported === &#39;true&#39;</code>. Other recipes follow the same shape —
-group items by an owner field, or build a table of contents from <code>lh.query(&#39;h2&#39;)</code>.</p>
-<h2>Honesty about the surface</h2>
-<p>Some members are <strong>renderer-specific or unverified</strong> — check them
-against your renderer before relying on them: <code>lh.target</code> (per-target
-dispatch), <code>node.params.injectId</code> and <code>backrefsInjectId</code>,
-and a heading&#39;s <code>kind</code>. Treat these as &quot;verify in your build&quot;.</p>
-<h2>The injection seam that errors</h2>
-<p>A script that injects <strong>rendered content</strong> must supply balanced
-nodes. A half-open node — a bare opener with no matching closer — collides with
-the surrounding body&#39;s close and raises <code>E_MISMATCHED_CLOSE</code>.</p>
-<h2>Common mistakes</h2>
-<ul><li>Reaching for a script when <code>(each)</code> over data would do.</li>
-<li>Relying on unverified <code>lh</code> members without checking your renderer.</li>
-<li>Injecting a half-open node (balance the open and close).</li>
+  const key = (n) =&gt; n.params.find((p) =&gt; p.name === &#39;id&#39;).value;
+  lh.sort(&#39;nodeUse&#39;, (a, b) =&gt; key(a).localeCompare(key(b)));
+%&gt;
+
+@ul
+(li(id: c) Fog lifts by noon li)
+(li(id: a) Tides follow the moon li)
+(li(id: b) Gulls predict storms li)
+ul@</pre>
+<pre>&lt;ul&gt;&lt;li id=&quot;a&quot;&gt;Tides follow the moon&lt;/li&gt;&lt;li id=&quot;b&quot;&gt;Gulls predict storms&lt;/li&gt;&lt;li id=&quot;c&quot;&gt;Fog lifts by noon&lt;/li&gt;&lt;/ul&gt;</pre>
+<aside class="note"><p>💡 In the current build, <code>lh.inject</code> and <code>lh.sort</code> only reach content that comes <em>after</em> the script
+block. Put such scripts at the top of the file.</p>
+</aside>
+<h2>Limits</h2>
+<ul><li>Scripts are trusted input: there is no sandbox. Never run them on documents
+you did not write.</li>
+<li>A script that throws is <code>E_SCRIPT_ERROR</code>.</li>
+<li>Script output is plain text or freshly parsed Wit; renderers never see the
+script itself.</li>
 </ul>
 <h2>See also</h2>
-<p><a href="/docs/guides/composing/">Composing constructs</a> · <a href="/docs/guides/literal-raw-css/">Literal &amp; raw nodes</a> · <a href="/docs/guides/self-organising/">Self-organising documents</a> · <a href="/docs/guides/faceted/">Faceted content</a></p>
+<p><a href="/docs/build/scripting/">Scripting &amp; the lh bridge</a> · <a href="/docs/guides/composing/">Composing constructs</a> · <a href="/docs/guides/self-organising/">Self-organising documents</a> · <a href="/docs/guides/faceted/">Faceted content</a></p>
 </article>
 
 === md (exit 0) ===
 # Derived content
 
-Some content is computed from the document itself — a word count, a reading time, findings sorted by strength, a "3 of 7 done" badge. Wit's script bridge, `<% %>`, post-processes a rendered document through an `lh` object. This page is a cookbook; the full `lh` API lives in the Build track.
+Some content is computed from the document itself — a reading time, a "2 of 3 supported" badge, a list sorted by a key. `<% … %>` runs JavaScript against the expanded document through an `lh` object. The full API is in [Scripting & the lh bridge](/docs/build/scripting/).
 
-> 💡 Reach for a script last. If `(each)` over a data collection can produce the view, prefer that — it is declarative, verifiable, and needs no renderer support. Scripts are for genuinely **derived** values.
+> 💡 Reach for a script last. If a loop over data can produce the view, use the loop — it needs no JavaScript and every renderer understands it.
 
-## The surface to rely on
+## Inline values
 
-These members are stable enough to build on:
+An inline `<% expr %>` inserts the expression's value, inside node bodies too:
 
-- `lh.data` — the document's data definitions.
-- `lh.query(name)` — nodes of a given kind.
-- `lh.sort(name, fn)` — reorder a collection.
-- `lh.inject(id, src)` — insert rendered content at a marker.
-- `lh.prose().wordCount()` — a word count of the prose.
-- A node exposes `params` and `content`.
+```
+#findings: [
+  { claim: Tides follow the moon, supported: true }
+  { claim: Gulls predict storms, supported: false }
+  { claim: Fog lifts by noon, supported: true }
+] !!
 
-## Recipes
+<% lh.data.findings.filter((f) => f.supported).length %> of <% lh.data.findings.length %> claims supported.
+```
 
-**Word count and reading time:**
+That renders `2 of 3 claims supported.` `lh.data` gives plain JavaScript values: numbers, real booleans, strings, arrays, and records whose keys match loosely (`lh.data.paper.word_target` reaches `word target`).
+
+## Word count and reading time
+
+`lh.prose().wordCount()` counts the document's prose; `lh.inject(id, source)` fills the node whose `id` matches with new Wit:
 
 ```
 <%
   const words = lh.prose().wordCount();
   lh.inject('stats', `${words} words · ${Math.ceil(words / 200)} min read`);
 %>
+
+(p(id: stats) p)
+
+The keeper trimmed the wick at dusk and logged the weather before the tide.
 ```
 
-**Sort findings by strength, then a "X of Y" badge:**
+```
+<p id="stats">14 words · 1 min read</p>
+<p>The keeper trimmed the wick at dusk and logged the weather before the tide.</p>
+```
+
+## Sorting
+
+`lh.sort(kind, compare)` reorders siblings of one AST kind — for node uses, `'nodeUse'` — comparing on their parameters:
 
 ```
 <%
-  lh.sort('findings', (a, b) => b.strength - a.strength);
-  const done = lh.data.findings.filter(f => f.supported === 'true').length;
-  lh.inject('badge', `${done} of ${lh.data.findings.length} supported`);
+  const key = (n) => n.params.find((p) => p.name === 'id').value;
+  lh.sort('nodeUse', (a, b) => key(a).localeCompare(key(b)));
 %>
+
+@ul
+(li(id: c) Fog lifts by noon li)
+(li(id: a) Tides follow the moon li)
+(li(id: b) Gulls predict storms li)
+ul@
 ```
 
-Note the **boolean-as-string quirk**: a value typed as a boolean compares as the string `'true'` here, so write `f.supported === 'true'`. Other recipes follow the same shape — group items by an owner field, or build a table of contents from `lh.query('h2')`.
+```
+<ul><li id="a">Tides follow the moon</li><li id="b">Gulls predict storms</li><li id="c">Fog lifts by noon</li></ul>
+```
 
-## Honesty about the surface
+> 💡 In the current build, `lh.inject` and `lh.sort` only reach content that comes *after* the script block. Put such scripts at the top of the file.
 
-Some members are **renderer-specific or unverified** — check them against your renderer before relying on them: `lh.target` (per-target dispatch), `node.params.injectId` and `backrefsInjectId`, and a heading's `kind`. Treat these as "verify in your build".
+## Limits
 
-## The injection seam that errors
-
-A script that injects **rendered content** must supply balanced nodes. A half-open node — a bare opener with no matching closer — collides with the surrounding body's close and raises `E_MISMATCHED_CLOSE`.
-
-## Common mistakes
-
-- Reaching for a script when `(each)` over data would do.
-- Relying on unverified `lh` members without checking your renderer.
-- Injecting a half-open node (balance the open and close).
+- Scripts are trusted input: there is no sandbox. Never run them on documents you did not write.
+- A script that throws is `E_SCRIPT_ERROR`.
+- Script output is plain text or freshly parsed Wit; renderers never see the script itself.
 
 ## See also
 
-[Composing constructs](/docs/guides/composing/) · [Literal & raw nodes](/docs/guides/literal-raw-css/) · [Self-organising documents](/docs/guides/self-organising/) · [Faceted content](/docs/guides/faceted/)
+[Scripting & the lh bridge](/docs/build/scripting/) · [Composing constructs](/docs/guides/composing/) · [Self-organising documents](/docs/guides/self-organising/) · [Faceted content](/docs/guides/faceted/)

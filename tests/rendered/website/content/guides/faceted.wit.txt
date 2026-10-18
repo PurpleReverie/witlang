@@ -1,92 +1,160 @@
 === html (exit 0) ===
 <article class="wit-doc"><h1>Faceted content</h1>
-<p>One source, many gated views — a draft with editorial notes and a clean final, a
-public edition and an internal one, a build per target. Wit does this with data
-flags, conditionals, and multiple build roots. This page covers the verified
-path and, honestly, the two things people reach for that do not exist.</p>
-<h2>The verified path</h2>
-<p>Model each facet as <strong>data</strong> and gate content on it with a
-conditional:</p>
-<pre>#doc: { audience - public, status - draft }
+<p>One source, several editions — a draft with editorial notes and a clean final,
+a public report and an internal one. Model each facet as a data flag, gate
+content on it, and give each edition its own root file when the file set
+differs.</p>
+<h2>Gate blocks on a flag</h2>
+<pre>#edition: { audience: public, status: draft } !!
 
-(if @doc.status is draft)
-  @aside Editorial: tighten this section. aside@
+(h2 Results h2)
+
+Response rates rose in every region.
+
+(if @edition.status is draft)
+(aside(class: editorial) Check the Q3 figures with finance. aside)
 (end)
 
-(if @doc.audience is internal)
-  @section Internal appendix: raw figures. section@
+(if @edition.audience is internal)
+@section
+(h3 Appendix: raw survey data h3)
+Respondent-level tables follow.
+section@
 (end)</pre>
-<p>Flip the flag in <code>#doc</code> and the gated blocks appear or vanish. You
-can also iterate over annotated sections and gate each, and use <code>~</code> line comments for scratch notes that never render at all.</p>
-<h2>Membership without contains</h2>
-<p>There is <strong>no</strong> <code>contains</code> operator. To model membership —
-&quot;is this in the internal set?&quot; — compare a single flag with <code>is</code> or <code>equals</code>, or keep one flag per facet:</p>
-<pre>#doc: { public - true, internal - false }
+<pre>&lt;h2&gt;Results&lt;/h2&gt;
+&lt;p&gt;Response rates rose in every region.&lt;/p&gt;
+&lt;aside class=&quot;editorial&quot;&gt;&lt;p&gt;Check the Q3 figures with finance.&lt;/p&gt;&lt;/aside&gt;</pre>
+<p>Change <code>status: draft</code> to <code>final</code> and the aside
+disappears; set <code>audience: internal</code> and the appendix appears.</p>
+<h2>Inline notes that vanish</h2>
+<p>Put the condition inside a definition to gate a phrase mid-sentence:</p>
+<pre>#edition: { status: draft } !!
 
-(if @doc.public) … visible in the public build … (end)</pre>
-<p>For anything richer, filter in a <code>&lt;% %&gt;</code> script.</p>
-<h2>Build roots, not conditional references</h2>
-<p>To ship genuinely different <strong>subsets of files</strong>, use <strong>multiple build roots</strong> — a small master per edition, each referencing the
-files that edition includes. What you <strong>cannot</strong> do is wrap a <code>reference</code> in an <code>(if)</code>: conditional references are
-not supported (see <a href="/docs/guides/multi-file/">Multi-file references</a>).
-Choose the build root instead.</p>
-<aside class="note"><p> 💡 Per-target dispatch — rendering differently for HTML vs slides — lives in a <code>&lt;% %&gt;</code> script through a renderer-provided target value, not in the core language. Cross-link <a href="/docs/guides/derived-content/">Derived content</a>. </p>
-</aside>
-<h2>Common mistakes</h2>
-<ul><li>Reaching for <code>contains</code> — model membership as a flag compared with <code>is</code> / <code>equals</code>.</li>
-<li>Wrapping a <code>reference</code> in an <code>(if)</code> — pick a build
-root per edition.</li>
-</ul>
+#todo
+(if @edition.status is draft)@strong TODO: strong@ ::body::(end)
+todo#
+
+Rates rose in every region. @todo check the Q3 figures. todo@ Margins held.</pre>
+<pre>&lt;p&gt;Rates rose in every region. &lt;strong&gt;TODO:&lt;/strong&gt; check the Q3 figures. Margins held.&lt;/p&gt;</pre>
+<p>In the final edition the note renders nothing. For notes that never render, use
+a comment: <code>~ check with finance</code>.</p>
+<h2>Membership</h2>
+<p>There is no <code>contains</code> or <code>or</code>. Keep one boolean per facet
+and test it directly:</p>
+<pre>#edition: { public: true, internal: false } !!
+
+(if @edition.internal)
+Internal only.
+(end)
+(if @edition.public)
+Everyone sees this.
+(end)</pre>
+<p>That renders <code>Everyone sees this.</code> For anything richer, filter in a <code>&lt;% %&gt;</code> script.</p>
+<h2>One root file per edition</h2>
+<p>To ship different sets of files, write a small root per edition that sets the
+flags, references what that edition includes and places it. A <code>reference</code> inside <code>(if …)</code> is not loaded, so choose
+the root instead (see <a href="/docs/guides/multi-file/">Multi-file documents</a>).</p>
+<pre>~ report-internal.wit
+#edition: { audience: internal, status: final } !!
+reference ./shared/body.wit
+reference ./appendix/raw-data.wit
+
+@body
+
+@appendix</pre>
+<p>Build each root separately: <code>wit build report-internal.wit</code>.</p>
 <h2>See also</h2>
-<p><a href="/docs/guides/conditionals/">Conditionals</a> · <a href="/docs/guides/multi-file/">Multi-file references</a> · <a href="/docs/guides/derived-content/">Derived content</a> · <a href="/docs/guides/self-organising/">Self-organising documents</a></p>
+<p><a href="/docs/guides/conditionals/">Conditionals</a> · <a href="/docs/guides/multi-file/">Multi-file documents</a> · <a href="/docs/guides/derived-content/">Derived content</a> · <a href="/docs/guides/self-organising/">Self-organising documents</a></p>
 </article>
 
 === md (exit 0) ===
 # Faceted content
 
-One source, many gated views — a draft with editorial notes and a clean final, a public edition and an internal one, a build per target. Wit does this with data flags, conditionals, and multiple build roots. This page covers the verified path and, honestly, the two things people reach for that do not exist.
+One source, several editions — a draft with editorial notes and a clean final, a public report and an internal one. Model each facet as a data flag, gate content on it, and give each edition its own root file when the file set differs.
 
-## The verified path
-
-Model each facet as **data** and gate content on it with a conditional:
+## Gate blocks on a flag
 
 ```
-#doc: { audience - public, status - draft }
+#edition: { audience: public, status: draft } !!
 
-(if @doc.status is draft)
-  @aside Editorial: tighten this section. aside@
+(h2 Results h2)
+
+Response rates rose in every region.
+
+(if @edition.status is draft)
+(aside(class: editorial) Check the Q3 figures with finance. aside)
 (end)
 
-(if @doc.audience is internal)
-  @section Internal appendix: raw figures. section@
+(if @edition.audience is internal)
+@section
+(h3 Appendix: raw survey data h3)
+Respondent-level tables follow.
+section@
 (end)
 ```
 
-Flip the flag in `#doc` and the gated blocks appear or vanish. You can also iterate over annotated sections and gate each, and use `~` line comments for scratch notes that never render at all.
-
-## Membership without contains
-
-There is **no** `contains` operator. To model membership — "is this in the internal set?" — compare a single flag with `is` or `equals`, or keep one flag per facet:
-
 ```
-#doc: { public - true, internal - false }
-
-(if @doc.public) … visible in the public build … (end)
+<h2>Results</h2>
+<p>Response rates rose in every region.</p>
+<aside class="editorial"><p>Check the Q3 figures with finance.</p></aside>
 ```
 
-For anything richer, filter in a `<% %>` script.
+Change `status: draft` to `final` and the aside disappears; set `audience: internal` and the appendix appears.
 
-## Build roots, not conditional references
+## Inline notes that vanish
 
-To ship genuinely different **subsets of files**, use **multiple build roots** — a small master per edition, each referencing the files that edition includes. What you **cannot** do is wrap a `reference` in an `(if)`: conditional references are not supported (see [Multi-file references](/docs/guides/multi-file/)). Choose the build root instead.
+Put the condition inside a definition to gate a phrase mid-sentence:
 
-> 💡 Per-target dispatch — rendering differently for HTML vs slides — lives in a `<% %>` script through a renderer-provided target value, not in the core language. Cross-link [Derived content](/docs/guides/derived-content/).
+```
+#edition: { status: draft } !!
 
-## Common mistakes
+#todo
+(if @edition.status is draft)@strong TODO: strong@ ::body::(end)
+todo#
 
-- Reaching for `contains` — model membership as a flag compared with `is` / `equals`.
-- Wrapping a `reference` in an `(if)` — pick a build root per edition.
+Rates rose in every region. @todo check the Q3 figures. todo@ Margins held.
+```
+
+```
+<p>Rates rose in every region. <strong>TODO:</strong> check the Q3 figures. Margins held.</p>
+```
+
+In the final edition the note renders nothing. For notes that never render, use a comment: `~ check with finance`.
+
+## Membership
+
+There is no `contains` or `or`. Keep one boolean per facet and test it directly:
+
+```
+#edition: { public: true, internal: false } !!
+
+(if @edition.internal)
+Internal only.
+(end)
+(if @edition.public)
+Everyone sees this.
+(end)
+```
+
+That renders `Everyone sees this.` For anything richer, filter in a `<% %>` script.
+
+## One root file per edition
+
+To ship different sets of files, write a small root per edition that sets the flags, references what that edition includes and places it. A `reference` inside `(if …)` is not loaded, so choose the root instead (see [Multi-file documents](/docs/guides/multi-file/)).
+
+```
+~ report-internal.wit
+#edition: { audience: internal, status: final } !!
+reference ./shared/body.wit
+reference ./appendix/raw-data.wit
+
+@body
+
+@appendix
+```
+
+Build each root separately: `wit build report-internal.wit`.
 
 ## See also
 
-[Conditionals](/docs/guides/conditionals/) · [Multi-file references](/docs/guides/multi-file/) · [Derived content](/docs/guides/derived-content/) · [Self-organising documents](/docs/guides/self-organising/)
+[Conditionals](/docs/guides/conditionals/) · [Multi-file documents](/docs/guides/multi-file/) · [Derived content](/docs/guides/derived-content/) · [Self-organising documents](/docs/guides/self-organising/)
