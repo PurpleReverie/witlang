@@ -1000,6 +1000,18 @@ be tested too.
 <p>Draft. On target.</p>
 ```
 
+Inside a line, `(else)` and `(end)` may touch the word before them.
+
+```wit
+#draft: true !!
+
+Status: (if @draft)draft(else)final(end), and the f(end) of prose stays.
+```
+
+```html expected
+<p>Status: draft, and the f(end) of prose stays.</p>
+```
+
 A statement must end with `(end)`.
 
 ```wit

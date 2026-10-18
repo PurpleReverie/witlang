@@ -40,9 +40,8 @@ const INNER_KEYWORDS: readonly KeywordName[] = ['is', 'equals', 'as'];
 export function tryParenStatement(state: LexState, buf: RunBuf): boolean {
   const { src, cur } = state;
   if (src.charAt(cur.offset) !== '(') return false;
-  if (!isOpenerBoundary(state)) return false;
   const kw = matchOpenerKeyword(src, cur.offset + 1);
-  if (kw === null) return false;
+  if (kw === null || !(isOpenerBoundary(state) || closesInlineStatement(state, kw))) return false;
   // Indentation before a statement at the start of a line is cosmetic, as
   // it is before `@name`: an indented `(if …)` is still a block statement.
   if (/(^|\n)[ \t]*$/.test(src.slice(0, cur.offset))) buf.value = buf.value.replace(/[ \t]+$/, '');
@@ -61,6 +60,19 @@ function isOpenerBoundary(state: LexState): boolean {
   if (state.cur.offset <= state.paragraphStart) return true;
   const prev = state.src.charAt(state.cur.offset - 1);
   return !/[A-Za-z0-9_]/.test(prev) || followsReference(state);
+}
+
+// `(if @x)yes(else)no(end)`: inside a line a closer may touch the word
+// before it, once a statement has opened in this paragraph. With nothing
+// open the stray pass turns it back into text (`f(end)`).
+function closesInlineStatement(state: LexState, kw: KeywordName): boolean {
+  if (kw !== 'else' && kw !== 'end') return false;
+  for (let k = state.tokens.length - 1; k >= 0; k -= 1) {
+    const t = state.tokens[k]!;
+    if (t.kind === 'paragraphBreak') return false;
+    if (t.kind === 'parenStatementOpen') return true;
+  }
+  return false;
 }
 
 function followsReference(state: LexState): boolean {
