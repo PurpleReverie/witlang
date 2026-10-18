@@ -20,8 +20,9 @@ function link(ref: NodeUse, outline: Outline, labels: Labels): NodeUse {
   const [id = '', form] = positional(ref);
   const target = outline.targets.get(id);
   if (target === undefined) {
-    throw new ExpanderError(RuntimeErrorCode.E_UNKNOWN_LABEL,
-      `@ref(${id}): no heading, figure, table or equation has id "${id}"`, ref.loc);
+    throw new ExpanderError(RuntimeErrorCode.E_UNKNOWN_LABEL, outline.ids.has(id)
+      ? `@ref(${id}): "${id}" is on something that isn't numbered — a figure or table needs a caption`
+      : `@ref(${id}): no heading, figure, table or equation has id "${id}"`, ref.loc);
   }
   return use('a', { href: `#${id}` }, [text(words(target, labels, form === 'number'), ref.loc)], ref.loc);
 }

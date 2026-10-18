@@ -25,14 +25,17 @@ export interface Target {
 
 export interface Outline {
   targets: Map<string, Target>;
+  ids: Set<string>; // every id in the document, numbered or not
   headings: { use: NodeUse; level: number }[]; // the outline, in order
 }
 
 export function numberDocument(children: Item[], settings: Settings): Outline {
-  const outline: Outline = { targets: new Map(), headings: [] };
+  const outline: Outline = { targets: new Map(), ids: new Set(), headings: [] };
   const counters = { heading: [0, 0, 0, 0, 0, 0, 0], figure: 0, table: 0, equation: 0 };
   rewrite(children, (node, ancestors) => {
     if (!isUse(node) || node.raw === true && node.name !== 'mathblock') return undefined;
+    const anyId = param(node, 'id');
+    if (anyId !== undefined) outline.ids.add(anyId);
     const level = headingLevel(node, ancestors);
     if (level !== null) return numberHeading(node, level, settings, counters.heading, outline);
     if (node.name === 'figure' || node.name === 'table') return numberFloat(node, settings, counters, outline);
@@ -93,13 +96,25 @@ function numberFloat(node: NodeUse, settings: Settings, counters: Counters, outl
   const kind = node.name as 'figure' | 'table';
   const id = param(node, 'id');
   const caption = param(node, 'caption');
-  if (caption === undefined || (id === undefined && !settings.numberAll)) return undefined;
+  const child = caption === undefined ? captionChild(node, kind) : undefined;
+  if ((caption === undefined && child === undefined) || (id === undefined && !settings.numberAll)) return undefined;
   counters[kind] += 1;
   const number = String(counters[kind]);
-  if (kind === 'figure' && param(node, 'alt') === undefined) setParam(node, 'alt', caption);
-  setParam(node, 'caption', `${settings.labels[kind]} ${number}. ${caption}`);
-  if (id !== undefined) outline.targets.set(id, { kind, number, text: caption });
+  const prefix = `${settings.labels[kind]} ${number}. `;
+  if (child !== undefined) child.body = [text(prefix, node.loc), ...trimStart(inlineBody(child.body))];
+  else {
+    if (kind === 'figure' && param(node, 'alt') === undefined) setParam(node, 'alt', caption!);
+    setParam(node, 'caption', prefix + caption);
+  }
+  if (id !== undefined) outline.targets.set(id, { kind, number, text: caption ?? plainText(child!.body ?? []) });
   return undefined;
+}
+
+// A body-form figure's `(figcaption …)`, or a table's `(caption …)`.
+function captionChild(node: NodeUse, kind: 'figure' | 'table'): NodeUse | undefined {
+  const name = kind === 'figure' ? 'figcaption' : 'caption';
+  const top = (node.body ?? []).flatMap((b) => (b.kind === 'paragraph' ? b.children : [b]));
+  return top.find((b): b is NodeUse => isUse(b, name));
 }
 
 function numberEquation(node: NodeUse, settings: Settings, counters: Counters, outline: Outline): Item[] | undefined {
