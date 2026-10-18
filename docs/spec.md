@@ -780,6 +780,22 @@ In @year at @place.
 — coastal proverb</p>
 ```
 
+A value block may hold several paragraphs; they stay paragraphs.
+
+```wit
+#note:
+The lamp was lit at dusk.
+
+It burned until dawn.
+!!
+
+@note
+```
+
+```html expected
+<p>The lamp was lit at dusk.</p><p>It burned until dawn.</p>
+```
+
 A `#name:` that ends its line opens a value block; without its `!!` the
 definition is unclosed.
 

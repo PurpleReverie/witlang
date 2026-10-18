@@ -225,7 +225,26 @@ function collectValueBlock(
   cursor: TokenCursor, opts: NodeDefOptions,
 ): (Block | Inline)[] {
   // Spans paragraph breaks; ends only at `!!`, next def start, or EOF.
-  return collectDefValue(cursor, opts, false);
+  // Each paragraph of a several-paragraph value stays a paragraph.
+  const parts: (Block | Inline)[][] = [];
+  do {
+    while (cursor.current().kind === 'paragraphBreak') cursor.advance();
+    parts.push(collectDefValue(cursor, opts, true));
+  } while (cursor.current().kind === 'paragraphBreak');
+  const filled = parts.filter((p) => p.some((x) => !(x.kind === 'text' && x.value.trim() === '')));
+  return filled.length <= 1 ? filled[0] ?? [] : filled.flatMap(asParagraph);
+}
+
+// Inline runs become a Paragraph; block items (statements) stand alone.
+function asParagraph(items: (Block | Inline)[]): Block[] {
+  if (items.every((x) => !isInlineKind(x.kind))) return items as Block[];
+  const inlines = trimTrailingTextWs(trimLeadingBreak(items)) as Inline[];
+  return [{ kind: 'paragraph', children: inlines, loc: inlines[0]!.loc } as Block];
+}
+
+function isInlineKind(kind: string): boolean {
+  return kind === 'text' || kind === 'italic' || kind === 'bold' || kind === 'interpolation' ||
+    kind === 'nodeUse' || kind === 'bodySlot' || kind === 'scriptCall' || kind === 'comment';
 }
 
 function collectDefValue(
