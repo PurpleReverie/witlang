@@ -100,9 +100,10 @@ const AFTER_OPEN = new RegExp(`(<(?:${BLOCK})(?:\\s[^>]*)?>) `, 'g');
 const BEFORE_CLOSE = new RegExp(` (</(?:${BLOCK})>)`, 'g');
 
 function normalizeHtml(s: string): string {
-  const body = s
-    .replace(/^\s*<article class="wit-doc">/, '')
-    .replace(/<\/article>\s*$/, '');
+  const wrapped = /^\s*<article class="wit-doc">/.test(s);
+  const body = wrapped
+    ? s.replace(/^\s*<article class="wit-doc">/, '').replace(/<\/article>\s*$/, '')
+    : s;
   // <pre> content is compared exactly: indentation in code is meaning.
   return body.split(/(<pre[^>]*>[\s\S]*?<\/pre>)/)
     .map((part, i) => (i % 2 === 1 ? part : normalizeFlow(part)))
