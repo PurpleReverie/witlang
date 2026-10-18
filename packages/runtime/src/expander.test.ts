@@ -59,7 +59,7 @@ describe('expander — inline NodeDef expansion', () => {
   it('replaces BodySlot with use-site body content', () => {
     const src =
       '#wrapper\n' +
-      '...\n' +
+      '::body::\n' +
       'wrapper#\n\n' +
       '@wrapper payload wrapper@\n';
     const doc = parse(src, '<inline>');

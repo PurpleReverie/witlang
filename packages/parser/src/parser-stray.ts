@@ -11,7 +11,7 @@ import type { TextRun, Token } from './tokens.js';
 import { closelessNames } from './parser-closeless.js';
 import { keep, demote, type StrayState } from './parser-stray-state.js';
 import {
-  endParagraphScopes, insideDef, onAdditive, onBangBang, onClose, onHashOpen, onNodeOpen,
+  endParagraphScopes, onAdditive, onBangBang, onClose, onHashOpen, onNodeOpen,
 } from './parser-stray-scopes.js';
 import {
   isCaptureList, isPipeParam, onDelimited, onParenClose, onStatementOpen,
@@ -60,7 +60,7 @@ function step(st: StrayState, i: number): number {
     case 'hashOpen': return onHashOpen(st, i);
     case 'hashClose': return onClose(st, i, 'def', tok.name);
     case 'bangBang': return onBangBang(st, i);
-    case 'bodySlotMarker': return insideDef(st) ? keep(st, i) : demote(st, i, i);
+    case 'bodySlotMarker': return demote(st, i, i); // `...` is prose; the slot is ::body::
     case 'paragraphBreak': endParagraphScopes(st); return keep(st, i);
     case 'parenStatementOpen': return onStatementOpen(st, i);
     case 'parenOpen': st.parens += 1; return keep(st, i);

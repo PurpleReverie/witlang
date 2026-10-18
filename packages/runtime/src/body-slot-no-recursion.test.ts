@@ -31,7 +31,7 @@ function flattenText(blocks: Block[]): string {
 describe('W-9 — body slot does not recurse into use body', () => {
   it('literal `...` inside use body renders as `...`', () => {
     const src = `#aside:
-  An aside wraps ... and emits the wrapped body verbatim.
+  An aside wraps ::body:: and emits the wrapped body verbatim.
 !!
 
 @aside The aside wraps this body via the \`...\` slot. aside@`;
