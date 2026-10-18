@@ -148,3 +148,16 @@ export function isLiftedUse(node: Block | Inline): boolean {
 export function isBlockKind(kind: string): boolean {
   return BLOCK_KINDS.has(kind);
 }
+
+// A core inline element standing alone at the top of the document
+// (`@em in em@`, `@a(href: …) link a@` as its own paragraph) is prose: it
+// renders inside a paragraph, not as a bare inline element.
+const INLINE_CORE = new Set([
+  'em', 'strong', 'code', 'u', 's', 'sub', 'sup', 'mark', 'small', 'a', 'span', 'cite',
+]);
+
+export function paragraphForInlineCore(block: Block): Block {
+  if (block.kind !== 'nodeUse' || block.raw === true || !INLINE_CORE.has(block.name)) return block;
+  const use: NodeUse = { ...block, inline: true };
+  return { kind: 'paragraph', children: [use], loc: structuredClone(block.loc) };
+}

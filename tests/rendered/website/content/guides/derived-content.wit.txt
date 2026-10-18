@@ -15,11 +15,13 @@ Build track.</p>
 <li>A node exposes <code>params</code> and <code>content</code>.</li>
 </ul>
 <h2>Recipes</h2>
-<strong>Word count and reading time:</strong><pre>&lt;%
+<p><strong>Word count and reading time:</strong></p>
+<pre>&lt;%
   const words = lh.prose().wordCount();
   lh.inject(&#39;stats&#39;, `${words} words · ${Math.ceil(words / 200)} min read`);
 %&gt;</pre>
-<strong>Sort findings by strength, then a &quot;X of Y&quot; badge:</strong><pre>&lt;%
+<p><strong>Sort findings by strength, then a &quot;X of Y&quot; badge:</strong></p>
+<pre>&lt;%
   lh.sort(&#39;findings&#39;, (a, b) =&gt; b.strength - a.strength);
   const done = lh.data.findings.filter(f =&gt; f.supported === &#39;true&#39;).length;
   lh.inject(&#39;badge&#39;, `${done} of ${lh.data.findings.length} supported`);

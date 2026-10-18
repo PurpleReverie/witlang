@@ -47,7 +47,7 @@ import {
 } from './expander-iteration.js';
 import { expandRawUse, resolveRefParams } from './expander-raw.js';
 import {
-  emptyTextAt, flattenSpliceForInline, inlineStatementSplice, isBlockKind,
+  emptyTextAt, flattenSpliceForInline, paragraphForInlineCore, inlineStatementSplice, isBlockKind,
   isLiftedUse, paragraphOrLoneUse, spliceAsBlocks, toInlines, trimRunEdges,
 } from './expander-splice.js';
 import { createLhBridge } from './lh-bridge.js';
@@ -74,7 +74,7 @@ export function expand(resolved: ResolvedDocument): ExpandedDocument {
   };
   const expanded: ExpandedDocument = {
     kind: 'expanded-document',
-    children: expandBlocks(resolved.children, ctx),
+    children: expandBlocks(resolved.children, ctx).map(paragraphForInlineCore),
     loc: structuredClone(resolved.loc),
   };
   const bridge = createLhBridge({
