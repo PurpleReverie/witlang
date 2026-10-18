@@ -37,6 +37,8 @@ export const defaultThemeCss = `:root {
   --wit-accent: #1a56db;
   --wit-accent-soft: #d6e4ff;
   --wit-flag: #c5221f;
+  --wit-mark: #fff3a3;
+  --wit-mark-ink: #202124;
   --wit-sans: "Calibri", "Carlito", "Segoe UI", Roboto, Arial, "Helvetica Neue", sans-serif;
   --wit-mono: "Cascadia Code", "Consolas", "SF Mono", Menlo, "Liberation Mono", monospace;
   --wit-page: 8.5in;
@@ -51,6 +53,8 @@ export const defaultThemeCss = `:root {
     --wit-muted: #9aa0a6;
     --wit-faint: #35363a;
     --wit-rule: #45464a;
+    --wit-mark: #5c4b00;
+    --wit-mark-ink: #fff6cc;
     --wit-accent: #8ab4f8;
     --wit-accent-soft: #2b3a55;
     --wit-flag: #ff8a80;
@@ -104,7 +108,7 @@ body {
 .wit-doc a { color: var(--wit-accent); text-decoration: underline; }
 .wit-doc strong { font-weight: 700; }
 .wit-doc em { font-style: italic; }
-.wit-doc mark { background: #fff3a3; color: inherit; }
+.wit-doc mark { background: var(--wit-mark); color: var(--wit-mark-ink); }
 .wit-doc small { font-size: 0.85em; color: var(--wit-muted); }
 
 .wit-doc ul, .wit-doc ol { margin: 0 0 0.7em; padding-left: 1.6em; }
