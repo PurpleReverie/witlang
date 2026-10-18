@@ -28,6 +28,12 @@ import {
   parseScriptCall,
 } from './parser-script.js';
 import { TokenCursor } from './parser-cursor.js';
+import { lineBreakGap, opensBlockAcrossParagraphs } from './parser-inline-seams.js';
+import {
+  closerAsText, contentAsText, parseInlineComment, takeBlockComment, takeLineComment,
+} from './parser-inline-comments.js';
+
+export { parseInlineComment };
 import {
   isStatementStart,
   parseStatementAfterParen,
@@ -50,8 +56,6 @@ import type {
 } from './ast.js';
 import type { Loc } from './loc.js';
 import type {
-  BlockCommentClose,
-  BlockCommentContent,
   BlockCommentOpen,
   BodySlotMarker,
   EmphasisClose,
@@ -81,22 +85,6 @@ export function parseInline(cursor: TokenCursor): Inline[] {
   return out;
 }
 
-// Between two inline pieces of one paragraph, a line break in the source
-// that neither token kept ("Yours,\n@sig\nand …") reads as a space —
-// otherwise the words glue together.
-function lineBreakGap(source: string, prev: Inline | undefined, next: Inline): Text | null {
-  if (prev === undefined || prev.kind === 'comment' || next.kind === 'comment') return null;
-  if (prev.kind === 'text' && /\s$/.test(prev.value)) return null;
-  if (next.kind === 'text' && /^\s/.test(next.value)) return null;
-  const end = prev.loc.offset + prev.loc.length;
-  // A text token's span may end in a line break and indentation its value
-  // dropped (`Patterns:\n  (each …)`); count those too.
-  const dropped = prev.kind === 'text' ? /\s*$/.exec(source.slice(prev.loc.offset, end))![0] : '';
-  const between = dropped + source.slice(end, next.loc.offset);
-  if (!/\n/.test(between) || /\S/.test(between)) return null;
-  return { kind: 'text', value: ' ', loc: { ...prev.loc, offset: end, length: 0 } };
-}
-
 // Parse a free-form string as inline content (Text / Italic / Bold / ...).
 //
 // Used by the expander when interpolating a captured raw-string value into
@@ -117,21 +105,6 @@ export function parseInlineFromText(
 
 // A `reference` line ends the paragraph above it (after a comment line it
 // used to be swallowed and silently ignored).
-// A use opened at the start of a line whose body runs past a blank line
-// (`Some prose.` then `(section` … `section)`) can only be a block: the
-// paragraph above ends before it. Inline uses never cross a blank line.
-function opensBlockAcrossParagraphs(cursor: TokenCursor): boolean {
-  const tok = cursor.current();
-  if (tok.kind !== 'nodeOpen' || tok.closeless || tok.paired !== true) return false;
-  const source = cursor.source();
-  if (!/(^|\n)[ \t]*$/.test(source.slice(0, tok.loc.offset))) return false;
-  for (let i = 1; ; i += 1) {
-    const t = cursor.peek(i);
-    if (t.kind === 'eof' || t.loc.offset >= (tok.closeEnd ?? 0)) return false;
-    if (t.kind === 'paragraphBreak') return true;
-  }
-}
-
 function isParagraphBoundary(tok: Token): boolean {
   return tok.kind === 'paragraphBreak' || tok.kind === 'eof' || tok.kind === 'referenceDirective';
 }
@@ -321,70 +294,6 @@ function makeEmphasisNode(
 
 function rewind(cursor: TokenCursor, idx: number): void {
   cursor.reset(idx);
-}
-
-// ---------------------------------------------------------------------------
-// Comments.
-// ---------------------------------------------------------------------------
-
-export function parseInlineComment(cursor: TokenCursor): Comment {
-  const tok = cursor.current();
-  if (tok.kind === 'lineComment') return takeLineComment(cursor);
-  return takeBlockComment(cursor);
-}
-
-function takeLineComment(cursor: TokenCursor): Comment {
-  const tok = cursor.advance() as LineComment;
-  return { kind: 'comment', text: tok.text, inline: true, loc: tok.loc };
-}
-
-function takeBlockComment(cursor: TokenCursor): Comment {
-  const open = cursor.advance() as BlockCommentOpen;
-  const text = consumeBlockBody(cursor);
-  const closeLoc = consumeBlockClose(cursor, open.loc);
-  return {
-    kind: 'comment',
-    text,
-    inline: true,
-    loc: spanLoc(open.loc, closeLoc),
-  };
-}
-
-function consumeBlockBody(cursor: TokenCursor): string {
-  let text = '';
-  while (!cursor.isAtEnd()) {
-    const tok = cursor.current();
-    if (tok.kind === 'blockCommentContent') {
-      cursor.advance();
-      text += (tok as BlockCommentContent).text;
-      continue;
-    }
-    return text;
-  }
-  return text;
-}
-
-function consumeBlockClose(cursor: TokenCursor, openLoc: Loc): Loc {
-  const tok = cursor.current();
-  if (tok.kind === 'blockCommentClose') {
-    cursor.advance();
-    return (tok as BlockCommentClose).loc;
-  }
-  // Unclosed at parser level should not happen (lexer raises first), but
-  // be defensive — fall back to the open's loc.
-  return openLoc;
-}
-
-function contentAsText(cursor: TokenCursor): Text {
-  // Stray BlockCommentContent without a preceding open — render literal.
-  const tok = cursor.advance() as BlockCommentContent;
-  return { kind: 'text', value: tok.text, loc: tok.loc };
-}
-
-function closerAsText(cursor: TokenCursor): Text {
-  // Stray BlockCommentClose token — render literal `~~/`.
-  const tok = cursor.advance() as BlockCommentClose;
-  return { kind: 'text', value: '~~/', loc: tok.loc };
 }
 
 // ---------------------------------------------------------------------------
