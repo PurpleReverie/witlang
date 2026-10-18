@@ -25,9 +25,9 @@ row was checked against the current build.</p>
 <table><thead><tr><th>Limitation</th><th>Workaround</th></tr>
 </thead>
 <tbody><tr><td>PDF needs a system Chrome or Chromium</td><td>install one, or set <code>WIT_CHROME</code></td></tr>
+<tr><td>a table of contents has no page numbers, and footnotes are not built yet</td><td>see <a href="/docs/project/roadmap/">the roadmap</a></td></tr>
 <tr><td>no watch mode</td><td>run <code>wit build</code> from your editor or a file watcher</td></tr>
 <tr><td>source config is JSON only</td><td>use <code>wit.sources.json</code></td></tr>
-<tr><td>the VS Code grammar is untested in a real TextMate engine</td><td>report highlighting bugs with the snippet</td></tr>
 </tbody>
 </table>
 <h2>See also</h2>
@@ -63,9 +63,9 @@ What Wit 0.3 does not do, or does with a rough edge, and the workaround. Each ro
 | Limitation | Workaround |
 | --- | --- |
 | PDF needs a system Chrome or Chromium | install one, or set `WIT_CHROME` |
+| a table of contents has no page numbers, and footnotes are not built yet | see [the roadmap](/docs/project/roadmap/) |
 | no watch mode | run `wit build` from your editor or a file watcher |
 | source config is JSON only | use `wit.sources.json` |
-| the VS Code grammar is untested in a real TextMate engine | report highlighting bugs with the snippet |
 
 ## See also
 

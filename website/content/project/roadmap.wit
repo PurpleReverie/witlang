@@ -8,23 +8,18 @@ Where Wit is and what comes next. Pre-1.0, breaking changes are allowed under
 0.3 is the syntax redesign: one parameter form, definition headers,
 @@@code ::body:: code@@@, closeless uses, the parenthesis form, value-block uses,
 loop positions and entry lists, with the 0.2 forms removed and
-(code wit migrate code) to carry files across. The 2026-09 bug audit is closed
-except the items below. Two renderers (HTML, Markdown), PDF through Chrome, the
-CLI and a VS Code extension ship. See the
+(code wit migrate code) to carry files across — plus bundled
+(a(href: /docs/write/templates/) templates a) and warnings. Two renderers (HTML,
+Markdown), PDF through Chrome, the CLI and a VS Code extension ship. See the
 (a(href: /docs/project/changelog/) changelog a).
 
 (h2 Next h2)
 
 @ul
-(li (strong Release 0.3.0 strong) — version bump and published packages. li)
-(li (strong A warnings pass strong) — report content the runtime drops without
-an error. li)
-(li (strong The open edges strong) in
-(a(href: /docs/reference/limitations/) known limitations a): an unclosed
-definition should be @@@code E_UNCLOSED_DEFINITION code@@@, glued
-@@@code word(end) code@@@, a lone @@@code | code@@@ after a reference, quoted
-commas in collections. li)
-(li (strong The VS Code grammar strong) checked in a real TextMate engine. li)
+(li (strong Release 0.3.0 strong) — published packages. li)
+(li (strong 0.4: the real paper strong) — numbering and cross-references
+(@@@code @ref(id) code@@@), a table of contents, footnotes, and citations with a
+reference list in APA, MLA and Chicago. li)
 ul@
 
 (h2 The 1.0 bar h2)

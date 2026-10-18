@@ -4,17 +4,13 @@
 0.x with notes and, where possible, a <code>wit migrate</code> rewrite.</p>
 <h2>Status now</h2>
 <p>0.3 is the syntax redesign: one parameter form, definition headers, <code>::body::</code>, closeless uses, the parenthesis form, value-block uses,
-loop positions and entry lists, with the 0.2 forms removed and <code>wit migrate</code> to carry files across. The 2026-09 bug audit is closed
-except the items below. Two renderers (HTML, Markdown), PDF through Chrome, the
-CLI and a VS Code extension ship. See the <a href="/docs/project/changelog/">changelog</a>.</p>
+loop positions and entry lists, with the 0.2 forms removed and <code>wit migrate</code> to carry files across — plus bundled <a href="/docs/write/templates/">templates</a> and warnings. Two renderers (HTML,
+Markdown), PDF through Chrome, the CLI and a VS Code extension ship. See the <a href="/docs/project/changelog/">changelog</a>.</p>
 <h2>Next</h2>
-<ul><li><strong>Release 0.3.0</strong> — version bump and published packages.</li>
-<li><strong>A warnings pass</strong> — report content the runtime drops without
-an error.</li>
-<li><strong>The open edges</strong> in <a href="/docs/reference/limitations/">known limitations</a>: an unclosed
-definition should be <code>E_UNCLOSED_DEFINITION</code>, glued <code>word(end)</code>, a lone <code>|</code> after a reference, quoted
-commas in collections.</li>
-<li><strong>The VS Code grammar</strong> checked in a real TextMate engine.</li>
+<ul><li><strong>Release 0.3.0</strong> — published packages.</li>
+<li><strong>0.4: the real paper</strong> — numbering and cross-references
+(<code>@ref(id)</code>), a table of contents, footnotes, and citations with a
+reference list in APA, MLA and Chicago.</li>
 </ul>
 <h2>The 1.0 bar</h2>
 <p>A docs site (this one — itself a dogfood test), published packages, and a
@@ -44,14 +40,12 @@ Where Wit is and what comes next. Pre-1.0, breaking changes are allowed under 0.
 
 ## Status now
 
-0.3 is the syntax redesign: one parameter form, definition headers, `::body::`, closeless uses, the parenthesis form, value-block uses, loop positions and entry lists, with the 0.2 forms removed and `wit migrate` to carry files across. The 2026-09 bug audit is closed except the items below. Two renderers (HTML, Markdown), PDF through Chrome, the CLI and a VS Code extension ship. See the [changelog](/docs/project/changelog/).
+0.3 is the syntax redesign: one parameter form, definition headers, `::body::`, closeless uses, the parenthesis form, value-block uses, loop positions and entry lists, with the 0.2 forms removed and `wit migrate` to carry files across — plus bundled [templates](/docs/write/templates/) and warnings. Two renderers (HTML, Markdown), PDF through Chrome, the CLI and a VS Code extension ship. See the [changelog](/docs/project/changelog/).
 
 ## Next
 
-- **Release 0.3.0** — version bump and published packages.
-- **A warnings pass** — report content the runtime drops without an error.
-- **The open edges** in [known limitations](/docs/reference/limitations/): an unclosed definition should be `E_UNCLOSED_DEFINITION`, glued `word(end)`, a lone `|` after a reference, quoted commas in collections.
-- **The VS Code grammar** checked in a real TextMate engine.
+- **Release 0.3.0** — published packages.
+- **0.4: the real paper** — numbering and cross-references (`@ref(id)`), a table of contents, footnotes, and citations with a reference list in APA, MLA and Chicago.
 
 ## The 1.0 bar
 

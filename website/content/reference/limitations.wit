@@ -40,9 +40,9 @@ table@
 thead@
 @tbody
 @tr (td PDF needs a system Chrome or Chromium td) (td install one, or set @@@code WIT_CHROME code@@@ td) tr@
+@tr (td a table of contents has no page numbers, and footnotes are not built yet td) (td see (a(href: /docs/project/roadmap/) the roadmap a) td) tr@
 @tr (td no watch mode td) (td run (code wit build code) from your editor or a file watcher td) tr@
 @tr (td source config is JSON only td) (td use @@@code wit.sources.json code@@@ td) tr@
-@tr (td the VS Code grammar is untested in a real TextMate engine td) (td report highlighting bugs with the snippet td) tr@
 tbody@
 table@
 
