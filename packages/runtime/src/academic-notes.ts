@@ -19,6 +19,8 @@ export function collectFootnotes(children: Item[]): void {
   const notes: Notes = { pending: [], count: 0 };
   if (hasPlacement(children)) {
     rewrite(children, visitor(notes));
+    // Notes after the last `@footnotes` still need a list.
+    if (children.length > 0) children.push(...flush(notes, children[children.length - 1]!.loc));
     return;
   }
   const out: Item[] = [];
