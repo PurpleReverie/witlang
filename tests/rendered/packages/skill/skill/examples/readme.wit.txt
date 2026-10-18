@@ -42,11 +42,19 @@ Pick a package manager:
 
 A minimal widget:
 
-`import { createWidget } from 'widgetkit';const button = createWidget({ kind: 'button', label: 'Click me', onClick: () => console.log('clicked'), });document.body.append(button.element);`
+```
+import { createWidget } from 'widgetkit';
+const button = createWidget({
+  kind: 'button',
+  label: 'Click me',
+  onClick: () => console.log('clicked'),
+});
+document.body.append(button.element);
+```
 
 ## Documentation
 
-Full docs live at [https://example.org/widgetkit](@project.homepage).
+Full docs live at [https://example.org/widgetkit](https://example.org/widgetkit).
 
 ## Status
 
@@ -54,4 +62,4 @@ WidgetKit is in active development. Authored by Mara Finch (mfinch on GitHub). C
 
 ## License
 
-MIT. See `LICENSE` for full text.
+MIT. See \`LICENSE\` for full text.

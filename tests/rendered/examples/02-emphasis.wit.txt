@@ -11,7 +11,7 @@ This is *italic* and this is **bold**.
 
 The keeper called the lens a *miracle of glass*, though it was **only** polished stone in a brass cage.
 
-I multiplied 5*6*7 and the 6 stays plain.
+I multiplied 5\*6\*7 and the 6 stays plain.
 
 A sentence beginning "1970. It was a cold winter." stays a sentence.
 

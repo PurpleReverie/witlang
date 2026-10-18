@@ -5,10 +5,14 @@ ratio is <math><mrow><mi>φ</mi><mo>=</mo><mfrac><mrow><mn>1</mn><mo>+</mo><msqr
 </article>
 
 === md (exit 0) ===
-Mass and energy are related by E = mc^2, and the golden ratio is phi = (1 + sqrt 5)/2.
+Mass and energy are related by `E = mc^2`, and the golden ratio is `phi = (1 + sqrt 5)/2`.
 
+```asciimath
 x = (-b +- sqrt(b^2 - 4ac))/(2a)
+```
 
+```asciimath
 sum_(i=1)^n i = (n(n+1))/2
+```
 
-int_0^1 x^2 dx = 1/3
+`int_0^1 x^2 dx = 1/3`

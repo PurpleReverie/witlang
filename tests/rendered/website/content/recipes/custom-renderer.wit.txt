@@ -126,7 +126,7 @@ Each node use carries a list of parameters; find one by name and read its value,
 
 A surviving definition, conditional, iteration, interpolation, or body slot in the tree you're walking signals a pre-expansion tree or an expansion failure — error on it or drop it, don't render it.
 
-**Result.** The walk above turned an **h1**, a paragraph with italic and bold runs, and a small list into `# A Tiny Report`, `Some *emphasised* and ***strong*** prose.`, and two `-` bullets — verified as plain text.
+**Result.** The walk above turned an **h1**, a paragraph with italic and bold runs, and a small list into `# A Tiny Report`, `Some _emphasised_ and **strong** prose.`, and two `-` bullets — verified as plain text.
 
 ## The AST surface
 

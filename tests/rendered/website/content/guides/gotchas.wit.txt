@@ -142,7 +142,7 @@ These all **stay prose** — the parser is careful not to fire by accident:
 - **A mid-sentence "digit-period-space" is not an ordered list.** `It happened in 1970. It was quiet.` stays one paragraph (year-period-space).
 - **Digit-flanked asterisks are arithmetic, not emphasis.** `5*6*7` and `2*3*4*5` stay literal (mid-line-arithmetic).
 - **A home path is not a comment.** `~/Documents/notes.txt` in prose is text; a line comment needs a tilde *then a space* (tilde-home-path).
-- **An apostrophe after italic is safe.** `*word*'s` closes the italic and keeps the `'s` (apostrophe-after-italic).
+- **An apostrophe after italic is safe.** `_word_'s` closes the italic and keeps the `'s` (apostrophe-after-italic).
 - **Nesting has no depth cap** (deep-nesting), and **multiple blank lines collapse** to a single paragraph break (multi-blank-line).
 
 ## The one that surprises everyone: an email in prose

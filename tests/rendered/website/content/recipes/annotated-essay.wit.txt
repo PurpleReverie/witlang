@@ -127,7 +127,7 @@ Every section uses the same shape. Body paragraphs follow, and one of them ends 
 … the rest their developing brain requires @em every single night em@.
 ```
 
-The **em** node and the `*…*` mark are interchangeable; this file uses the node form here and a **strong** node a few lines later.
+The **em** node and the `_…_` mark are interchangeable; this file uses the node form here and a **strong** node a few lines later.
 
 ## The data table
 

@@ -125,7 +125,7 @@ Leading indentation, line length, and line endings (CRLF, CR, LF) carry no meani
 
 ## Bold and italic
 
-Two inline marks: `**asterisks**` for **bold**, `*underscores*` for *italic*. Each wraps a run of text and can span several words.
+Two inline marks: `*asterisks*` for **bold**, `_underscores_` for *italic*. Each wraps a run of text and can span several words.
 
 ```
 The lens held _the last of the evening light_, and the flame *never wavered*.

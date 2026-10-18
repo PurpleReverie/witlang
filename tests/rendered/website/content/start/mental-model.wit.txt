@@ -118,7 +118,7 @@ You've seen `@a |href …| text a@`: the address rides in a parameter, the link 
 You define none of these — they ship with Wit, each mapping to one semantic HTML element:
 
 - **Headings** — `@h1` … `@h6`.
-- **Inline marks** — `@code`, `@u`, `@s`, `@sub`, `@sup`, `@mark`, `@small`, `@br`, plus the `**bold**` and `*italic*` shortcuts.
+- **Inline marks** — `@code`, `@u`, `@s`, `@sub`, `@sup`, `@mark`, `@small`, `@br`, plus the `*bold*` and `_italic_` shortcuts.
 - **Lists** — `@ul`, `@ol`, `@li`; definition lists `@dl` / `@dt` / `@dd`.
 - **Blocks** — `@p`, `@blockquote`, `@pre`, `@hr`.
 - **Media** — `@a`, `@img`, `@figure`, `@figcaption`, `@audio`, `@video`.

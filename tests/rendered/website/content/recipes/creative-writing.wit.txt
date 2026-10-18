@@ -81,7 +81,7 @@ And then the tide turned.
 ## What each piece does
 
 - **Paragraphs.** Just type them, a blank line between. No leading spaces, no wrapping node — each block becomes its own paragraph.
-- **Emphasis.** `*One. Two.*` becomes italics; `**nothing**` becomes bold. The marks wrap a run of text and nothing else.
+- **Emphasis.** `_One. Two._` becomes italics; `*nothing*` becomes bold. The marks wrap a run of text and nothing else.
 - **A scene heading.** **h2** opens the chapter.
 - **A scene break.** Define an ornament once — `#scenebreak: ✦ ✦ ✦ !!` — and drop it in as a bare `@scenebreak`. For a plain rule, `@hr hr@` is core vocabulary.
 
@@ -91,7 +91,7 @@ And then the tide turned.
 wit build story.wit --fragment
 ```
 
-Or `-o story.pdf` for print. Verified: each block is its own paragraph; `*One. Two.*` renders as italics and `**nothing**` as bold; `@scenebreak` prints the ornament; `@hr hr@` renders a horizontal rule. The apostrophe in `father's` passes through correctly.
+Or `-o story.pdf` for print. Verified: each block is its own paragraph; `_One. Two._` renders as italics and `*nothing*` as bold; `@scenebreak` prints the ornament; `@hr hr@` renders a horizontal rule. The apostrophe in `father's` passes through correctly.
 
 ## Pitfalls
 

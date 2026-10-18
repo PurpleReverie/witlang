@@ -39,6 +39,7 @@ import {
   renderChildList,
   isBlockLevelUse,
 } from './render-block.js';
+import { escapeLineStart } from './render-escape.js';
 
 export function renderMarkdown(doc: ExpandedDocument): string {
   setBlockRecursor(renderBlock);
@@ -99,7 +100,7 @@ export function paragraphChunks(children: readonly Inline[]): string[] {
     if (inlineRun.length === 0) return;
     const rendered = renderInlines(inlineRun);
     const trimmed = rendered.replace(/\s+/g, ' ').trim();
-    if (trimmed.length > 0) chunks.push(trimmed);
+    if (trimmed.length > 0) chunks.push(escapeLineStart(trimmed));
     inlineRun = [];
   };
   for (const child of children) {

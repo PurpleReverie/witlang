@@ -14,11 +14,11 @@ the world is owed.</p>
 </article>
 
 === md (exit 0) ===
-Beta [draft]
+Beta \[draft\]
 
-Delta [draft]
+Delta \[draft\]
 
-Kappa [draft]
+Kappa \[draft\]
 
 The sea does not forgive forgetting. — coastal proverb
 

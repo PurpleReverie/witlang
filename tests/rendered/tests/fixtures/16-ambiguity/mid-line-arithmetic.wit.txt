@@ -4,6 +4,6 @@
 </article>
 
 === md (exit 0) ===
-The product 5*6*7 equals 210, computed left to right.
+The product 5\*6\*7 equals 210, computed left to right.
 
-Even 2*3*4*5 stays inline arithmetic, not nested emphasis.
+Even 2\*3\*4\*5 stays inline arithmetic, not nested emphasis.

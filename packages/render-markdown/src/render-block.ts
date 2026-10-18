@@ -14,6 +14,7 @@ import {
   renderInline, renderInlines, renderInlineChildren, renderUnresolvedAccess,
 } from './render-inline.js';
 import { renderTableMarkdown } from './render-table.js';
+import { codeFence, codeText, plainText } from './render-escape.js';
 
 type BlockRecursor = (block: Block) => string;
 let recurse: BlockRecursor = () => '';
@@ -46,6 +47,7 @@ export function renderNodeUseBlock(use: NodeUse): string {
   }
   if (use.name === 'table') return renderTableMarkdown(use, renderCellInline);
   if (use.name === 'diagram') return renderDiagramMarkdown(use);
+  if (use.raw === true && use.name === 'mathblock') return codeFence(rawNodeText(use).trim(), 'asciimath');
   if (use.name === RESERVED_OPAQUE) return renderOpaqueBlock(use);
   const handler = HANDLERS.get(use.name);
   if (handler !== undefined) return handler(use);
@@ -175,12 +177,11 @@ function imgHandler(use: NodeUse): string {
 }
 
 function preHandler(use: NodeUse): string {
-  const inner = renderBodyChunks(use).join('\n');
-  return '```\n' + inner + '\n```';
+  return codeFence(plainText(use.body).replace(/^\n+|\n+$/g, ''));
 }
 
 function codeInlineHandler(use: NodeUse): string {
-  return '`' + renderInlineBody(use) + '`';
+  return codeText(plainText(use.body).trim());
 }
 
 function hrHandler(_use: NodeUse): string {

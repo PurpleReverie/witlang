@@ -3,4 +3,4 @@
 </article>
 
 === md (exit 0) ===
-He drew __ on the slate, then ** beside it, and shrugged.
+He drew \_\_ on the slate, then \*\* beside it, and shrugged.

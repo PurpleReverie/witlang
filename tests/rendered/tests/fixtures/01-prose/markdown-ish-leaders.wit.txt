@@ -6,10 +6,10 @@
 </article>
 
 === md (exit 0) ===
-> she said, and the word hung in the air like a held breath.
+\> she said, and the word hung in the air like a held breath.
 
-* the asterisk leading this line is just a typographic flourish, not a bullet.
+\* the asterisk leading this line is just a typographic flourish, not a bullet.
 
-- and the hyphen here is a dash the writer left in, not a list marker.
+\- and the hyphen here is a dash the writer left in, not a list marker.
 
-1. The first time he wrote a number followed by a period, nothing happened.
+1\. The first time he wrote a number followed by a period, nothing happened.

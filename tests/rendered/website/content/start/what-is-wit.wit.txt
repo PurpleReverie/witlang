@@ -73,7 +73,7 @@ figure in the log.
 figure@
 ```
 
-Compile it to HTML and you get an `<h1>`, a paragraph carrying a `<strong>`, and a real `<figure>` with its `<figcaption>`. Compile the same source to Markdown and the heading becomes `# Field notes` and the emphasis becomes `***2.4 metres***`.
+Compile it to HTML and you get an `<h1>`, a paragraph carrying a `<strong>`, and a real `<figure>` with its `<figcaption>`. Compile the same source to Markdown and the heading becomes `# Field notes` and the emphasis becomes `**2.4 metres**`.
 
 ## Nodes: structure where you ask for it
 

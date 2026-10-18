@@ -9,6 +9,8 @@ import type {
   NodeUse,
 } from '@witlang/parser';
 
+import { codeSpan, escapeText, linkTarget, plainText } from './render-escape.js';
+
 export function renderInlines(items: readonly Inline[]): string {
   let out = '';
   for (const item of items) out += renderInline(item);
@@ -26,7 +28,7 @@ export function renderInline(item: Inline): string {
 }
 
 export function renderText(t: Text): string {
-  return t.value;
+  return escapeText(t.value);
 }
 
 export function renderItalic(node: Italic): string {
@@ -69,11 +71,14 @@ export function setBlockDispatcher(fn: BlockUseDispatcher): void {
 }
 
 function renderInlineCoreVocab(use: NodeUse): string | null {
+  // Code and AsciiMath are literal: a code span, never escaped (B22, B23).
+  if (use.name === 'code' || (use.raw === true && use.name === 'math')) {
+    return codeSpan(plainText(use.body).trim().replace(/\s*\n\s*/g, ' '));
+  }
   const raw = use.body === null ? '' : renderInlineChildren(use.body);
   const body = raw.trim();
   if (use.name === 'em') return `*${body}*`;
   if (use.name === 'strong') return `**${body}**`;
-  if (use.name === 'code') return `\`${body}\``;
   if (use.name === 'u') return `<u>${body}</u>`;
   if (use.name === 's') return `~~${body}~~`;
   if (use.name === 'sub') return `<sub>${body}</sub>`;
@@ -89,17 +94,26 @@ function renderInlineCoreVocab(use: NodeUse): string | null {
 
 function inlineLink(use: NodeUse, body: string): string {
   const href = readParam(use, 'href') ?? '';
-  return `[${body}](${href})`;
+  return `[${body}](${linkTarget(href)})`;
 }
 
 function inlineImg(use: NodeUse): string {
   const src = readParam(use, 'src') ?? '';
   const alt = readParam(use, 'alt') ?? '';
-  return `![${alt}](${src})`;
+  return `![${escapeText(alt)}](${linkTarget(src)})`;
 }
 
+// A value naming data (`href: @p.url`) reads the scalar the runtime
+// resolved; anything else reads as written.
 function readParam(use: NodeUse, name: string): string | undefined {
-  for (const p of use.params) if (p.name === name) return p.value;
+  for (const p of use.params) {
+    if (p.name !== name) continue;
+    const v = p.typedValue;
+    const isRef = p.value.trim().startsWith('@');
+    if (isRef && (v?.kind === 'stringValue' || v?.kind === 'booleanValue')) return String(v.value);
+    if (isRef && v?.kind === 'numberValue') return v.raw ?? String(v.value);
+    return p.value;
+  }
   return undefined;
 }
 

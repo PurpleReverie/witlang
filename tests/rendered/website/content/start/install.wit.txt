@@ -151,7 +151,7 @@ Open `hike.html`. Two clean paragraphs in a finished-looking theme — you wrote
 
 ## Add a heading and emphasis
 
-Put a title on top and mark two words. `**stars**` make bold, `*underscores*` make italic:
+Put a title on top and mark two words. `*stars*` make bold, `_underscores_` make italic:
 
 ```
 @h1 Weekend hike: Cairn Loop h1@

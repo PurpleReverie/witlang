@@ -359,7 +359,7 @@ In a **single-line** body, tokens shaped `` with **zero whitespace** are lifted 
 Scatter fires only under an exact contract, and that strictness keeps ordinary prose from being mis-read:
 
 - The id is `[A-Za-z][A-Za-z0-9_-]*`.
-- The value is a bare word `[A-Za-z0-9_-]+`, a `"quoted"` string (spaces allowed), an `*italic*` or `**bold**` run, or any `@node` (bare, parens, or with a closer).
+- The value is a bare word `[A-Za-z0-9_-]+`, a `"quoted"` string (spaces allowed), an `_italic_` or `*bold*` run, or any `@node` (bare, parens, or with a closer).
 - There is **no whitespace anywhere** — including between the `:` and the value.
 - The byte just before the id must be the start of the line or a non-word, non-backslash character.
 

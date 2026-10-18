@@ -1,0 +1,11 @@
+He multiplied 5*6*7 and kept [notes] <b>raw</b>.
+
+1. Not a list, just a year.
+
+> Not a quote.
+
+Run @code a*b `c` code@ and snake_case stays.
+
+Math @@math c*d*e math@@ inline.
+
+@@mathblock x^2 mathblock@@

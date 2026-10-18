@@ -9,7 +9,7 @@
 > A quoted passage worth remembering.
 
 ```
-function example() { return 1; }
+  function example() { return 1; }
 ```
 
 ---
