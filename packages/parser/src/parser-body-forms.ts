@@ -59,12 +59,19 @@ export function isFormFillRawText(text: string): boolean {
   for (const line of lines) {
     if (isBlankOrComment(line)) continue;
     if (contentSeen === 0) {
-      firstLooksLikeField = /^\s*[A-Za-z][A-Za-z0-9_-]*\s*:/.test(line);
+      firstLooksLikeField = looksLikeFieldLine(line);
     }
     contentSeen += 1;
     if (contentSeen >= 2) break;
   }
   return contentSeen >= 2 && firstLooksLikeField;
+}
+
+// Field keys are lowercase identifiers (`title:`, `year:`). A capitalised
+// label opens a sentence — "Interviewer: …", "Background: …", "Note: …" —
+// so a body led by one is prose, not a form.
+function looksLikeFieldLine(line: string): boolean {
+  return /^\s*[a-z][A-Za-z0-9_-]*\s*:/.test(line);
 }
 
 function isBlankOrComment(line: string): boolean {

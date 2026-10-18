@@ -115,6 +115,30 @@ describe('a line starting with "reference" stays prose (A5)', () => {
   });
 });
 
+describe('"Label: text" lines stay prose (A6)', () => {
+  it('keeps an interview transcript', () => {
+    const out = html('@blockquote\nInterviewer: How was it?\nP12: Honestly fine.\nblockquote@\n');
+    expect(out).toContain('Interviewer: How was it?');
+    expect(out).toContain('P12: Honestly fine.');
+  });
+
+  it('keeps a structured abstract', () => {
+    const out = html('#abstract\nBackground: Prior work shows X.\nMethods: We did Y.\nabstract#\n\n@abstract\n');
+    expect(out).toContain('Background: Prior work shows X.');
+    expect(out).toContain('Methods: We did Y.');
+  });
+
+  it('keeps a def body that opens with a label', () => {
+    const out = html('#intro\nNote: covers X.\nIt continues.\nintro#\n\n@intro\n');
+    expect(out).toContain('Note: covers X.');
+  });
+
+  it('still reads lowercase form-fill fields', () => {
+    const out = html('#card ||title, year||\n::title:: (::year::)\ncard#\n\n@card\n  title: Gravity\n  year: 1947\ncard@\n');
+    expect(out).toContain('Gravity (1947)');
+  });
+});
+
 describe('pipes in prose stay literal (A4)', () => {
   it('keeps a conditional probability', () => {
     expect(onePara('We compute P(A|B) using Bayes.\n')).toContain('P(A|B)');
