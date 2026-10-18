@@ -111,8 +111,10 @@ export function parseInlineFromText(
   return parseInline(cursor);
 }
 
+// A `reference` line ends the paragraph above it (after a comment line it
+// used to be swallowed and silently ignored).
 function isParagraphBoundary(tok: Token): boolean {
-  return tok.kind === 'paragraphBreak' || tok.kind === 'eof';
+  return tok.kind === 'paragraphBreak' || tok.kind === 'eof' || tok.kind === 'referenceDirective';
 }
 
 function parseOneInline(cursor: TokenCursor): Inline | null {
