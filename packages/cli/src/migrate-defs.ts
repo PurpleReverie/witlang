@@ -49,6 +49,32 @@ function captureText(ctx: MigrateCtx, list: ListAt): string {
 }
 
 // ---------------------------------------------------------------------------
+// The 0.2 body slot `...`: only inside a definition that has no ::body::.
+// The parser now reads `...` as prose, so the raw lexer's markers are
+// matched against the definitions' spans.
+// ---------------------------------------------------------------------------
+
+export function migrateBodySlots(ctx: MigrateCtx, raw: readonly Token[]): void {
+  const spans = defSpans(ctx).filter((d) => !ctx.src.slice(d.start, d.end).includes('::body::'));
+  for (const t of raw) {
+    if (t.kind !== 'bodySlotMarker') continue;
+    if (!spans.some((d) => t.loc.offset >= d.start && t.loc.offset < d.end)) continue;
+    ctx.edits.push({ start: t.loc.offset, end: t.loc.offset + t.loc.length, text: '::body::' });
+  }
+}
+
+function defSpans(ctx: MigrateCtx): { start: number; end: number }[] {
+  const out: { start: number; end: number }[] = [];
+  ctx.tokens.forEach((t, i) => {
+    if (t.kind !== 'hashOpen') return;
+    let k = i + 1;
+    while (k < ctx.tokens.length && !closesDef(ctx.tokens[k]!, t.name)) k += 1;
+    out.push({ start: end(t), end: ctx.tokens[Math.min(k, ctx.tokens.length - 1)]!.loc.offset });
+  });
+  return out;
+}
+
+// ---------------------------------------------------------------------------
 // `{ key - value }` record fields.
 // ---------------------------------------------------------------------------
 

@@ -20,9 +20,9 @@
 //
 // Functions ≤ 20 lines (RULES 2). File ≤ 350 lines (RULES 1).
 
-import { parserTokens, type Token } from '@witlang/parser';
+import { lex, parserTokens, type Token } from '@witlang/parser';
 
-import { migrateDef, scanDefsInTokens, type DefTable } from './migrate-defs.js';
+import { migrateBodySlots, migrateDef, scanDefsInTokens, type DefTable } from './migrate-defs.js';
 import { applyEdits, lineCol, type Edit } from './migrate-text.js';
 import { migrateUse } from './migrate-uses.js';
 
@@ -54,6 +54,7 @@ export function migrate(source: string, file: string, opts: MigrateOptions): Mig
   };
   let i = 0;
   while (i < ctx.tokens.length) i = step(ctx, i);
+  migrateBodySlots(ctx, lex(src, file));
   return { output: applyEdits(src, ctx.edits), warnings: ctx.warnings };
 }
 
@@ -62,7 +63,6 @@ function step(ctx: MigrateCtx, i: number): number {
   if (ctx.consumed.has(i)) return i + 1; // moved into a use's params as written
   if (tok.kind === 'nodeOpen') return migrateUse(ctx, i);
   if (tok.kind === 'hashOpen') migrateDef(ctx, i);
-  else if (tok.kind === 'bodySlotMarker') replace(ctx, tok, '::body::');
   else if (tok.kind === 'keyword' && tok.name === 'equals') replace(ctx, tok, 'is');
   else if (tok.kind === 'pipeOpen' && !ctx.consumed.has(i)) {
     warn(ctx, tok.loc.offset, 'mid-body pipe switching has no 0.3 form — rewrite it by hand');
