@@ -1,120 +1,116 @@
-# Citations — the named-source argument-map pattern
+# Citations — the argument-map pattern
 
-Citations in Wit should read as **ideas, not page numbers**. The
-pattern is four steps: define the schema once, name the sources, build
-an argument map, write prose where citations are two words long.
+Cite **ideas, not page numbers**. Four layers: a schema, named sources,
+named ideas, prose.
 
-This is the most distinctive Wit pattern. Reach for it whenever a
-document has references.
+## Step 1 — the schema
 
-## Step 1 — define the citation schema
+A definition with a header names the rendering contract.
 
-A block-form def with captures (`||a, b, …||`) names the rendering
-contract.
-
-```
-#cite ||author, title, year, publisher, page||
-::author:: (::year::, p. ::page::). _::title::_. ::publisher::.
-cite#
+```wit
+#cite(author, year, page): ::author:: (::year::, p. ::page::) !!
 ```
 
-## Step 2 — name your sources as instances of the schema
+## Step 2 — sources
 
-One value-block def per source, calling the schema with the source's
-constants. The source's name (`@weil`, `@berger`) becomes the citation
-handle.
+One definition per source, so its constants live in one place. A header
+parameter it leaves open (`page`) becomes the source's own parameter.
 
-```
-#weil:   @cite { author: Weil,   title: Gravity and Grace, year: 1952, publisher: Routledge } !!
-#berger: @cite { author: Berger, title: Ways of Seeing,    year: 1972, publisher: Penguin   } !!
-```
-
-## Step 3 — argument map: name the IDEA, not the page
-
-For each idea you'll cite, a single-line def composed of the source
-plus the page locator. The name of the def is the **idea**.
-
-```
-#weil_attention:  @weil p. 117 !!
-#weil_generosity: @weil p. 42  !!
-#berger_looking:  @berger p. 9 !!
+```wit fragment
+#weil(page): @cite(Weil, 1952, ::page::) !!
+#berger(page): @cite(Berger, 1972, ::page::) !!
 ```
 
-## Step 4 — write prose. Citations are two words long.
+## Step 3 — the argument map
 
+One definition per idea. The name is the idea.
+
+```wit fragment
+#weil_attention: @weil(117) !!
+#weil_generosity: @weil(42) !!
+#berger_looking: @berger(9) !!
 ```
-Attention, as @weil_attention argued, is the rarest form of
-generosity. Berger complicates this @berger_looking by insisting that
-we never look at one thing alone.
+
+## Step 4 — prose
+
+```wit
+#cite(author, year, page): ::author:: (::year::, p. ::page::) !!
+#weil(page): @cite(Weil, 1952, ::page::) !!
+#berger(page): @cite(Berger, 1972, ::page::) !!
+
+#weil_attention: @weil(117) !!
+#berger_looking: @berger(9) !!
+
+Attention, as @weil_attention argued, is the rarest form of generosity.
+Berger complicates this @berger_looking by insisting that we never look
+at one thing alone.
 ```
 
-The prose names ideas. The argument map binds those ideas to sources
-and pages. The schema renders the citation. Each layer can change
-without touching the others — swap a page number once, every prose
-mention updates.
+Renders: `Attention, as Weil (1952, p. 117) argued, …`. Change a page in
+the map and every mention follows; change the schema and every citation
+restyles.
 
-When a reference needs no parameters at all, the bare name is enough:
+A citation with no locator is a plain definition:
 
-```
+```wit
+#weil: Weil (1952) !!
+
 The lamp burned, as @weil knew it would.
 ```
 
-## Bibliographies — pick the form that reads best
+## Bibliography from data
 
-For a bibliography block (one entry per row, not woven into prose),
-the same template handles any invocation form. Block-form defs with
-captures (`||…||`) are what binds named arguments at the call site.
-
-```
-#ref ||author, title, year, page||
-_::title::_, ::author:: (::year::), p. ::page::
-ref#
-```
-
-**Form-fill body** — preferred when fields are many or values are long:
-
-```
-@ref
-  author: Trinity House
-  title: Lighthouse Engineering — a Practical Guide
-  year: 1981
-  page: 203
-ref@
-```
-
-**Record-arg** — names + brace literal, single line:
-
-```
-@ref { author: Berger, title: Ways of Seeing, year: 1972, page: 9 }
-```
-
-**Iteration over a bibliography record** — the structured option for
-generating a references section programmatically:
-
-```
+```wit
 #refs: [
-  { author - Weil,    title - Gravity and Grace,        year - 1952, page - 117 }
-  { author - Berger,  title - Ways of Seeing,           year - 1972, page - 9   }
-  { author - Trinity, title - Lighthouse Engineering,   year - 1981, page - 203 }
-]
+  { author: Weil, S., title: Gravity and Grace, year: 1952 }
+  { author: Berger, J., title: Ways of Seeing, year: 1972 }
+] !!
 
+#ref(author, title, year)
+(li ::author:: (::year::). _::title::_. li)
+ref#
+
+(h2 References h2)
+
+@ol
 (each @refs as r)
-@ref |author @r.author| |title @r.title| |year @r.year| |page @r.page| ref@
+@ref(@r.author, @r.title, @r.year)
 (end)
+ol@
 ```
 
-## What this pattern buys you
+A record value runs to the next `key:`, so `Weil, S.` keeps its comma.
+Passed positionally, `@r.author` is one value — the comma inside it is
+data, not a separator.
 
-- **Prose stays prose.** Citations are two words, not eight. The
-  argument doesn't get shoved aside by parenthetical clutter.
-- **One change, everywhere.** Update a page number in the argument
-  map; every prose mention re-renders.
-- **Ideas are named.** `@weil_attention` is documentation in itself.
-  A reader skimming citations sees the argument arc.
-- **No bibliography drift.** Sources + pages live in one place.
+## Bibliography across files
+
+Each chapter adds its own entries with `+#`; the master renders the list
+once. Entries collect in the order files are met, each file once.
+
+```wit
+(h2 References h2)
+
+@ol
+(each @bibliography as entry)
+(li @entry li)
+(end)
+ol@
+
++#bibliography: Weil, S. (1952). _Gravity and Grace_. Routledge. !!
++#bibliography: Berger, J. (1972). _Ways of Seeing_. Penguin. !!
+```
+
+## Pitfalls
+
+- A positional value can't hold a comma: `@cite(Weil, S., 1952, 9)` is
+  `E_TOO_MANY_ARGUMENTS`. Name the values: `@cite(author: Weil, S., year: 1952, page: 9)`.
+- Two chapters declaring the same `+#` source add it twice — keep shared
+  sources in a shared file.
 
 ## See also
 
-- [`02-defs-and-captures.md`](./02-defs-and-captures.md) — value-block defs, captures, body splice.
-- [`03-data-records-iteration.md`](./03-data-records-iteration.md) — records and iteration drive the bibliography.
-- [`../examples/all-permutations.wit`](../examples/all-permutations.wit) §5 (value-block defs), §6.5 (multi-capture defs).
+- [`02-defs-and-captures.md`](./02-defs-and-captures.md) — definitions, headers, `::body::`.
+- [`03-data-records-iteration.md`](./03-data-records-iteration.md) — records and loops behind the bibliography.
+- [`10-document-assembly.md`](./10-document-assembly.md) — `+#` across a multi-file thesis.
+- [`14-citation-styles-and-footnotes.md`](./14-citation-styles-and-footnotes.md) — styles, footnotes, ibid.

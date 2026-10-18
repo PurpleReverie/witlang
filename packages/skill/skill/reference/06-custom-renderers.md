@@ -1,659 +1,238 @@
 # Custom renderers — extending Wit to new targets
 
-Wit ships two reference renderers — `@witlang/render-html` and
-`@witlang/render-markdown` — both built on `@witlang/parser` +
-`@witlang/runtime`. The same surface is what custom renderers depend
-on, whether you're emitting LaTeX, RTF, a Slack message, or a custom
-JSON intermediate.
+A renderer is a recursive walk over an `ExpandedDocument`. The two
+shipped ones, `@witlang/render-html` and `@witlang/render-markdown`, are
+the reference implementations to mirror.
 
 ## The pipeline
 
+```text
+source → scanNames → parse → loadExternalData → resolve → expand → your render
+         └──── @witlang/parser / @witlang/runtime ─────────────┘
 ```
-   source.wit
-       │
-       ▼
-   ┌─────────┐    ┌─────────┐    ┌──────────┐    ┌─────────┐    ┌────────┐
-   │  lex    │ -> │  parse  │ -> │ resolve  │ -> │ expand  │ -> │ render │
-   │ (chars) │    │ (AST)   │    │ (binding │    │ (inline │    │ (your  │
-   │         │    │         │    │  + refs) │    │  + eval)│    │  code) │
-   └─────────┘    └─────────┘    └──────────┘    └─────────┘    └────────┘
-              @witlang/parser            @witlang/runtime
-```
-
-Your renderer walks the **expanded** document and emits whatever
-target format you want.
-
-## Minimal renderer skeleton
 
 ```ts
+import * as fs from 'node:fs';
+import * as path from 'node:path';
 import { parse } from '@witlang/parser';
-import { resolve, expand } from '@witlang/runtime';
-import type { ExpandedDocument } from '@witlang/runtime';
+import { scanNames, resolve, expand, type ExpandedDocument } from '@witlang/runtime';
 
-const source = fs.readFileSync('doc.wit', 'utf8');
-const parsed = parse(source, 'doc.wit');
-const resolved = resolve(parsed, {
-  rootPath: path.resolve('doc.wit'),
-  readFile: async (p) => fs.readFileSync(p, 'utf8'),
-});
-const expanded: ExpandedDocument = expand(resolved);
+const rootPath = path.resolve('doc.wit');
+const source = fs.readFileSync(rootPath, 'utf8');
 
-// Walk expanded.children and emit your target.
-const out = renderToYourFormat(expanded);
+// Names defined anywhere in the reference graph: which uses are closeless,
+// and which `(name … name)` forms open.
+const { closeless, defined: names } = scanNames(rootPath, source);
+const doc = parse(source, rootPath, { closeless, names });
+const expanded: ExpandedDocument = expand(resolve(doc, { rootPath, closeless, names }));
+
+const out = render(expanded);
 ```
 
-## Useful runtime exports
+`scanNames` and `resolve` read referenced files with a default
+`fs`-based reader; pass `fileReader: (absPath) => string` to `resolve`
+(and as the third argument of `scanNames`) for a virtual filesystem.
+For `@load` data, run `loadExternalData(doc, source)` before `resolve`
+and pass `prepare: (d) => loadExternalData(d, source)`.
+
+## Runtime exports
 
 ```ts
 import {
-  resolve,
-  expand,
-  RuntimeError,
-  ResolverError,
-  ExpanderError,
-  RuntimeErrorCode,
-  CORE_VOCAB_NAMES,
-  RESERVED_OPAQUE,
-  isCoreVocabName,
-  isReservedNodeName,
+  resolve, expand, scanNames, scanCloseless, loadExternalData, toDataValue,
+  RuntimeError, ResolverError, ExpanderError, RuntimeErrorCode,
+  CORE_VOCAB_NAMES, RESERVED_OPAQUE, isCoreVocabName, isReservedNodeName,
+  templateNames, templatesDir,
 } from '@witlang/runtime';
-
 import type {
-  ResolvedDocument,
-  ExpandedDocument,
-  ResolveOptions,
-  FileReader,
-  RuntimeErrorCodeName,
+  ResolvedDocument, ExpandedDocument, ResolveOptions, FileReader,
+  DataLoader, DataLoadRequest, DataSource, RuntimeErrorCodeName,
 } from '@witlang/runtime';
 ```
 
-`CORE_VOCAB_NAMES` is the 47 reserved HTML-derived node names (`h1`
-through `h6`, `em`, `strong`, `ul`, `ol`, `li`, `a`, `table`, …). Use
-it to dispatch known node types to dedicated rendering branches.
+- `CORE_VOCAB_NAMES` — the 52 core names (`h1`…`h6`, `em`, `ul`, `a`,
+  `table`, …). `isCoreVocabName(n)` tests them; `isReservedNodeName(n)`
+  also accepts `node`.
+- `RESERVED_OPAQUE` — the string `'node'`, the opaque container
+  ([`08-custom-nodes.md`](./08-custom-nodes.md)).
 
-## The opaque `@node(type X)` extension point
+## What the expanded tree contains
 
-For anything outside core vocab and custom defs, an opaque node lets
-authors pass arbitrary tagged content through to the renderer:
+After `expand`, definitions are inlined, statements evaluated, loops
+unrolled, parameters substituted and scripts run. You handle:
 
-```
-@node(type chart, layout horizontal)
-Series A: 1, 2, 3
-Series B: 4, 5, 6
-node@
-```
+| Kind | Handle |
+|---|---|
+| `paragraph` | `children: Inline[]` |
+| `text` | `value` |
+| `italic`, `bold` | `children: Inline[]` |
+| `nodeUse` | core names and `node`; see below |
+| `record`, `collection` | a definition whose value is data, used as content |
+| `comment` | usually drop |
 
-In the expanded AST, that becomes a node with `name: 'node'`,
-`params: { type: 'chart', layout: 'horizontal' }`, and `content` from
-the body. Your renderer dispatches on `params.type` and emits
-whatever's appropriate.
+Gone after expansion — treat a survivor as an error: `nodeDef`,
+`dataDef`, `reference`, `interpolation`, `bodySlot`, `ifStatement`,
+`eachStatement`, `scriptBlock`, `scriptCall`.
 
-> See [`08-custom-nodes.md`](./08-custom-nodes.md) for the catalog of
-> common extensions — callouts, math, diagrams, footnotes,
-> marginalia, drop caps, pull quotes, charts, etc. — with the shapes
-> authors should use and renderer-side dispatch sketches.
+A use of your own definition never reaches the renderer: `@sig` arrives
+as its body's paragraphs and text.
 
-## AST data structures — what your renderer walks
-
-Every AST node is a tagged-union object with a `kind` discriminator,
-position metadata (`loc`), and either children, parameters, or scalar
-fields depending on what it represents. An `ExpandedDocument` is a
-tree of these.
-
-The authoritative type declarations live in `@witlang/parser/src/ast.ts`
-and are re-exported through `@witlang/runtime`. The reference below
-is the field-by-field map.
-
-### Top-level shape
-
-```ts
-interface ExpandedDocument {
-  kind: 'expanded-document';
-  children: Block[];
-  loc: Loc;
-}
-
-interface Loc {
-  file: string;     // absolute path to the source file
-  line: number;     // 1-based
-  col: number;      // 1-based
-  offset: number;   // byte offset from start of file
-  length: number;   // byte length of the node's source span
-}
-```
-
-`children` is a flat list of `Block` nodes; the renderer walks them
-in source order. Every node carries `loc` — useful for error
-messages, source-map output, or click-to-source IDE integrations.
-
-### `Block` — block-level node variants
-
-```ts
-type Block =
-  | Paragraph
-  | Comment
-  | NodeUse
-  | NodeDef
-  | DataDef
-  | ReferenceDirective
-  | IfStatement
-  | EachStatement
-  | ScriptBlock;
-```
-
-#### `Paragraph`
-
-```ts
-interface Paragraph {
-  kind: 'paragraph';
-  children: Inline[];
-  loc: Loc;
-}
-```
-
-Plain prose. Produced whenever the parser sees text outside any
-container — between node closes, at the document top level, inside a
-def body.
-
-Wit `A keeper trimmed the wick.` → `{ kind: 'paragraph', children: [{ kind: 'text', value: 'A keeper trimmed the wick.', loc }], loc }`.
-
-#### `NodeUse`
+## `NodeUse`
 
 ```ts
 interface NodeUse {
   kind: 'nodeUse';
-  name: string;
-  access?: string[];      // for @thing.field.subfield → ['field', 'subfield']
+  name: string;                    // 'h2', 'a', 'node', …
+  access?: string[];               // @x.a.b → ['a', 'b']; on a survivor, an unresolved data path
   params: Param[];
-  paramsSource: 'parens' | 'pipes' | 'mixed' | 'record' | 'form-fill' | 'none';
-  body: (Block | Inline)[] | null;
-  inline: boolean;        // true for use-in-prose, false for block-level
-  closeStyle: 'named' | 'parens' | 'bare';
+  paramsSource: 'parens' | 'none';
+  body: (Block | Inline)[] | null; // null when closeless (@hr, @img(src: a.png))
+  inline: boolean;                 // inside a paragraph vs. a block of its own
+  closeStyle: 'named' | 'parens' | 'bare';  // 'named' when closed, 'bare' when closeless
+  raw?: boolean;                   // @@name … name@@ — body is one verbatim text node
+  frozen?: boolean;                // @@@name … name@@@ — nothing expanded inside
   loc: Loc;
 }
 ```
 
-A `@name` call. The most common node your renderer dispatches on.
+- Guard `use.body ?? []`.
+- `raw` / `frozen`: emit the text unescaped only for trusted raw-text
+  elements (`@@style`, `@@script`); escape everything else.
+- A surviving `access` is an unresolved `@x.field`; show it (the HTML
+  renderer emits a `wit-unresolved` span) rather than dropping it.
 
-- `name` — the node type to render. May be a core vocab name (`h1`,
-  `em`, `ul`, `a`, `table`), an opaque type opener (`node` — see
-  [`08-custom-nodes.md`](./08-custom-nodes.md)), or a user-defined name
-  whose def has been inlined by the expander.
-- `access` — dotted-access segments after the name; populated when
-  the use is a data reference like `@author.name`.
-- `params` — the call's named/positional arguments. See `Param` below.
-- `paramsSource` — which invocation form the author used; usually
-  irrelevant to the renderer but useful for diagnostics.
-- `body` — the body content as parsed children, or `null` for
-  self-closing calls (parens, record-arg).
-- `inline` — `true` when the use sits inside a paragraph; `false`
-  when it's a block on its own.
-- `closeStyle` — `'named'` for `name@`, `'parens'` for self-closing
-  `@x(...)`, `'bare'` for plain `@x` data references.
-
-#### `NodeDef`
-
-```ts
-interface NodeDef {
-  kind: 'nodeDef';
-  name: string;
-  captures: string[];                                 // ||a, b, c|| names
-  shape: 'block' | 'single-line' | 'value-block';
-  body: (Block | Inline | Record | Collection)[];
-  additive: boolean;                                  // leading `+#name:`
-  loc: Loc;
-}
-```
-
-A `#name` definition. After expansion, NodeDef nodes are normally
-**absent from the tree** — the expander inlines each def's body into
-every site that uses it. They may survive when a def is never used
-(harmlessly) or when you're walking the pre-expansion AST.
-
-`additive: true` marks a `+#name:` partial (see
-[`02-defs-and-captures.md`](./02-defs-and-captures.md) and
-[`10-document-assembly.md`](./10-document-assembly.md)).
-
-#### `DataDef`
-
-```ts
-interface DataDef {
-  kind: 'dataDef';
-  name: string;
-  value: DataValue;   // see helper types below
-  loc: Loc;
-}
-```
-
-A `#name: { … }` or `#name: [ … ]` data definition. **Consumed
-during binding** — does not appear in the expanded AST. Data flows
-through iteration (`(each …)`) and conditionals (`(if …)`) at
-expansion time.
-
-#### `ReferenceDirective`
-
-```ts
-interface ReferenceDirective {
-  kind: 'reference';
-  path: string;       // 'shared/schema.wit'
-  loc: Loc;
-}
-```
-
-A `reference ./other.wit` line. The resolver follows them
-transitively. The expanded tree usually still carries them so
-tooling can inspect the dependency graph; renderers typically drop
-them.
-
-#### `IfStatement`
-
-```ts
-interface IfStatement {
-  kind: 'ifStatement';
-  cond: Condition;     // see helper types
-  then: Block[];
-  else?: Block[];
-  loc: Loc;
-}
-```
-
-A `(if …) … (else) … (end)` conditional. The expander evaluates
-`cond` against bound data and **replaces the IfStatement with the
-selected branch's content**. A surviving IfStatement in the expanded
-AST means the expander couldn't evaluate it (condition on unresolved
-data, for instance) — most renderers should drop or treat as
-best-effort.
-
-#### `EachStatement`
-
-```ts
-interface EachStatement {
-  kind: 'eachStatement';
-  collection: AccessPath;   // segments of the data path
-  itemName: string;          // 'finding' in `(each @findings as finding)`
-  body: Block[];
-  loc: Loc;
-}
-```
-
-A `(each @list as item) … (end)` loop. The expander **unrolls** these
-into repeated `Block[]` content. EachStatement should not appear in
-the expanded AST under normal operation.
-
-#### `ScriptBlock`
-
-```ts
-interface ScriptBlock {
-  kind: 'scriptBlock';
-  content: string;     // raw JS between `<%` and `%>`
-  inline: boolean;     // true when inline-in-body
-  loc: Loc;
-}
-```
-
-A `<% js %>` block. Runs via the `lh` bridge after expand — see
-[`05-scripts-lh-bridge.md`](./05-scripts-lh-bridge.md). Your
-renderer either evaluates them (if you ship a `lh` runtime) or drops
-them.
-
-#### `Comment`
-
-```ts
-interface Comment {
-  kind: 'comment';
-  text: string;
-  inline: boolean;
-  loc: Loc;
-}
-```
-
-A `~ comment` line. Drop these unless your target format preserves
-prose comments.
-
-### `Inline` — inline-level node variants
-
-```ts
-type Inline =
-  | Text
-  | Italic
-  | Bold
-  | Interpolation
-  | BodySlot
-  | NodeUse        // inline: true
-  | ScriptCall
-  | ScriptBlock    // inline: true
-  | Comment;
-```
-
-#### `Text`
-
-```ts
-interface Text {
-  kind: 'text';
-  value: string;
-  loc: Loc;
-}
-```
-
-Literal text. The most common leaf node.
-
-#### `Italic` / `Bold`
-
-```ts
-interface Italic { kind: 'italic'; children: Inline[]; loc: Loc; }
-interface Bold   { kind: 'bold';   children: Inline[]; loc: Loc; }
-```
-
-Emphasis wrappers from `_…_` and `*…*`. Children are further inlines
-(supports nesting).
-
-#### `Interpolation`
-
-```ts
-interface Interpolation {
-  kind: 'interpolation';
-  name: string;       // the capture name between ::…::
-  loc: Loc;
-}
-```
-
-A `::name::` reference to a captured parameter inside a `NodeDef`
-body. The expander substitutes these with the actual capture value
-at each use site. **Should not appear in the expanded AST** — a
-surviving Interpolation indicates an unbound capture.
-
-#### `BodySlot`
-
-```ts
-interface BodySlot {
-  kind: 'bodySlot';
-  loc: Loc;
-}
-```
-
-The `...` placeholder marking where the invocation body splices into
-a def body. **Should not appear in the expanded AST** — replaced by
-the inlined body content.
-
-#### `ScriptCall`
-
-```ts
-interface ScriptCall {
-  kind: 'scriptCall';
-  fnName: string;      // 'randomTime' in `@scriptCall(randomTime)`
-  args: string[];
-  loc: Loc;
-}
-```
-
-An inline `@scriptCall(fn)` reference to a function declared in an
-adjacent `<% %>` block.
-
-### Helper / value types
-
-#### `DataValue`
-
-```ts
-type DataValue =
-  | StringValue
-  | NumberValue
-  | BooleanValue
-  | NullValue
-  | Record
-  | Collection;
-
-interface StringValue  { kind: 'stringValue';  value: string;  loc: Loc; }
-interface NumberValue  { kind: 'numberValue';  value: number;  loc: Loc; }
-interface BooleanValue { kind: 'booleanValue'; value: boolean; loc: Loc; }
-interface NullValue    { kind: 'nullValue';                    loc: Loc; }
-```
-
-Wraps scalar values used inside records, collections, and condition
-comparisons. Record and Collection are also DataValues — values can
-nest.
-
-#### `Record`
-
-```ts
-interface Record {
-  kind: 'record';
-  fields: { key: string; value: DataValue }[];
-  loc: Loc;
-}
-```
-
-A `{ k - v, k - v }` literal. Fields preserve source order.
-
-#### `Collection`
-
-```ts
-interface Collection {
-  kind: 'collection';
-  items: DataValue[];
-  loc: Loc;
-}
-```
-
-A `[ … ]` literal. Items preserve source order.
-
-#### `Param`
+### `Param`
 
 ```ts
 interface Param {
-  name: string | null;   // null for positional values
-  value: string;
+  name: string | null;      // null for a positional value
+  value: string;            // the raw text
+  typedValue?: DataValue;   // set when the value is data: [ … ], { … }, a number, boolean, null
   loc: Loc;
 }
+
+const param = (u: NodeUse, k: string) => u.params.find(p => p.name === k)?.value;
 ```
 
-A single key/value pair on a `NodeUse`. Renderers usually read
-`use.params` as a list and look up named values:
+Read `typedValue` for structured parameters
+(`@table(rows: @sites)`, `@node(type: chart, rows: [ … ])`) instead of
+re-parsing `value`.
+
+## Other shapes
 
 ```ts
-function getParam(use: NodeUse, name: string): string | undefined {
-  return use.params.find(p => p.name === name)?.value;
+interface Loc { file: string; line: number; col: number; offset: number; length: number }
+
+type DataValue = StringValue | NumberValue | BooleanValue | NullValue | Record | Collection;
+interface NumberValue { kind: 'numberValue'; value: number; raw?: string }  // raw: as written ("0.050")
+interface Record     { kind: 'record'; fields: { key: string; value: DataValue }[] }
+interface Collection { kind: 'collection'; items: DataValue[] }
+
+// Pre-expansion only:
+interface NodeDef {
+  kind: 'nodeDef'; name: string;
+  header?: { name: string; literal: boolean }[];   // #cite(author, literal url)
+  captures: string[];                              // parameter names the body uses
+  shape: 'block' | 'single-line' | 'value-block';
+  body: (Block | Inline | Record | Collection)[];
+  additive: boolean;                               // +#name
 }
+interface BodySlot { kind: 'bodySlot' }            // ::body::
+interface Interpolation { kind: 'interpolation'; name: string }   // ::name::
 ```
 
-#### `AccessPath`
+Every type is exported from `@witlang/parser` (source:
+`packages/parser/src/ast.ts`).
 
-```ts
-interface AccessPath {
-  segments: string[];   // ['author', 'name'] for @author.name
-  loc: Loc;
-}
-```
+## A concrete parse
 
-A dotted reference, used inside conditions and `each` collections.
+```wit
+#author: { name: Mara Finch, role: lead } !!
 
-#### `Condition`
+#tag(label)
+@mark ::label:: ::body:: mark@
+tag#
 
-```ts
-type Condition = ExistenceCondition | ComparisonCondition;
-
-interface ExistenceCondition {
-  kind: 'existenceCondition';
-  path: AccessPath;
-  loc: Loc;
-}
-
-interface ComparisonCondition {
-  kind: 'comparisonCondition';
-  left: AccessPath;
-  op: 'is' | 'equals';
-  right: DataValue;
-  loc: Loc;
-}
-```
-
-`(if @flag)` produces `ExistenceCondition`; `(if @x is foo)` produces
-`ComparisonCondition`.
-
-### A concrete example
-
-Source:
-
-```
-#author: { name - Mara Finch, role - lead }
-
-#aside
-Side notes survive in margins.
-aside#
-
-The keeper trimmed the wick _slowly_, then noted @aside good lamp aside@.
+The keeper trimmed the wick _slowly_, then noted @tag(label: log) good lamp tag@.
 
 (if @author.role is lead)
 @h2 Lead author h2@
 (end)
 ```
 
-Post-parse AST (with `loc` fields elided as `loc: {…}`):
+`wit parse` (locs elided):
 
 ```json
-{
-  "kind": "document",
-  "children": [
-    {
-      "kind": "dataDef",
-      "name": "author",
-      "value": {
-        "kind": "record",
-        "fields": [
-          { "key": "name", "value": { "kind": "stringValue", "value": "Mara Finch", "loc": {} } },
-          { "key": "role", "value": { "kind": "stringValue", "value": "lead",       "loc": {} } }
-        ],
-        "loc": {}
-      },
-      "loc": {}
-    },
-    {
-      "kind": "nodeDef",
-      "name": "aside",
-      "captures": [],
-      "shape": "block",
-      "additive": false,
-      "body": [
-        {
-          "kind": "paragraph",
-          "children": [{ "kind": "text", "value": "Side notes survive in margins.", "loc": {} }],
-          "loc": {}
-        }
-      ],
-      "loc": {}
-    },
-    {
-      "kind": "paragraph",
-      "children": [
-        { "kind": "text",    "value": "The keeper trimmed the wick ", "loc": {} },
-        { "kind": "italic",  "children": [{ "kind": "text", "value": "slowly", "loc": {} }], "loc": {} },
-        { "kind": "text",    "value": ", then noted ", "loc": {} },
-        { "kind": "nodeUse", "name": "aside", "params": [], "paramsSource": "none",
-          "body": [{ "kind": "text", "value": "good lamp", "loc": {} }],
-          "inline": true, "closeStyle": "named", "loc": {} },
-        { "kind": "text",    "value": ".", "loc": {} }
-      ],
-      "loc": {}
-    },
-    {
-      "kind": "ifStatement",
-      "cond": {
-        "kind": "comparisonCondition",
-        "left":  { "segments": ["author", "role"], "loc": {} },
-        "op":    "is",
-        "right": { "kind": "stringValue", "value": "lead", "loc": {} },
-        "loc":   {}
-      },
-      "then": [
-        { "kind": "nodeUse", "name": "h2", "params": [], "paramsSource": "none",
-          "body": [{ "kind": "text", "value": "Lead author", "loc": {} }],
-          "inline": false, "closeStyle": "named", "loc": {} }
-      ],
-      "loc": {}
-    }
-  ],
-  "loc": {}
-}
+{ "kind": "document", "children": [
+  { "kind": "dataDef", "name": "author", "value": { "kind": "record", "fields": [
+    { "key": "name", "value": { "kind": "stringValue", "value": "Mara Finch" } },
+    { "key": "role", "value": { "kind": "stringValue", "value": "lead" } } ] } },
+  { "kind": "nodeDef", "name": "tag", "header": [{ "name": "label", "literal": false }],
+    "captures": ["label"], "shape": "block", "additive": false, "body": [
+    { "kind": "nodeUse", "name": "mark", "params": [], "paramsSource": "none",
+      "inline": false, "closeStyle": "named", "body": [{ "kind": "paragraph", "children": [
+        { "kind": "text", "value": " " }, { "kind": "interpolation", "name": "label" },
+        { "kind": "text", "value": " " }, { "kind": "bodySlot" }, { "kind": "text", "value": " " } ] }] }] },
+  { "kind": "paragraph", "children": [
+    { "kind": "text", "value": "The keeper trimmed the wick " },
+    { "kind": "italic", "children": [{ "kind": "text", "value": "slowly" }] },
+    { "kind": "text", "value": ", then noted " },
+    { "kind": "nodeUse", "name": "tag", "params": [{ "name": "label", "value": "log" }],
+      "paramsSource": "parens", "argsRaw": "label: log", "inline": true, "closeStyle": "named",
+      "body": [{ "kind": "text", "value": " good lamp " }] },
+    { "kind": "text", "value": "." } ] },
+  { "kind": "ifStatement", "cond": { "kind": "comparisonCondition",
+      "left": { "segments": ["author", "role"] }, "op": "is",
+      "right": { "kind": "stringValue", "value": "lead" } },
+    "then": [{ "kind": "nodeUse", "name": "h2", "params": [], "paramsSource": "none",
+      "inline": false, "closeStyle": "named",
+      "body": [{ "kind": "paragraph", "children": [{ "kind": "text", "value": " Lead author " }] }] }] } ] }
 ```
 
-After `expand(resolved)`, the `dataDef` and `nodeDef` are removed,
-the `ifStatement` evaluates to its `then` content (since `author.role
-== 'lead'`), and the `@aside` use site has its body inlined from the
-def — producing a flat `Block[]` of just paragraphs and the
-resolved `@h2`.
+After `expand`: the `dataDef` and `nodeDef` are gone, `@tag` is a
+`mark` node with body `log good lamp`, and the `ifStatement` is
+replaced by its `h2`. HTML:
+`<p>The keeper trimmed the wick <em>slowly</em>, then noted <mark>log good lamp</mark>.</p><h2>Lead author</h2>`.
 
-You can reproduce the parsed JSON with `wit parse path/to/file.wit`.
-
-### Nodes the expander removes
-
-After `expand(resolved)`, these `kind`s are normally absent:
-
-| Kind | Why it disappears |
-|---|---|
-| `nodeDef` | inlined into bound use sites |
-| `dataDef` | consumed by binding; data flows through `(each)` and `(if)` |
-| `ifStatement` | evaluated to a single branch |
-| `eachStatement` | unrolled into repeated body content |
-| `interpolation` | substituted with the captured value |
-| `bodySlot` | replaced with the use site's body content |
-| `reference` | a top-of-file directive, not content |
-
-A renderer should usually error or warn if it sees any of these in
-the expanded tree — they indicate an expansion failure or that you
-were handed a pre-expansion document by mistake.
-
-### A simple recursive walker
+## A minimal walker
 
 ```ts
-function render(node: any): string {
+import { RESERVED_OPAQUE, isCoreVocabName, type ExpandedDocument } from '@witlang/runtime';
+
+function render(doc: ExpandedDocument): string {
+  return doc.children.map(walk).join('');
+}
+
+function walk(node: any): string {
   switch (node.kind) {
-    case 'text':      return escape(node.value);
-    case 'paragraph': return `<p>${node.children.map(render).join('')}</p>`;
-    case 'italic':    return `<em>${node.children.map(render).join('')}</em>`;
-    case 'bold':      return `<strong>${node.children.map(render).join('')}</strong>`;
-    case 'nodeUse':   return renderNodeUse(node);
+    case 'paragraph': return node.children.map(walk).join('') + '\n\n';
+    case 'text':      return node.value;
+    case 'italic':    return '*' + node.children.map(walk).join('') + '*';
+    case 'bold':      return '**' + node.children.map(walk).join('') + '**';
+    case 'nodeUse':   return renderUse(node);
     case 'comment':   return '';
-    case 'scriptBlock': return '';   // or evaluate via your `lh` runtime
-    default:          return '';     // surviving nodeDef/dataDef/etc.
+    default:          throw new Error(`unexpected ${node.kind} after expand`);
   }
 }
 
-function renderNodeUse(use: NodeUse): string {
-  if (use.name === 'node') return renderOpaque(use);  // @node(type X)
-  if (isCoreVocabName(use.name)) return renderCoreVocab(use);
-  return passthrough(use);     // unknown custom name — emit body verbatim
+function renderUse(use: any): string {
+  const body = (use.body ?? []).map(walk).join('');
+  if (use.name === RESERVED_OPAQUE) return renderOpaque(use, body);  // dispatch on type
+  if (isCoreVocabName(use.name)) return renderCore(use, body);      // your element table
+  return body;                                                      // e.g. an unresolved @x.y
 }
 ```
 
-## Cross-file `reference` resolution
-
-Authors can include other files via `reference ./other.wit` at the
-top of their document. The resolver follows references transitively.
-You supply the file-reading function via `ResolveOptions.readFile` —
-this is your hook for sandboxing, virtual filesystems, or network
-fetches.
-
 ## Errors
 
-Resolver and expander throw structured errors:
-
-- `ResolverError` — file not found, circular reference, unbound name.
-- `ExpanderError` — capture mismatch, conditional on unknown field.
-- Both extend `RuntimeError`.
-
-Use `RuntimeErrorCode` to branch on specific failure modes. Each
-error has `.loc` (`{ file, line, col }`) for position info.
-
-## Look at the reference renderers
-
-The shortest path to a working custom renderer is reading the two we
-ship:
-
-- [`packages/render-html`](../../../render-html) — semantic HTML output, ~600 lines.
-- [`packages/render-markdown`](../../../render-markdown) — Markdown output, ~500 lines.
-
-Both have full test suites you can mirror.
+`resolve` throws `ResolverError` (missing file, cycle, duplicate
+definition); `expand` throws `ExpanderError` (unknown parameter, not
+iterable, script error). Both extend `RuntimeError`, with `code`
+(a `RuntimeErrorCode`), `message` and `loc`. Parse errors are
+`WitError` from `@witlang/parser`, same fields.
 
 ## See also
 
-- [`05-scripts-lh-bridge.md`](./05-scripts-lh-bridge.md) — the `<% %>` script bridge runs at render time; your renderer can expose additional `lh` methods.
-- [`07-gotchas.md`](./07-gotchas.md) — parser edge cases that affect what your renderer will see in the expanded AST.
+- [`08-custom-nodes.md`](./08-custom-nodes.md) — opaque-node types and wrapper definitions.
+- [`05-scripts-lh-bridge.md`](./05-scripts-lh-bridge.md) — scripts run inside `expand`, on the same tree.
+- [`07-gotchas.md`](./07-gotchas.md) — parser edge cases that shape the tree.

@@ -1,308 +1,178 @@
 # Citation styles, footnotes, and reference chains
 
-[`04-citations.md`](./04-citations.md) establishes the
-argument-map pattern: schema → sources → ideas → prose. This file
-goes deeper — switching between citation styles, footnotes vs inline,
-"ibid" handling, multi-source citations, see-also chains, and the
-patterns long-form academic writing actually needs.
+Builds on [`04-citations.md`](./04-citations.md) (schema → sources →
+ideas → prose). Read that first.
 
-Read 04 first; the foundations there are assumed below.
+## Switching styles
 
-## Switching citation styles
+Only the schema changes; sources, ideas and prose stay put.
 
-The argument-map pattern decouples the citation **content** (what
-gets cited where) from the citation **rendering** (how it looks).
-Swap one for the other by changing only the `#cite` schema.
+| Style | Schema | Renders |
+|---|---|---|
+| Chicago author-date | `#cite(author, year, page): ::author:: ::year::, ::page:: !!` | `Weil 1952, 117` |
+| MLA | `#cite(author, year, page): ::author:: ::page:: !!` | `Weil 117` |
+| APA | `#cite(author, year, page): (::author::, ::year::, p. ::page::) !!` | `(Weil, 1952, p. 117)` |
 
-### Chicago author-date
+A full-note style needs more fields — name them, since a title may hold
+a comma:
 
-```
-#cite ||author, title, year, page||
-::author:: ::year::, ::page::
-cite#
-```
-
-Renders as: `Weil 1952, 117`.
-
-### MLA in-text
-
-```
-#cite ||author, title, year, page||
-::author:: ::page::
-cite#
-```
-
-Renders as: `Weil 117`.
-
-### APA author-date with parens
-
-```
-#cite ||author, title, year, page||
-(::author::, ::year::, p. ::page::)
-cite#
-```
-
-Renders as: `(Weil, 1952, p. 117)`.
-
-### Full footnote-style
-
-```
-#cite ||author, title, year, publisher, page||
+```wit
+#cite(author, title, publisher, year, page)
 ::author::, _::title::_ (::publisher::, ::year::), ::page::.
 cite#
+
+#weil(page): @cite(author: Weil, title: Gravity and Grace, publisher: Routledge, year: 1952, page: ::page::) !!
+
+@weil(117)
 ```
 
-Renders as: `Weil, *Gravity and Grace* (Routledge, 1952), 117.`
+Renders: `Weil, <em>Gravity and Grace</em> (Routledge, 1952), 117.`
 
-### Switching at the project level
+### One file per style
 
-Each style lives in its own file under `citations/`:
-
-```
+```text
 project/
-  citations/
-    chicago.wit       # #cite for Chicago
-    mla.wit           # #cite for MLA
-    apa.wit           # #cite for APA
-    footnote.wit      # #cite for footnotes
-  sources/
-    weil.wit          # #weil: @cite { … } !!
-    berger.wit        # #berger: @cite { … } !!
-  thesis.wit          # references one of the citations/ + all sources
+  citations/chicago.wit   #cite for Chicago
+  citations/apa.wit       #cite for APA
+  sources.wit             #weil, #berger … (call @cite)
+  thesis.wit              references one style + sources.wit
 ```
 
-Change one `reference` line in the root to switch the entire
-document's citation style. The sources files don't change; only the
-schema does.
-
-For conditional / build-time switching see
-[`12-faceted-content.md`](./12-faceted-content.md#pattern-5--multiple-bibliographies).
-
-## Inline citations vs footnotes
-
-Two genres. Both build on the argument-map pattern; the difference
-is where the citation surfaces in the output.
-
-### Inline citations (the default)
-
-The bare-ref pattern from 04:
-
-```
-Attention, as @weil_attention argued, is a moral act.
+```wit fragment
+reference ./citations/chicago.wit
+reference ./sources.wit
 ```
 
-Renders inline: `Attention, as Weil 1952, 117, argued, is a moral
-act.`
+Swap the first line to restyle the whole document. A `#cite` defined in
+`thesis.wit` itself overrides the referenced one. For build-time
+switching see [`12-faceted-content.md`](./12-faceted-content.md).
 
-Best for: papers where citations are short and frequent.
+## Inline vs footnotes
 
-### Footnote citations
+Inline is the bare-ref pattern from 04: `as @weil_attention argued`.
 
-The argument map entry becomes a footnote attached to the surrounding
-prose. Mark the attach point with `@node(type footnote_ref, target X)`:
+For footnotes, mark the attach point with an opaque node; a renderer
+collects them in order, numbers them and emits endnotes
+([`08-custom-nodes.md`](./08-custom-nodes.md#catalog)).
 
+```wit
+#fn(target): @node(type: footnote_ref, target: ::target::) !!
+
+#weil_attention: Weil, _Gravity and Grace_ (1952), 117. !!
+
+Attention is a moral act.@fn(weil_attention)
 ```
-#weil_attention:
-@cite { author: Weil, title: Gravity and Grace, year: 1952, page: 117 }
-!!
 
-Attention is a moral act
-@node(type footnote_ref, target weil_attention) node@.
-```
+The default HTML renderer emits `<div data-type="footnote_ref" …>`;
+a custom renderer looks `target` up and numbers it. Pick one genre per
+document.
 
-The renderer walks the document, collects every `footnote_ref` in
-order, assigns numbers, and emits an endnotes section. See
-[`08-custom-nodes.md`](./08-custom-nodes.md#footnotes--endnotes)
-for the renderer dispatch.
+## Ibid
 
-Best for: books and long-form essays where the prose flow can't
-absorb inline citations without losing rhythm.
+A render-time pass over the expanded tree. Each citation surfaces its
+`source` and `page` as params on an opaque node; the script rewrites
+repeats.
 
-### Picking the genre
+```wit
+#cite(source, page): @node(type: cite, source: ::source::, page: ::page::) ::source::, p. ::page:: node@ !!
 
-Inline is the default for academic papers. Footnotes are the default
-for books, long essays, anything where the citation is informational
-rather than argumentative. Don't mix the two in one document — pick
-one and stick to it.
+First (@cite(Weil, 117)). Then (@cite(Weil, 117)). Then (@cite(Weil, 42)).
+Then (@cite(Berger, 9)).
 
-## "Ibid" handling
-
-When consecutive citations reference the same source, traditional
-typography substitutes "ibid." (or "ibid., p. N" if the page
-differs). Wit handles this as a render-time transformation via the
-`<% %>` script bridge.
-
-```
 <%
-const cites = lh.query('node').filter(n => n.params.type === 'cite');
 let prev = null;
-cites.forEach((c) => {
-  if (prev && prev.params.source === c.params.source) {
-    const text = prev.params.page === c.params.page
-      ? 'ibid.'
-      : `ibid., p. ${c.params.page}`;
-    lh.inject(c.params.injectId, text);
+const param = (n, k) => n.params.find((p) => p.name === k)?.value;
+for (const c of lh.query('nodeUse')) {
+  if (c.name !== 'node' || param(c, 'type') !== 'cite') continue;
+  if (prev && param(prev, 'source') === param(c, 'source')) {
+    const page = param(c, 'page');
+    const text = param(prev, 'page') === page ? 'ibid.' : `ibid., p. ${page}`;
+    c.body = [{ kind: 'text', value: text }];
   }
   prev = c;
-});
+}
 %>
 ```
 
-For this to work, citations need to surface their `source` (which
-argument-map entry they come from) and `page` as params on the
-expanded node. The argument-map entry can pass them through:
+Renders: `Weil, p. 117 … ibid. … ibid., p. 42 … Berger, p. 9`. Reach for
+this only when ibid matters; otherwise keep plain argument-map entries.
 
+## Multi-source claims
+
+List the ideas; the prose carries the separators.
+
+```wit
+#weil_attention: Weil 1952, 117 !!
+#berger_looking: Berger 1972, 9 !!
+
+Looking is never neutral (@weil_attention; @berger_looking).
 ```
-#weil_attention:
-@node(type cite, source weil, page 117) ::cite-rendered-here:: node@
-!!
-```
-
-This is more complex than a bare `#weil_attention: @weil p. 117 !!`
-— reach for it only if "ibid" handling actually matters for the
-document.
-
-## Multi-source citations
-
-A claim that's supported by multiple sources at once. The standard
-shape is a list:
-
-```
-#cite_list ||refs||
-::refs::
-cite_list#
-
-(each @refs as r)
-@r
-(end)
-```
-
-Author side:
-
-```
-The asymmetry of looking
-@cite_list |refs weil_attention, berger_looking, foucault_panopticon|.
-```
-
-Renderer side: each item in `refs` resolves to its argument-map
-entry. The list separator is renderer-controlled (semicolons,
-commas, "and" for the last).
-
-For the bare-ref case:
-
-```
-This claim is widely supported (@weil_attention; @berger_looking;
-@foucault_panopticon).
-```
-
-Less elegant but works without a `#cite_list` def.
 
 ## See-also chains
 
-A citation that triggers a "see also" pointer to related citations.
+Put the pointer in the idea's definition:
 
+```wit
+#berger_looking: Berger 1972, 9 !!
+#weil_attention: Weil 1952, 117; see also @berger_looking !!
+
+Attention is rare (@weil_attention).
 ```
-#weil_attention:
-@cite { author: Weil, year: 1952, page: 117 }.
-@node(type see_also, refs berger_looking, simone_de_beauvoir_looking)
-node@
-!!
-```
-
-The renderer treats `see_also` as a follow-on note that renders
-after the citation, listing related references.
-
-In practice this is most useful in a footnotes/endnotes context
-where the see-also has room to expand without breaking prose flow.
 
 ## Bibliography backrefs
 
-The bibliography page lists every source and which sections cited
-it. See
-[`11-derived-content-recipes.md`](./11-derived-content-recipes.md#recipe-9--bibliography-backrefs)
-for the script. The high-level shape:
+Each entry carries a key; a script replaces each `backrefs` node's body
+(the key) with links to the sections that cite it, using the `lh` bridge
+([`05-scripts-lh-bridge.md`](./05-scripts-lh-bridge.md)).
 
-```
-@bibliography
+```wit
+#sources: [
+  { key: weil, author: Weil, S., title: Gravity and Grace, year: 1952 }
+] !!
+
+@ol
 (each @sources as s)
-@bib_entry { id: @s.id }
-@s.author, _@s.title_ (@s.year).
-@node(type backrefs, source @s.id) node@
-bib_entry@
+(li @s.author, _@s.title_ (@s.year). @node(type: backrefs) @s.key node@ li)
 (end)
-bibliography@
+ol@
 ```
 
-The `backrefs` script populates each `backrefs` node with links to
-the sections that cited the source. Reorder sections; backrefs stay
-correct.
+## Locators belong to the idea
 
-## Page-locator variations
+```wit
+#weil: Weil 1952 !!
+#berger: Berger 1972 !!
 
-Argument-map entries can encode richer page locators than a single
-page number — ranges, chapters, line numbers, sections:
+#weil_attention: @weil, p. 117 !!
+#weil_chapter: @weil, ch. 3 !!
+#weil_range: @weil, pp. 117–125 !!
+#berger_section: @berger, §1.4 !!
 
-```
-#weil_attention:    @weil p. 117 !!
-#weil_chapter:      @weil ch. 3 !!
-#weil_range:        @weil pp. 117–125 !!
-#berger_section:    @berger §1.4 !!
-#aurelius_book:     @aurelius Bk. IV, 23 !!
+As @weil_range shows, and @berger_section confirms.
 ```
 
-Each is its own argument-map entry — the page locator is part of the
-**idea**, not a runtime parameter.
+One entry per idea, not `@weil` plus a page at each use — the map is
+where pages change.
 
-## Citing the same source many times
+## A per-use parameter
 
-When one source supports many ideas, define one argument-map entry
-per idea. Don't reuse the bare `@weil` and pass pages each time —
-that erases the idea-naming benefit.
+When the quote really belongs in the citation, give the definition a
+parameter for it. Use a value-block use for a long value:
 
-**Anti-pattern.**
-
-```
-Attention is rare @weil p. 117. Generosity follows @weil p. 42.
-```
-
-**Preferred.**
-
-```
-#weil_attention:  @weil p. 117 !!
-#weil_generosity: @weil p. 42  !!
-
-Attention is rare @weil_attention. Generosity follows @weil_generosity.
-```
-
-The prose names ideas. The argument map binds ideas to pages. Future
-you swaps a page number once.
-
-## When the schema needs a runtime param
-
-Occasionally a citation genuinely needs a parameter that varies per
-use site (e.g., a quoted line within a cited section). Use captures:
-
-```
-#cite_quoted ||author, year, page, quote||
-::author:: (::year::, p. ::page::): "::quote::"
+```wit
+#cite_quoted(author, year, page)
+::author:: (::year::, p. ::page::): “::body::”
 cite_quoted#
 
-@cite_quoted
-  author: Weil
-  year: 1952
-  page: 117
-  quote: Attention, taken to its highest degree, is the same thing as prayer.
-cite_quoted@
+@cite_quoted(Weil, 1952, 117):
+Attention, taken to its highest degree, is the same thing as prayer.
+!!
 ```
-
-Reserve this for the rare case the quote really belongs in the
-citation rather than the prose. The bare-ref pattern is cleaner for
-most uses.
 
 ## See also
 
-- [`04-citations.md`](./04-citations.md) — the foundational argument-map pattern these patterns extend.
-- [`08-custom-nodes.md`](./08-custom-nodes.md#footnotes--endnotes) — footnote rendering.
-- [`10-document-assembly.md`](./10-document-assembly.md) — multi-file thesis layout, where citation-style switching usually lives.
-- [`11-derived-content-recipes.md`](./11-derived-content-recipes.md) — recipe 6 ("ibid") and recipe 9 (backrefs).
-- [`12-faceted-content.md`](./12-faceted-content.md) — switching style as a faceting pattern.
+- [`04-citations.md`](./04-citations.md) — the argument-map pattern.
+- [`08-custom-nodes.md`](./08-custom-nodes.md#catalog) — opaque nodes and how renderers treat them.
+- [`10-document-assembly.md`](./10-document-assembly.md) — multi-file layout where style files live.
+- [`11-derived-content-recipes.md`](./11-derived-content-recipes.md) — ibid and backref scripts.
+- [`12-faceted-content.md`](./12-faceted-content.md) — switching style as a facet.

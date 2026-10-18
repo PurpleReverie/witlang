@@ -1,215 +1,165 @@
-# Data, records, conditionals, iteration — full reference
+# Data, conditionals, iteration, tables — full reference
 
-Wit has a built-in static data layer. Records and collections live as
-`#name: …` defs, and conditionals + iteration walk them at expand
-time. This is what makes a Wit document self-organising: define
-chapters as data, the table of contents and the chapter bodies render
-from the same source.
+Data lives in `#name: … !!` definitions. Conditionals and loops read it at
+build time. Define a fact once; render every view of it from the data.
 
-## Records `{ k - v, … }`
+## Records `{ key: value }`
 
-A set of named values wrapped in `{ }`. Field delimiter is `-`
-(hyphen) inside data-def records.
+A key may contain spaces; the first `:` ends it. A value runs until the next
+`key:`, so it may hold commas. Multi-line records need no commas. Records nest.
 
-Single-line, comma-separated:
+```wit
+#keeper: {
+  name: Aldous Vane
+  years at post: 31
+  lamp lit: true
+  history: { incidents: 2, abstract: Short, plain, and honest. }
+} !!
 
-```
-#world: { location - Bag End, time - night, storm - true }
-```
-
-Multi-line — items one per line, no commas:
-
-```
-#keeper_record: {
-  name - Aldous Vane
-  years at post - 31
-  lamp lit - true
-}
+@keeper.name served @keeper.years_at_post years; @keeper.history.incidents incidents.
 ```
 
-Records nest:
+A value block whose lines are all `key: value` is a record too (lowercase
+keys):
 
-```
-#keeper_detailed: {
-  name - Aldous Vane
-  posted - Dunmore Head
-  history { years - 31, incidents - 2 }
-}
-```
+```wit
+#weil:
+  author: Weil, S.
+  year: 1952
+!!
 
-Values can be strings (single or multi-word), numbers, booleans:
-
+@weil.author (@weil.year)
 ```
-#report: {
-  title - Q3 Operations Review
-  pages - 42
-  status - final
-  draft - false
-}
-```
-
-> The `:` delimiter is reserved for **record-arg call values**
-> (`@card { title: v }`), not for data-def records. See
-> [`07-gotchas.md`](./07-gotchas.md#colon-records).
 
 ## Collections `[ … ]`
 
-A list of values or records.
+Items separated by commas or newlines. `[ red green blue ]` is one item.
 
-Inline list of bare values:
-
-```
-#themes: [ attention, perception, moral failure ]
-```
-
-Multi-line list of records — items one per line, no commas:
-
-```
+```wit
+#themes: [ attention, perception, moral failure ] !!
 #findings: [
-  { claim - Attention precedes perception, supported - true,  strength - strong   }
-  { claim - Looking is never neutral,       supported - true,  strength - strong   }
-  { claim - Attention is a form of labour,  supported - true,  strength - moderate }
-]
+  { claim: Attention precedes perception, strength: strong }
+  { claim: Looking is never neutral, strength: moderate }
+] !!
+
+@themes.1, and @findings.0.claim.
 ```
 
-## Data access — dotted paths
+## Scalars
 
-Reach into a record with `@name.field`. Nested fields with
-`@name.outer.inner`. Bare `@name` renders the whole value.
+`-?[0-9]+(\.[0-9]+)?` is a number and renders as written (`0.050` stays
+`0.050`); exact `true` / `false` / `null` are boolean and null; anything else
+is text; a quoted value (`"Came, H."`) is always text.
 
-```
-#paper_meta: {
-  title - On Attention
-  author - { name - Mara Finch, role - lead }
-  words - 4200
-}
+## Data access
 
-The paper title is @paper_meta.title.
-Author: @paper_meta.author.name.
-Word count: @paper_meta.words.
-```
+`@name.field.0` — dot paths; numeric segments index from 0. Keys match loosely:
+`years at post`, `years_at_post`, `yearsAtPost` are one key. A space ends a
+path, so write `@keeper.years_at_post`. An undefined name is
+`E_UNRESOLVED_REFERENCE`; a missing field on a defined record renders a
+`wit-unresolved` marker. `index`, `count` and `last` are reserved field names
+(`E_RESERVED_FIELD`).
 
 ## Conditionals
 
-Statements wrap in parentheses — they read as asides, never as
-instructions. They reference already-defined static data.
+`(if @x)` tests truthiness — defined, non-empty, not `false`, `null` or `0`.
+`(if @x is v)` compares. `(else)` is optional; `(end)` is required.
 
-Operators: `is`, `equals` (synonym for `is`), `is true`, `is false`.
+```wit
+#book: { status: draft, audience: external } !!
 
-```
-#book_status: { status - draft, audience - external }
-
-(if @book_status.status is draft)
-@aside Draft — do not distribute. aside@
-(end)
-```
-
-With else:
-
-```
-(if @author.corresponding is true)
-Corresponding author: @author.name
+(if @book.status is draft)
+(aside Draft — do not distribute. aside)
 (else)
-@author.name
+Final.
+(end)
+
+(if @book.status is final)
+(if @book.audience is external)Final, external.(else)Final, internal.(end)
 (end)
 ```
 
-Nested:
-
-```
-(if @book_status.status is final)
-(if @book_status.audience equals external)
-@aside Final, external. aside@
-(else)
-@aside Final, internal only. aside@
-(end)
-(end)
-```
-
-> Conditionals driven by `::capture::` inside a def body have a known
-> parser issue. Prefer data-driven conditionals — see
-> [`07-gotchas.md`](./07-gotchas.md#captures-in-conditionals).
+Written inside a line, a statement stays inline. Put a space or punctuation
+before a glued statement after a word: `Done.(end)`, not `Done(end)`.
 
 ## Iteration
 
-`(each @list as item) … (end)`. The loop walks static data — no state,
-no mutation, no surprises.
+`(each @list as item) … (end)`. Each item has `@item.index` (from 0),
+`@item.count` and `@item.last`.
 
-```
-#chapters_list: [
-  { number - I,   title - The Lamp,     file - one.wit   }
-  { number - II,  title - The Voice,    file - two.wit   }
-  { number - III, title - The Stranger, file - three.wit }
-]
+```wit
+#authors: [ Smith, Brown, Jones ] !!
+#chapters: [
+  { number: I, title: The Lamp }
+  { number: II, title: The Voice }
+] !!
 
-#finding_card ||claim, strength||
-::claim:: [::strength::]
-finding_card#
+#entry(number, title)
+(li ::number:: — ::title:: li)
+entry#
 
-(each @chapters_list as ch)
-@finding_card |claim @ch.title| |strength @ch.number| finding_card@
+By (each @authors as a)@a(if @a.last)(else), (end)(end).
+
+@ol
+(each @chapters as ch)
+@entry(@ch.number, @ch.title)
 (end)
-```
+ol@
 
-(Use pipes with an explicit `name@` close on the same line so the call
-stays inside the loop body.)
-
-Conditional inside iteration:
-
-```
-(each @chapters_list as ch)
+(each @chapters as ch)
 (if @ch.number is II)
-@aside chapter two — featured. aside@
+(aside Chapter two — featured. aside)
 (end)
 (end)
 ```
+
+Iterating a non-list is `E_NOT_ITERABLE`. A definition cannot sit inside a
+loop or conditional.
 
 ## Tables
 
-Tables build directly on records and collections. Prefer
-**schema-array** (the structured form) over inline CSV.
+From rows — a list of lists, the first being the header:
 
-Schema-array — `schema` param names columns, body is a record list:
-
-```
-@table |schema name, role|
-{ name - Aldous Vane, role - head keeper }
-{ name - Mara Finch,  role - inspector   }
-table@
+```wit
+@table(caption: Practicum hours, rows: [
+  [Client hours, COUN603, Total]
+  [One to one, 62.75, 104]
+])
 ```
 
-Schema-record — `from` param references a defined collection:
+From records — `schema` picks and labels columns:
 
-```
+```wit
 #staff: [
-  { name - Aldous Vane, role - head keeper }
-  { name - Mara Finch,  role - inspector   }
-]
+  { name: Aldous Vane, role: head keeper }
+  { name: Mara Finch, role: inspector }
+] !!
 
-@table |schema name, role| |from @staff|
+@table(schema: { name: Name, role: Role }, rows: @staff)
+```
+
+Rich cells — `row` and `col` children, rows from data with `each`:
+
+```wit
+#modules: [
+  { name: Parser, status: stable, page: /docs/parser/ }
+  { name: Sandbox, status: draft, page: /docs/sandbox/ }
+] !!
+
+@table(caption: Stable modules)
+(row (col Module col) (col Status col) row)
+(each @modules as m)
+(if @m.status is stable)
+(row (col (a(href: @m.page) @m.name a) col) (col (em @m.status em) col) row)
+(end)
+(end)
 table@
 ```
 
-Inline CSV (avoid — prefer schema-array, which keeps the data
-structured and compatible with iteration / scripts):
-
-```
-@table
-| name        | role          |
-| ----------- | ------------- |
-| Aldous Vane | head keeper   |
-| Mara Finch  | inspector     |
-table@
-```
-
-## The principle
-
-Data drives content. Define chapters / sources / findings as records
-or collections once; render the document by iterating and binding.
-Don't duplicate the same fact in prose and data — let the data be the
-source of truth and the prose be one of its views.
+`header: false` makes every row data.
 
 ## See also
 
-- [`05-scripts-lh-bridge.md`](./05-scripts-lh-bridge.md) — `lh.data` exposes every `#thing:` def to JavaScript.
-- [`../examples/all-permutations.wit`](../examples/all-permutations.wit) §17–§21, §26 — every record / collection / conditional / iteration / table shape.
+- [`05-scripts-lh-bridge.md`](./05-scripts-lh-bridge.md) — `lh.data` exposes every data definition to JavaScript.
+- [`09-self-organising-documents.md`](./09-self-organising-documents.md) — TOCs and lists rendered from data.
+- [`../examples/all-permutations.wit`](../examples/all-permutations.wit) — every data, logic and table shape.

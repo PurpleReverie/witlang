@@ -1,144 +1,141 @@
-# Definitions and captures — full reference
+# Definitions — full reference
 
-A `#name` definition gives a chunk of content (or a template) a name
-that prose can reach via `@name`. Three shapes, picked by what the def
-holds.
+`#` defines, `@` uses. Pick the shape by what the definition holds.
 
-## A. Value-block `#name: … !!` — preferred for content
+| Shape | Holds |
+|---|---|
+| `#name: value !!` | named content or data, one line or many |
+| `#name … name#` | a template: markup, `::param::`, `::body::` |
+| `#name(a, b)` header | the parameter order (enables positional uses) |
+| `+#name: entry !!` | one entry of a list collected from every file |
 
-The greatly preferred shape for named content blocks (citations,
-epigraphs, fixed sections, composed inline values).
+## Value definition `#name: … !!`
 
-```
+The default for named content — citations, epigraphs, fixed phrases. The value
+may span lines up to `!!` and holds any inline Wit.
+
+```wit
+#year: 1923 !!
+#keeper: Aldous Vane !!
+#dateline: Logged by @keeper, @year. !!
 #epigraph:
 The sea does not forgive forgetting.
 — coastal proverb
 !!
-```
 
-Reference it with a bare `@name`:
+@dateline
 
-```
 @epigraph
 ```
 
-The body may contain emphasis, composed node calls, anything that
-flows in prose:
+A value made of `{ … }`, `[ … ]` or only `key: value` lines is data — see
+[`03-data-records-iteration.md`](./03-data-records-iteration.md).
 
-```
-#colophon_line: Set in Inter — © @year, @keeper. !!
-```
+## Block definition `#name … name#`
 
-## B. Block form `#name … name#` — preferred for manuscripts
+`::param::` inserts a parameter; `::body::` marks where the use's body goes.
 
-Preferred when decomposing a long manuscript (thesis, novel, manual)
-across files. Each file declares a wrapper; document content flows
-through the splice point `...`. The lack of indentation is intentional
-— it keeps each file skimmable.
+```wit
+#chapter(number, title)
+@section
+(h2 ::number:: — ::title:: h2)
+::body::
+section@
+chapter#
 
-Bare wrapper, no captures, no splice — fixed content:
-
-```
-#header
-Welcome to the manual.
-header#
+@chapter(I, The Keeper)
+For eleven days the lamp had burned untended.
+chapter@
 ```
 
-With body splice — the invocation body appears wherever `...` is:
+Without `::body::` the definition takes no body; its uses need no close and
+closing one is `E_BODY_WITHOUT_SLOT`.
 
+```wit
+#rule
+@hr
+rule#
+
+Part one.
+@rule
+Part two.
 ```
-#bordered
+
+## Headers
+
+`#name(a, b)` lists parameters in order; uses may pass them by position. With
+no header, parameters are inferred from the `::name::` placeholders and must be
+passed by name.
+
+```wit
+#farewell
+Goodbye, ::name::.
+farewell#
+
+#cite(author, year): ::author:: (::year::) !!
+
+@farewell(name: Mara)
+
+As @cite(Weil, 1952) argued.
+```
+
+Mark a parameter `literal` to use its value exactly as written — URLs, paths,
+commands. Other values are read as Wit (emphasis, references).
+
+```wit
+#link(literal href, label)
+@a(href: ::href::) ::label:: a@
+link#
+
+Read @link(href: https://x.org/a_b_c, label: the _paper_).
+```
+
+`body` is reserved for the body slot. A definition may reuse a core name
+(`#h2`, `#aside`); it then replaces the core meaning everywhere.
+
+## Parameters in conditions
+
+Inside a definition, test a parameter with `(if ::p::)` or `(if ::p:: is v)`.
+
+```wit
+#note(urgent)
 @aside
-~ — top border —
-...
-~ — bottom border —
+(if ::urgent:: is true)(strong Urgent: strong) (end)::body::
 aside@
-bordered#
+note#
 
-@bordered
-Body that gets framed by the def's borders.
-bordered@
+@note(urgent: true)
+Check the wick.
+note@
 ```
 
-With captures + splice — captured params interpolate, body content
-splices in:
+## Entry lists `+#name`
 
-```
-#sectioned ||title||
-@h2 ::title:: h2@
-...
-sectioned#
+Each `+#name: … !!` adds one entry instead of redefining. Entries are collected
+from every referenced file, in the order met, each once. Render with a loop.
 
-@sectioned |title Findings|
-Three findings emerged from the survey.
-sectioned@
-```
+```wit
+@ol
+(each @bibliography as entry)
+(li @entry li)
+(end)
+ol@
 
-## C. Single-line `#name: value`
-
-For short string-like values — names, numbers, dates, one-line
-composed content. The `:` means "no body".
-
-```
-#year: 1923
-#place: Dunmore Head
-#keeper: Aldous Vane
++#bibliography: Weil, S. (1952). _Gravity and Grace_. !!
++#bibliography: Berger, J. (1972). _Ways of Seeing_. !!
 ```
 
-Values can be composed inline node calls:
+## Rules
 
-```
-#dateline: Logged on @keeper at @place, @year.
-```
-
-## Captures `||a, b, c||` and interpolation `::name::`
-
-Block-form defs may declare captures — named parameters that the
-invocation site supplies and the body interpolates.
-
-```
-#greet ||name||
-Hello, ::name::.
-greet#
-
-@greet |name Mara|
-```
-
-Multiple captures, repeated interpolation:
-
-```
-#chapter_meta ||number, title, year, keeper||
-::number:: — ::title:: (::year::, kept by ::keeper::)
-chapter_meta#
-```
-
-Captures can be passed into nested node uses as param values. For
-conditionals driven by captures inside a def, **prefer data-driven
-conditionals** — see [gotchas](./07-gotchas.md) on the
-capture-in-conditional parser issue.
-
-## Body splice `...`
-
-Three dots on their own line inside a block-form def mark where the
-invocation body is rendered. Omit it if the node takes no body.
-
-A def with captures but no `...` will silently drop any body passed at
-the call site — useful for defs that are pure interpolation.
-
-## Additive partials `+#name:`
-
-A leading `+` on a single-line def contributes to a partial that
-merges across files. Useful for assembling a bibliography from
-multiple chapter files. Each file adds entries; the final `#name` is
-the merged set.
-
-```
-+#bibliography: @entry Berger, Ways of Seeing (1972). entry@ !!
-+#bibliography: @entry Weil, Gravity and Grace (1952). entry@ !!
-```
+- A definition cannot sit inside `(if …)` or `(each …)`
+  (`E_CONDITIONAL_DEFINITION`); put the condition inside the definition.
+- A file's own definition overrides a referenced one of the same name; two
+  referenced files defining one name is `E_DUPLICATE_DEFINITION`.
+- A `#name:` block without `!!` swallows text up to the next blank line —
+  close every value block.
 
 ## See also
 
-- [`04-citations.md`](./04-citations.md) — the citation pattern uses all three def shapes together.
-- [`07-gotchas.md`](./07-gotchas.md) — the single-line-def-with-captures rendering bug and the capture-in-conditional issue.
-- [`../examples/all-permutations.wit`](../examples/all-permutations.wit) §5–§9 — every def + capture shape.
+- [`01-invocation-forms.md`](./01-invocation-forms.md) — every way to use a definition.
+- [`04-citations.md`](./04-citations.md) — citations built from these shapes.
+- [`10-document-assembly.md`](./10-document-assembly.md) — definitions across files and templates.

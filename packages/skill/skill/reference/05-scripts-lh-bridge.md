@@ -1,92 +1,129 @@
 # Script bridge — `<% %>` and the `lh` API
 
-`<% js %>` is the escape hatch for anything the declarative model
-can't express. Plain JavaScript between `<%` and `%>`, runs once after
-the initial document is rendered, via the `lh` bridge object.
+`<% … %>` runs plain JavaScript against the expanded document through a
+bridge object, `lh`. Most documents need none: conditionals, loops and
+definitions cover what scripts are usually reached for.
 
-Reach for it sparingly — most documents need none. Common cases:
-computing summary stats from data, sorting a node-by-class, injecting
-a generated section.
+## When scripts run
 
-## Document-level script blocks
+Inside `expand()`, after definitions, `(if …)` and `(each …)` are expanded,
+in document order. Later scripts see earlier scripts' changes. Renderers
+never see script nodes.
 
-A `<% %>` block at the top level runs once after parse/resolve/expand,
-just before render.
+## Two forms
 
+**Inline** — `<% expr %>` inside a line of prose. Its value is inserted.
+
+```wit
+#paper: { words: 4200 } !!
+
+The paper has <% lh.data.paper.words %> words.
 ```
-#findings: [
-  { claim - Attention precedes perception, supported - true,  strength - strong   }
-  { claim - Looking is never neutral,       supported - true,  strength - strong   }
-  { claim - Attention is a form of labour,  supported - true,  strength - moderate }
-  { claim - Perception is neutral,          supported - false, strength - contested }
-]
 
-#paper: { title - On Attention, word_count - 0 }
+**Block** — `<% … %>` standing as its own paragraph. Runs for side
+effects and inserts nothing. Top-level `function NAME() {}` declarations
+are kept, so `@scriptCall(NAME, …)` can call them later.
 
-@paper-stats paper-stats@
-
+```wit
 <%
-const findings = lh.data.findings;
-const supported = findings.filter(f => f.supported === 'true').length;
-const pct = Math.round((supported / findings.length) * 100);
-
-const words = lh.prose().wordCount();
-lh.set('paper.word count', words);
-
-const order = { strong: 0, moderate: 1, contested: 2 };
-lh.sort('finding', (a, b) =>
-  order[a.params.strength] - order[b.params.strength]);
-
-lh.inject('paper-stats', `
-  @statrow |label Supported|    |value ${supported} of ${findings.length} (${pct}%)| statrow@
-  @statrow |label Reading time| |value ~${Math.ceil(words / 200)} min|               statrow@
-`);
+function shout(s) { return s.toUpperCase(); }
 %>
+
+The bell says @scriptCall(shout, ring).
 ```
+
+`@scriptCall` arguments are raw source tokens, not JS values:
+`@scriptCall(f, "x")` passes `"x"` with its quotes.
+
+A one-line `<% … %>` followed directly by a prose line joins that
+paragraph and becomes inline — a function declared there is not kept.
+Leave a blank line after it.
 
 ## The `lh` surface
 
-| Call | Returns | Purpose |
-|---|---|---|
-| `lh.data` | object | All `#thing:` data defs as plain JS objects, keyed by name. |
-| `lh.prose()` | helper | `wordCount()`, `text()` over the document's prose nodes. |
-| `lh.set(path, value)` | void | Update a value at a dotted path. `path` is `'name.field'` or `'name'`. |
-| `lh.sort(name, fn)` | void | Reorder all instances of a node type. `fn` is a standard JS comparator over `{ params, content }` objects. |
-| `lh.inject(id, source)` | void | Render Wit source into a node identified by its `id` parameter. The id is set via `@node \|id foo\| node@` on the target. |
-| `lh.query(name)` | array | Every node of a given type, as `{ params, content }` objects. |
-| `lh.node(id)` | object | A single node by its `id` parameter. |
+| Call | Does |
+|---|---|
+| `lh.data.<name>` | Read-only view of `#name:` data. Strings, numbers, booleans and `null` come back as JS values; records as objects with loose keys (`lh.data.paper.word_target` reaches `word target`); collections as arrays. Unknown name → `undefined`. |
+| `lh.query(kind)` | Every node whose **AST kind** is `kind` (`'nodeUse'`, `'paragraph'`, `'text'` …), as raw nodes. Not by node name: filter `n.name` yourself. |
+| `lh.node(id)` | The first `nodeUse` with an `id` parameter equal to `id`. |
+| `lh.inject(id, source)` | Parse and expand Wit `source`; it becomes the body of the node whose `id` parameter matches. |
+| `lh.sort(kind, cmp)` | Reorder every node of `kind` within its parent. `cmp` gets raw nodes. |
+| `lh.set(name, value)` | Write an overlay: later scripts read it as `lh.data.<name>` (top-level names only; a dotted path is stored as one key). The document's own `@name` references are not affected. |
+| `lh.prose()` | `{ text, wordCount() }` over the document's prose (raw bodies such as `@@style` excluded). |
 
-## Inline `<% %>` inside node bodies
+A raw `nodeUse` has `name`, `params` (an array of `{ name, value }`),
+`body` (`null` when closeless) and `inline`. Read a parameter with:
 
-For node-local helpers — usually function declarations consumed by
-`@scriptCall(fn)` in the same body.
-
-```
-@scene
-<% function randomTime() { return new Date().toISOString(); } %>
-The train was late @scriptCall(randomTime).
-scene@
+```js
+const param = (n, k) => n.params.find(p => p.name === k)?.value;
 ```
 
-## When to use the bridge (and when not)
+## Query, then inject
 
-**Use it for:**
-- Computing aggregates over `#thing:` data (counts, sums, percentages).
-- Sorting nodes by a derived order.
-- Generating section content from external state at render time.
-- Anything that's truly imperative.
+```wit
+#findings: [
+  { claim: Attention precedes perception, supported: true }
+  { claim: Looking is never neutral, supported: true }
+  { claim: Perception is neutral, supported: false }
+] !!
 
-**Don't use it for:**
-- Conditional rendering — use `(if @x is y)` (see
-  [data-records-iteration](./03-data-records-iteration.md)).
-- Iteration — use `(each @list as item)`.
-- Templating — use captures + `::name::` interpolation
-  ([defs-and-captures](./02-defs-and-captures.md)).
-- Anything the declarative model already expresses. Keep the document
-  scrutable; reach for `<% %>` only when there's no other way.
+<%
+const all = lh.data.findings;
+const ok = all.filter(f => f.supported === true).length;
+const words = lh.prose().wordCount();
+lh.inject('stats', `(p ${ok} of ${all.length} findings supported; ${words} words. p)`);
+%>
+
+@div(id: stats)
+
+The survey ran for three weeks.
+```
+
+The target is any node with an `id` parameter — here a closeless
+`@div(id: stats)`. Core containers (`div`, `section`, `aside`, `nav` …)
+all accept `id`.
+
+Put a script that injects or sorts **before** the nodes it changes;
+changes to nodes earlier in the same container are lost.
+
+## Sort
+
+```wit
+<%
+const weight = (n) => Number(n.params.find(p => p.name === 'weight')?.value ?? 0);
+lh.sort('nodeUse', (a, b) => weight(a) - weight(b));
+%>
+
+@node(weight: 2) The second finding. node@
+@node(weight: 1) The first finding. node@
+```
+
+`lh.sort` reorders *every* `nodeUse` sibling group, so give the
+comparator a neutral value for nodes it doesn't care about. Sorting the
+data and injecting the result is usually simpler — see
+[`11-derived-content-recipes.md`](./11-derived-content-recipes.md).
+
+## Errors and trust
+
+A throwing script, or `@scriptCall` of an unknown function, raises
+`E_SCRIPT_ERROR` at the block or call. Scripts run via `new Function`
+with no sandbox: they can reach anything the host process can. Never
+build untrusted documents with scripts enabled.
+
+## Prefer the declarative form
+
+| Need | Use instead of a script |
+|---|---|
+| Show or hide content | `(if @x is y)` … `(else)` … `(end)` |
+| Repeat per item | `(each @list as item)` … `(end)` |
+| Reusable markup | a definition with a header and `::name::` |
+| Collect entries across files | `+#name: … !!` |
+
+See [`03-data-records-iteration.md`](./03-data-records-iteration.md) and
+[`02-defs-and-captures.md`](./02-defs-and-captures.md).
 
 ## See also
 
-- [`03-data-records-iteration.md`](./03-data-records-iteration.md) — the declarative alternatives `<% %>` should never replace.
-- [`06-custom-renderers.md`](./06-custom-renderers.md) — custom renderers can extend the `lh` surface for embedded JS.
-- [`../examples/all-permutations.wit`](../examples/all-permutations.wit) §22.
+- [`11-derived-content-recipes.md`](./11-derived-content-recipes.md) — ready-made scripts.
+- [`03-data-records-iteration.md`](./03-data-records-iteration.md) — the declarative alternatives.
+- [`06-custom-renderers.md`](./06-custom-renderers.md) — the raw node shapes scripts walk.

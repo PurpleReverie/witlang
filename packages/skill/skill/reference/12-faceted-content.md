@@ -1,222 +1,156 @@
 # Faceted content — one source, many views
 
-A single `.wit` document can render as draft notes, final prose,
-presentation slides, a public summary, and an internal-only deep
-dive. Wit's conditional + iteration + custom-node mechanics combine
-to let you write once and gate views.
+Draft and final, public and internal, paper and slides. Model each facet as
+a data flag, gate content on it with `(if …)`, and give each edition its own
+root file when the set of files differs.
 
-The principle: tag content with the audiences or contexts it belongs
-to, and let conditionals (or the renderer) filter at render time.
+## Gate blocks on a flag
 
-## Pattern 1 — Status-gated content
+```wit
+#edition: { audience: public, status: draft } !!
 
-The simplest faceting. A `#doc:` record holds the document's current
-status; conditionals show or hide sections accordingly.
+(h2 Results h2)
 
-```
-#doc: { status - draft, audience - internal }
+Response rates rose in every region.
 
-(if @doc.status is draft)
-@aside Draft — do not cite. Revision pending. aside@
+(if @edition.status is draft)
+(aside(class: editorial) Check the Q3 figures with finance. aside)
 (end)
 
-(if @doc.audience equals public)
-The public-facing summary.
-(else)
-The internal-only deep dive, with confidential context.
+(if @edition.audience is internal)
+@section
+(h3 Appendix: raw survey data h3)
+Respondent-level tables follow.
+section@
 (end)
 ```
 
-Change one field in `#doc:`; the rendered output changes everywhere
-that status / audience matters.
+Change one field in `#edition` and every gate follows.
 
-## Pattern 2 — Block annotations on sections
+## Inline notes that vanish
 
-Annotate each section with its audience as data, render only matching
-sections.
+Put the condition inside a definition to gate a phrase mid-sentence:
 
+```wit
+#edition: { status: draft } !!
+
+#todo
+(if @edition.status is draft)(strong TODO: strong) ::body::(end)
+todo#
+
+Rates rose in every region. (todo check the Q3 figures. todo) Margins held.
 ```
+
+With `status: final` the note renders nothing. Notes that never render are
+comments: `~ check with finance`.
+
+## Membership
+
+There is no `contains` and no `or`. Keep one boolean per facet and test it
+directly:
+
+```wit
+#edition: { public: true, internal: false } !!
+
+(if @edition.internal)
+Internal only.
+(end)
+(if @edition.public)
+Everyone sees this.
+(end)
+```
+
+Per-item audiences in a list work the same way:
+
+```wit
 #sections: [
-  { id - intro,     title - Introduction,    audiences - [ public, internal ] }
-  { id - methods,   title - Methods,         audiences - [ internal ]         }
-  { id - findings,  title - Findings,        audiences - [ public, internal ] }
-  { id - appendix,  title - Internal Notes,  audiences - [ internal ]         }
-]
-
-#current_audience: public
+  { title: Introduction, public: true }
+  { title: Methods, public: false }
+  { title: Findings, public: true }
+] !!
 
 (each @sections as s)
-(if @s.audiences contains @current_audience)
-@section { id: @s.id, title: @s.title }
-~ section body here
-section@
+(if @s.public)
+(h2 @s.title h2)
 (end)
 (end)
 ```
 
-> Note: `contains` as a list-membership operator may not be supported
-> in current Wit. The robust shape is a string field (`audience -
-> public_internal`) and pattern-matching with `is` / `equals`, OR
-> handling the filter in `<% %>` and re-emitting only the surviving
-> sections. See [`11-derived-content-recipes.md`](./11-derived-content-recipes.md)
-> recipes 4 and 10 for the script form.
+For anything richer (sets of tags, grouping), filter in a `<% %>` script —
+[`11-derived-content-recipes.md`](./11-derived-content-recipes.md).
 
-## Pattern 3 — Draft notes that disappear in final
+## Paper and slides from one source
 
-Inline draft notes you can leave in the document and hide at publish
-time. Use a custom node for the annotation, then a script (or the
-renderer) drops them when status is `final`.
+```wit
+#target: { slides: false } !!
 
-```
-#doc: { status - draft }
-
-The keeper trimmed the wick @node(type draft_note)
-TODO: verify exact time from log entry of 14 March
-node@ before the second bell.
-
-<%
-if (lh.data.doc.status === 'final') {
-  lh.query('node').filter(n => n.params.type === 'draft_note').forEach(n => {
-    lh.inject(n.params.injectId, '');   // strip
-  });
-}
-%>
-```
-
-Flip `#doc:` to `{ status - final }` and every `draft_note` vanishes
-from the rendered output. Prose around the note re-flows naturally.
-
-## Pattern 4 — Slide-only and prose-only content
-
-The same source feeds both a written paper and a talk. Sections gated
-to one target or the other.
-
-```
-#render_target: paper    ~ flip to `slides` to render the talk
-
-(if @render_target is paper)
-@section { title: Introduction }
-A long, leisurely introduction that establishes context, names the
-question, surveys prior work, and previews the argument.
-section@
-(end)
-
-(if @render_target is slides)
-@node(type slide, title Introduction)
-- The question: is attention a form of labour?
-- The claim: yes, and the asymmetry is political.
-- The plan: three chapters, ending in a conclusion.
+(if @target.slides)
+@node(type: slide, title: Introduction)
+The question: is attention a form of labour?
 node@
-(end)
-
-~ Content that appears in both — no gate needed.
-
-@section { title: The argument }
-The thesis is that attention, properly understood, is labour.
+(else)
+@section
+(h2 Introduction h2)
+A long introduction that establishes context, surveys prior work, and
+previews the argument.
 section@
-```
-
-## Pattern 5 — Multiple bibliographies
-
-A document that ships to multiple audiences (academic / general) can
-keep two citation styles in the source and select one.
-
-```
-#cite_style: chicago    ~ swap to `apa` or `mla`
-
-(if @cite_style is chicago)
-reference ./citations/chicago.wit
 (end)
 
-(if @cite_style is apa)
-reference ./citations/apa.wit
-(end)
+(h2 The argument h2)
+Attention, properly understood, is labour.
 ```
 
-Each citations file defines `#cite` with its own format; the
-argument map (`#weil_attention:` etc.) calls `@cite` and renders in
-whatever style is current. See
+`@node(type: …)` is a pass-through for a custom renderer
+([`08-custom-nodes.md`](./08-custom-nodes.md)); content outside any gate
+appears in both.
+
+## Citation style as a facet
+
+`reference` inside `(if …)` is not loaded, so a style switch is either a
+flag tested inside one `#cite` definition, or one root file per style that
+references a different `citations/<style>.wit`. See
 [`14-citation-styles-and-footnotes.md`](./14-citation-styles-and-footnotes.md).
 
-> Caveat: `reference` lines must be at the top of a file before any
-> def. Conditional `reference` like the above isn't currently
-> supported — the workaround is to have a single style-switching
-> reference file that itself dispatches.
+## One root file per edition
 
-## Pattern 6 — Renderer-target dispatch
+When editions ship different files, write a small root per edition: it sets
+the flags, references what that edition includes, and places it.
 
-When the same source renders to multiple targets (HTML for the web,
-Markdown for GitHub, LaTeX for print, plain text for Slack), the
-renderer can expose a `target` flag to scripts:
+```wit fragment
+~ report-internal.wit
+#edition: { audience: internal, status: final } !!
+reference ./shared/body.wit
+reference ./appendix/raw-data.wit
 
-```
-<%
-const t = lh.target;
+@body
 
-if (t === 'slack') {
-  // Drop asides; flatten lists; shorten headings.
-}
-if (t === 'print') {
-  // Expand collapsibles; add page breaks; insert headers/footers.
-}
-if (t === 'github') {
-  // Skip custom @node(type X) calls the GitHub renderer can't show.
-}
-%>
+@appendix
 ```
 
-This requires renderer cooperation. For graceful-degradation patterns
-that work even without it, fall back to `@node(type X)` with a
-default passthrough; see
-[`08-custom-nodes.md`](./08-custom-nodes.md#authoring-tip--portable-vs-renderer-specific).
+```wit fragment
+~ report-public.wit
+#edition: { audience: public, status: final } !!
+reference ./shared/body.wit
 
-## Pattern 7 — Public / internal split via build flags
-
-For multi-file documents, the simplest faceting is two root files:
-
-```
-public/build.wit:
-  reference ../chapters/intro.wit
-  reference ../chapters/findings.wit
-  ~ omit chapters that aren't public
-
-internal/build.wit:
-  reference ../chapters/intro.wit
-  reference ../chapters/methods.wit
-  reference ../chapters/findings.wit
-  reference ../chapters/internal-notes.wit
+@body
 ```
 
-Each root references only the chapters its audience should see.
-Chapter files don't need to know which audience they're rendering
-for; the root makes the call.
+Build each root separately (`wit build report-internal.wit`). Chapter files
+don't know which edition they are in; the diff between editions is visible in
+the root files. This is also how to target different outputs (web, print,
+slides): a root per target that sets a flag — scripts get no render-target
+value from the runtime.
 
-This is the most robust faceting pattern for large documents — no
-runtime branching, every published file is fully self-contained, and
-the diff between public and internal is visible at the build-file
-level.
+## When not to facet
 
-## Authoring tradeoffs
-
-Faceted content **adds branching to authoring**. The cost is real —
-sections you write but never see in any one rendered output, plus
-the need to keep gates in sync. Reach for faceting when:
-
-- The same content genuinely serves multiple audiences (academic
-  paper + conference talk + blog post).
-- Maintaining two separate documents would diverge over time.
-- The hidden material is small relative to the shared material.
-
-Avoid faceting when:
-
-- The audiences want substantially different content (rewrite, don't
-  branch).
-- You're tempted to gate "draft notes" you'll forget about — those
-  belong in comments (`~`) instead.
+- The audiences want substantially different text — write two documents.
+- The hidden material outweighs the shared material.
+- The "facet" is a private note — use a `~` comment.
 
 ## See also
 
-- [`03-data-records-iteration.md`](./03-data-records-iteration.md) — conditionals and iteration mechanics.
-- [`09-self-organising-documents.md`](./09-self-organising-documents.md) — data-driven section ordering pairs naturally with audience gating.
-- [`11-derived-content-recipes.md`](./11-derived-content-recipes.md) — recipe 10 (render-target dispatch), recipe 4 (filter/group).
-- [`14-citation-styles-and-footnotes.md`](./14-citation-styles-and-footnotes.md) — switching citation style is a special case of faceted content.
+- [`03-data-records-iteration.md`](./03-data-records-iteration.md) — conditionals and iteration.
+- [`09-self-organising-documents.md`](./09-self-organising-documents.md) — data-driven section order.
+- [`10-document-assembly.md`](./10-document-assembly.md) — `reference` and root files.
+- [`11-derived-content-recipes.md`](./11-derived-content-recipes.md) — filtering and grouping in scripts.
+- [`14-citation-styles-and-footnotes.md`](./14-citation-styles-and-footnotes.md) — citation style as a facet.

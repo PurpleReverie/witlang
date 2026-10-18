@@ -1,208 +1,194 @@
-# Document assembly — composing large docs from many files
+# Document assembly — one document, many files
 
-A thesis, novel, or technical manual lives across many files: one
-file per chapter, shared bibliographies, schema files referenced from
-every section. Wit's `reference` directive plus additive partials
-(`+#name`) is the mechanism.
+Split a thesis, book or manual into files with `reference`. Entry lists
+(`+#name`) collect across them. Bundled templates (`reference wit/paper`)
+supply the title block, chapters and the page look.
 
-## The `reference` directive
+## `reference`
 
-A line at the **top of a file** pulls in another file's definitions.
-Paths are relative to the current file; references resolve
-transitively.
+A line holding `reference` and a path pulls in another file's
+**definitions and data — not its prose**. The path starts with `./`,
+`../`, `/` or `~/`, or ends in `.wit`, and is relative to the file that
+holds the line. Otherwise the line is prose.
 
+```wit fragment
+reference ./shared/sources.wit
+reference ../glossary.wit
+reference ./templates/acme
+reference wit/paper
 ```
-reference ./shared/schema.wit
-reference ../sources.wit
-```
 
-Once a file references another, every `#name` defined there is in
-scope for `@name` uses in the current file.
+A folder stands for its `main.wit`; `wit/<name>` is a bundled template.
 
-**Constraints.**
-- `reference` lines must come before any `#def` or prose.
-- Paths use forward slashes regardless of platform.
-- Circular references raise `E_CIRCULAR_REFERENCE` from the resolver.
+- A file sees its own definitions and those of the files it references,
+  transitively. A referenced file does **not** see the root's or a
+  sibling's definitions (`E_UNRESOLVED_REFERENCE`) — each file references
+  what it uses (a chapter using `(note …)` references the template
+  itself). Definitions are hoisted — a use may come before the
+  `reference` that brings it in.
+- A shared file referenced twice loads once.
+- A file's own definition overrides a referenced one of the same name,
+  everywhere it is used. Two *referenced* files defining one name raise
+  `E_DUPLICATE_DEFINITION`.
+- A referenced file's top-level `@@style` blocks apply, before the
+  document's own.
+- Errors: `E_MISSING_REFERENCE_FILE`, `E_CIRCULAR_REFERENCE`; an error in a
+  referenced file is reported against that file.
+- `reference` inside `(if …)` is not loaded — choose a root file per
+  edition instead (see [`12-faceted-content.md`](./12-faceted-content.md)).
 
-## Thesis-style layout
+## Thesis layout
 
-One file per chapter, a shared schema file, a root file that
-references the rest.
-
-```
+```text
 thesis/
-  thesis.wit                 # root: references all chapters in order
-  shared/
-    schema.wit               # citation schema, common nodes
-    sources.wit              # #weil:, #berger:, etc. — every source
-  chapters/
-    01-introduction.wit
-    02-labour.wit
-    03-asymmetry.wit
-    04-conclusion.wit
+  thesis.wit              root: references chapters, places them
+  shared/sources.wit      citation definitions
+  chapters/01-introduction.wit
+  chapters/02-labour.wit
 ```
 
-**`shared/schema.wit`** — defines the citation contract:
+`shared/sources.wit`:
 
-```
-~ The argument-map citation pattern (see 04-citations.md).
-
-#cite ||author, title, year, page||
-::author:: (::year::, p. ::page::). _::title::_.
+```wit
+#cite(author, title, year)
+::author:: (::year::). _::title::_.
 cite#
+
+#weil: @cite(Weil, Gravity and Grace, 1952) !!
+#berger: @cite(Berger, Ways of Seeing, 1972) !!
 ```
 
-**`shared/sources.wit`** — every primary source as a named instance:
+`chapters/01-introduction.wit` — a chapter wraps its prose in a definition
+so the root can place it:
 
-```
-reference ./schema.wit
-
-#weil:    @cite { author: Weil,    title: Gravity and Grace, year: 1952 } !!
-#berger:  @cite { author: Berger,  title: Ways of Seeing,    year: 1972 } !!
-#arendt:  @cite { author: Arendt,  title: The Human Condition, year: 1958 } !!
-```
-
-**`chapters/01-introduction.wit`** — references shared, declares its
-own argument map, writes prose:
-
-```
+```wit fragment
 reference ../shared/sources.wit
 
-#weil_attention:  @weil p. 117 !!
-#berger_looking:  @berger p. 9   !!
++#bibliography: @weil !!
++#bibliography: @berger !!
 
 #chapter_one
-@chapter |number 1| |title Introduction|
-
-Attention, as @weil_attention argued, is the rarest form of
-generosity. Berger complicates this @berger_looking by insisting
-that we never look at one thing alone.
+(h2 Introduction h2)
+Attention, as @weil argued, is the rarest form of generosity.
 chapter_one#
 ```
 
-**`thesis.wit`** — the root file, references and renders. Each
-chapter is invoked with an **explicit close** (`@chapter_one
-chapter_one@`); the bare `@chapter_one` form only works for
-value-block defs and only inside an inline prose context, neither of
-which fits chapter exports cleanly across files:
+`thesis.wit`:
 
-```
+```wit fragment
 reference ./chapters/01-introduction.wit
 reference ./chapters/02-labour.wit
-reference ./chapters/03-asymmetry.wit
-reference ./chapters/04-conclusion.wit
 
-@frontmatter
-@titlepage |title On Attention| |author Mara Finch| titlepage@
-@toc toc@
-frontmatter@
+(h1 On Attention h1)
 
-@chapter_one chapter_one@
-@chapter_two chapter_two@
-@chapter_three chapter_three@
-@chapter_four chapter_four@
-```
+@chapter_one
 
-The ordering of `reference` lines + the order of invocations at the
-root determines the order chapters appear.
+@chapter_two
 
-## Additive partials — `+#name`
-
-A leading `+` on a single-line def **contributes to a merged partial
-that spans every file in the document**. Each contributing file adds
-entries; the final `#name` is the union.
-
-Useful for shared lists that grow as you write — bibliographies,
-figure indices, glossary terms, errata.
-
-```
-~ chapters/01-introduction.wit contributes:
-+#bibliography: @entry Berger, Ways of Seeing (1972). entry@ !!
-+#bibliography: @entry Weil, Gravity and Grace (1952). entry@ !!
-
-~ chapters/02-labour.wit also contributes:
-+#bibliography: @entry Arendt, The Human Condition (1958). entry@ !!
-
-~ thesis.wit (or any file referencing all chapters) renders the merged set:
-@bibliography
+(h2 References h2)
+@ol
 (each @bibliography as entry)
-@entry
+(li @entry li)
 (end)
-@bibliography@
+ol@
 ```
 
-Order: entries appear in document-traversal order — the order in
-which their files are referenced from the root.
+The order of uses in the root is the order of chapters. `@chapter_one`
+needs no close: its definition has no `::body::`.
 
-## Practical patterns
+## Entry lists across files
 
-### One bibliography for the whole document
+`+#name: … !!` adds an entry instead of redefining. Entries from every file
+collect into one list, in the order met; each file contributes once however
+many references reach it. Render with `(each @name as e)`.
 
-The most common use of additive partials. Each chapter file
-`+#bibliography:` its own references; the root file renders the
-merged list at the end. Authors never have to compile the
-bibliography manually.
+The same entry added from two files appears twice — register each source in
+one place (e.g. next to its definition in `sources.wit`), or dedupe in a
+script ([`11-derived-content-recipes.md`](./11-derived-content-recipes.md)).
 
-### Cross-chapter figures
+Entries can be records:
 
-Combine [`09-self-organising-documents.md`](./09-self-organising-documents.md)
-with additive partials:
+```wit
++#figures: { id: dunmore, src: plates/dunmore.jpg, caption: Dunmore Head } !!
++#figures: { id: fresnel, src: plates/fresnel.jpg, caption: The Fresnel lens } !!
 
+(h2 List of figures h2)
+@ol
+(each @figures as f)
+(li @f.caption li)
+(end)
+ol@
 ```
-+#figures: { id - dunmore, src - plates/dunmore.jpg, caption - Dunmore Head } !!
-+#figures: { id - fresnel, src - plates/fresnel.jpg, caption - Fresnel lens } !!
+
+## Templates
+
+A bundled template gives a manuscript its pieces and its page look.
+
+```wit
+reference wit/paper
+
+(title Attention as a Moral Practice title)
+(author T. Greig author)
+(date October 2026 date)
+
+(abstract
+This paper argues that attention is a moral act.
+
+It is also labour.
+abstract)
+
+(h2 Introduction h2)
 ```
 
-Figures contributed across files; the root iterates `@figures` to
-produce a list-of-figures section.
+| Template | For |
+|---|---|
+| `wit/document` | default word-processor look (Letter) |
+| `wit/paper` | academic article (A4) |
+| `wit/thesis` | title page, chapters on new pages, binding margin |
+| `wit/report` | cover, summary page, "Page N of M" |
+| `wit/letter` | formal letter |
+| `wit/article` | long read for the web |
+| `wit/book` | printed book, 6 × 9 in, mirrored margins |
+| `wit/manuscript` | standard fiction manuscript format |
 
-### Shared term glossary
+Every template defines the same pieces, so a manuscript builds with any of
+them: `title`, `subtitle`, `author`, `affiliation`, `date`, `abstract`,
+`summary`, `keywords`, `dedication`, `epigraph`, `chapter`, `note`,
+`warning`, `references`, `from`, `to`, `subject`, `closing`, `signature`
+(all take a body), and closeless `@pagebreak`, `@scenebreak`.
 
-Each chapter `+#glossary:` terms it introduces; the root renders the
-glossary in alphabetical order via a `<% %>` sort.
+```sh
+wit build essay.wit -o essay.pdf
+wit build essay.wit --template thesis -o essay.pdf   # replaces or adds the reference wit/… line
+wit build essay.wit --paper letter -o essay.pdf      # beats the template's page size
+```
 
-## The file contract
+Replace a piece by defining it — the file's own definition wins:
 
-A typical file in a thesis-style project owns three things:
+```wit
+reference wit/paper
 
-1. **A primary def or two** — the chapter wrapper, exported by name
-   (`#chapter_one`).
-2. **Argument-map entries** — `#weil_attention:`, `#berger_looking:`
-   tied to that chapter's citations.
-3. **Contributions** to additive partials — `+#bibliography:`,
-   `+#figures:`, `+#glossary:`.
+#title
+@h1(class: wit-title) ::body:: — draft h1@
+title#
 
-Everything else (schemas, sources, core node defs) belongs in the
-shared files. Keeping the discipline tight makes the document
-genuinely modular — you can move chapters between projects.
+(title Attention title)
+```
 
-## What can't cross files
+Restyle a piece through its `wit-` class in a top-level `@@style` block
+(`.wit-doc .wit-title { … }`). A custom template is a folder whose
+`main.wit` holds definitions plus `@@style`; start it with
+`reference wit/document` to inherit every piece, and reference the folder
+from manuscripts (`reference ./templates/acme`).
 
-Wit's resolver is single-pass and lexically scoped. A few things to
-know:
+## When not to split
 
-- **Local-only defs** — defs declared inside a single file without
-  being referenced from elsewhere are private to that file's
-  resolution.
-- **Captures don't cross files** — captures are bound by call site;
-  the def can live anywhere.
-- **Conditionals + iteration are evaluated at expand time** —
-  referenced data must be fully resolved by then. Don't put
-  cross-file timing assumptions in `<% %>`.
-
-## When NOT to assemble
-
-If the document is short enough to fit comfortably in one file,
-**don't split it**. Multi-file assembly adds navigation cost. The
-threshold worth noting: when the same file you'd be editing also has
-many sources/citations/figures it doesn't strictly use yet, you're
-ready to split.
+A document that fits comfortably in one file stays in one file.
 
 ## See also
 
-- [`02-defs-and-captures.md`](./02-defs-and-captures.md) — additive
-  partials shape and constraints.
-- [`04-citations.md`](./04-citations.md) — the citation pattern this
-  layout is built around.
-- [`09-self-organising-documents.md`](./09-self-organising-documents.md) — how data drives content; pairs with additive partials.
+- [`02-defs-and-captures.md`](./02-defs-and-captures.md) — definition shapes and `+#` entries.
+- [`04-citations.md`](./04-citations.md) — the citation pattern this layout uses.
+- [`09-self-organising-documents.md`](./09-self-organising-documents.md) — lists, TOCs and figure indices from data.
 - [`14-citation-styles-and-footnotes.md`](./14-citation-styles-and-footnotes.md) — switching citation styles in a multi-file thesis.
+- [`../examples/multi-file-thesis/`](../examples/multi-file-thesis/) — a runnable layout.

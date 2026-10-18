@@ -1,158 +1,170 @@
-# Invocation forms — full reference
+# Using nodes — full reference
 
-Wit has six ways to bind named values into a `@node` call. Mixing forms
-inside one call is an error. Pick by preference and context:
+A use starts with `@name` or `(name`. Parameters always go in parens glued to
+the name. Content always goes in the body.
 
-| Form | Shape | Best for |
+| Form | Shape | Use for |
 |---|---|---|
-| **Record-arg** | `@x { k: v }` | Structured params, self-closing — **preferred default** |
-| **Colon scatter** | `@x k:v x@` | Short one-line calls with a body — **preferred for inline** |
-| **Form-fill body** | `@x\n  k: v\nx@` | Multi-param block calls when no body content |
-| **Parens** | `@x(k v)` or `@x(k: v)` | Self-closing inline calls, 1–2 short params |
-| **Pipes** | `@x \|k v\|` | Avoid — uglier; one legit use is parameter switching mid-body |
+| Bare reference | `@name` | inserting a definition; a use with no body |
+| Parenthesis form | `(name … name)` | **preferred** for one-line uses |
+| Block parenthesis form | `(name` … `name)` on their own lines | a block that spans paragraphs |
+| Body form | `@name … name@` | multi-line containers; a node glued to a word |
+| Value-block use | `@name(…):` … `!!` | a long body whose close would be far away |
 
-The underlying principle: **content goes in node bodies, parameters are
-metadata**. Never use a parameter to carry the content of a node.
+## Bare reference
 
-## A. Record-arg `{ k: v }` — preferred default
+```wit
+#weil: Weil (1952) !!
 
-Self-closing — the matching `}` ends the call. No `name@` close, no body
-content after. Field name maps directly to capture name.
-
-```
-@card { title: Beta, status: draft }
+Attention, as @weil argued, is a moral act.
 ```
 
-Multi-line for complex calls (items one per line, no commas):
+## Parenthesis form
 
-```
-@card {
-  title: Delta
-  status: draft
-  owner: Mara Finch
-}
-```
+`(name … name)` is `@name … name@`. It opens only when a known node name and a
+space, line break or its params follow `(`, and `name)` closes it in the same
+paragraph. Other parentheses stay prose.
 
-Sits inline mid-sentence (still self-closing):
+```wit
+(h1 The Keeper h1)
 
-```
-As @cite { author - Weil, year - 1952, page - 42 } argued, attention is rare.
+See (em really em) and (a(href: https://x.org) the site a).
+(see figure 2) and (a) first item stay prose.
 ```
 
-Both `:` and `-` work as the field delimiter inside record-arg call
-values. Either is fine; `:` reads better when prose-adjacent.
+`(name` alone on a line closes at a `name)` alone on a later line, so the body
+may span paragraphs:
 
-## B. Colon scatter `key:value` — preferred for short inline calls
+```wit
+(section
+The beam swept the harbour.
 
-Single-line body only. `key:value` pairs (no whitespace around `:`) sit
-beside prose words. Value runs to the next whitespace.
-
-```
-@card title:Kappa status:draft card@
-```
-
-Quote multi-word values:
-
-```
-@card title:"Lambda Lens" status:draft card@
+The keeper slept.
+section)
 ```
 
-Scattered between prose words:
+## Body form
 
-```
-The lamp, @card title:Mu status:draft card@, was relit.
-```
+A use that fills its own lines is a block; inside a sentence it is inline.
 
-Escape a literal colon with `\:`:
+```wit
+@aside
+Fresnel lenses rarely fail. Keepers do.
+aside@
 
-```
-@card title:name\:Nu status:draft card@
-```
-
-## C. Form-fill body
-
-A body where every non-blank line is `<key>: <value>`. Two or more
-content lines required; the first must match `<id>:` shape. Use it
-when you need many named params and no other body content.
-
-```
-@card
-  title: Eta
-  status: draft
-card@
+She crossed the @em last em@ threshold.
 ```
 
-A `key:` whose same-line value is empty consumes the indented block
-beneath it. Continuation lines must be strictly deeper-indented than
-the `key:` line:
+A known node may attach to a word (not followed by `.`). Email addresses stay
+prose.
 
-```
-@card
-  title: Eta
-  status:
-    a longer status running
-    across two lines
-card@
+```wit
+Water is H@sub 2 sub@O, 12 km@sup 2 sup@, and jane@uni.edu replied.
+Line one@br
+line two.
 ```
 
-Quoted values survive colons and whitespace:
+## Parameters
 
-```
-@card
-  title: "Theta with: a colon inside"
-  status: draft
-card@
-```
+`key: value` pairs, comma-separated, in parens glued to the name. With a space
+before `(` it is prose: `@weil (1952)` is a reference then a year.
 
-## D. Parens `(k v)` / `(k: v)`
-
-Self-closing. No body. Space-style and colon-style are interchangeable
-per pair; you can mix them. Good for one or two short params inside a
-sentence.
-
-```
-@badge(tone good)
-@badge(tone: good, label: Approved)
-@badge(tone: good, verified!)
+```wit
+@img(src: lamp.png, alt: The second-order Fresnel lens)
 ```
 
-Watch for: multi-word colon values across commas confuse parens
-parsing (`@x(k: A B, k2: C D)` is fragile). Quote the value or switch
-to space-style for that pair.
+- A value runs until the next `key:` that the node declares, so it may hold
+  commas and colons. No quoting.
+- Parentheses inside a value balance: `@a(href: https://en.wikipedia.org/wiki/Mercury_(planet))`.
+- One pair per line is fine; commas are then optional. A blank line before the
+  `)` is `E_UNCLOSED_PAREN`.
+- A value may be a reference or data path; it passes the value itself. In a
+  `literal` parameter (`href`, `src`, `alt`, …) only a value that is wholly
+  one path is looked up; `@site.name, the sign` stays as typed.
+- Parameters and a body combine. The body is never scanned for parameters.
 
-## E. Pipes `|k v|` — avoid
+```wit
+#site: { logo: /img/logo.svg, name: Harbour Books } !!
 
-The `|` is visually noisy and easy to bind greedily wrong (see
-[gotchas](./07-gotchas.md)). One case where pipes are best: switching
-a parameter partway through a body via pipes scatter — last-wins per
-key. Reserve them for exactly that:
+@img(
+  src: @site.logo
+  alt: @site.name
+)
 
+See @a(href: https://x.org) the site a@ for more.
 ```
-@scene
-|mood calm|
+
+## Positional values
+
+A definition header (`#cite(author, year)`) fixes the order. Pass by position,
+by name, or both — positional first. A positional value cannot hold a comma;
+pass it by name.
+
+```wit
+#cite(author, year, page)
+::author:: (::year::, p. ::page::)
+cite#
+
+As @cite(Arendt, 1958, page: 42) notes, and @cite(author: Weil, S., year: 1952, page: 3).
+```
+
+## Closeless uses
+
+A definition without `::body::` takes no body, so its uses need no close.
+Closing one is `E_BODY_WITHOUT_SLOT`. Void core names (`br`, `hr`, `img`) never
+take a body. A use with a body slot (or a core container) that opens a block
+must close (`E_UNCLOSED_NODE`).
+
+```wit
+#sig
+— M. Finch, Keeper
+sig#
+
+Yours,
+@sig
+@hr
+```
+
+A close pairs with the nearest open of the same name, so an earlier closeless
+use is never captured: in `@a(href: a.org) here, and @a(href: b.org) site a@`
+the first link is empty. Use `(a(href: a.org) here a)`.
+
+## Value-block use
+
+`@name(…):` opens; `!!` alone on its line closes. Elsewhere `!!` is prose.
+
+```wit
+#exhibit(title, room)
+@section
+(h3 ::title:: — Room ::room:: h3)
+::body::
+section@
+exhibit#
+
+@exhibit(title: Northern Light, room: 4):
+Twelve canvases painted over one winter.
+
+The last three were never shown.
+!!
+```
+
+## Changing a setting partway through a body
+
+Use closeless markers or child nodes, not parameters:
+
+```wit
+#cue(mood): @span(class: cue-::mood::) span@ !!
+
+@section
+@cue(mood: calm)
 The harbour was still.
-|mood tense|
+@cue(mood: tense)
 Then the bell began to ring.
-scene@
+section@
 ```
-
-Everywhere else, reach for record-arg or colon scatter.
-
-## Param value shapes (inside pipes / parens / record-args)
-
-```
-|value|              positional — a single token, no `!`
-|key value|          named — first word is key, rest is value (until `|`)
-|key - value|        named — hyphen escape when the key itself is multi-word
-|flag!|              boolean — trailing `!` marks presence
-|multi word flag!|   boolean — `!` works on any length
-```
-
-A `!` mid-value is just punctuation, never a flag marker:
-`|caption Wow! What a lens|` is a string param.
 
 ## See also
 
-- [`02-defs-and-captures.md`](./02-defs-and-captures.md) — how nodes are defined and what captures bind to.
-- [`07-gotchas.md`](./07-gotchas.md) — greedy pipes-bind, parens with `@dot.path` values, multi-word colon values.
-- [`../examples/all-permutations.wit`](../examples/all-permutations.wit) §10–§15 — every shape, with `[PREFERRED]` / `[AVOID]` markers, parseable.
+- [`02-defs-and-captures.md`](./02-defs-and-captures.md) — headers, `::body::`, literal parameters.
+- [`07-gotchas.md`](./07-gotchas.md) — values that run on, glued statements, pairing closes.
+- [`../examples/all-permutations.wit`](../examples/all-permutations.wit) — every form, checked.
