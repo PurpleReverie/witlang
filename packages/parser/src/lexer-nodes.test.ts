@@ -103,3 +103,22 @@ describe('lex — dotted access path', () => {
     ]);
   });
 });
+
+describe('lex — node glued to a word (A14)', () => {
+  it('opens a known node right after a word', () => {
+    const toks = lex('H@sub 2 sub@O');
+    expect(kinds(toks)).toEqual(['textRun', 'nodeOpen', 'textRun', 'nodeClose', 'textRun', 'eof']);
+    expect((toks[0] as TextRun).value).toBe('H');
+  });
+
+  it('knows names defined in the same file', () => {
+    const toks = lex('#tm: (TM) !!\n\nWit@tm');
+    expect(kinds(toks)).toContain('nodeOpen');
+    expect(toks.filter((t) => t.kind === 'nodeOpen').map((t) => (t as NodeOpen).name)).toEqual(['tm']);
+  });
+
+  it('keeps word@ a close before an unknown name or a dot', () => {
+    expect(kinds(lex('jane@uni'))[0]).toBe('nodeClose');
+    expect(kinds(lex('jane@sub.edu'))[0]).toBe('nodeClose');
+  });
+});

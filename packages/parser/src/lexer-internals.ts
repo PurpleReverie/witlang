@@ -35,6 +35,10 @@ export interface LexState {
   // line-level content like a comment (current strip behavior).
   // Cleared by paragraph breaks and by line/block comment recognizers.
   afterInline: boolean;
+  // Node names in scope (core vocabulary, this file's definitions, names
+  // from referenced files): `word@name` opens `@name` instead of closing
+  // `word`.
+  known: ReadonlySet<string>;
 }
 
 export interface RunBuf {

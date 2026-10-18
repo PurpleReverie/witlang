@@ -3,7 +3,6 @@
 # Ids: `tests/spec/<path without .wit>` or `spec.md › <heading> #<n>`.
 
 
-spec.md › Attaching a node to a word #1                  # A14 glue to a word
 spec.md › Additive partials #1                           # + entries form an iterable list (B15)
 spec.md › Records #6                                     # key - value removed
 spec.md › Conditionals #4                                # equals removed

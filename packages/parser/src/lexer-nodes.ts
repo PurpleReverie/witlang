@@ -192,6 +192,7 @@ export function tryNodeClose(state: LexState, buf: RunBuf): boolean {
   if (i === cur.offset) return false;
   if (src.charAt(i) !== '@') return false;
   if (!isAsciiLetter(src.charAt(cur.offset))) return false;
+  if (gluedOpenFollows(state, i)) return false;
   // NodeClose is structural — strip surrounding newlines normally. Use
   // BeforeInline only to absorb a trailing newline when the close sits
   // mid-line right after prose on a prior line; otherwise plain strip
@@ -207,6 +208,14 @@ export function tryNodeClose(state: LexState, buf: RunBuf): boolean {
   // fills its own line (`@paren aside paren@`) is block-level.
   if (midLine && !wholeLine) state.afterInline = true;
   return true;
+}
+
+// `H@sub 2 sub@O`: a known node name right after the `@`, not followed by
+// `.` (`jane@uni.edu`), opens that node; the word before is prose.
+function gluedOpenFollows(state: LexState, at: number): boolean {
+  const name = openName(state.src, at);
+  if (name === '' || !isAsciiLetter(name.charAt(0))) return false;
+  return state.known.has(name) && state.src.charAt(at + 1 + name.length) !== '.';
 }
 
 function openName(src: string, atOffset: number): string {

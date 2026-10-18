@@ -72,12 +72,12 @@ export function parserTokens(
   rawSource: string, file: string = '<inline>', closeless: Iterable<string> = [],
 ): Token[] {
   const source = normalizeNewlines(rawSource);
-  return demoteStrayTokens(lexOrThrow(source, file), source, closeless);
+  return demoteStrayTokens(lexOrThrow(source, file, closeless), source, closeless);
 }
 
-function lexOrThrow(source: string, file: string): Token[] {
+function lexOrThrow(source: string, file: string, names: Iterable<string>): Token[] {
   try {
-    return lex(source, file);
+    return lex(source, file, names);
   } catch (err) {
     if (err instanceof LexerError) {
       throw new ParseError(err.code, err.message, err.loc);

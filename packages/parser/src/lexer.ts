@@ -9,6 +9,7 @@
 // FUTURE-IMPROVEMENT: CRLF / bare-CR are normalized to LF in a single
 // pre-pass; error locations therefore reflect the normalized text.
 
+import { CORE_VOCAB_NAMES } from './core-names.js';
 import { isAsciiDigit, isAsciiLetter, isAsciiPunctuation, isHandleChar } from './char.js';
 import {
   tryAdditivePrefix,
@@ -45,7 +46,9 @@ import type {
 
 export { LexerError };
 
-export function lex(source: string, file: string = '<anonymous>'): Token[] {
+export function lex(
+  source: string, file: string = '<anonymous>', extraNames: Iterable<string> = [],
+): Token[] {
   const normalized = normalizeNewlines(source);
   const state: LexState = {
     src: normalized,
@@ -54,12 +57,20 @@ export function lex(source: string, file: string = '<anonymous>'): Token[] {
     paragraphStart: 0,
     tokens: [],
     afterInline: false,
+    known: knownNames(normalized, extraNames),
   };
   while (state.cur.offset < state.src.length) {
     step(state);
   }
   state.tokens.push(makeEof(state));
   return state.tokens;
+}
+
+// Core names, every `#name` defined at a line start here, and `extra`.
+function knownNames(src: string, extra: Iterable<string>): Set<string> {
+  const names = new Set<string>([...CORE_VOCAB_NAMES, ...extra]);
+  for (const m of src.matchAll(/^[ \t]*\+?#([A-Za-z][\w-]*)/gm)) names.add(m[1]!);
+  return names;
 }
 
 export function normalizeNewlines(s: string): string {
