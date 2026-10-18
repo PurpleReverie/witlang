@@ -227,8 +227,7 @@ function parseCondition(cursor: TokenCursor): Condition {
 function peekComparisonOp(cursor: TokenCursor): 'is' | 'equals' | null {
   const tok = cursor.current();
   if (tok.kind !== 'keyword') return null;
-  if (tok.name === 'is' || tok.name === 'equals') return tok.name;
-  return null;
+  return tok.name === 'is' ? 'is' : null; // `equals` was removed (statement errors)
 }
 
 function makeExistenceCondition(path: AccessPath): ExistenceCondition {

@@ -52,11 +52,8 @@ describe('parseIfStatement', () => {
     expect(node.else).toBeUndefined();
   });
 
-  it('accepts equals as a synonym for is', () => {
-    const node = firstIf('(if @x.y equals draft) ok (end)');
-    const cond = node.cond as ComparisonCondition;
-    expect(cond.op).toBe('equals');
-    expect((cond.right as StringValue).value).toBe('draft');
+  it('rejects the removed `equals`', () => {
+    expect(() => firstIf('(if @x.y equals draft) ok (end)')).toThrow(/equals` was removed/);
   });
 
   it('parses bare @x.y as ExistenceCondition (truthy)', () => {

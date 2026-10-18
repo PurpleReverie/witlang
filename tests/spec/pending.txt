@@ -3,7 +3,6 @@
 # Ids: `tests/spec/<path without .wit>` or `spec.md › <heading> #<n>`.
 
 
-spec.md › Conditionals #4                                # equals removed
 
 # 0.3 counterparts of the frozen old-syntax fixtures
 tests/spec/body/form-fill-use-is-prose                   # ::body:: slot; form-fill uses removed

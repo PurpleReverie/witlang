@@ -21,6 +21,13 @@ export function unclosedStatement(openLoc: Loc): ParseError {
 
 // `next` is the token where the header stopped making sense.
 export function malformedHeader(next: Token, openLoc: Loc): ParseError {
+  if (next.kind === 'keyword' && next.name === 'equals') {
+    return new ParseError(
+      ErrorCode.E_MALFORMED_STATEMENT,
+      '`equals` was removed — write `is` (wit migrate rewrites it)',
+      openLoc,
+    );
+  }
   const capture = next.kind === 'textRun' && next.value.includes('::');
   return new ParseError(
     ErrorCode.E_MALFORMED_STATEMENT,
