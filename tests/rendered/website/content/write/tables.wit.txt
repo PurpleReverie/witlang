@@ -3,7 +3,7 @@
 <p>A Wit table is one node. Hand it rows and it draws a full <code>&lt;table&gt;</code> — caption, header, body — with no grid of pipes to align.
 Rows can come as inline text, as a collection of records, or as <code><div style="display:flex;gap:1.5rem;align-items:flex-start;flex-wrap:wrap;margin:1.2em 0"></div>
 </code> / <code><div style="flex:1 1 0;min-width:0"></div>
-</code> child nodes when cells need links and emphasis. <code>table</code>is dispatched to a dedicated renderer, so it does not follow the generic id/class
+</code> child nodes when cells need links and emphasis. <code>table</code> is dispatched to a dedicated renderer, so it does not follow the generic id/class
 allowlist — the parameters below are the whole surface.</p>
 <h2>Which form?</h2>
 <table><caption>Pick a form</caption><thead><tr><th>You have</th><th>Use</th><th>Header comes from</th></tr>
@@ -155,7 +155,7 @@ add your own CSS. <strong>Fixture:</strong> <code>19-tables/*</code> and the the
 === md (exit 0) ===
 # Tables
 
-A Wit table is one node. Hand it rows and it draws a full `<table>` — caption, header, body — with no grid of pipes to align. Rows can come as inline text, as a collection of records, or as `` / `` child nodes when cells need links and emphasis. `table`is dispatched to a dedicated renderer, so it does not follow the generic id/class allowlist — the parameters below are the whole surface.
+A Wit table is one node. Hand it rows and it draws a full `<table>` — caption, header, body — with no grid of pipes to align. Rows can come as inline text, as a collection of records, or as `` / `` child nodes when cells need links and emphasis. `table` is dispatched to a dedicated renderer, so it does not follow the generic id/class allowlist — the parameters below are the whole surface.
 
 ## Which form?
 

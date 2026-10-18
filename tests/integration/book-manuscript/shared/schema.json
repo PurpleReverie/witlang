@@ -120,6 +120,10 @@
                   },
                   {
                     "kind": "text",
+                    "value": " "
+                  },
+                  {
+                    "kind": "text",
                     "value": "— "
                   },
                   {

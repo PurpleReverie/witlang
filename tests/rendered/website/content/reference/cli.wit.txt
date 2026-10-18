@@ -70,7 +70,7 @@ data values, and form-fill bodies verbatim. Missing file argument → exit 2.</p
 </tbody>
 </table>
 <h3>--raw versus --fragment</h3>
-<p>If both are given, <code>--fragment</code> wins: the HTML options return early on <code>fragment</code> before checking <code>raw</code>. <code>--fragment</code>emits <code>&lt;article class=&quot;wit-doc&quot;&gt;</code> only; <code>--raw</code> emits a
+<p>If both are given, <code>--fragment</code> wins: the HTML options return early on <code>fragment</code> before checking <code>raw</code>. <code>--fragment</code> emits <code>&lt;article class=&quot;wit-doc&quot;&gt;</code> only; <code>--raw</code> emits a
 full document with a reset-only base for author-supplied styling; the default is
 a self-contained styled document (a Word-like house style).</p>
 <h3>PDF specifics</h3>
@@ -204,7 +204,7 @@ The full pipeline: parse → load → resolve → expand → render.
 
 ### --raw versus --fragment
 
-If both are given, `--fragment` wins: the HTML options return early on `fragment` before checking `raw`. `--fragment`emits `<article class="wit-doc">` only; `--raw` emits a full document with a reset-only base for author-supplied styling; the default is a self-contained styled document (a Word-like house style).
+If both are given, `--fragment` wins: the HTML options return early on `fragment` before checking `raw`. `--fragment` emits `<article class="wit-doc">` only; `--raw` emits a full document with a reset-only base for author-supplied styling; the default is a self-contained styled document (a Word-like house style).
 
 ### PDF specifics
 

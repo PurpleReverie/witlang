@@ -10,6 +10,10 @@
                 "value": "outer body before"
               },
               {
+                "kind": "text",
+                "value": " "
+              },
+              {
                 "body": [
                   {
                     "kind": "text",
@@ -22,6 +26,10 @@
                 "name": "x",
                 "params": [],
                 "paramsSource": "none"
+              },
+              {
+                "kind": "text",
+                "value": " "
               },
               {
                 "kind": "text",

@@ -11,9 +11,9 @@ accident:</p>
 <ul><li><strong>Em-dash is not the parameter separator.</strong> The separator is the
 exact three bytes space-hyphen-space; an em-dash and numeric ranges stay prose: <code>The key — value pair, 1995 — 2010.</code> (em-dash-vs-hyphen).</li>
 <li><strong>A leading greater-than is not a blockquote.</strong> A line beginning <code>&gt;</code> is ordinary text (blockquote-leader).</li>
-<li><strong>A mid-sentence &quot;digit-period-space&quot; is not an ordered list.</strong><code>It happened in 1970. It was quiet.</code> stays one paragraph
+<li><strong>A mid-sentence &quot;digit-period-space&quot; is not an ordered list.</strong> <code>It happened in 1970. It was quiet.</code> stays one paragraph
 (year-period-space).</li>
-<li><strong>Digit-flanked asterisks are arithmetic, not emphasis.</strong><code>5*6*7</code> and <code>2*3*4*5</code> stay literal (mid-line-arithmetic).</li>
+<li><strong>Digit-flanked asterisks are arithmetic, not emphasis.</strong> <code>5*6*7</code> and <code>2*3*4*5</code> stay literal (mid-line-arithmetic).</li>
 <li><strong>A home path is not a comment.</strong> <code>~/Documents/notes.txt</code> in prose is text; a line comment needs a tilde <em>then a space</em> (tilde-home-path).</li>
 <li><strong>An apostrophe after italic is safe.</strong> <code><em>word</em>&#39;s</code> closes the italic and keeps the <code>&#39;s</code> (apostrophe-after-italic).</li>
 <li><strong>Nesting has no depth cap</strong> (deep-nesting), and <strong>multiple
@@ -139,8 +139,8 @@ These all **stay prose** — the parser is careful not to fire by accident:
 
 - **Em-dash is not the parameter separator.** The separator is the exact three bytes space-hyphen-space; an em-dash and numeric ranges stay prose: `The key — value pair, 1995 — 2010.` (em-dash-vs-hyphen).
 - **A leading greater-than is not a blockquote.** A line beginning `>` is ordinary text (blockquote-leader).
-- **A mid-sentence "digit-period-space" is not an ordered list.**`It happened in 1970. It was quiet.` stays one paragraph (year-period-space).
-- **Digit-flanked asterisks are arithmetic, not emphasis.**`5*6*7` and `2*3*4*5` stay literal (mid-line-arithmetic).
+- **A mid-sentence "digit-period-space" is not an ordered list.** `It happened in 1970. It was quiet.` stays one paragraph (year-period-space).
+- **Digit-flanked asterisks are arithmetic, not emphasis.** `5*6*7` and `2*3*4*5` stay literal (mid-line-arithmetic).
 - **A home path is not a comment.** `~/Documents/notes.txt` in prose is text; a line comment needs a tilde *then a space* (tilde-home-path).
 - **An apostrophe after italic is safe.** `*word*'s` closes the italic and keeps the `'s` (apostrophe-after-italic).
 - **Nesting has no depth cap** (deep-nesting), and **multiple blank lines collapse** to a single paragraph break (multi-blank-line).

@@ -59,8 +59,8 @@ failing silently.</p>
 @code x &lt; y code@          → &lt;code&gt;x &amp;lt; y&lt;/code&gt;
 Line one@br break          → Line one&lt;br&gt;break</pre>
 <p><code>em</code> and <code>strong</code> are the explicit form of <code>_italic_</code> and <code>*bold*</code> — identical HTML, useful when
-the token-wrap rule of the marks gets in the way. <code>code</code><strong>escapes</strong> its body; it is <strong>not</strong> a raw node — for
-verbatim text use <code>@@code … code@@</code>. <strong>Fixture:</strong><code>18-core-vocab/inline-marks.wit</code>.</p>
+the token-wrap rule of the marks gets in the way. <code>code</code> <strong>escapes</strong> its body; it is <strong>not</strong> a raw node — for
+verbatim text use <code>@@code … code@@</code>. <strong>Fixture:</strong> <code>18-core-vocab/inline-marks.wit</code>.</p>
 <h2>Lists — 6</h2>
 <table><caption>Lists</caption><thead><tr><th>Node</th><th>Emits</th><th>Context</th></tr>
 </thead>
@@ -98,7 +98,7 @@ allowlist.</p>
 </table>
 <p>Only <code>href</code> and <code>target</code> survive; <code>id</code> / <code>class</code> are <strong>not</strong> emitted for anchors. Inline-context.</p>
 <h3>img</h3>
-<p>Void. <code>src</code> / <code>alt</code> / <code>width</code> / <code>height</code> are raw attributes; <code>size</code> and <code>align</code>compile to an inline <code>style</code>.</p>
+<p>Void. <code>src</code> / <code>alt</code> / <code>width</code> / <code>height</code> are raw attributes; <code>size</code> and <code>align</code> compile to an inline <code>style</code>.</p>
 <table><caption>img params</caption><thead><tr><th>Param</th><th>Effect</th></tr>
 </thead>
 <tbody><tr><td>src</td><td>image URL — escaped</td></tr>
@@ -123,7 +123,7 @@ allowlist.</p>
 <pre>@img |src p.jpg| |alt A| |size medium| |align center|</pre>
 <p>Emits:</p>
 <pre>&lt;img src=&quot;p.jpg&quot; alt=&quot;A&quot; style=&quot;max-width:380px;height:auto;display:block;margin-left:auto;margin-right:auto&quot;&gt;</pre>
-<p><code>align center</code> → block-centred; <code>right</code> / <code>left</code>→ block with the opposite auto-margin. Presets and pixel values <strong>cap</strong> (max-width); <code>full</code> and percents <strong>fill</strong> (width). <strong>Fixture:</strong><code>18-core-vocab/links-and-media.wit</code>.</p>
+<p><code>align center</code> → block-centred; <code>right</code> / <code>left</code> → block with the opposite auto-margin. Presets and pixel values <strong>cap</strong> (max-width); <code>full</code> and percents <strong>fill</strong> (width). <strong>Fixture:</strong> <code>18-core-vocab/links-and-media.wit</code>.</p>
 <h3>figure</h3>
 <p>Block. <code>align</code> sets <code>text-align</code> on the figure&#39;s <strong>contents</strong> (image and caption together); a capped <code>size</code> centres the figure <strong>box</strong>.</p>
 <pre>@figure |align center|
@@ -143,7 +143,7 @@ figure@</pre>
 <pre>@audio |src clip.mp3| |controls!| audio@
 → &lt;audio src=&quot;clip.mp3&quot; controls&gt;&lt;/audio&gt;</pre>
 <p>The body of <code>audio</code> / <code>video</code> renders inside for fallback
-text or source elements. <strong>Fixture:</strong><code>18-core-vocab/links-and-media.wit</code>.</p>
+text or source elements. <strong>Fixture:</strong> <code>18-core-vocab/links-and-media.wit</code>.</p>
 <h2>Tables — 8</h2>
 <p><code>table</code> is dispatched to the complex renderer (see the <a href="/docs/write/tables/">tables reference</a>); the core-vocab branch is
 only a fallback. The other seven are hand-authored table parts.</p>
@@ -192,7 +192,7 @@ targets for <code>@@style</code>.</p>
 <pre>@nav(class toc) … nav@ → &lt;nav class=&quot;toc&quot;&gt;…&lt;/nav&gt;</pre>
 <aside class="note"><p>Gotcha: a <code>~comment</code> as the <strong>first</strong> child of a container
 body collapses following blocks into one paragraph. Put a blank line after it.
-See <a href="/docs/guides/gotchas/">gotchas</a>. <strong>Fixture:</strong><code>18-core-vocab/sectioning.wit</code>.</p>
+See <a href="/docs/guides/gotchas/">gotchas</a>. <strong>Fixture:</strong> <code>18-core-vocab/sectioning.wit</code>.</p>
 </aside>
 <h2>Generic containers — 2</h2>
 <table><caption>Generic</caption><thead><tr><th>Node</th><th>Emits</th><th>Context</th><th>Params</th></tr>
@@ -347,7 +347,7 @@ Each wraps its body in the same-named tag. All are inline-context and take `id` 
 Line one@br break          → Line one<br>break
 ```
 
-`em` and `strong` are the explicit form of `_italic_` and `*bold*` — identical HTML, useful when the token-wrap rule of the marks gets in the way. `code`**escapes** its body; it is **not** a raw node — for verbatim text use `@@code … code@@`. **Fixture:**`18-core-vocab/inline-marks.wit`.
+`em` and `strong` are the explicit form of `_italic_` and `*bold*` — identical HTML, useful when the token-wrap rule of the marks gets in the way. `code` **escapes** its body; it is **not** a raw node — for verbatim text use `@@code … code@@`. **Fixture:** `18-core-vocab/inline-marks.wit`.
 
 ## Lists — 6
 
@@ -398,7 +398,7 @@ Only `href` and `target` survive; `id` / `class` are **not** emitted for anchors
 
 ### img
 
-Void. `src` / `alt` / `width` / `height` are raw attributes; `size` and `align`compile to an inline `style`.
+Void. `src` / `alt` / `width` / `height` are raw attributes; `size` and `align` compile to an inline `style`.
 
 **img params**
 
@@ -433,7 +433,7 @@ Emits:
 <img src="p.jpg" alt="A" style="max-width:380px;height:auto;display:block;margin-left:auto;margin-right:auto">
 ```
 
-`align center` → block-centred; `right` / `left`→ block with the opposite auto-margin. Presets and pixel values **cap** (max-width); `full` and percents **fill** (width). **Fixture:**`18-core-vocab/links-and-media.wit`.
+`align center` → block-centred; `right` / `left` → block with the opposite auto-margin. Presets and pixel values **cap** (max-width); `full` and percents **fill** (width). **Fixture:** `18-core-vocab/links-and-media.wit`.
 
 ### figure
 
@@ -467,7 +467,7 @@ Emits:
 → <audio src="clip.mp3" controls></audio>
 ```
 
-The body of `audio` / `video` renders inside for fallback text or source elements. **Fixture:**`18-core-vocab/links-and-media.wit`.
+The body of `audio` / `video` renders inside for fallback text or source elements. **Fixture:** `18-core-vocab/links-and-media.wit`.
 
 ## Tables — 8
 
@@ -526,7 +526,7 @@ Each emits its same-named HTML element (block; `id` / `class`). Pure semantic co
 @nav(class toc) … nav@ → <nav class="toc">…</nav>
 ```
 
-> Gotcha: a `~comment` as the **first** child of a container body collapses following blocks into one paragraph. Put a blank line after it. See [gotchas](/docs/guides/gotchas/). **Fixture:**`18-core-vocab/sectioning.wit`.
+> Gotcha: a `~comment` as the **first** child of a container body collapses following blocks into one paragraph. Put a blank line after it. See [gotchas](/docs/guides/gotchas/). **Fixture:** `18-core-vocab/sectioning.wit`.
 
 ## Generic containers — 2
 

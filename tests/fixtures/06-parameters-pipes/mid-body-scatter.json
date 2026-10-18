@@ -11,6 +11,10 @@
               },
               {
                 "kind": "text",
+                "value": " "
+              },
+              {
+                "kind": "text",
                 "value": ""
               },
               {
@@ -23,7 +27,15 @@
               },
               {
                 "kind": "text",
+                "value": " "
+              },
+              {
+                "kind": "text",
                 "value": "Then the bell began to ring."
+              },
+              {
+                "kind": "text",
+                "value": " "
               },
               {
                 "kind": "text",

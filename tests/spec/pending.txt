@@ -12,7 +12,6 @@ spec.md › Parameters #7                                  # blank line inside p
 spec.md › Positional parameters #1                       # def header + positional; inline parens (A13)
 spec.md › Positional parameters #2                       # E_TOO_MANY_ARGUMENTS
 spec.md › Positional parameters #3                       # E_POSITIONAL_WITHOUT_HEADER
-spec.md › Closing tags #1                                # closeless no-slot def; P0-2 glue
 spec.md › Attaching a node to a word #1                  # A14 glue to a word
 spec.md › Value-block use #1                             # @x(...): ... !! use form
 spec.md › Block definition #1                            # def header

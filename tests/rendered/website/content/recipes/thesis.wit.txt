@@ -20,7 +20,7 @@ lines are one paragraph, and <code>@br br@</code> forces the visible break.</p>
 <pre>@blockquote &quot;Sleep is the golden chain that ties health and our bodies together.&quot; — Thomas Dekker blockquote@</pre>
 <h2>Step 3 — Thesis and sections</h2>
 <p>Body text is just prose — no indentation, a blank line between paragraphs. Open
-each section with an <strong>h2</strong> and mark emphasis with <code><em>italics</em></code>or <code><strong>bold</strong></code> (or the <strong>em</strong> and <strong>strong</strong> nodes).</p>
+each section with an <strong>h2</strong> and mark emphasis with <code><em>italics</em></code> or <code><strong>bold</strong></code> (or the <strong>em</strong> and <strong>strong</strong> nodes).</p>
 <pre>@h2 The Teenage Clock Runs Late h2@
 
 The heart of the problem is not attitude but chemistry — teenagers lose an hour
@@ -104,7 +104,7 @@ A **blockquote** holds the quotation and its attribution.
 
 ## Step 3 — Thesis and sections
 
-Body text is just prose — no indentation, a blank line between paragraphs. Open each section with an **h2** and mark emphasis with `*italics*`or `**bold**` (or the **em** and **strong** nodes).
+Body text is just prose — no indentation, a blank line between paragraphs. Open each section with an **h2** and mark emphasis with `*italics*` or `**bold**` (or the **em** and **strong** nodes).
 
 ```
 @h2 The Teenage Clock Runs Late h2@

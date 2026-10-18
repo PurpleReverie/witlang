@@ -65,9 +65,24 @@ export function parseInline(cursor: TokenCursor): Inline[] {
   while (!cursor.isAtEnd() && !isParagraphBoundary(cursor.current())) {
     const inline = parseOneInline(cursor);
     if (inline === null) break;
+    const gap = lineBreakGap(cursor.source(), out[out.length - 1], inline);
+    if (gap !== null) out.push(gap);
     out.push(inline);
   }
   return out;
+}
+
+// Between two inline pieces of one paragraph, a line break in the source
+// that neither token kept ("Yours,\n@sig\nand …") reads as a space —
+// otherwise the words glue together.
+function lineBreakGap(source: string, prev: Inline | undefined, next: Inline): Text | null {
+  if (prev === undefined || prev.kind === 'comment' || next.kind === 'comment') return null;
+  if (prev.kind === 'text' && /\s$/.test(prev.value)) return null;
+  if (next.kind === 'text' && /^\s/.test(next.value)) return null;
+  const end = prev.loc.offset + prev.loc.length;
+  const between = source.slice(end, next.loc.offset);
+  if (!/\n/.test(between) || /\S/.test(between)) return null;
+  return { kind: 'text', value: ' ', loc: { ...prev.loc, offset: end, length: 0 } };
 }
 
 // Parse a free-form string as inline content (Text / Italic / Bold / ...).

@@ -21,7 +21,7 @@ quote. Punctuation is never reserved: em-dashes, apostrophes, ampersands, and
 percent signs render as themselves, and quotes stay straight (no smart-quote
 substitution).</p>
 <h2>Bold and italic</h2>
-<p>Two inline marks: <code><strong>asterisks</strong></code> for <strong>bold</strong>, <code><em>underscores</em></code>for <em>italic</em>. Each wraps a run of text and can span several words.</p>
+<p>Two inline marks: <code><strong>asterisks</strong></code> for <strong>bold</strong>, <code><em>underscores</em></code> for <em>italic</em>. Each wraps a run of text and can span several words.</p>
 <pre>The lens held _the last of the evening light_, and the flame *never wavered*.</pre>
 <p>A mark only fires when the character flanks the text from the outside. Pressed
 against a digit or a letter it stays literal, which is why arithmetic and
@@ -125,7 +125,7 @@ Leading indentation, line length, and line endings (CRLF, CR, LF) carry no meani
 
 ## Bold and italic
 
-Two inline marks: `**asterisks**` for **bold**, `*underscores*`for *italic*. Each wraps a run of text and can span several words.
+Two inline marks: `**asterisks**` for **bold**, `*underscores*` for *italic*. Each wraps a run of text and can span several words.
 
 ```
 The lens held _the last of the evening light_, and the flame *never wavered*.

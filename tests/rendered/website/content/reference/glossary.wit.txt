@@ -125,7 +125,7 @@ way. For a bibliography that assembles across chapter files, combine data with <
 contributes with <code>+#bibliography</code> and the master renders the merged
 node.</p>
 <h2>What is not built in</h2>
-<p><strong>Automatic numbering</strong> (&quot;Figure 3&quot;) and <strong>back-links</strong>(&quot;see above&quot;) are <em>not</em> core features. Either carry the numbers in your
+<p><strong>Automatic numbering</strong> (&quot;Figure 3&quot;) and <strong>back-links</strong> (&quot;see above&quot;) are <em>not</em> core features. Either carry the numbers in your
 data, or compute them in a <code>&lt;% %&gt;</code> script (see <a href="/docs/guides/derived-content/">Derived content</a>). The core language
 gives the single source of truth and the views; numbering is a renderer or
 script concern.</p>
@@ -248,7 +248,7 @@ Give each referenced thing a unique `id` field and read it wherever you cite it.
 
 ## What is not built in
 
-**Automatic numbering** ("Figure 3") and **back-links**("see above") are *not* core features. Either carry the numbers in your data, or compute them in a `<% %>` script (see [Derived content](/docs/guides/derived-content/)). The core language gives the single source of truth and the views; numbering is a renderer or script concern.
+**Automatic numbering** ("Figure 3") and **back-links** ("see above") are *not* core features. Either carry the numbers in your data, or compute them in a `<% %>` script (see [Derived content](/docs/guides/derived-content/)). The core language gives the single source of truth and the views; numbering is a renderer or script concern.
 
 ## Common mistakes
 

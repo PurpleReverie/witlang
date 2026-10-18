@@ -34,7 +34,7 @@ vocabulary.</li>
 <h2>Build</h2>
 <pre>wit build story.wit --fragment</pre>
 <p>Or <code>-o story.pdf</code> for print. Verified: each block is its own
-paragraph; <code><em>One. Two.</em></code> renders as italics and <code><strong>nothing</strong></code>as bold; <code>@scenebreak</code> prints the ornament; <code>@hr hr@</code> renders a horizontal rule. The apostrophe in <code>father&#39;s</code> passes through
+paragraph; <code><em>One. Two.</em></code> renders as italics and <code><strong>nothing</strong></code> as bold; <code>@scenebreak</code> prints the ornament; <code>@hr hr@</code> renders a horizontal rule. The apostrophe in <code>father&#39;s</code> passes through
 correctly.</p>
 <h2>Pitfalls</h2>
 <ul><li><strong>There is no <code>break</code> node.</strong> Use <code>@hr hr@</code> or a definition of your own for a divider — <code>break</code> is not core
@@ -91,7 +91,7 @@ And then the tide turned.
 wit build story.wit --fragment
 ```
 
-Or `-o story.pdf` for print. Verified: each block is its own paragraph; `*One. Two.*` renders as italics and `**nothing**`as bold; `@scenebreak` prints the ornament; `@hr hr@` renders a horizontal rule. The apostrophe in `father's` passes through correctly.
+Or `-o story.pdf` for print. Verified: each block is its own paragraph; `*One. Two.*` renders as italics and `**nothing**` as bold; `@scenebreak` prints the ornament; `@hr hr@` renders a horizontal rule. The apostrophe in `father's` passes through correctly.
 
 ## Pitfalls
 
