@@ -1,0 +1,8 @@
+reference ./shared/look.wit
+reference ./shared/again.wit
+
+@@style
+h1 { color: teal; }
+style@@
+
+(h1 Title h1)

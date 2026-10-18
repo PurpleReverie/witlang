@@ -21,6 +21,7 @@ import type {
   Record as RecordNode,
   Collection,
 } from '@witlang/parser';
+import { withReferencedStyles } from './resolver-styles.js';
 import type { ResolvedDocument, Binding } from './resolved-ast.js';
 import { ResolverError, RuntimeErrorCode } from './errors.js';
 import {
@@ -99,6 +100,7 @@ function resolveDocument(
     dataDefs: new Map<string, DataDef>(),
     partials: new Map<string, NodeDef[]>(),
     resolvedFiles: new Map<string, ResolvedDocument>(),
+    referenced: [],
   };
   mergeReferences(doc, rootPath, ctx, targets);
   collectDefs(doc.children, targets.definitions, targets.dataDefs, targets.partials);
@@ -121,7 +123,7 @@ function buildResolved(
 ): ResolvedDocument {
   return {
     kind: 'resolved-document',
-    children: doc.children,
+    children: withReferencedStyles(doc.children, targets.referenced),
     definitions: targets.definitions,
     dataDefs: targets.dataDefs,
     references,

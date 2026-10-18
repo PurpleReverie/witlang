@@ -101,6 +101,7 @@ export function mergeReferences(
       throw err;
     }
     mergeInto(refDoc, targets, directive);
+    targets.referenced.push(refDoc);
     targets.resolvedFiles.set(absPath, refDoc);
     for (const [p, r] of refDoc.resolvedFiles) {
       if (!targets.resolvedFiles.has(p)) targets.resolvedFiles.set(p, r);
@@ -113,6 +114,7 @@ export interface MergeTargets {
   dataDefs: Map<string, DataDef>;
   partials: Map<string, NodeDef[]>;
   resolvedFiles: Map<string, ResolvedDocument>;
+  referenced: ResolvedDocument[]; // this file's direct references, in order
 }
 
 function loadReferenced(
