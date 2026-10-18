@@ -32,7 +32,8 @@ export function formatCitations(children: Item[], resolved: ResolvedDocument, st
   rewrite(children, (node) => {
     if (!isUse(node, 'bibliography') || node.body !== null || resolved.definitions.has('bibliography')) return undefined;
     sources ??= readSources(resolved);
-    return [bibliography(node, cited.length > 0 ? cited : [...sources.values()], style)];
+    const list = cited.length > 0 ? cited : [...sources.values()];
+    return list.length === 0 ? [] : [bibliography(node, list, style)];
   });
 }
 

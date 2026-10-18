@@ -17,7 +17,8 @@ export function buildContents(children: Item[], outline: Outline, labels: Labels
   rewrite(children, (node) => { if (isUse(node, 'contents')) present = true; return undefined; });
   if (!present) return;
   giveIds(outline);
-  rewrite(children, (node) => (isUse(node, 'contents') && node.body === null ? [contents(node, outline, labels)] : undefined));
+  const list = (node: NodeUse): Item[] => (outline.headings.length === 0 ? [] : [contents(node, outline, labels)]);
+  rewrite(children, (node) => (isUse(node, 'contents') && node.body === null ? list(node) : undefined));
 }
 
 function giveIds(outline: Outline): void {
