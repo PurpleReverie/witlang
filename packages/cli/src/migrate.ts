@@ -64,10 +64,21 @@ function step(ctx: MigrateCtx, i: number): number {
   if (tok.kind === 'nodeOpen') return migrateUse(ctx, i);
   if (tok.kind === 'hashOpen') migrateDef(ctx, i);
   else if (tok.kind === 'keyword' && tok.name === 'equals') replace(ctx, tok, 'is');
+  else if (tok.kind === 'rawNode') migrateRawEngine(ctx, tok);
   else if (tok.kind === 'pipeOpen' && !ctx.consumed.has(i)) {
     warn(ctx, tok.loc.offset, 'mid-body pipe switching has no 0.3 form — rewrite it by hand');
   }
   return i + 1;
+}
+
+// `@@diagram(engine mermaid) … diagram@@` → `(engine: mermaid)`. Raw nodes
+// read only `engine`, so only that 0.2 group is rewritten.
+function migrateRawEngine(ctx: MigrateCtx, tok: Token): void {
+  const src = ctx.src.slice(tok.loc.offset, tok.loc.offset + tok.loc.length);
+  const m = /^@@@?[A-Za-z][\w-]*\(engine[ \t]+([\w-]+)\)/.exec(src);
+  if (m === null) return;
+  const at = tok.loc.offset + m[0].indexOf('(engine') + '(engine'.length;
+  ctx.edits.push({ start: at, end: at, text: ':' });
 }
 
 function replace(ctx: MigrateCtx, tok: Token, text: string): void {

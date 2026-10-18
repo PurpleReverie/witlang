@@ -102,6 +102,10 @@ describe('migrate — definitions', () => {
     expect(run('#x: { y { z { w - deep } } } !!')).toBe('#x: { y { z { w: deep } } } !!');
   });
 
+  it('names the engine of a raw node', () => {
+    expect(run('@@diagram(engine mermaid) a->b diagram@@')).toBe('@@diagram(engine: mermaid) a->b diagram@@');
+  });
+
   it('turns `equals` into `is`', () => {
     expect(run('(if @w.year equals 2) a (end)')).toBe('(if @w.year is 2) a (end)');
   });
