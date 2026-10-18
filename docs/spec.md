@@ -564,8 +564,8 @@ line two.</p>
 
 ## Value-block use
 
-`@name(…):` opens a block that `!!` closes — handy when the body is long and
-the closing tag would be far away.
+`@name(…):` opens a block that `!!`, alone on its line, closes — handy when the
+body is long and the closing tag would be far away.
 
 ```wit
 #card(title)

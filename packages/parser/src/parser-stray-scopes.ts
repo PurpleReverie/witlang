@@ -15,12 +15,33 @@ import { defEnd, usesBodyCapture } from './parser-closeless.js';
 export function onNodeOpen(st: StrayState, i: number, name: string): number {
   const tok = st.tokens[i] as NodeOpen;
   if (st.closeless.has(name)) tok.closeless = true;
+  const valueBlock = opensValueBlock(st, i);
   st.scopes.push({
-    type: 'node', name, line: tok.loc.line, index: i,
+    type: 'node', name, line: tok.loc.line, index: i, valueBlock,
     inline: !startsLine(st, i),
-    closable: hasCloserAfter(st, `node:${name}`, i), singleLine: false,
+    closable: !valueBlock && hasCloserAfter(st, `node:${name}`, i), singleLine: false,
   });
   return keep(st, i);
+}
+
+// `@name(…):` ending its line, with a `!!` alone on a later line, opens a
+// value block. The `:` is dropped here; the `!!` becomes the use's `name@`
+// close.
+function opensValueBlock(st: StrayState, i: number): boolean {
+  const colon = st.tokens[i + 2];
+  if (st.tokens[i + 1]?.kind !== 'parenArgs' || colon?.kind !== 'textRun') return false;
+  const m = /^:[ \t]*(?=\n|$)/.exec(colon.value);
+  if (m === null || !startsLine(st, i)) return false;
+  if (!st.tokens.some((t, k) => k > i && t.kind === 'bangBang' && ownLine(st, k))) {
+    return false;
+  }
+  const cut = m[0].length;
+  st.tokens[i + 2] = {
+    kind: 'textRun', value: colon.value.slice(cut),
+    loc: { ...colon.loc, col: colon.loc.col + cut, offset: colon.loc.offset + cut,
+      length: colon.loc.length - cut },
+  };
+  return true;
 }
 
 export function onAdditive(st: StrayState, i: number): number {
@@ -97,7 +118,7 @@ export function onBangBang(st: StrayState, i: number): number {
   for (let k = st.scopes.length - 1; k >= 0; k -= 1) {
     const s = st.scopes[k];
     if (s.type === 'node') {
-      if (s.valueBlock) return closeScope(st, i, k);
+      if (s.valueBlock) return ownLine(st, i) ? closeValueBlock(st, i, k) : demote(st, i, i);
       // A node opened on this line can't be closed by `!!`, and its closer
       // may belong to a later use (`+#bib: @cite(…) !!`): look past it.
       if (s.closable && s.line !== line) break;
@@ -107,6 +128,19 @@ export function onBangBang(st: StrayState, i: number): number {
     return closeScope(st, i, k);
   }
   return demote(st, i, i);
+}
+
+function ownLine(st: StrayState, i: number): boolean {
+  const loc = st.tokens[i].loc;
+  const rest = st.source.slice(loc.offset + loc.length);
+  return startsLine(st, i) && /^[ \t]*(\n|$)/.test(rest);
+}
+
+function closeValueBlock(st: StrayState, i: number, k: number): number {
+  const scope = st.scopes[k]!;
+  st.tokens[i] = { kind: 'nodeClose', name: scope.name, loc: st.tokens[i].loc };
+  markPaired(st, scope, i);
+  return closeScope(st, i, k);
 }
 
 function closeScope(st: StrayState, i: number, k: number): number {

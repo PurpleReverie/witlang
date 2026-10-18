@@ -1,0 +1,6 @@
+#tag(label)
+@strong ::label:: strong@
+tag#
+
+@tag(label: Note):
+nothing closes this

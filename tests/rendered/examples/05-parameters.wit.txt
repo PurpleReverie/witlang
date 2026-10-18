@@ -1,52 +1,28 @@
 === html (exit 0) ===
-<article class="wit-doc"><figure></figure>
-<figure><p>The harbour was still.</p>
-</figure>
-<figure><p>The lantern room was unlit.</p>
-</figure>
-<figure></figure>
-<img src="lamp.png" alt=""><img src="" alt=""><img src="" alt=""><figure><p>The harbour was still.mood tenseThen the bell began to ring.</p>
-</figure>
-<img src="lamp.png" alt=""><img src="" alt=""><img src="lamp.png" alt=""><img src="lamp.png" alt="A polished Fresnel lens reflecting an evening sky"><img src="lamp.png" alt=""><figure></figure>
-<figure></figure>
-<p>The lamp, <figure>   </figure>
-, still works.</p>
+<article class="wit-doc"><img src="lamp.png" alt="The second-order Fresnel lens"><img src="lamp.png" alt="Note: the lens, polished, at dusk"><img src="lamp.png" alt="A polished Fresnel lens reflecting an evening sky"><p>Read the <a href="https://en.wikipedia.org/wiki/Fresnel_lens">history of the lens</a> first.</p>
+<p>The first lens: <em>Augustin Fresnel</em>, 1822. By name: <em>Augustin Fresnel</em>, 1822.</p>
+<p>Dunmore Head (lit) and Ines Rock.</p>
+<section><h3>The harbour</h3>
+<p>The harbour was still.</p>
+<p>Then the bell began to ring.</p>
+</section>
 </article>
 
 === md (exit 0) ===
-![The second-order Fresnel lens]()
+![The second-order Fresnel lens](lamp.png)
 
-![The harbour was still.]()
-
-![The lantern room was unlit.]()
-
-![The second-order Fresnel lens]()
-
-![](lamp.png)
-
-![]()
-
-![]()
-
-![The harbour was still.mood tenseThen the bell began to ring.]()
-
-![](lamp.png)
-
-![]()
-
-![](lamp.png)
+![Note: the lens, polished, at dusk](lamp.png)
 
 ![A polished Fresnel lens reflecting an evening sky](lamp.png)
 
-![](lamp.png)
+Read the [history of the lens](https://en.wikipedia.org/wiki/Fresnel_lens) first.
 
-![The second-order Fresnel lens](lamp.png)
+The first lens: *Augustin Fresnel*, 1822. By name: *Augustin Fresnel*, 1822.
 
-![The second-order Fresnel lens, installed at Dunmore Head
-in 1857 and never replaced.](lamp.png)
+Dunmore Head (lit) and Ines Rock.
 
-The lamp,
+### The harbour
 
-![Second-order Fresnel](lamp)
+The harbour was still.
 
-, still works.
+Then the bell began to ring.
