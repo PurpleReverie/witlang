@@ -250,7 +250,9 @@ const STATEMENT_WORDS = new Set(['if', 'each', 'else', 'end']);
 // Anything else — `(see figure 2)`, `(a) first`, `(a few notes)` — is prose.
 function parenFormOpens(state: LexState): boolean {
   const { src, cur } = state;
-  if (cur.offset > state.paragraphStart && /[\w@)\]]/.test(src.charAt(cur.offset - 1))) return false;
+  // Glued to a word or `@x` it is a call's params; after `)` it may follow
+  // a statement or another use: `(each @xs as x)(em @x em)(end)`.
+  if (cur.offset > state.paragraphStart && /[\w@\]]/.test(src.charAt(cur.offset - 1))) return false;
   const name = openName(src, cur.offset);
   if (name === '' || STATEMENT_WORDS.has(name) || !state.known.has(name)) return false;
   const after = src.charAt(cur.offset + 1 + name.length);
