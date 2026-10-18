@@ -2,9 +2,9 @@
 
 A Claude Code authoring skill for the [Wit](https://github.com/PurpleReverie/witlang)
 markup language. Drop it into a downstream project so any agent
-working there writes Wit idiomatically — form-fill bodies, named
-idea-citations, block-form defs — instead of reaching for pipes for
-every parameter.
+working there writes idiomatic Wit 0.3 — the parenthesis form, glued
+parameters, named idea-citations, definitions with headers and
+`::body::`.
 
 ## Install
 
@@ -36,19 +36,20 @@ requires.
 
 ```
 .claude/skills/wit/
-  SKILL.md                         # ~150-line router — read first
+  SKILL.md                         # router + cheat sheet — read first
   reference/
-    01-invocation-forms.md         # 5 forms, when to use each
-    02-defs-and-captures.md        # def shapes + ||captures||
+    01-invocation-forms.md         # every way to use a node; parameters
+    02-defs-and-captures.md        # definitions, headers, ::body::, +#
     03-data-records-iteration.md   # records, conditionals, iteration, tables
     04-citations.md                # the argument-map citation pattern
     05-scripts-lh-bridge.md        # <% %> + lh.* API
     06-custom-renderers.md         # @witlang/runtime extension surface
-    07-gotchas.md                  # parser edge cases
+    07-gotchas.md                  # surprises and their fixes
+    08-…17-*.md                    # content patterns, assembly, templates, genres
   examples/
-    quickstart.wit                 # 10-line minimal correct doc
-    preferred.wit                  # ~45 lines, realistic mini-document
-    all-permutations.wit           # ~1000 lines, exhaustive catalog
+    quickstart.wit                 # minimal correct doc
+    preferred.wit                  # realistic mini-document
+    all-permutations.wit           # every 0.3 form
 ```
 
 ## Other commands
@@ -85,14 +86,15 @@ const citations = readFileSync(
 
 ## What the skill teaches
 
-- **The five preferred shapes**, with strong opinions on which to
-  reach for first: value-block def + bare ref, record-arg with `:`,
-  colon scatter, block-form def for manuscripts.
-- **The underlying design principle**: content goes in node bodies,
-  parameters are metadata.
-- **Per-topic deep dives** — invocation forms, defs and captures,
-  data and iteration, citations, the script bridge, custom renderers,
-  gotchas — each in its own focused file under `reference/`.
+- **Wit 0.3 syntax**: parameters in glued parens, the parenthesis form
+  for one-line uses, `#name: … !!` + bare `@name` for named content,
+  headers and `::body::` for templates, bundled templates
+  (`reference wit/paper`).
+- **The design principle**: content goes in node bodies, parameters are
+  metadata.
+- **Per-topic deep dives** — uses, definitions, data and iteration,
+  citations, the script bridge, custom renderers, gotchas — each in its
+  own file under `reference/`.
 - **Tiered examples** — pick the smallest one that answers your
   question.
 

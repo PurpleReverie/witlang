@@ -1,121 +1,205 @@
 ---
 name: wit
-version: 0.1.0
+version: 0.3.0
 license: MIT
 description: Authoring guide for the Wit markup language (.wit files). Activate when editing a .wit file, generating Wit source, answering questions about the Wit language, or building tools (renderers, parsers, integrations) on top of @witlang/parser, @witlang/runtime, @witlang/render-html, @witlang/render-markdown, or @witlang/cli.
 ---
 
-# Authoring Wit
+# Authoring Wit (0.3)
 
-This is a router. Read the cheat sheet below and you'll write correct,
-idiomatic Wit for 80% of tasks. For the other 20%, the manifest at the
-bottom points at the right deep-dive file.
+A router: the cheat sheet covers most tasks; the manifest below points at the
+deep-dive files. The normative spec is `docs/spec.md` in the Wit repo.
 
-## Design principles (in priority order)
+## Design principles
 
-1. **Content goes in node bodies. Parameters are metadata.** Never use
-   a parameter to carry the content of a node.
-2. **Name content as a value-block def** (`#name: … !!`). Refer to it
-   from prose with a bare `@name`.
-3. **Pass structured params with record-arg + colon** (`{ k: v }`).
-4. **For one-line calls with a body, use colon scatter** (`@x k:v x@`).
-5. **Decompose long manuscripts with block-form defs** (`#chapter\n...\nchapter#`).
-6. **Reserve pipes (`|k v|`) for one case only**: switching a
-   parameter mid-body. Everywhere else prefer record-arg or colon
-   scatter — the `|` is visually noisy and prone to greedy-bind bugs.
+1. **Prose unless marked.** Plain text is never structure by accident. Write
+   sentences; mark only what needs marking.
+2. **Content goes in bodies; parameters are metadata.** Never carry a node's
+   content in a parameter.
+3. **Parameters only in glued parens**: `@img(src: a.png, alt: A lamp)`. One
+   key separator (`:`), one escape (`\`).
+4. **Prefer the parenthesis form for readability**: `(h1 Title h1)`,
+   `(em really em)`, `(a(href: /x/) the page a)`. Use `@name … name@` for
+   multi-line containers and for a node glued to a word (`H@sub 2 sub@O`).
+5. **Name content once** as `#name: … !!` and reference it with a bare `@name`.
+6. **Lift repeated structure into data** and render it with `(each …)`.
 
-## Cheat sheet — five preferred shapes
+## Cheat sheet
 
-Every block below is real Wit. Copy and adapt.
+Every block builds as written.
 
-**A. Content def — name a chunk of writing, render it elsewhere.**
+**Prose and inline nodes**
 
+```wit
+(h1 The Keeper h1)
+
+This is _italic_ and *bold*. A (em one-line em) use, a
+(a(href: https://x.org) link a), and H@sub 2 sub@O.
+~ a line comment
+Escape \@name, \#tag and \*stars\*. Emails like jane@uni.edu stay prose.
+
+@img(src: lamp.png, alt: The second-order Fresnel lens)
 ```
+
+**Named content and bare references**
+
+```wit
+#weil: Weil, _Gravity and Grace_ (1952), p. 117 !!
 #epigraph:
 The sea does not forgive forgetting.
 — coastal proverb
 !!
 
 @epigraph
+
+Attention, as @weil argued, is a moral act.
 ```
 
-**B. Bare reference in prose — for in-text citations.**
+**Templates with a header and a body slot**
 
-```
-#weil_attention:
-Weil, _Gravity and Grace_ (1952), p. 117.
+```wit
+#cite(author, year): ::author:: (::year::) !!
+
+#card(title)
+@section
+(h3 ::title:: h3)
+::body::
+section@
+card#
+
+As @cite(Weil, 1952) argued.
+
+@card(title: Delta)
+The beam swept the harbour.
+card@
+
+@card(title: Echo):
+A long body, closed by two bangs on their own line.
 !!
-
-Attention, as @weil_attention argued, is a moral act.
 ```
 
-**C. Record-arg with colon delimiter — structured params, no body.**
+**Blocks spanning paragraphs**
 
-```
-@card { title: Beta, status: draft }
-```
+```wit
+(section
+The beam swept the harbour.
 
-Multi-line for complex calls:
-
-```
-@card {
-  title: Delta
-  status: draft
-  owner: Mara Finch
-}
+The keeper slept.
+section)
 ```
 
-**D. Colon scatter — short one-line call with a body.**
+**Data, conditionals, loops**
 
+```wit
+#keeper: { name: Aldous Vane, years at post: 31, lamp lit: true } !!
+#themes: [ attention, perception, failure ] !!
+
+@keeper.name kept the light @keeper.years_at_post years.
+
+(if @keeper.lamp_lit)Lit.(else)Dark.(end)
+(if @keeper.name is Aldous Vane)Known keeper.(end)
+
+@ol
+(each @themes as t)
+(li @t (@t.index of @t.count) li)
+(end)
+ol@
 ```
-@card title:Kappa status:draft card@
-```
 
-**E. Block-form def — wrapper for long manuscript sections.**
+**Entry lists and tables**
 
-```
-#chapter
-...
-chapter#
+```wit
+#sites: [
+  { name: Dunmore Head, status: operational }
+  { name: Carrick Point, status: maintenance }
+] !!
 
-@chapter
-A section of prose that fills the splice point.
-chapter@
+@table(schema: { name: Site, status: Status }, rows: @sites)
+
+@ol
+(each @refs as r)
+(li @r li)
+(end)
+ol@
+
++#refs: Weil, S. (1952). _Gravity and Grace_. !!
++#refs: Berger, J. (1972). _Ways of Seeing_. !!
 ```
 
 ## The shape of a Wit file
 
-```
-~ comments start with ~ and run to end of line.
+Fragment (`./shared/sources.wit` must exist):
 
-reference ./shared/schema.wit    ~ optional cross-file references
+```wit fragment
+~ References first: other files' definitions and entries, or a template.
+reference ./shared/sources.wit
+reference wit/paper
 
-#thing: { key - value }          ~ data definitions
+~ Definitions next. A ~ comments only at the start of a line.
+#title_text: On Attention !!
 
-#widget ||a, b||                 ~ block-form node definition
-@h2 ::a:: h2@
-Body content. ...
-widget#
+(title @title_text title)
 
-~ prose flows freely
-
-@widget                          ~ a node use, form-fill body
-  a: hello
-  b: world
-widget@
+Prose flows freely.
 ```
 
-## The five-form catalog (overview only)
+## Forms at a glance
 
-| Form | Shape | When |
+| Form | Shape | Use for |
 |---|---|---|
-| Record-arg | `@x { k: v }` | **Preferred default** — structured params, self-closing |
-| Colon scatter | `@x k:v x@` | **Preferred for inline** — terse one-line call with body |
-| Form-fill body | `@x\n  k: v\nx@` | Multi-param block when no body content |
-| Parens | `@x(k v)` / `@x(k: v)` | Self-closing inline, 1–2 short params |
-| Pipes | `@x \|k v\|` | **Avoid** — except for mid-body parameter switching |
+| Bare reference | `@name` | insert a definition; a use with no body |
+| Parenthesis form | `(name … name)` | **preferred** one-line use |
+| Block parenthesis form | `(name` / … / `name)` on own lines | a block spanning paragraphs |
+| Body form | `@name … name@` | multi-line containers; glued to a word |
+| Parameters | `@name(k: v, …)` | metadata; may span lines |
+| Positional | `@name(v1, v2)` | needs a header `#name(a, b)` |
+| Value-block use | `@name(…):` … `!!` | a long body |
+| Block definition | `#name … name#` | templates with `::param::`, `::body::` |
+| Value definition | `#name: … !!` | named content or data |
+| Entry | `+#name: … !!` | one item of a list built across files |
 
-Deep detail in [`reference/01-invocation-forms.md`](./reference/01-invocation-forms.md).
+A definition without `::body::` takes no body: its uses need no close.
+
+## Templates
+
+A bundled template supplies a manuscript's pieces (`title`, `author`, `date`,
+`abstract`, `chapter`, `note`, `references`, letter pieces, …) and its print
+look.
+
+```wit
+reference wit/paper
+
+(title Attention as a Moral Practice title)
+(author T. Greig author)
+
+(abstract
+This paper argues that attention is a moral act.
+abstract)
+
+(h2 Introduction h2)
+```
+
+Bundled: `wit/document`, `paper`, `thesis`, `report`, `letter`, `article`,
+`book`, `manuscript`. Swap without editing: `wit build essay.wit --template
+thesis -o essay.pdf`; `--paper letter` overrides the page size. Define a piece
+yourself to override it. Details in
+[`reference/10-document-assembly.md`](./reference/10-document-assembly.md).
+
+## Removed in 0.3 — don't write these
+
+`wit migrate <file|dir> -w` rewrites them. Run it only on 0.2 files: on 0.3
+prose it reads `word:value` as an old form.
+
+| 0.2 form | 0.3 form |
+|---|---|
+| `@x \|k v\|`, `\|flag!\|` | `@x(k: v)`, `@x(flag: true)` |
+| `#x \|\|a, b\|\|` | `#x(a, b)` |
+| `@x { k: v }` call, `@x(k v)` | `@x(k: v)` |
+| `@x k:v body x@` | `@x(k: v) body x@` |
+| form-fill use (`@x` + `k: v` lines) | `@x(k: v)` + body |
+| `...` body slot | `::body::` |
+| `{ k - v }` | `{ k: v }` |
+| `(if @x equals v)` | `(if @x is v)` |
 
 ## What to read when — manifest
 
@@ -123,70 +207,71 @@ Deep detail in [`reference/01-invocation-forms.md`](./reference/01-invocation-fo
 
 | If you're … | Read |
 |---|---|
-| Picking an invocation form, choosing between record-arg / scatter / pipes | [`reference/01-invocation-forms.md`](./reference/01-invocation-forms.md) |
-| Defining a new node, choosing between `#name: !!` and `#name name#` | [`reference/02-defs-and-captures.md`](./reference/02-defs-and-captures.md) |
-| Working with records, collections, conditionals, iteration, or tables | [`reference/03-data-records-iteration.md`](./reference/03-data-records-iteration.md) |
+| Choosing how to write a use, passing parameters | [`reference/01-invocation-forms.md`](./reference/01-invocation-forms.md) |
+| Defining a node: value vs block, headers, `::body::`, `literal`, `+#` | [`reference/02-defs-and-captures.md`](./reference/02-defs-and-captures.md) |
+| Records, collections, conditionals, iteration, tables | [`reference/03-data-records-iteration.md`](./reference/03-data-records-iteration.md) |
 
 **Content patterns**
 
 | If you're … | Read |
 |---|---|
 | Writing citations, building a bibliography | [`reference/04-citations.md`](./reference/04-citations.md) |
-| Building a self-organising document — TOCs, figure lists, see-also sidebars | [`reference/09-self-organising-documents.md`](./reference/09-self-organising-documents.md) |
-| Assembling a thesis / book / manual across many files | [`reference/10-document-assembly.md`](./reference/10-document-assembly.md) |
-| Rendering one source as multiple views (draft / final / slides / public / internal) | [`reference/12-faceted-content.md`](./reference/12-faceted-content.md) |
-| Maintaining a glossary, figures with numbering, or cross-references | [`reference/13-glossary-and-cross-references.md`](./reference/13-glossary-and-cross-references.md) |
-| Switching citation styles, doing footnotes, "ibid", multi-source refs | [`reference/14-citation-styles-and-footnotes.md`](./reference/14-citation-styles-and-footnotes.md) |
-| Picking the right shape for a specific document type (README, ADR, blog post, meeting notes, recipe, CV, etc.) | [`reference/15-common-document-genres.md`](./reference/15-common-document-genres.md) |
-| Reviewing a draft against the do/avoid checklist | [`reference/17-patterns-and-anti-patterns.md`](./reference/17-patterns-and-anti-patterns.md) |
+| TOCs, figure lists, see-also sidebars | [`reference/09-self-organising-documents.md`](./reference/09-self-organising-documents.md) |
+| Many files, templates (`reference wit/paper`) | [`reference/10-document-assembly.md`](./reference/10-document-assembly.md) |
+| One source, several views (draft / final / public / internal) | [`reference/12-faceted-content.md`](./reference/12-faceted-content.md) |
+| Glossary, numbered figures, cross-references | [`reference/13-glossary-and-cross-references.md`](./reference/13-glossary-and-cross-references.md) |
+| Citation styles, footnotes, ibid, multi-source refs | [`reference/14-citation-styles-and-footnotes.md`](./reference/14-citation-styles-and-footnotes.md) |
+| A specific genre (README, ADR, paper, letter, blog post, notes, recipe, CV …) | [`reference/15-common-document-genres.md`](./reference/15-common-document-genres.md) |
+| Reviewing a draft | [`reference/17-patterns-and-anti-patterns.md`](./reference/17-patterns-and-anti-patterns.md) |
 
 **Scripts**
 
 | If you're … | Read |
 |---|---|
-| Reaching for `<% %>` — the script bridge / `lh` API | [`reference/05-scripts-lh-bridge.md`](./reference/05-scripts-lh-bridge.md) |
-| Looking for a ready-made script recipe (word counts, auto-sort, ibid, etc.) | [`reference/11-derived-content-recipes.md`](./reference/11-derived-content-recipes.md) |
+| Reaching for `<% %>` — the `lh` bridge | [`reference/05-scripts-lh-bridge.md`](./reference/05-scripts-lh-bridge.md) |
+| Ready-made script recipes (word counts, sorting, ibid) | [`reference/11-derived-content-recipes.md`](./reference/11-derived-content-recipes.md) |
 
 **Renderer integration**
 
 | If you're … | Read |
 |---|---|
 | Building a custom renderer on `@witlang/runtime` | [`reference/06-custom-renderers.md`](./reference/06-custom-renderers.md) |
-| Using formatting beyond core HTML/Markdown (callouts, math, diagrams, footnotes, marginalia, charts) | [`reference/08-custom-nodes.md`](./reference/08-custom-nodes.md) |
+| Callouts, math, diagrams, footnotes, marginalia, `@node(type: …)` | [`reference/08-custom-nodes.md`](./reference/08-custom-nodes.md) |
 
 **Debugging**
 
 | If you're … | Read |
 |---|---|
-| Hitting a parse error, debugging an unclosed-node, or a render mismatch | [`reference/07-gotchas.md`](./reference/07-gotchas.md) |
+| A parse error, an unclosed node, output you didn't expect | [`reference/07-gotchas.md`](./reference/07-gotchas.md) |
 
-## Examples — tiered
+## Examples
 
 | File | Purpose |
 |---|---|
-| [`examples/quickstart.wit`](./examples/quickstart.wit) | Smallest correct doc — read first when you've never seen Wit |
-| [`examples/preferred.wit`](./examples/preferred.wit) | Realistic mini-document using only the cheat sheet's five shapes |
-| [`examples/blog-post.wit`](./examples/blog-post.wit) | Short essay with citations, callouts, pull quotes |
-| [`examples/readme.wit`](./examples/readme.wit) | Software project README — metadata, install steps, code blocks |
-| [`examples/decision-record.wit`](./examples/decision-record.wit) | Architecture decision record (ADR) with options table |
-| [`examples/multi-file-thesis/`](./examples/multi-file-thesis/) | Smallest realistic multi-file layout — root + shared/ + chapters/ |
-| [`examples/all-permutations.wit`](./examples/all-permutations.wit) | Exhaustive catalog of every shape with `[PREFERRED]` / `[AVOID]` markers — read only when you need to verify an exact form |
+| [`examples/quickstart.wit`](./examples/quickstart.wit) | Smallest correct document |
+| [`examples/preferred.wit`](./examples/preferred.wit) | A realistic mini-document in the preferred shapes |
+| [`examples/blog-post.wit`](./examples/blog-post.wit) | Essay with citations, callouts, pull quotes |
+| [`examples/readme.wit`](./examples/readme.wit) | Software README — metadata, install steps, code blocks |
+| [`examples/decision-record.wit`](./examples/decision-record.wit) | Architecture decision record with an options table |
+| [`examples/multi-file-thesis/`](./examples/multi-file-thesis/) | Root on `reference wit/thesis` + `shared/` + `chapters/` |
+| [`examples/all-permutations.wit`](./examples/all-permutations.wit) | Every 0.3 form — read to verify an exact shape |
 
 ## CLI
 
-```
-wit parse path/to/file.wit       # AST as JSON
-wit check path/to/file.wit       # validate, exit non-zero on errors
-wit build path/to/file.wit -o out.html
-wit tour  path/to/file.wit       # narrated walkthrough
+```sh
+wit check doc.wit                 # full dry run; exit 1 on errors
+wit build doc.wit -o doc.html     # also .md, .pdf; --fragment for a bare <article>
+wit fmt doc.wit -w                # re-indent without changing meaning
+wit tokens -e '(em x em)'         # how a snippet lexes
+wit migrate old/ -w               # rewrite 0.2 sources
 ```
 
 From a workspace clone: `node packages/cli/dist/bin.js <subcommand> …`.
 
 ## When in doubt
 
-1. Prefer a value-block def + bare ref for any named content.
-2. Prefer record-arg with `:` for any multi-param call.
-3. Prefer block-form defs (`#name … name#`) for long manuscript files.
-4. Read the topic-specific reference file before reaching for `<% %>`.
-5. Validate with `wit check` before reporting work done.
+1. Named content: `#name: … !!` + `@name`.
+2. One-line use: the parenthesis form.
+3. Repeated shape: a definition with a header; repeated list: data + `(each)`.
+4. Declarative `(if)` / `(each)` before `<% %>`.
+5. Run `wit check` before reporting work done.
