@@ -133,6 +133,16 @@ body {
 }
 .wit-doc blockquote p:last-child { margin-bottom: 0; }
 
+/* An aside is a callout: a tinted panel with an accent rule. */
+.wit-doc aside {
+  margin: 1em 0;
+  padding: 0.6em 1em;
+  background: var(--wit-faint);
+  border-left: 3px solid var(--wit-accent);
+  border-radius: 0 4px 4px 0;
+}
+.wit-doc aside p:last-child { margin-bottom: 0; }
+
 .wit-doc code {
   font-family: var(--wit-mono);
   font-size: 0.92em;
@@ -187,10 +197,26 @@ body {
 
 /* Print / PDF — the default pathway also targets paged output. Drop the
    canvas + page frame and let @page margins do the framing, the way a word
-   processor prints. Keep headings and figures from splitting across pages. */
-@page { margin: 1in; }
+   processor prints. Pages are numbered at the foot. Keep headings with what
+   follows and short blocks whole; a long table breaks between rows. */
+@page {
+  margin: 1in;
+  @bottom-center {
+    content: counter(page);
+    font-family: "Calibri", "Carlito", "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 9pt;
+    color: #5f6368;
+  }
+}
 
 @media print {
+  /* Paper is white whatever the screen's colour scheme. */
+  :root {
+    --wit-bg: #ffffff; --wit-ink: #202124; --wit-muted: #5f6368;
+    --wit-faint: #f1f3f4; --wit-rule: #d4d4d6; --wit-accent: #1a56db;
+    --wit-mark: #fff3a3; --wit-mark-ink: #202124; --wit-flag: #c5221f;
+  }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body { background: #fff; padding: 0; }
   .wit-doc {
     max-width: none;
@@ -201,8 +227,11 @@ body {
   }
   .wit-doc h1, .wit-doc h2, .wit-doc h3,
   .wit-doc h4, .wit-doc h5, .wit-doc h6 { break-after: avoid; }
-  .wit-doc figure, .wit-doc blockquote, .wit-doc pre,
-  .wit-doc table { break-inside: avoid; }
+  .wit-doc figure, .wit-doc blockquote, .wit-doc aside,
+  .wit-doc tr, .wit-doc img { break-inside: avoid; }
+  .wit-doc caption { break-after: avoid; }
+  /* Code wraps on paper — a long line would run off the page. */
+  .wit-doc pre { white-space: pre-wrap; overflow-wrap: anywhere; overflow: visible; }
   .wit-doc p { orphans: 3; widows: 3; }
 }
 `;
