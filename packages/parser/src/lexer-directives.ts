@@ -75,11 +75,13 @@ function scanPath(state: LexState, from: number): PathScan | null {
   return { path, endOffset: start + path.length };
 }
 
-// The argument must look like a path — `./x`, `../x`, `/x`, `~/x`, or
-// anything ending in `.wit` — so a wrapped prose line that happens to start
-// with the word ("reference to earlier work…") stays prose.
+// The argument must look like a path — `./x`, `../x`, `/x`, `~/x`,
+// anything ending in `.wit`, or a bundled format `wit/name` — so a
+// wrapped prose line that happens to start with the word ("reference to
+// earlier work…") stays prose.
 function isPathLike(path: string): boolean {
-  return /^(\.{1,2}\/|\/|~\/)/.test(path) || /\.wit$/.test(path);
+  return /^(\.{1,2}\/|\/|~\/)/.test(path) || /\.wit$/.test(path) ||
+    /^wit\/[A-Za-z][\w-]*$/.test(path);
 }
 
 function emitReferenceDirective(state: LexState, pathInfo: PathScan): void {

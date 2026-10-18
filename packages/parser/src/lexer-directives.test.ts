@@ -34,6 +34,14 @@ describe('tryReferenceDirective', () => {
     expect(toks[0].path).toBe('./sub/x.wit');
   });
 
+  it('lexes a bundled format name', () => {
+    expect(references('reference wit/paper\n')[0]?.path).toBe('wit/paper');
+  });
+
+  it('keeps prose that merely starts with "reference wit"', () => {
+    expect(references('reference wit/paper and more\n')).toHaveLength(0);
+  });
+
   it('strips trailing horizontal whitespace from the path', () => {
     const toks = references('reference ./a.wit   \n');
     expect(toks[0].path).toBe('./a.wit');
