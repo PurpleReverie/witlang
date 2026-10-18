@@ -460,6 +460,241 @@ close binding), C9 (` - ` re-splitting keys), C10 (mid-body pipe switching).
 - **Order:** prose safety (fix-order step 1) first, then pipe removal together
   with the form-fill work.
 
+**Further decisions (2026-10-18, after step 1 merged):**
+
+- **Old pipe syntax is a clear error after removal:**
+  `E_PIPE_SYNTAX_REMOVED: pipe params were removed in 0.3 — run wit migrate <file>`.
+  Release as 0.3.0.
+- **Mid-body param switching is dropped**, with no replacement syntax. Nothing
+  real uses it (only demos, docs and fixtures, here and in story-bible and
+  wit_writer_test), and it is broken today (C10). The documented alternatives
+  are child nodes (`@beat { mood: tense } … beat@`) and closeless marker nodes
+  (`@cue { mood: tense }`); record-arg is already closeless, so markers work today.
+- **A def without `...` takes no body, so its uses need no closing tag.** Today
+  the parser ignores this. It decides by looking for a matching `name@` anywhere
+  ahead, and the docs say a body given to a slot-less def is "silently dropped".
+  New rule:
+  1. A close pairs with the **nearest open** of the same name (replacing
+     "any matching close ahead"). A paired close means a body. This fixes the B10
+     greedy bind and gives record-arg-with-body (S1) a safe rule.
+  2. With no paired close, what is known about the name decides. A def without
+     `...`, or a void core name (`br`, `hr`, `img`, …), is closeless, with no error.
+     A def with `...`, or a core container (`section`, `div`, …), raises
+     `E_UNCLOSED_NODE` as today. A name defined nowhere keeps today's rule.
+  3. A close on a use of a slot-less def is an error (it replaces the silent drop).
+  4. Defs in referenced files count. The CLI pre-scans the reference graph's
+     tokens for defs (name → has `...`) and passes that to `parse`.
+
+  Rewrite `guides/gotchas.wit`, `guides/parameters.wit` and the skill's
+  `02-defs-and-captures.md`, which document the silent drop.
+
+**Pipe-removal plan.** Record-arg cannot yet carry what 640 pipe params carry.
+- Phase 0 (complete the replacements):
+  - nearest-open pairing and the closeless rule above;
+  - void core names;
+  - record-arg with a body (S1);
+  - structured record-arg values: collections, table rows, records (B4);
+  - form-fill with prose after the `key:` lines.
+- Phase 1 — `wit migrate` (token-level rewrite):
+  - `|k v|` → `{ k: v }`, `|x!|` → `{ x: true }`;
+  - positional → named (6 cases);
+  - drop `||captures||` (already inferred from `::name::`).
+
+  Run it over the 147 files. The `tests/rendered/` snapshots must stay
+  byte-identical, apart from pipe-specific pages and fixtures.
+- Phase 2 — remove pipe tokens, parser paths and `paramsSource: 'pipes'`;
+  `|` becomes plain text; add the E_PIPE_SYNTAX_REMOVED error; update the VS Code
+  grammar and LSP.
+- Phase 3 — rewrite docs and skill (333 website uses, 116 in skill `.md`),
+  then the changelog.
+
+### Decisions on open questions (2026-10-18)
+
+- **A14 (attach a node to a word): allow `@name` directly after a letter** when
+  `name` is a known node (core vocabulary or a def) and is not followed by `.`.
+  `H@sub 2 sub@O` works; `jane@uni.edu` stays an email.
+- **B16: loaded data and quoted values are literal text.** Unquoted values
+  written in source are still re-parsed as markup (keeps W-2's `_italic_`).
+- **C15: a def inside `(if)`/`(each)` is an error** ("definitions can't be
+  conditional — put the `(if)` inside the definition").
+- **B21: extend the built-in zero-dependency AsciiMath converter** — standard
+  symbol and function tables, `text()`, matrices, cases, display limits.
+- **Academic features (footnotes, numbering, cross-refs, citation engine, ToC)
+  wait until the bugs are resolved.**
+- **B7 (lists inside a sentence): a loop position on the item plus `(if)`.**
+  Each loop item exposes `@a.index`, 0-based to match `@list.0`. Separators
+  are written with ordinary conditionals, typically once inside a def, e.g.
+  `#authorlist`. Inline loops must stay inline (the B7 bug fix). No join node
+  and no separator syntax. Open detail: whether `@a.first`, `@a.last` and
+  `@a.count` come too, and what happens when a record already has a field with
+  that name.
+- **B15 (bibliography): `+` contributions form a list the author renders with
+  their own loop.** `+#bibliography: … !!` adds one entry per contribution, and
+  `(each @bibliography as entry) … (end)` iterates them; the author's loop
+  supplies the layout, which resolves the run-together entries. Today
+  `(each @bibliography …)` fails with E_NOT_ITERABLE because the contributions
+  are merged into one body. Still bugs to fix in collection:
+  - a file reached by two reference paths adds its entries twice, so record
+    each contribution once by file and position;
+  - entries should come in the order the `+` calls are met (R21).
+- **Prose-safety rules confirmed:** `reference` needs a path-like argument;
+  colon-scatter keys are lowercase standalone words with clean values; parens
+  must close on their own line. The lowercase form-fill key rule stands, and
+  `\:` forces a body to be prose — `note\: this is prose` already works.
+- **Drop the `key - value` separator; `key: value` everywhere.** `:` already
+  works in records, record-arg and form-fill, and splits at the first colon,
+  so `{ url: https://x.org, time: 10:30 }` is fine. There are 789 uses in 117
+  files; `wit migrate` rewrites them with the pipes. It also frees ` - ` inside
+  values and removes C9.
+- **Parameters use parens only (decided 2026-10-18).** `@x(k: v)` is the one
+  parameter syntax; `{ … }` record-arg is dropped for calls (`{}` stays for
+  record *data*, e.g. `#m: { a: 1 }`). Colon-scatter is dropped. Space-separated
+  parens (`@x(k v)`) are dropped; `key: value` only. Positional arguments stay
+  (`@cite(Weil, 1952)`). `equals` is dropped; `is` stays. This supersedes the
+  "record-arg with a body" wording above — the body form is
+  `@a(href: https://x.org) the site a@` — and the multi-line record-arg form.
+  Details (decided 2026-10-18):
+  - **Positional order comes from an optional def header in parens:**
+    `#cite(author, year)`, so `@cite(Weil, 1952)` binds by the header.
+    Without a header, captures are inferred from `::name::` and only named
+    calls work; a positional call to a header-less def is an error.
+  - **A named value runs until the next `key:` that is a parameter of that
+    node** — a declared or inferred capture, or a known attribute for a core
+    name. So `@img(src: a.png, alt: A ruler, 12 inches long)` keeps the whole
+    alt text. No quoting is needed (quotes occur naturally in prose values).
+    Splitting therefore needs the def's parameters: done at resolve time from
+    the raw parens text, or via the cross-file def pre-scan. Undefined names
+    fall back to splitting before any `, identifier:`. Leftover text that
+    can't be placed is an error, never dropped.
+  - **Only parens glued to the name are params** (`@weil (1952)` is prose,
+    as today). Inside them, parentheses balance, so
+    `href: https://en.wikipedia.org/wiki/Mercury_(planet)` stays whole; only an
+    unbalanced `)` in a value needs `\)`.
+  - **Params may span lines:**
+    ```wit
+    @card(
+      title: Delta
+      status: draft
+      owner: Mara Finch
+    )
+    ```
+    Rule 4 changes from "close on the same line" to "close before the next
+    blank line"; a blank line first is E_UNCLOSED_PAREN, which keeps the A11
+    protection. (Default chosen here — revisit if blank lines inside params
+    are wanted.)
+  - **Positional values with a comma are an error** when they give more pieces
+    than declared params: `@cite(Weil, S., 1952)` → "@cite takes 2 positional
+    arguments, got 3"; write it named instead.
+  - **Value splitting uses the node's declared params, "the previous value be
+    damned":** in `@img(src: a.png, alt: A ruler, size: 50%)` a `, size:` starts
+    a new param whenever `size` is a param of `img`. Core vocabulary declares
+    its params the same way defs do.
+
+**More decisions (2026-10-18):**
+- **Universal escape:** a backslash before any punctuation is literal,
+  everywhere, and disappears; a backslash before a letter, digit or space is
+  kept (`C:\Users`).
+- **The body slot gets a new, rarer symbol** — `...` is too common in prose.
+  Symbol to be chosen.
+- **Definitions declare how each param's value is read** — a modifier in the
+  def header (for example markup vs. literal). Syntax to be chosen.
+- **All `key: value` pairs go in the `( )` on the opening tag; none in the
+  body.** Form-fill bodies for uses are dropped: a body is always content.
+  `@dialogue(who: AARON)` followed by the body and `dialogue@`. This removes
+  the A6 class entirely, and the lowercase-key rule becomes moot.
+- **Loop items expose `@a.index` and `@a.count`.**
+- **Keep the `@card: … !!` use form** (now with params in parens).
+- **Bugs before releases:** discuss release timing after the fixes.
+- **Body slot is `::body::`** — the body is a reserved capture. `...` becomes
+  plain prose everywhere; `body` is a reserved param name.
+  `#aside\n@div(class: note) ::body:: div@\naside#`
+- **Value-reading modifier is a prefix word in the def header:**
+  `#link(literal href, label)`. The default is markup; `literal` means the value
+  is never read as Wit (URLs, emails, code). Core vocab declares e.g. `href`,
+  `src` as literal.
+- **Loop items expose `@a.index`, `@a.count` and `@a.last`:**
+  `(each @authors as a)@a(if @a.last)(else), (end)(end)`.
+- **Data defs keep form-fill** (`#weil:` followed by `author: Weil, S.` lines
+  and `!!` is a record). Only node *uses* lose it. The lowercase-key rule
+  therefore still applies to data-def value blocks.
+- **Proposed, not yet decided:**
+  - a universal escape: a backslash before any punctuation is literal,
+    everywhere, and the backslash disappears (today `\!`, `\(`, `\<` and `\...`
+    don't work);
+  - drop colon-scatter (`@x k:v body x@`), which record-arg with a body
+    replaces — the source of A7;
+  - drop parens (`@x(k v)` / `@x(k: v)` / positional), which overlaps
+    record-arg;
+  - keep `is` and drop `equals`.
+
+  If all are adopted, there are three call shapes: bare `@x`, record-arg
+  `@x { … }` with an optional body, and form-fill.
+- Still open: release timing (0.2.2 now vs. only 0.3.0).
+
+### Loose ends noted at the end of the design session (2026-10-19)
+
+- **Existing `body` captures:** about ten files (fixtures 25-content-in-captures,
+  `feature-tour.wit`, some docs) pass content through a `body:` form-fill field
+  into `::body::`. With form-fill uses gone, `wit migrate` turns that field into
+  the real body: `@card(title: My card)` followed by `Line one.` and `card@`.
+  The meaning is unchanged, because `::body::` is now the body slot.
+- **`!!` closes value blocks only:** defs (`#x: … !!`) and the kept use form
+  `@card(title: Delta): … !!`. It never closes an ordinary node use, so P0-1
+  stands.
+- **`index`, `count` and `last` are reserved field names (decided).** A record
+  that defines one is an error at the record itself, wherever it is written:
+  `#authors: [ { first: Simone, last: Weil } ] !!` → error at `last`
+  ("`last` is reserved for loop positions — rename it, e.g. `surname`"). So
+  `@a.last` is never ambiguous. `wit migrate` should flag existing records that
+  use these names.
+
+### Open design question: easier-to-type inline nodes (2026-10-19)
+
+The user finds `@a … a@` awkward to type all the time; `(a … a)` is easier
+(see `scratch/test.wit`). Today `(h1 … h1)` and `|h1 … h1|` are plain prose.
+Nothing has been decided. The options:
+
+1. **Editor auto-close, no language change.** Typing `@a ` makes VS Code insert
+   ` a@` after the cursor; renaming the open renames the close. No prose risk.
+   It only helps in VS Code. *Recommended first.*
+2. **`(name … name)` for inline nodes only**, with strict rules:
+   - it opens only when the word after `(` is a known node followed by a space,
+     so `(see figure 2)` and `(a) first item` stay prose;
+   - it needs a matching `name)` in the same paragraph, so `(a few)` stays prose;
+   - block nodes keep `@section … section@`;
+   - `if`, `each`, `else` and `end` stay reserved.
+
+   Example: `See (a(href: https://x.org) the site a) and (em really em).`
+   Remaining risk: a sentence with both `(a ` and a later `a)`. The
+   single-letter core names (`a`, `b`, `i`, `p`, `s`, `u`) make this likelier.
+3. **Anonymous close:**
+   - `(em really)` is unsafe — `(a few things)` would always become a link;
+   - `@em really @` is safe: a lone `@` closes the nearest open, but
+     `meet me @ home` then needs `\@`.
+
+Pipes (`|h1 … h1|`) are out: they are being removed, and `|x|` is common in
+math. Open question for the user: is the pain the `@` key itself, or typing the
+name twice? Decide after trying editor auto-close on real writing.
+
+### Found while planning (2026-10-18)
+
+- **P0-1 The stray pass treats `!!` after a same-line node as a close.** `!!` is
+  not a use-side closer (DS-21 short-close was never built;
+  `guides/composing.wit` says so), so `Say @em loud words !! now.` gives an empty
+  `<em>` and a split paragraph instead of keeping `!!` as text. Fix
+  `onBangBang` in `parser-stray.ts` to skip a same-line node, not close it.
+- **P0-2 A line break before a line-ending reference at paragraph end is lost.**
+  `Yours,\n@sig` → "Yours,— M. Finch". It is the mirror image of A9.
+- **P0-4 The colon after `https` is eaten in a parens value.**
+  `@a(href: https://x.org/a) …` → `href="https//x.org/a"`. The param splitter
+  treats the second `:` as a key separator.
+- **P0-5 A comma inside an unquoted named value silently truncates it.**
+  `@img(src: a.png, alt: A ruler, 12 inches long)` → `alt="A ruler"`; the rest
+  is dropped. Resolved by the "until the next matching `key:`" rule.
+- **P0-3 `@hr` only works with a blank line on both sides.** `@hr` alone in a
+  paragraph gives `<p><hr></p>`, and `@hr` followed by text on the next line gives
+  `E_UNCLOSED_NODE`. Fixed by void core names plus the B9 paragraph split.
+
 ### Found by the story-bible project (2026-08), not yet listed above
 
 - **S1 A record-arg can't take a body, and fails silently.** `@dialogue { who: AARON }`
