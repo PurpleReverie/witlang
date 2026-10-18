@@ -8,15 +8,16 @@ import {
 import type { NodeOpen } from './tokens.js';
 import { defEnd, usesBodyCapture } from './parser-closeless.js';
 import { endLineDefAtLineEnd } from './parser-stray-line-def.js';
-import { demoteInlineMark, isStrayInlineMark } from './parser-stray-inline.js';
+import { demoteInlineMark, isCitation, isStrayInlineMark } from './parser-stray-inline.js';
 
 // Every open is a candidate for the next `name@` close (nearest open wins).
 // Closeless names (void core names, definitions without a body slot) still
 // pair, so a close given to one is reported (E_BODY_WITHOUT_SLOT) instead
 // of becoming stray text; an empty `@hr hr@` is harmless.
 export function onNodeOpen(st: StrayState, i: number, name: string): number {
-  if (isStrayInlineMark(st, i)) return demoteInlineMark(st, i);
   const tok = st.tokens[i] as NodeOpen;
+  if (isCitation(st, i)) tok.closeless = true;
+  else if (isStrayInlineMark(st, i)) return demoteInlineMark(st, i);
   if (st.closeless.has(name)) tok.closeless = true;
   const valueBlock = opensValueBlock(st, i);
   st.scopes.push({

@@ -1,0 +1,5 @@
+#wit_labels: { figure: Fig. } !!
+
+@figure(src: a.png, caption: A lamp, id: a)
+
+See @ref(a).

@@ -1,0 +1,9 @@
+#wit_number_headings: h2 !!
+
+(h2(id: intro) Introduction h2)
+
+(h3 Scope h3)
+
+(h2 Method h2)
+
+See @ref(intro) and @ref(intro, number).

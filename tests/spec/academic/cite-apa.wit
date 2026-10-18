@@ -1,0 +1,9 @@
+#sources: [
+  { id: weil, author: Weil, Simone, year: 1952, title: Gravity and Grace, publisher: Routledge },
+  { id: murdoch, author: Murdoch, Iris, year: 1970, title: The Sovereignty of Good, publisher: Routledge },
+  { id: berger, author: Berger, John; Blomberg, Sven, year: 1972, title: Ways of Seeing, publisher: Penguin },
+] !!
+
+Attention is generous @cite(weil, p. 117). Murdoch agrees @cite(murdoch; berger). As @cite(weil, narrative: true) put it.
+
+@bibliography

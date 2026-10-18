@@ -26,6 +26,9 @@ export const CORE_VOCAB_NAMES: readonly string[] = [
   'row', 'col',
   // Other.
   'cite',
+  // Academic writing (runtime document pass): a cross-reference, a
+  // footnote, the table of contents, the notes list, the reference list.
+  'ref', 'fn', 'contents', 'footnotes', 'bibliography',
 ];
 
 
@@ -37,4 +40,5 @@ export const CORE_PARAMS: readonly string[] = [
   'href', 'src', 'alt', 'title', 'caption', 'rows', 'schema', 'type', 'header', 'size',
   'align', 'width', 'height', 'id', 'class', 'style', 'target', 'controls', 'cite', 'lang',
   'from', 'as', 'start', 'poster', 'loop', 'autoplay', 'muted',
+  'depth', 'narrative',
 ];

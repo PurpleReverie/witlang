@@ -77,7 +77,8 @@ function unusedDefinitions(resolved: ResolvedDocument, sources: readonly Block[]
   // library, used by whatever references it.
   if (scripted || !hasContent(resolved.children)) return [];
   return [...resolved.definitions.values()]
-    .filter((d) => d.loc.file === resolved.loc.file && !d.additive && !used.has(d.name))
+    .filter((d) => d.loc.file === resolved.loc.file && !d.additive && !used.has(d.name) &&
+      !d.name.startsWith('wit_')) // settings, read by the academic pass
     .map((d) => ({ code: 'W_UNUSED_DEFINITION' as const, message: `#${d.name} is defined but never used, so its text never appears`, loc: d.loc }));
 }
 

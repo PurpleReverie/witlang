@@ -54,6 +54,7 @@ import {
 } from './expander-splice.js';
 import { createLhBridge } from './lh-bridge.js';
 import { attachReferencedData, rebindArgs, rebindCoreArgs, referencedScalars } from './expander-args.js';
+import { academicPass } from './academic-pass.js';
 import { runScripts } from './script-runner.js';
 import { parse } from '@witlang/parser';
 
@@ -85,7 +86,7 @@ export function expand(resolved: ResolvedDocument): ExpandedDocument {
     // data (C17: `lh.inject(id, '@greet there')` couldn't see `#greet`).
     parseAndExpand: (src) => expand({ ...resolved, children: parse(src, '<inject>').children }).children,
   });
-  return runScripts(expanded, bridge);
+  return academicPass(runScripts(expanded, bridge), resolved);
 }
 
 function lookupsFromCtx(ctx: ExpandCtx): DataLookups {

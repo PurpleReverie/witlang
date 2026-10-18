@@ -7,8 +7,15 @@ import { demote, type StrayState } from './parser-stray-state.js';
 import type { NodeOpen } from './tokens.js';
 
 const INLINE_MARKS = new Set([
-  'em', 'strong', 'code', 'u', 's', 'sub', 'sup', 'mark', 'small', 'a', 'span', 'cite',
+  'em', 'strong', 'code', 'u', 's', 'sub', 'sup', 'mark', 'small', 'a', 'span', 'cite', 'fn',
 ]);
+
+// `@cite(weil, p. 117)` with no `cite@` in its paragraph is a citation,
+// which takes no body; `@cite Gravity and Grace cite@` is the <cite> mark.
+export function isCitation(st: StrayState, i: number): boolean {
+  const tok = st.tokens[i] as NodeOpen;
+  return tok.name === 'cite' && st.tokens[i + 1]?.kind === 'parenArgs' && !closesInParagraph(st, i, 'cite');
+}
 
 export function isStrayInlineMark(st: StrayState, i: number): boolean {
   const tok = st.tokens[i] as NodeOpen;

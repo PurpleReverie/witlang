@@ -7,7 +7,9 @@
 
 import type { Token } from './tokens.js';
 
-export const VOID_NAMES: ReadonlySet<string> = new Set(['br', 'hr', 'img']);
+export const VOID_NAMES: ReadonlySet<string> = new Set([
+  'br', 'hr', 'img', 'ref', 'contents', 'footnotes', 'bibliography',
+]);
 
 export function closelessNames(tokens: Token[], extra: Iterable<string> = []): Set<string> {
   const out = new Set<string>([...VOID_NAMES, ...extra]);

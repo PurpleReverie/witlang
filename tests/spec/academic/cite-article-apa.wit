@@ -1,0 +1,5 @@
+#sources: [{ id: smith, author: Smith, Ann, year: 2020, title: Lights at Sea, journal: Maritime History, volume: 12, issue: 2, pages: 44–61, doi: 10.1/abc }] !!
+
+See @cite(smith).
+
+@bibliography

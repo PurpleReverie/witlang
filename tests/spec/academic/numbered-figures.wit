@@ -1,0 +1,5 @@
+@figure(src: lamp.png, caption: The lamp room, id: lamp)
+
+@figure(src: gallery.png, caption: The gallery, id: gallery)
+
+Compare @ref(lamp) with @ref(gallery).

@@ -1,0 +1,7 @@
+#wit_number_headings: h2 !!
+
+@contents(depth: 1)
+
+(h2 Introduction h2)
+
+(h3 Scope h3)

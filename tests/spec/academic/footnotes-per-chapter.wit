@@ -1,0 +1,7 @@
+(h1(class: wit-chapter) One h1)
+
+A note.(fn First. fn)
+
+(h1(class: wit-chapter) Two h1)
+
+Another.(fn Second. fn)

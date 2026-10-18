@@ -16,8 +16,10 @@ export function parenFormAt(state: LexState): NodeOpen['parenForm'] | null {
   const { src, cur } = state;
   // Glued to a word or `@x` it is a call's params; after `)` it may follow
   // a statement or another use: `(each @xs as x)(em @x em)(end)`.
-  if (cur.offset > state.paragraphStart && /[\w@\]]/.test(src.charAt(cur.offset - 1))) return null;
   const name = openName(src, cur.offset);
+  // A footnote may touch the word it annotates: `night(fn … fn)`.
+  const glued = cur.offset > state.paragraphStart && /[\w@\]]/.test(src.charAt(cur.offset - 1));
+  if (glued && !(name === 'fn' && /\w/.test(src.charAt(cur.offset - 1)))) return null;
   if (name === '' || STATEMENT_WORDS.has(name) || !state.known.has(name)) return null;
   const from = cur.offset + 1 + name.length;
   if (!/^[ \t\n(]/.test(src.charAt(from))) return null;

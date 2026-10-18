@@ -27,7 +27,7 @@ const CORE_BLOCK_NAMES = new Set<string>([
   'ul', 'ol', 'li', 'dl', 'dt', 'dd', 'figure', 'figcaption',
   'table', 'thead', 'tbody', 'tfoot', 'tr', 'th', 'td', 'caption', 'row', 'col',
   'section', 'article', 'aside', 'header', 'footer', 'nav', 'main', 'div',
-  'mathblock', 'diagram',
+  'mathblock', 'diagram', 'contents', 'footnotes', 'bibliography',
 ]);
 
 export function isCoreBlockName(name: string): boolean {
