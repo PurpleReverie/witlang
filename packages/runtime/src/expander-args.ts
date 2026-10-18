@@ -14,7 +14,7 @@
 //
 // Functions ≤ 20 lines (RULES 2). File ≤ 350 lines (RULES 1).
 
-import { splitArgs, type NodeDef, type NodeUse, type Param } from '@witlang/parser';
+import { splitArgs, type DataValue, type NodeDef, type NodeUse, type Param } from '@witlang/parser';
 import { ExpanderError, RuntimeErrorCode, type RuntimeErrorCodeName } from './errors.js';
 
 const KEY_RE = /^([A-Za-z_][\w-]*):(?:\s|$)/;
@@ -79,4 +79,24 @@ function checkMissing(
 
 function fail(use: NodeUse, code: RuntimeErrorCodeName, message: string): never {
   throw new ExpanderError(code, message, use.loc);
+}
+
+// B12: a value that is one data reference (`@m.met` inside a loop) is
+// looked up once here, so a condition on its capture (`(if ::met::)`)
+// tests the data — `false` — rather than the reference text, which is
+// always present. Only scalars are kept; the capture text is unchanged.
+const LONE_REF = /^@([A-Za-z][\w-]*(?:\.[\w-]+)*)$/;
+
+export function referencedScalars(
+  use: NodeUse, lookup: (segments: string[]) => DataValue | null,
+): Map<string, string> {
+  const out = new Map<string, string>();
+  for (const p of use.params) {
+    const m = p.name === null ? null : LONE_REF.exec(p.value.trim());
+    const v = m === null ? null : lookup(m[1]!.split('.'));
+    if (v !== null && v.kind !== 'record' && v.kind !== 'collection') {
+      out.set(p.name!, v.kind === 'nullValue' ? 'null' : String(v.value));
+    }
+  }
+  return out;
 }

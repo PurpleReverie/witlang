@@ -7,7 +7,6 @@ spec.md › Records #6                                     # key - value removed
 spec.md › Conditionals #4                                # equals removed
 spec.md › Removed syntax #1                              # E_PIPE_SYNTAX_REMOVED
 spec.md › Removed syntax #2                              # E_REMOVED_SYNTAX
-spec.md › Worked example #1                              # header, positional, captures in conditions (B12)
 
 # 0.3 counterparts of the frozen old-syntax fixtures
 tests/spec/body/form-fill-use-is-prose                   # ::body:: slot; form-fill uses removed

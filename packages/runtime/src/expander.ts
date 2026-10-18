@@ -40,7 +40,7 @@ import {
   type Splice,
 } from './expander-inline.js';
 import { expandEntries, loopEntries } from './expander-entries.js';
-import { evaluateCondition, type DataLookups } from './expander-conditions.js';
+import { evaluateCondition, resolveAccessPath, type DataLookups } from './expander-conditions.js';
 import {
   createIterEnv,
   evalEachStatement,
@@ -50,7 +50,7 @@ import {
   type IterFrame,
 } from './expander-iteration.js';
 import { createLhBridge } from './lh-bridge.js';
-import { rebindArgs } from './expander-args.js';
+import { rebindArgs, referencedScalars } from './expander-args.js';
 import { runScripts } from './script-runner.js';
 import { parse } from '@witlang/parser';
 import { resolve } from './resolver.js';
@@ -441,10 +441,13 @@ function expandWithDef(rawUse: NodeUse, def: NodeDef, ctx: ExpandCtx): Splice {
   // M-W16: when captured params carry typed values (collection / record /
   // scalar), push them as an iteration-env frame so `(each @name)` and
   // `@name.field` inside the def body can resolve against the param.
+  const lookups = lookupsFromCtx(ctx);
+  const scalars = referencedScalars(use, (segments) =>
+    resolveAccessPath({ segments, loc: use.loc }, lookups));
   const frame = buildTypedParamFrame(use, def);
   if (frame !== null) ctx.iterEnv.push(frame);
   try {
-    const spliced = expandNodeDef({ use, def });
+    const spliced = expandNodeDef({ use, def, scalars });
     return expandSplice(spliced, ctx);
   } finally {
     ctx.depth--;

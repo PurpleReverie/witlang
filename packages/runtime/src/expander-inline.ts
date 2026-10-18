@@ -35,7 +35,9 @@ import type {
 } from '@witlang/parser';
 import { walkAccess } from './canonical-key.js';
 import { ExpanderError, RuntimeErrorCode } from './errors.js';
-import { expandInterpolationValue, substituteAll, textNode } from './expander-substitute.js';
+import {
+  conditionKey, expandInterpolationValue, substituteAll, textNode,
+} from './expander-substitute.js';
 
 export type Splice = (Block | Inline)[];
 
@@ -46,6 +48,8 @@ export type Splice = (Block | Inline)[];
 export interface ExpandDefArgs {
   use: NodeUse;
   def: NodeDef;
+  // Capture name → the scalar a lone `@ref` value names (expander-args.ts).
+  scalars?: Map<string, string>;
 }
 
 function isFieldKeyed(source: NodeUse['paramsSource']): boolean {
@@ -56,6 +60,7 @@ export function expandNodeDef(args: ExpandDefArgs): Splice {
   const env = isFieldKeyed(args.use.paramsSource)
     ? buildRecordCaptureEnv(args.use, args.def)
     : buildCaptureEnv(args.def.captures, args.use.params);
+  for (const [name, v] of args.scalars ?? []) env.set(conditionKey(name), v);
   // W-9: bodySlot is a def-side marker. Any `...` in the USE's body is
   // literal content and must not be re-substituted when the def-side
   // bodySlot splices the use body in. Convert use-body bodySlots to

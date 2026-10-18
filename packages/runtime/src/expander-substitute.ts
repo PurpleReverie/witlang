@@ -81,11 +81,17 @@ function substituteStatement(
   return [{ ...stmt, then: sub(stmt.then), else: stmt.else && sub(stmt.else) }];
 }
 
+// The env key holding the data a capture's lone `@ref` value names.
+export function conditionKey(name: string): string {
+  return `${name}\u0000value`;
+}
+
 // true / false for a condition on a capture; null when it tests data.
 function captureCondition(cond: Condition, env: Map<string, string>): boolean | null {
   const path = cond.kind === 'existenceCondition' ? cond.path : cond.left;
   if (path.capture !== true) return null;
-  const value = (env.get(path.segments[0]!) ?? '').trim();
+  const name = path.segments[0]!;
+  const value = (env.get(conditionKey(name)) ?? env.get(name) ?? '').trim();
   if (cond.kind === 'existenceCondition') return !['', 'false', 'null', '0'].includes(value);
   return value === scalarText(cond.right);
 }
