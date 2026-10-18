@@ -1203,6 +1203,7 @@ definition header; `literal` parameters are used as written.
 | Blocks      | `p`, `blockquote`, `pre`, `div` | `id`, `class` |
 | Sectioning  | `section`, `article`, `aside`, `header`, `footer`, `nav`, `main` | `id`, `class` |
 | Raw         | `@@name … name@@` (verbatim), `@@@name … name@@@` (frozen) — `code`, `pre`, `math`, `mathblock`, `diagram`, `style`, `script` | |
+| Academic    | `ref`, `fn`, `contents`, `footnotes`, `bibliography`; `cite` with an id | see Academic writing |
 
 `img` is void. `@node(type: x, …)` is an opaque pass-through for custom
 renderers. A definition may reuse a core name; it then replaces the core
@@ -1250,6 +1251,95 @@ header — or from child `@row`/`@col` nodes, whose cells may hold rich content.
 
 ```html expected
 <table><thead><tr><th>Site</th><th>Status</th></tr></thead><tbody><tr><td>Dunmore Head</td><td>operational</td></tr><tr><td>Carrick Point</td><td>maintenance</td></tr></tbody></table>
+```
+
+# Academic writing
+
+Numbering, cross-references, a table of contents, footnotes and citations
+are built in. Templates turn on what suits them (`wit/paper` numbers
+sections); a document sets or overrides each one with a definition.
+
+## Numbering and cross-references
+
+`#wit_number_headings: h2 !!` numbers headings from that level down. A
+figure, table or display equation with an `id` is numbered (all of them with
+`#wit_number_figures: true !!`). `@ref(id)` links to one by its number;
+`@ref(id, number)` gives the number alone. An unknown id is `E_UNKNOWN_LABEL`.
+
+```wit
+#wit_number_headings: h2 !!
+
+(h2(id: method) Method h2)
+
+@figure(src: lamp.png, caption: The lamp room, id: lamp)
+
+As @ref(method) shows, @ref(lamp) is the lamp room.
+```
+
+```html expected
+<h2 id="method"><span class="wit-number">1</span> Method</h2><figure id="lamp"><img src="lamp.png" alt="The lamp room"><figcaption>Figure 1. The lamp room</figcaption></figure><p>As <a href="#method">Section 1</a> shows, <a href="#lamp">Figure 1</a> is the lamp room.</p>
+```
+
+`#wit_labels: { figure: Fig. } !!` changes the words (`section`, `figure`,
+`table`, `equation`, `contents`). A heading inside a `wit-` piece (an
+abstract, a reference list) or with a class of its own is not numbered.
+
+## Contents
+
+`@contents(depth: n)` lists the headings, linked and nested, `n` levels deep
+(2 by default). Headings without an id get one from their words. A PDF gets
+bookmarks; Chrome's PDF can't print page numbers in the list.
+
+```wit
+@contents
+
+(h2 Introduction h2)
+
+(h3 Scope h3)
+```
+
+```html expected
+<nav class="wit-contents"><h2>Contents</h2><ul><li><a href="#introduction">Introduction</a><ul><li><a href="#scope">Scope</a></li></ul></li></ul></nav><h2 id="introduction">Introduction</h2><h3 id="scope">Scope</h3>
+```
+
+## Footnotes
+
+`(fn … fn)` is a footnote; it may touch the word before it. Notes are listed
+where `@footnotes` stands, or else before each chapter heading, before the
+reference list, and at the end. They are endnotes: Chrome's PDF can't place
+notes at the foot of a page.
+
+```wit
+The log survives.(fn Except for 1931. fn)
+```
+
+```html expected
+<p>The log survives.<sup class="wit-fnref"><a href="#fn-1" id="fnref-1">1</a></sup></p><section class="wit-footnotes"><ol><li id="fn-1">Except for 1931. <a href="#fnref-1" class="wit-backref">↩</a></li></ol></section>
+```
+
+## Citations
+
+Sources are records with an `id` in `#sources`, or `+#sources` entries, or a
+BibTeX file (`reference ./refs.bib`). Authors are `Last, First`, separated by
+`;`. `@cite(id)`, `@cite(id, p. 117)`, `@cite(a; b)` and
+`@cite(id, narrative: true)` format in the document's style —
+`#wit_citation_style: apa | mla | chicago !!`, APA by default.
+`@bibliography` lists the works cited (every source, when none is), sorted.
+An unknown id is `E_UNKNOWN_SOURCE`. With a body, `@cite … cite@` is still
+the `<cite>` element.
+
+```wit
+#sources: [
+  { id: weil, author: Weil, Simone, year: 1952, title: Gravity and Grace, publisher: Routledge },
+] !!
+
+Attention is generous @cite(weil, 117).
+
+@bibliography
+```
+
+```html expected
+<p>Attention is generous (Weil, 1952, p. 117).</p><section class="wit-bibliography"><h2>References</h2><p>Weil, S. (1952). <em>Gravity and Grace</em>. Routledge.</p></section>
 ```
 
 # Scalars
@@ -1317,6 +1407,7 @@ in.
 | `E_RESERVED_FIELD` | a record field named `index`, `count` or `last` |
 | `E_CONDITIONAL_DEFINITION` | a definition inside `(if …)` or `(each …)` |
 | `E_UNRESOLVED_REFERENCE` | `@name` with no definition |
+| `E_UNKNOWN_LABEL`, `E_UNKNOWN_SOURCE` | `@ref(id)` or `@cite(id)` naming nothing |
 | `E_CIRCULAR_REFERENCE`, `E_MISSING_REFERENCE_FILE` | reference graph problems |
 | `E_DUPLICATE_DEFINITION`, `E_PARTIAL_SHAPE_MISMATCH` | conflicting definitions |
 | `E_NOT_ITERABLE`, `E_AMBIGUOUS_RECORD_KEY`, `E_TYPE_MISMATCH` | data problems |

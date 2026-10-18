@@ -1,0 +1,170 @@
+=== html (exit 0) ===
+<article class="wit-doc"><h1>Papers &amp; theses</h1>
+<p>Numbered sections, cross-references, footnotes, a table of contents and
+citations are built in. Start from a template that turns on what a paper
+needs.</p>
+<pre>reference wit/paper
+reference ./refs.bib
+
+(title Attention as a Moral Practice title)
+(author T. Greig author)
+
+(h2(id: intro) Introduction h2)
+
+Attention is &quot;the rarest form of generosity&quot; @cite(weil1952, 117).(fn The
+phrase is from a letter of 1942. fn)
+
+(h2 Conclusion h2)
+
+As @ref(intro) argued, looking is already acting.
+
+@bibliography</pre>
+<h2>Templates</h2>
+<table><thead><tr><th>Template</th><th>Numbering</th><th>Citations</th></tr>
+</thead>
+<tbody><tr><td><code>wit/paper</code></td><td>sections from h2, figures</td><td>APA</td></tr>
+<tr><td><code>wit/apa</code></td><td>none — APA headings</td><td>APA 7</td></tr>
+<tr><td><code>wit/mla</code></td><td>none</td><td>MLA 9</td></tr>
+<tr><td><code>wit/thesis</code></td><td>chapters and sections</td><td>APA</td></tr>
+<tr><td><code>wit/report</code></td><td>chapters and sections</td><td>APA</td></tr>
+</tbody>
+</table>
+<p>Any setting can be changed in the document:</p>
+<pre>#wit_number_headings: h3 !!          ~ number from h3; `none` to turn off
+#wit_number_figures: true !!         ~ every captioned figure, not only those with an id
+#wit_citation_style: chicago !!      ~ apa, mla or chicago
+#wit_labels: { figure: Fig. } !!     ~ section, figure, table, equation, contents</pre>
+<h2>Cross-references</h2>
+<p>Give a heading, figure, table or display equation an <code>id</code>; refer to it
+with <code>@ref(id)</code>.</p>
+<pre>@figure(src: lamp.png, caption: The lamp room, id: lamp)
+
+@@mathblock(id: energy) E = mc^2 mathblock@@
+
+See @ref(lamp) and @ref(energy).   ~ See Figure 1 and Equation 1.
+@ref(lamp, number)                  ~ 1</pre>
+<p>An unknown id is <code>E_UNKNOWN_LABEL</code>.</p>
+<h2>Contents</h2>
+<pre>@contents             ~ two levels
+@contents(depth: 1)   ~ chapters only</pre>
+<p>The list links to each heading. A PDF also gets bookmarks. Chrome cannot print
+page numbers in the list.</p>
+<h2>Footnotes</h2>
+<pre>The keepers logged every night(fn Except during the 1931 earthquake. fn).</pre>
+<p>Notes are numbered through the document and listed where <code>@footnotes</code> stands — or, without it, before each chapter, before the
+reference list and at the end. They print as endnotes.</p>
+<h2>Citations</h2>
+<p>Sources come from a BibTeX file, or from records in the document:</p>
+<pre>#sources: [
+  { id: weil, author: Weil, Simone, year: 1952, title: Gravity and Grace, publisher: Routledge },
+  { id: smith, author: Smith, Ann; Jones, Bo, year: 2020, title: Lights at Sea, journal: Maritime History, volume: 12, issue: 2, pages: 44–61, doi: 10.1/abc },
+] !!</pre>
+<pre>@cite(weil)                    ~ (Weil, 1952)
+@cite(weil, 117)               ~ (Weil, 1952, p. 117)
+@cite(weil; smith)             ~ (Weil, 1952; Smith &amp; Jones, 2020)
+@cite(weil, narrative: true)   ~ Weil (1952)
+@bibliography                  ~ References, sorted</pre>
+<p>Fields: <code>author</code> (Last, First; separated by <code>;</code>), <code>year</code>, <code>title</code>, <code>publisher</code>, <code>place</code>, <code>journal</code>, <code>volume</code>, <code>issue</code>, <code>pages</code>, <code>doi</code>, <code>url</code>. In a chapter file, add one source at a time with <code>+#sources: { id: … } !!</code>. An unknown id is <code>E_UNKNOWN_SOURCE</code>.</p>
+<h2>See also</h2>
+<p><a href="/docs/write/templates/">Templates</a> · <a href="/docs/recipes/thesis/">A multi-file thesis</a></p>
+</article>
+
+=== md (exit 0) ===
+# Papers & theses
+
+Numbered sections, cross-references, footnotes, a table of contents and citations are built in. Start from a template that turns on what a paper needs.
+
+```
+reference wit/paper
+reference ./refs.bib
+
+(title Attention as a Moral Practice title)
+(author T. Greig author)
+
+(h2(id: intro) Introduction h2)
+
+Attention is "the rarest form of generosity" @cite(weil1952, 117).(fn The
+phrase is from a letter of 1942. fn)
+
+(h2 Conclusion h2)
+
+As @ref(intro) argued, looking is already acting.
+
+@bibliography
+```
+
+## Templates
+
+| Template | Numbering | Citations |
+| --- | --- | --- |
+| `wit/paper` | sections from h2, figures | APA |
+| `wit/apa` | none — APA headings | APA 7 |
+| `wit/mla` | none | MLA 9 |
+| `wit/thesis` | chapters and sections | APA |
+| `wit/report` | chapters and sections | APA |
+
+Any setting can be changed in the document:
+
+```
+#wit_number_headings: h3 !!          ~ number from h3; `none` to turn off
+#wit_number_figures: true !!         ~ every captioned figure, not only those with an id
+#wit_citation_style: chicago !!      ~ apa, mla or chicago
+#wit_labels: { figure: Fig. } !!     ~ section, figure, table, equation, contents
+```
+
+## Cross-references
+
+Give a heading, figure, table or display equation an `id`; refer to it with `@ref(id)`.
+
+```
+@figure(src: lamp.png, caption: The lamp room, id: lamp)
+
+@@mathblock(id: energy) E = mc^2 mathblock@@
+
+See @ref(lamp) and @ref(energy).   ~ See Figure 1 and Equation 1.
+@ref(lamp, number)                  ~ 1
+```
+
+An unknown id is `E_UNKNOWN_LABEL`.
+
+## Contents
+
+```
+@contents             ~ two levels
+@contents(depth: 1)   ~ chapters only
+```
+
+The list links to each heading. A PDF also gets bookmarks. Chrome cannot print page numbers in the list.
+
+## Footnotes
+
+```
+The keepers logged every night(fn Except during the 1931 earthquake. fn).
+```
+
+Notes are numbered through the document and listed where `@footnotes` stands — or, without it, before each chapter, before the reference list and at the end. They print as endnotes.
+
+## Citations
+
+Sources come from a BibTeX file, or from records in the document:
+
+```
+#sources: [
+  { id: weil, author: Weil, Simone, year: 1952, title: Gravity and Grace, publisher: Routledge },
+  { id: smith, author: Smith, Ann; Jones, Bo, year: 2020, title: Lights at Sea, journal: Maritime History, volume: 12, issue: 2, pages: 44–61, doi: 10.1/abc },
+] !!
+```
+
+```
+@cite(weil)                    ~ (Weil, 1952)
+@cite(weil, 117)               ~ (Weil, 1952, p. 117)
+@cite(weil; smith)             ~ (Weil, 1952; Smith & Jones, 2020)
+@cite(weil, narrative: true)   ~ Weil (1952)
+@bibliography                  ~ References, sorted
+```
+
+Fields: `author` (Last, First; separated by `;`), `year`, `title`, `publisher`, `place`, `journal`, `volume`, `issue`, `pages`, `doi`, `url`. In a chapter file, add one source at a time with `+#sources: { id: … } !!`. An unknown id is `E_UNKNOWN_SOURCE`.
+
+## See also
+
+[Templates](/docs/write/templates/) · [A multi-file thesis](/docs/recipes/thesis/)

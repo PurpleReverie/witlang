@@ -28,6 +28,8 @@ pre@@@
 (tbody
 (tr (td (code wit/document code) td) (td the default word-processor look td) (td Letter td) tr)
 (tr (td (code wit/paper code) td) (td an academic article td) (td A4 td) tr)
+(tr (td (code wit/apa code) td) (td an APA 7 student paper td) (td Letter td) tr)
+(tr (td (code wit/mla code) td) (td an MLA 9 paper td) (td Letter td) tr)
 (tr (td (code wit/thesis code) td) (td a thesis: title page, chapters on new pages, binding margin td) (td A4 td) tr)
 (tr (td (code wit/report code) td) (td a report: cover, summary page, "Page N of M" td) (td A4 td) tr)
 (tr (td (code wit/letter code) td) (td a formal letter td) (td A4 td) tr)
@@ -49,7 +51,7 @@ Every template defines the same pieces, so a manuscript builds with any of them.
 (tr (td (code dedication code), (code epigraph code) td) (td front matter for books and theses td) tr)
 (tr (td (code chapter code) td) (td a chapter heading; a new page in thesis, report and book td) tr)
 (tr (td (code note code), (code warning code) td) (td callouts td) tr)
-(tr (td (code references code) td) (td a reference list with hanging indents td) tr)
+(tr (td (code references code) td) (td a hand-written reference list with hanging indents — or use (a(href: /docs/write/academic/) citations a) td) tr)
 (tr (td (code from code), (code to code), (code subject code), (code closing code), (code signature code) td) (td letters td) tr)
 (tr (td @@@code @pagebreak code@@@, @@@code @scenebreak code@@@ td) (td a new page; a break between scenes td) tr)
 tbody)

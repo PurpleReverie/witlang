@@ -9,7 +9,8 @@ Where Wit is and what comes next. Pre-1.0, breaking changes are allowed under
 @@@code ::body:: code@@@, closeless uses, the parenthesis form, value-block uses,
 loop positions and entry lists, with the 0.2 forms removed and
 (code wit migrate code) to carry files across — plus bundled
-(a(href: /docs/write/templates/) templates a) and warnings. Two renderers (HTML,
+(a(href: /docs/write/templates/) templates a), warnings, and
+(a(href: /docs/write/academic/) numbering, cross-references, footnotes and citations a). Two renderers (HTML,
 Markdown), PDF through Chrome, the CLI and a VS Code extension ship. See the
 (a(href: /docs/project/changelog/) changelog a).
 
@@ -17,9 +18,10 @@ Markdown), PDF through Chrome, the CLI and a VS Code extension ship. See the
 
 @ul
 (li (strong Release 0.3.0 strong) — published packages. li)
-(li (strong 0.4: the real paper strong) — numbering and cross-references
-(@@@code @ref(id) code@@@), a table of contents, footnotes, and citations with a
-reference list in APA, MLA and Chicago. li)
+(li (strong Citations, further strong) — MLA short titles for an author's several
+works, APA 2020a/2020b, more entry types, more styles. li)
+(li (strong Page-aware PDF strong) — page footnotes and page numbers in the
+contents, through an optional paginator. li)
 ul@
 
 (h2 The 1.0 bar h2)

@@ -33,6 +33,7 @@ export const nav = [
       { title: 'Reuse: components & multi-file', slug: 'write/components', file: 'write/components.wit' },
       { title: 'Rendering & styling',            slug: 'write/rendering',  file: 'write/rendering.wit' },
       { title: 'Templates',                      slug: 'write/templates',  file: 'write/templates.wit' },
+      { title: 'Papers & theses',                slug: 'write/academic',   file: 'write/academic.wit' },
     ],
   },
   {

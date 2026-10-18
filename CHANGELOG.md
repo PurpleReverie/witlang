@@ -49,6 +49,18 @@ abstract, chapter, references, letter parts, …): document, paper, thesis,
 report, letter, article, book, manuscript. `wit build --template thesis`
 swaps one without editing the file.
 
+### Academic writing
+
+Numbered headings, figures, tables and equations (`#wit_number_headings`,
+`#wit_number_figures`); `@ref(id)` cross-references (`E_UNKNOWN_LABEL`);
+`@contents(depth: n)`; footnotes `(fn … fn)` as endnotes (`@footnotes`);
+citations `@cite(id)`, `@cite(id, p. 117)`, `@cite(a; b)`,
+`@cite(id, narrative: true)` from `#sources` records, `+#sources` entries or a
+BibTeX file (`reference ./refs.bib`), in APA 7, MLA 9 or Chicago author-date
+(`#wit_citation_style`), with `@bibliography` (`E_UNKNOWN_SOURCE`); templates
+`wit/apa` and `wit/mla`; numbering in `wit/paper`, `wit/thesis`,
+`wit/report`; PDF bookmarks.
+
 ### Removed
 
 Pipe parameters `|k v|` and capture lists `||a, b||`

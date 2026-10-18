@@ -19,6 +19,8 @@ abstract)
 </thead>
 <tbody><tr><td><code>wit/document</code></td><td>the default word-processor look</td><td>Letter</td></tr>
 <tr><td><code>wit/paper</code></td><td>an academic article</td><td>A4</td></tr>
+<tr><td><code>wit/apa</code></td><td>an APA 7 student paper</td><td>Letter</td></tr>
+<tr><td><code>wit/mla</code></td><td>an MLA 9 paper</td><td>Letter</td></tr>
 <tr><td><code>wit/thesis</code></td><td>a thesis: title page, chapters on new pages, binding margin</td><td>A4</td></tr>
 <tr><td><code>wit/report</code></td><td>a report: cover, summary page, &quot;Page N of M&quot;</td><td>A4</td></tr>
 <tr><td><code>wit/letter</code></td><td>a formal letter</td><td>A4</td></tr>
@@ -36,7 +38,7 @@ abstract)
 <tr><td><code>dedication</code>, <code>epigraph</code></td><td>front matter for books and theses</td></tr>
 <tr><td><code>chapter</code></td><td>a chapter heading; a new page in thesis, report and book</td></tr>
 <tr><td><code>note</code>, <code>warning</code></td><td>callouts</td></tr>
-<tr><td><code>references</code></td><td>a reference list with hanging indents</td></tr>
+<tr><td><code>references</code></td><td>a hand-written reference list with hanging indents — or use <a href="/docs/write/academic/">citations</a></td></tr>
 <tr><td><code>from</code>, <code>to</code>, <code>subject</code>, <code>closing</code>, <code>signature</code></td><td>letters</td></tr>
 <tr><td><code>@pagebreak</code>, <code>@scenebreak</code></td><td>a new page; a break between scenes</td></tr>
 </tbody>
@@ -105,6 +107,8 @@ wit build essay.wit -o essay.pdf
 | --- | --- | --- |
 | `wit/document` | the default word-processor look | Letter |
 | `wit/paper` | an academic article | A4 |
+| `wit/apa` | an APA 7 student paper | Letter |
+| `wit/mla` | an MLA 9 paper | Letter |
 | `wit/thesis` | a thesis: title page, chapters on new pages, binding margin | A4 |
 | `wit/report` | a report: cover, summary page, "Page N of M" | A4 |
 | `wit/letter` | a formal letter | A4 |
@@ -123,7 +127,7 @@ Every template defines the same pieces, so a manuscript builds with any of them.
 | `dedication`, `epigraph` | front matter for books and theses |
 | `chapter` | a chapter heading; a new page in thesis, report and book |
 | `note`, `warning` | callouts |
-| `references` | a reference list with hanging indents |
+| `references` | a hand-written reference list with hanging indents — or use [citations](/docs/write/academic/) |
 | `from`, `to`, `subject`, `closing`, `signature` | letters |
 | `@pagebreak`, `@scenebreak` | a new page; a break between scenes |
 
