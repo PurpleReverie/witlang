@@ -10,7 +10,7 @@
 // pre-pass; error locations therefore reflect the normalized text.
 
 import { CORE_VOCAB_NAMES } from './core-names.js';
-import { isAsciiDigit, isAsciiLetter, isAsciiPunctuation, isHandleChar } from './char.js';
+import { isAsciiPunctuation, isHandleChar } from './char.js';
 import {
   tryAdditivePrefix,
   tryBangBang,
@@ -320,8 +320,10 @@ function emitEmphasisClose(state: LexState, marker: '_' | '*'): void {
   state.tokens.push(tok);
 }
 
+// Any letter or digit, not only ASCII: `λ_1`, `café_menu` and `α*β*γ`
+// are words, not emphasis (B1).
 function isAlnum(c: string): boolean {
-  return isAsciiLetter(c) || isAsciiDigit(c);
+  return /[\p{L}\p{N}]/u.test(c);
 }
 
 function isPrecedingBoundary(state: LexState): boolean {

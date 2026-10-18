@@ -245,3 +245,17 @@ describe('pipes in prose stay literal (A4)', () => {
       .toContain('href="https://x.org"');
   });
 });
+
+describe('non-ASCII letters are word characters, not emphasis edges (B1)', () => {
+  it('leaves subscripts and compounds alone', () => {
+    expect(onePara('λ_1 and λ_2, café_menu and bar_.')).toBe('<p>λ_1 and λ_2, café_menu and bar_.</p>');
+  });
+
+  it('keeps an asterisk between Greek letters', () => {
+    expect(onePara('α*β*γ')).toBe('<p>α*β*γ</p>');
+  });
+
+  it('still emphasises a non-ASCII word', () => {
+    expect(onePara('the _naïve_ view')).toBe('<p>the <em>naïve</em> view</p>');
+  });
+});
