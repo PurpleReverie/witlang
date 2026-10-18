@@ -91,6 +91,20 @@ describe('runScripts — function decls become available to @scriptCall', () => 
   });
 });
 
+describe('runScripts — a declaration in an inline script', () => {
+  it('defines the function for a call later in the paragraph', () => {
+    const src = "<% function stamp() { return '1857'; } %>\nLogged in @scriptCall(stamp).\n";
+    const flat = JSON.stringify(pipeline(src).expanded.children);
+    expect(flat).toContain('1857');
+    expect(flat).not.toContain('function stamp');
+  });
+
+  it('still splices the value of an expression', () => {
+    const flat = JSON.stringify(pipeline('Total: <% 2 + 2 %> words.\n').expanded.children);
+    expect(flat).toContain('"4"');
+  });
+});
+
 describe('runScripts — scripts inside node bodies (B14)', () => {
   it('runs an inline script inside a section body', () => {
     const { expanded } = pipeline('@section Sum: <% 1 + 2 %>. section@\n');

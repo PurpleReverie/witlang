@@ -101,9 +101,17 @@ function spliceInlineScript(
   // Inline scripts evaluate to a single expression. Wrap in `return (...)`
   // so the runner sees the value. An empty `<% %>` yields nothing.
   if (block.content.trim() === '') return { value: '' };
+  // A declaration (`<% function stamp() { … } %>` in a line of prose) runs
+  // as a statement, so its functions reach later `@scriptCall`s.
+  if (DECLARATION.test(block.content)) {
+    executeBlockScript(block, bridge, env);
+    return { value: '' };
+  }
   const wrapped = `return (${block.content});`;
   return { value: invokeWrappedRaw(block, wrapped, bridge, env) };
 }
+
+const DECLARATION = /^\s*(function\s+[A-Za-z_$]|(const|let|var|class)\s)/;
 
 interface CapturedDecls {
   rewritten: string;
