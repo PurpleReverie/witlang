@@ -33,35 +33,59 @@ import type {
 type Closer = '|' | ')';
 
 export function lexParamState(state: LexState, closer: Closer): void {
-  let buf: RunBuf = freshBuf(state);
-  // M-W16: track `[`/`{` nesting so `,` inside a collection/record
-  // literal stays content instead of splitting the param slot.
-  const bracketDepth = { v: 0 };
+  const scan: ParamScan = { buf: freshBuf(state), depth: 0, separated: false, closer };
   while (state.cur.offset < state.src.length) {
     const c = state.src.charAt(state.cur.offset);
     if (c === '\n') break; // unclosed — parser diagnoses
-    if (c === closer && bracketDepth.v === 0) {
-      flushTextRun(state, buf); emitCloser(state, closer); return;
+    if (c === closer && scan.depth === 0) {
+      flushTextRun(state, scan.buf); emitCloser(state, closer); return;
     }
-    if (handleEscape(state, buf)) continue;
-    if (handleQuotedString(state, buf)) continue;
-    if (handleBracketDepth(state, buf, bracketDepth)) continue;
-    if (bracketDepth.v === 0 && handleComma(state, buf, closer)) {
-      buf = freshBuf(state); continue;
+    if (!stepSpecial(state, scan)) {
+      scan.buf.value += c;
+      advance(state);
     }
-    if (bracketDepth.v === 0 && handleHyphen(state, buf, closer)) {
-      buf = freshBuf(state); continue;
-    }
-    if (bracketDepth.v === 0 && handleColon(state, buf, closer)) {
-      buf = freshBuf(state); continue;
-    }
-    if (bracketDepth.v === 0 && handleBang(state, buf, closer)) {
-      buf = freshBuf(state); continue;
-    }
-    buf.value += c;
-    advance(state);
   }
-  flushTextRun(state, buf);
+  flushTextRun(state, scan.buf);
+}
+
+// Scan state for one `(…)` / `|…|` run.
+interface ParamScan {
+  buf: RunBuf;
+  // M-W16: `[`/`{` nesting, so `,` inside a collection/record literal stays
+  // content instead of splitting the param slot.
+  depth: number;
+  // One key/value separator per slot: in `href: https://x.org` only the
+  // first `:` separates; the one after `https` is content.
+  separated: boolean;
+  closer: Closer;
+}
+
+// Consume one structural construct; false when the char is plain content.
+function stepSpecial(state: LexState, scan: ParamScan): boolean {
+  if (handleEscape(state, scan.buf) || handleQuotedString(state, scan.buf)) return true;
+  const depth = { v: scan.depth };
+  if (handleBracketDepth(state, scan.buf, depth)) {
+    scan.depth = depth.v;
+    return true;
+  }
+  return scan.depth === 0 && stepSeparator(state, scan);
+}
+
+function stepSeparator(state: LexState, scan: ParamScan): boolean {
+  const { buf, closer } = scan;
+  if (handleComma(state, buf, closer)) return nextSlot(state, scan, false);
+  if (!scan.separated &&
+      (handleHyphen(state, buf, closer) || handleColon(state, buf, closer))) {
+    return nextSlot(state, scan, true);
+  }
+  if (handleBang(state, buf, closer)) return nextSlot(state, scan, scan.separated);
+  return false;
+}
+
+function nextSlot(state: LexState, scan: ParamScan, separated: boolean): true {
+  scan.buf = freshBuf(state);
+  scan.separated = separated;
+  return true;
 }
 
 // M-W16: track open/close of `[`/`]` and `{`/`}` so structural separators

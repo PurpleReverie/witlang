@@ -9,7 +9,6 @@ spec.md › Parameters #4                                  # glued statement aft
 spec.md › Parameters #5                                  # balanced parens in values; https colon (P0-4)
 spec.md › Parameters #6                                  # multi-line params
 spec.md › Parameters #7                                  # blank line inside params: error at the paren
-spec.md › Parameters #8                                  # params + body; https colon (P0-4)
 spec.md › Positional parameters #1                       # def header + positional; inline parens (A13)
 spec.md › Positional parameters #2                       # E_TOO_MANY_ARGUMENTS
 spec.md › Positional parameters #3                       # E_POSITIONAL_WITHOUT_HEADER
