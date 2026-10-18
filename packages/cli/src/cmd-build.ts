@@ -219,6 +219,7 @@ function emitPdf(
 function runChromePdf(
   chrome: string, html: string, outAbs: string, outLabel: string, io: CliIo,
 ): number {
+  if (!prepareOutput(outAbs, io)) return 1;
   const tmpHtml = path.join(os.tmpdir(), `wit-${process.pid}-${Date.now()}.html`);
   try {
     fs.writeFileSync(tmpHtml, html, 'utf8');
@@ -240,6 +241,23 @@ function runChromePdf(
   }
   io.stdout(`wrote ${outLabel}\n`);
   return 0;
+}
+
+// C20: a missing output folder is reported, and an old PDF is removed
+// first — otherwise a Chrome that couldn't write left the stale file in
+// place and the build reported success.
+function prepareOutput(outAbs: string, io: CliIo): boolean {
+  if (!fs.existsSync(path.dirname(outAbs))) {
+    io.stderr(`wit build: the output folder ${path.dirname(outAbs)} does not exist\n`);
+    return false;
+  }
+  try {
+    fs.rmSync(outAbs, { force: true });
+    return true;
+  } catch (err) {
+    io.stderr(`wit build: cannot replace ${outAbs}: ${(err as Error).message}\n`);
+    return false;
+  }
 }
 
 // Headless-capable browsers to try, in order. `WIT_CHROME`, when set,

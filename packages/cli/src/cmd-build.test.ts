@@ -71,6 +71,26 @@ describe('runBuild', () => {
     }
   });
 
+  it('fails instead of keeping a stale PDF when the browser writes nothing (C20)', () => {
+    const file = path.join(tmpDir, 'a.wit');
+    const out = path.join(tmpDir, 'stale.pdf');
+    fs.writeFileSync(file, '@h1 Hi h1@\n');
+    fs.writeFileSync(out, 'old pdf');
+    const prev = process.env['WIT_CHROME'];
+    process.env['WIT_CHROME'] = '/usr/bin/true';
+    try {
+      const { io, cap } = mkIo();
+      expect(runBuild([file, '-o', out], io)).toBe(1);
+      expect(cap.err).toMatch(/PDF generation failed/);
+      expect(fs.existsSync(out)).toBe(false);
+      expect(runBuild([file, '-o', path.join(tmpDir, 'nope', 'a.pdf')], io)).toBe(1);
+      expect(cap.err).toMatch(/does not exist/);
+    } finally {
+      if (prev === undefined) delete process.env['WIT_CHROME'];
+      else process.env['WIT_CHROME'] = prev;
+    }
+  });
+
   it('--raw emits a full document with a reset only, no default theme', () => {
     const file = path.join(tmpDir, 'a.wit');
     const out = path.join(tmpDir, 'a.html');
