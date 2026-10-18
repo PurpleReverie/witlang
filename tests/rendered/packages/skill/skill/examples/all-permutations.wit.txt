@@ -76,7 +76,8 @@ Line one<br> line two.</p>
 </ul>
 <h2>7. Raw and scripts</h2>
 <code>x &lt; y, accent teal</code><pre>#not_a_def: stays text !!</pre>
-<code>nothing {{expands}} here</code><style>.lead { color: teal }</style><math><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><msup><mi>z</mi><mn>2</mn></msup></mrow></math><p>The paper has 4200 words; two plus two is 4.</p>
+<code>nothing {{expands}} here</code><style>.lead { color: teal }</style><p><math><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><msup><mi>z</mi><mn>2</mn></msup></mrow></math></p>
+<p>The paper has 4200 words; two plus two is 4.</p>
 <p>The system says: hello, world.</p>
 <div data-type="callout" data-tone="info"><p>A callout a custom renderer draws.</p>
 </div>
@@ -249,7 +250,7 @@ By Smith, Brown, Jones.
 
 `nothing {{expands}} here`
 
-x^2 + y^2 = z^2
+`x^2 + y^2 = z^2`
 
 The paper has 4200 words; two plus two is 4.
 

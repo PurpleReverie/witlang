@@ -165,9 +165,12 @@ const INLINE_CORE = new Set([
 ]);
 
 export function paragraphForInlineCore(block: Block): Block {
-  if (block.kind !== 'nodeUse' || block.raw === true) return block;
+  if (block.kind !== 'nodeUse') return block;
+  // Inline math (`@@math … math@@`) alone in its paragraph is prose too.
+  const inlineMath = block.raw === true && block.name === 'math';
+  if (block.raw === true && !inlineMath) return block;
   const dataRef = block.access !== undefined && block.access.length > 0;
-  if (!dataRef && !INLINE_CORE.has(block.name)) return block;
+  if (!dataRef && !inlineMath && !INLINE_CORE.has(block.name)) return block;
   const use: NodeUse = { ...block, inline: true };
   return { kind: 'paragraph', children: [use], loc: structuredClone(block.loc) };
 }
