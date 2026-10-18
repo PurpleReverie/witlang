@@ -67,51 +67,110 @@ body { font-size: 12pt; line-height: 1.6; }
 .wit-doc .wit-bibliography { break-before: page; }
 .wit-doc .wit-bibliography h2 { font-size: 22pt; margin: 3em 0 1.5em; }
 .wit-doc .wit-bibliography p { text-align: left; }</style><h1 class="wit-title">On Attention</h1>
+<p class="wit-subtitle">Looking as Labour</p>
 <p class="wit-author">Mara Finch</p>
 <p class="wit-date">2026</p>
-<h1 class="wit-chapter"><span class="wit-number">1</span> Introduction</h1>
-<p>Attention, as Simone Weil, <em>Gravity and Grace</em> (1952), p. 117 argued, is the rarest form of
-generosity — and the easiest to mistake for something else.</p>
-<p>Berger complicates this (John Berger, <em>Ways of Seeing</em> (1972), p. 9) by insisting that we never
-look at one thing alone: the act of looking is laden with the
-histories of prior looking, with what the institution funding the
-looker is willing to pay for.</p>
-<p>What this thesis adds is the claim that attention, so understood,
-is <em>labour</em> — and that the failure to recognise it as such has
-moral consequence.</p>
-<h1 class="wit-chapter"><span class="wit-number">2</span> Labour</h1>
-<div data-type="callout" data-tone="info"><p>Building on Hannah Arendt, <em>The Human Condition</em> (1958), ch. 3, this chapter distinguishes labour from
-work and locates attention firmly within the labour register.</p>
+<section class="wit-abstract"><h2>Abstract</h2>
+<p>This thesis argues that attention is labour, and that failing to see it
+as such has moral consequence.</p>
+</section>
+<nav class="wit-contents"><h2>Contents</h2>
+<ul><li><a href="#introduction"><span class="wit-number">1</span> Introduction</a><ul><li><a href="#looking"><span class="wit-number">1.1</span> Looking is never alone</a></li>
+</ul>
+</li>
+<li><a href="#labour-2"><span class="wit-number">2</span> Labour</a><ul><li><a href="#labour"><span class="wit-number">2.1</span> Attention as labour</a></li>
+</ul>
+</li>
+</ul>
+</nav>
+<h1 id="introduction" class="wit-chapter"><span class="wit-number">1</span> Introduction</h1>
+<p>Attention, as Weil (1952) argued, is the rarest form
+of generosity (Weil, 1952, p. 117) — and the easiest to mistake for
+something else.<sup class="wit-fnref"><a href="#fn-1" id="fnref-1">1</a></sup></p>
+<h2 id="looking"><span class="wit-number">1.1</span> Looking is never alone</h2>
+<p>Berger complicates this (Berger, 1972, p. 9) by insisting that we never
+look at one thing alone: the act of looking is laden with the histories
+of prior looking, with what the institution funding the looker is
+willing to pay for.</p>
+<p>What this thesis adds, in <a href="#labour">Section 2.1</a>, is the claim that attention, so
+understood, is <em>labour</em>.</p>
+<section class="wit-footnotes"><ol><li id="fn-1">The remark comes from her notebooks, published after
+her death. <a href="#fnref-1" class="wit-backref">↩</a></li>
+</ol>
+</section>
+<h1 id="labour-2" class="wit-chapter"><span class="wit-number">2</span> Labour</h1>
+<div data-type="callout" data-tone="info"><p>Building on (Arendt, 1958, ch. 3), this chapter distinguishes labour from
+work and locates attention within the labour register.</p>
 </div>
+<h2 id="labour"><span class="wit-number">2.1</span> Attention as labour</h2>
 <p>The labour reading hinges on three points. First, attention is
 expended — it takes time and energy. Second, that expenditure is
-not recoverable; one cannot put attention back into the pot the way
-one can with capital. Third, the asymmetry of who attends, and for
-whom, is political.</p>
+not recoverable.<sup class="wit-fnref"><a href="#fn-2" id="fnref-2">2</a></sup> Third, the asymmetry of who attends, and for whom, is
+political — the point <a href="#looking">Section 1.1</a> began with.</p>
 <aside><p>Arendt does not extend her labour analysis to attention explicitly.
 The connection is mine.</p>
 </aside>
+<section class="wit-footnotes"><ol start="2"><li id="fn-2">Unlike capital, attention cannot be put back into
+the pot. <a href="#fnref-2" class="wit-backref">↩</a></li>
+</ol>
+</section>
+<section class="wit-bibliography"><h2>References</h2>
+<p>Arendt, H. (1958). <em>The Human Condition</em>. University of Chicago Press.</p>
+<p>Berger, J. (1972). <em>Ways of Seeing</em>. Penguin.</p>
+<p>Weil, S. (1952). <em>Gravity and Grace</em>. Routledge.</p>
+</section>
 </article>
 
 === md (exit 0) ===
 # On Attention
 
+Looking as Labour
+
 Mara Finch
 
 2026
 
+## Abstract
+
+This thesis argues that attention is labour, and that failing to see it as such has moral consequence.
+
+## Contents
+
+- [1 Introduction](#introduction)
+  - [1.1 Looking is never alone](#looking)
+- [2 Labour](#labour-2)
+  - [2.1 Attention as labour](#labour)
+
 # 1 Introduction
 
-Attention, as Simone Weil, *Gravity and Grace* (1952), p. 117 argued, is the rarest form of generosity — and the easiest to mistake for something else.
+Attention, as Weil (1952) argued, is the rarest form of generosity (Weil, 1952, p. 117) — and the easiest to mistake for something else.<sup>[1](#fn-1)</sup>
 
-Berger complicates this (John Berger, *Ways of Seeing* (1972), p. 9) by insisting that we never look at one thing alone: the act of looking is laden with the histories of prior looking, with what the institution funding the looker is willing to pay for.
+## 1.1 Looking is never alone
 
-What this thesis adds is the claim that attention, so understood, is *labour* — and that the failure to recognise it as such has moral consequence.
+Berger complicates this (Berger, 1972, p. 9) by insisting that we never look at one thing alone: the act of looking is laden with the histories of prior looking, with what the institution funding the looker is willing to pay for.
+
+What this thesis adds, in [Section 2.1](#labour), is the claim that attention, so understood, is *labour*.
+
+1. The remark comes from her notebooks, published after
+her death. [↩](#fnref-1)
 
 # 2 Labour
 
-Building on Hannah Arendt, *The Human Condition* (1958), ch. 3, this chapter distinguishes labour from work and locates attention firmly within the labour register.
+Building on (Arendt, 1958, ch. 3), this chapter distinguishes labour from work and locates attention within the labour register.
 
-The labour reading hinges on three points. First, attention is expended — it takes time and energy. Second, that expenditure is not recoverable; one cannot put attention back into the pot the way one can with capital. Third, the asymmetry of who attends, and for whom, is political.
+## 2.1 Attention as labour
+
+The labour reading hinges on three points. First, attention is expended — it takes time and energy. Second, that expenditure is not recoverable.<sup>[2](#fn-2)</sup> Third, the asymmetry of who attends, and for whom, is political — the point [Section 1.1](#looking) began with.
 
 > Arendt does not extend her labour analysis to attention explicitly. The connection is mine.
+
+1. Unlike capital, attention cannot be put back into
+the pot. [↩](#fnref-2)
+
+## References
+
+Arendt, H. (1958). *The Human Condition*. University of Chicago Press.
+
+Berger, J. (1972). *Ways of Seeing*. Penguin.
+
+Weil, S. (1952). *Gravity and Grace*. Routledge.

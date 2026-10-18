@@ -1,4 +1,0 @@
-~ The citation shape, defined once. Change it here to restyle every
-~ source.
-
-#source(author, title, year): ::author::, _::title::_ (::year::) !!

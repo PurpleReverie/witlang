@@ -1,7 +1,0 @@
-~ Every source, named once. Chapters build page-level citations on these.
-
-reference ./schema.wit
-
-#weil: @source(Simone Weil, Gravity and Grace, 1952) !!
-#berger: @source(John Berger, Ways of Seeing, 1972) !!
-#arendt: @source(Hannah Arendt, The Human Condition, 1958) !!

@@ -1,21 +1,22 @@
-~ Chapter 2. Exports #chapter_two.
+~ Chapter 2. Exports #chapter_two and adds the one source only it cites.
 
-reference ../shared/sources.wit
 reference ../shared/types.wit
 
-#arendt_labour: @arendt, ch. 3 !!
++#sources: { id: arendt, author: Arendt, Hannah, year: 1958, title: The Human Condition, publisher: University of Chicago Press, place: Chicago } !!
 
 #chapter_two
 @info
-Building on @arendt_labour, this chapter distinguishes labour from
-work and locates attention firmly within the labour register.
+Building on @cite(arendt, ch. 3), this chapter distinguishes labour from
+work and locates attention within the labour register.
 info@
+
+(h2(id: labour) Attention as labour h2)
 
 The labour reading hinges on three points. First, attention is
 expended — it takes time and energy. Second, that expenditure is
-not recoverable; one cannot put attention back into the pot the way
-one can with capital. Third, the asymmetry of who attends, and for
-whom, is political.
+not recoverable.(fn Unlike capital, attention cannot be put back into
+the pot. fn) Third, the asymmetry of who attends, and for whom, is
+political — the point @ref(looking) began with.
 
 @aside
 Arendt does not extend her labour analysis to attention explicitly.

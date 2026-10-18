@@ -1,23 +1,23 @@
-~ Chapter 1. Exports #chapter_one and names the citations it uses.
+~ Chapter 1. Exports #chapter_one. Its sources (weil1952, berger1972)
+~ come from ../shared/refs.bib, which the root references.
 
-reference ../shared/sources.wit
 reference ../shared/types.wit
-
-#weil_attention: @weil, p. 117 !!
-#berger_looking: @berger, p. 9 !!
 
 ~ No ::body:: slot, so the root uses it closeless: `@chapter_one`.
 
 #chapter_one
-Attention, as @weil_attention argued, is the rarest form of
-generosity — and the easiest to mistake for something else.
+Attention, as @cite(weil1952, narrative: true) argued, is the rarest form
+of generosity @cite(weil1952, 117) — and the easiest to mistake for
+something else.(fn The remark comes from her notebooks, published after
+her death. fn)
 
-Berger complicates this (@berger_looking) by insisting that we never
-look at one thing alone: the act of looking is laden with the
-histories of prior looking, with what the institution funding the
-looker is willing to pay for.
+(h2(id: looking) Looking is never alone h2)
 
-What this thesis adds is the claim that attention, so understood,
-is _labour_ — and that the failure to recognise it as such has
-moral consequence.
+Berger complicates this @cite(berger1972, 9) by insisting that we never
+look at one thing alone: the act of looking is laden with the histories
+of prior looking, with what the institution funding the looker is
+willing to pay for.
+
+What this thesis adds, in @ref(labour), is the claim that attention, so
+understood, is _labour_.
 chapter_one#

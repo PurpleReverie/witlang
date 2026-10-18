@@ -1,14 +1,24 @@
-~ Root file. `reference wit/thesis` brings the bundled thesis template
-~ (title block, chapter headings, page layout). Each chapter file exports
-~ one definition; the root owns the headings and the order.
+~ Root file. `reference wit/thesis` brings the thesis template: title
+~ page, numbered chapters on new pages, APA citations. Sources come from
+~ shared/refs.bib and from `+#sources` entries in the chapters. Each
+~ chapter file exports one definition; the root owns the order.
 
 reference wit/thesis
+reference ./shared/refs.bib
 reference ./chapters/01-introduction.wit
 reference ./chapters/02-argument.wit
 
 (title On Attention title)
+(subtitle Looking as Labour subtitle)
 (author Mara Finch author)
 (date 2026 date)
+
+(abstract
+This thesis argues that attention is labour, and that failing to see it
+as such has moral consequence.
+abstract)
+
+@contents
 
 (chapter Introduction chapter)
 
@@ -17,3 +27,5 @@ reference ./chapters/02-argument.wit
 (chapter Labour chapter)
 
 @chapter_two
+
+@bibliography
