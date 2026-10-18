@@ -65,7 +65,18 @@ reference list and at the end. They print as endnotes.</p>
 @cite(weil, 117; smith, 50)    ~ (Weil, 1952, p. 117; Smith &amp; Jones, 2020, p. 50)
 @cite(weil, narrative: true)   ~ Weil (1952)
 @bibliography                  ~ References, sorted</pre>
-<p>Fields: <code>author</code> (Last, First; separated by <code>;</code>), <code>year</code>, <code>title</code>, <code>publisher</code>, <code>place</code>, <code>journal</code>, <code>volume</code>, <code>issue</code>, <code>pages</code>, <code>doi</code>, <code>url</code>. A <code>#sources</code> list, <code>+#sources</code> entries and <code>.bib</code> files all count together; in a chapter file, add one source at a time with <code>+#sources: { id: … } !!</code>. An unknown id is <code>E_UNKNOWN_SOURCE</code>.</p>
+<p>Fields: <code>author</code> (Last, First; separated by <code>;</code>), <code>year</code>, <code>title</code>, <code>publisher</code>, <code>place</code>, <code>journal</code>, <code>volume</code>, <code>issue</code>, <code>pages</code>, <code>doi</code>, <code>url</code>, and for other kinds of work <code>booktitle</code>, <code>editor</code>, <code>school</code>, <code>degree</code>, <code>institution</code>, <code>number</code>, <code>site</code>, <code>short</code> — chapters, theses, reports and web pages are
+recognised by them, or set <code>type</code>. A <code>#sources</code> list, <code>+#sources</code> entries and <code>.bib</code> files all count together; in a chapter file, add one source at a time with <code>+#sources: { id: … } !!</code>. An unknown id is <code>E_UNKNOWN_SOURCE</code>.</p>
+<h2>A house style</h2>
+<p>A journal&#39;s own style is a library, kept in a template or the project:</p>
+<pre>#wit_citation(surnames, year, locator)
+::surnames:: ::year::(if ::locator::): ::locator::(end)
+wit_citation#
+
+#wit_reference(author, year, title, journal)
+::author:: — ::title:: (::year::).(if ::journal::) ::journal::.(end)
+wit_reference#</pre>
+<p>Each definition takes the fields its header names; <code>@cite</code> and <code></code> then use it.</p>
 <h2>See also</h2>
 <p><a href="/docs/write/templates/">Templates</a> · <a href="/docs/recipes/thesis/">A multi-file thesis</a></p>
 </article>
@@ -165,7 +176,23 @@ Sources come from a BibTeX file, or from records in the document:
 @bibliography                  ~ References, sorted
 ```
 
-Fields: `author` (Last, First; separated by `;`), `year`, `title`, `publisher`, `place`, `journal`, `volume`, `issue`, `pages`, `doi`, `url`. A `#sources` list, `+#sources` entries and `.bib` files all count together; in a chapter file, add one source at a time with `+#sources: { id: … } !!`. An unknown id is `E_UNKNOWN_SOURCE`.
+Fields: `author` (Last, First; separated by `;`), `year`, `title`, `publisher`, `place`, `journal`, `volume`, `issue`, `pages`, `doi`, `url`, and for other kinds of work `booktitle`, `editor`, `school`, `degree`, `institution`, `number`, `site`, `short` — chapters, theses, reports and web pages are recognised by them, or set `type`. A `#sources` list, `+#sources` entries and `.bib` files all count together; in a chapter file, add one source at a time with `+#sources: { id: … } !!`. An unknown id is `E_UNKNOWN_SOURCE`.
+
+## A house style
+
+A journal's own style is a library, kept in a template or the project:
+
+```
+#wit_citation(surnames, year, locator)
+::surnames:: ::year::(if ::locator::): ::locator::(end)
+wit_citation#
+
+#wit_reference(author, year, title, journal)
+::author:: — ::title:: (::year::).(if ::journal::) ::journal::.(end)
+wit_reference#
+```
+
+Each definition takes the fields its header names; `@cite` and `` then use it.
 
 ## See also
 

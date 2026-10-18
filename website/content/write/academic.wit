@@ -104,10 +104,30 @@ pre@@@
 Fields: (code author code) (Last, First; separated by (code ; code)), (code year code),
 (code title code), (code publisher code), (code place code), (code journal code),
 (code volume code), (code issue code), (code pages code), (code doi code),
-(code url code). A (code #sources code) list, (code +#sources code) entries and (code .bib code)
+(code url code), and for other kinds of work (code booktitle code), (code editor code),
+(code school code), (code degree code), (code institution code), (code number code),
+(code site code), (code short code) — chapters, theses, reports and web pages are
+recognised by them, or set (code type code). A (code #sources code) list, (code +#sources code) entries and (code .bib code)
 files all count together; in a chapter file, add one source at a time with
 @@@code +#sources: { id: … } !! code@@@. An unknown id is
 (code E_UNKNOWN_SOURCE code).
+
+(h2 A house style h2)
+
+A journal's own style is a library, kept in a template or the project:
+
+@@@pre
+#wit_citation(surnames, year, locator)
+::surnames:: ::year::(if ::locator::): ::locator::(end)
+wit_citation#
+
+#wit_reference(author, year, title, journal)
+::author:: — ::title:: (::year::).(if ::journal::) ::journal::.(end)
+wit_reference#
+pre@@@
+
+Each definition takes the fields its header names; (code @cite code) and
+(code @bibliography code) then use it.
 
 (h2 See also h2)
 

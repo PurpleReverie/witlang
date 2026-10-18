@@ -35,9 +35,9 @@ reference wit/apa
 `#wit_citation_style` wins over the template's. `wit build paper.wit
 --template mla -o paper.pdf` restyles without editing the file.
 
-Known limits: MLA doesn't add short titles to tell one author's works
-apart; APA doesn't add `2020a` / `2020b`. No note-and-bibliography
-(footnote-citation) style — cite in text and footnote the commentary.
+No note-and-bibliography (footnote-citation) style ships — cite in text
+and footnote the commentary, or write one as a library
+([04](./04-citations.md#a-house-style-as-a-library)).
 
 ## Footnotes
 
@@ -70,7 +70,7 @@ Every log was read twice.(fn Once for weather, once for work. fn)
 
 Notes after the last `@footnotes` are listed at the end.
 
-Markdown output keeps the same shape: a `<sup>` link and a numbered list.
+In Markdown, footnotes are native: `[^1]` and `[^1]: text`.
 
 ## Notes that aren't footnotes
 

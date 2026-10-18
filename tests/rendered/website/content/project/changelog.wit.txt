@@ -41,7 +41,8 @@ manuscript. <code>wit build --template thesis</code> swaps one without editing
 the file.</p>
 <h3>Academic writing</h3>
 <p>Numbered headings, figures, tables and equations; <code>@ref(id)</code> cross-references; <code>@contents</code>; footnotes <code>(fn … fn)</code> as
-endnotes; citations <code>@cite(id, p. 117)</code> from <code>#sources</code> records or a BibTeX file, in APA 7, MLA 9 or Chicago author-date, with <code>@bibliography</code>; templates <code>wit/apa</code> and <code>wit/mla</code>; PDF
+endnotes; citations <code>@cite(id, p. 117)</code> from <code>#sources</code> records or a BibTeX file — books, articles, chapters, theses, reports, web
+pages — in APA 7, MLA 9 or Chicago author-date, with <code>@bibliography</code>, or in a house style defined as <code>#wit_reference</code> / <code>#wit_citation</code>; native Markdown footnotes; templates <code>wit/apa</code> and <code>wit/mla</code>; PDF
 bookmarks. See <a href="/docs/write/academic/">Papers &amp; theses</a>.</p>
 <h3>Removed</h3>
 <p>Pipe parameters <code>|k v|</code> and capture lists <code>||a, b||</code> (<code>E_PIPE_SYNTAX_REMOVED</code>); <code>{ … }</code> calls and
@@ -172,7 +173,7 @@ A syntax redesign: one way to pass parameters, a real body slot, and prose that 
 
 ### Academic writing
 
-Numbered headings, figures, tables and equations; `@ref(id)` cross-references; `@contents`; footnotes `(fn … fn)` as endnotes; citations `@cite(id, p. 117)` from `#sources` records or a BibTeX file, in APA 7, MLA 9 or Chicago author-date, with `@bibliography`; templates `wit/apa` and `wit/mla`; PDF bookmarks. See [Papers & theses](/docs/write/academic/).
+Numbered headings, figures, tables and equations; `@ref(id)` cross-references; `@contents`; footnotes `(fn … fn)` as endnotes; citations `@cite(id, p. 117)` from `#sources` records or a BibTeX file — books, articles, chapters, theses, reports, web pages — in APA 7, MLA 9 or Chicago author-date, with `@bibliography`, or in a house style defined as `#wit_reference` / `#wit_citation`; native Markdown footnotes; templates `wit/apa` and `wit/mla`; PDF bookmarks. See [Papers & theses](/docs/write/academic/).
 
 ### Removed
 

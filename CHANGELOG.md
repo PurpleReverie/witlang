@@ -56,8 +56,11 @@ Numbered headings, figures, tables and equations (`#wit_number_headings`,
 `@contents(depth: n)`; footnotes `(fn … fn)` as endnotes (`@footnotes`);
 citations `@cite(id)`, `@cite(id, p. 117)`, `@cite(a; b)`,
 `@cite(id, narrative: true)` from `#sources` records, `+#sources` entries or a
-BibTeX file (`reference ./refs.bib`), in APA 7, MLA 9 or Chicago author-date
-(`#wit_citation_style`), with `@bibliography` (`E_UNKNOWN_SOURCE`); templates
+BibTeX file (`reference ./refs.bib`) — books, articles, chapters, theses,
+reports, web pages — in APA 7, MLA 9 or Chicago author-date
+(`#wit_citation_style`), or a house style defined as `#wit_reference` /
+`#wit_citation`, with `@bibliography` (`E_UNKNOWN_SOURCE`); native Markdown
+footnotes; templates
 `wit/apa` and `wit/mla`; numbering in `wit/paper`, `wit/thesis`,
 `wit/report`; PDF bookmarks.
 

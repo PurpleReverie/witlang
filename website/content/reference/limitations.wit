@@ -41,7 +41,6 @@ thead@
 @tbody
 @tr (td PDF needs a system Chrome or Chromium td) (td install one, or set @@@code WIT_CHROME code@@@ td) tr@
 @tr (td a table of contents has no page numbers; footnotes print as endnotes td) (td Chrome's PDF can't do either; links and bookmarks stand in td) tr@
-@tr (td MLA doesn't add a short title for one author's several works; APA has no 2020a / 2020b td) (td write the title in prose, or keep years distinct td) tr@
 @tr (td no watch mode td) (td run (code wit build code) from your editor or a file watcher td) tr@
 @tr (td source config is JSON only td) (td use @@@code wit.sources.json code@@@ td) tr@
 tbody@

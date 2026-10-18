@@ -34,9 +34,8 @@ There's a new runtime pass after expansion and scripts, and before rendering
 5. formats citations and the reference list.
 
 It **lowers** to the core nodes the renderers already draw (`a`, `sup`, `ol`,
-`li`, `span` with `wit-` classes), so render-html barely changes. In Markdown a
-footnote is a `<sup>` link and the notes a numbered list (native `[^1]` is a
-possible later step). Templates style the classes.
+`li`, `span` with `wit-` classes), so render-html barely changes. In Markdown
+footnotes are native: `[^1]` and `[^1]: text`. Templates style the classes.
 
 ## Syntax (proposed)
 

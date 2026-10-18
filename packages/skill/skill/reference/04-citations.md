@@ -21,8 +21,16 @@ it, …`, then a `References` section with both entries, sorted.
 
 ## Sources
 
-A source is a record with an `id`. Fields: `author`, `year`, `title`,
-`publisher`, `place`, `journal`, `volume`, `issue`, `pages`, `doi`, `url`.
+A source is a record with an `id`. Fields: `author`, `editor`, `year`,
+`title`, `short`, `publisher`, `place`, `journal`, `booktitle`, `volume`,
+`issue`, `pages`, `school`, `degree`, `institution`, `number`, `site`, `doi`,
+`url`, `type`.
+
+The kind of work comes from its fields, or `type:` (`book`, `article`,
+`chapter`, `thesis`, `report`, `web`): `journal` → article, `booktitle` →
+chapter (with `editor`, `pages`), `school` → thesis (`degree: PhD`),
+`institution` → report (`number`), a `url` with no publisher → web page
+(`site`); otherwise a book.
 
 - Authors are `Last, First`, separated by `;`:
   `author: Berger, John; Blomberg, Sven`. A name without a comma (an
@@ -92,10 +100,34 @@ Two authors join with `&`; three or more give `et al.`. An unknown id is
 ## `@bibliography`
 
 A `References` section (`Works Cited` in MLA) of the works cited, sorted
-by author, year and title. With nothing cited it lists every source — a
+by author, year and title. One author's works of one year get `1952a`,
+`1952b` in APA and Chicago; in MLA, citations of an author with several
+works add a short title — `short:`, else the title up to a colon. With nothing cited it lists every source — a
 reading list. Notes waiting to be listed go before it (see
 [14](./14-citation-styles-and-footnotes.md#footnotes)). Define
 `#bibliography` yourself to replace it.
+
+## A house style as a library
+
+A journal's style needs no change to Wit. In a template or a project file,
+define the entry and the in-text form; each takes the fields its header
+names (any source field, plus `surnames`, `locator`, `narrative`), empty
+when a source lacks one:
+
+```wit
+#wit_citation(surnames, year, locator)
+::surnames:: ::year::(if ::locator::): ::locator::(end)
+wit_citation#
+
+#wit_reference(author, year, title, journal, publisher)
+(strong ::author:: strong) — ::title:: (::year::).(if ::journal::) ::journal::.(end)(if ::publisher::) ::publisher::.(end)
+wit_reference#
+
+#wit_labels: { references: Literature } !!
+```
+
+`@cite(weil, 117; smith)` then reads `(Weil 1952: 117; Smith and Jones
+2020)`; `@bibliography` uses `#wit_reference` for every entry.
 
 ## Naming ideas
 

@@ -61,8 +61,10 @@ the file.
 Numbered headings, figures, tables and equations; @@@code @ref(id) code@@@
 cross-references; @@@code @contents code@@@; footnotes @@@code (fn … fn) code@@@ as
 endnotes; citations @@@code @cite(id, p. 117) code@@@ from @@@code #sources code@@@
-records or a BibTeX file, in APA 7, MLA 9 or Chicago author-date, with
-@@@code @bibliography code@@@; templates (code wit/apa code) and (code wit/mla code); PDF
+records or a BibTeX file — books, articles, chapters, theses, reports, web
+pages — in APA 7, MLA 9 or Chicago author-date, with
+@@@code @bibliography code@@@, or in a house style defined as
+@@@code #wit_reference code@@@ / @@@code #wit_citation code@@@; native Markdown footnotes; templates (code wit/apa code) and (code wit/mla code); PDF
 bookmarks. See (a(href: /docs/write/academic/) Papers & theses a).
 
 (h3 Removed h3)

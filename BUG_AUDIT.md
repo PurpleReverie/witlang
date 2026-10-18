@@ -44,8 +44,7 @@ merged, tagged or pushed. Spec conformance: every case in `docs/spec.md` and
 - **Academic features** built: numbering, `@ref`, `@contents`, footnotes,
   citations (APA/MLA/Chicago, `#sources` or `.bib`), `wit/apa`, `wit/mla`
   (`docs/plan/academic-features.md`).
-- **Not done:** C3 (diagram/figcaption unwrap regexes, low risk); MLA short
-  titles and APA 2020a/b.
+- **Not done:** C3 (diagram/figcaption unwrap regexes, low risk).
 
 ## Status — 2026-10-18, branch `fix/prose-safety`
 

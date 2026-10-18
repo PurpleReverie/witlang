@@ -1321,12 +1321,20 @@ The log survives.(fn Except for 1931. fn)
 
 Sources are records with an `id` in `#sources`, or `+#sources` entries, or a
 BibTeX file (`reference ./refs.bib`). Authors are `Last, First`, separated by
-`;`. `@cite(id)`, `@cite(id, p. 117)`, `@cite(a, 3; b, 7)` and
+`;`. A source's kind — book, article, chapter, thesis, report, web page —
+comes from its fields (`journal`, `booktitle`, `school`, `institution`, a
+`url` alone) or `type:`. `@cite(id)`, `@cite(id, p. 117)`, `@cite(a, 3; b, 7)` and
 `@cite(id, narrative: true)` format in the document's style —
 `#wit_citation_style: apa | mla | chicago !!`, APA by default.
 `@bibliography` lists the works cited (every source, when none is), sorted.
 An unknown id is `E_UNKNOWN_SOURCE`. With a body, `@cite … cite@` is still
-the `<cite>` element.
+the `<cite>` element. APA and Chicago suffix one author's works of one year
+(`1952a`); MLA adds a short title (`short:`, else the title up to a colon)
+for an author with several works.
+
+A house style is a library: definitions `#wit_reference(…)` and
+`#wit_citation(…)`, in a template or the project, format the entries and the
+in-text citations from the fields their headers name.
 
 ```wit
 #sources: [
