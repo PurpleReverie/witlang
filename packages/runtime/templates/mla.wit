@@ -1,0 +1,40 @@
+~ wit/mla — an MLA 9 paper. US Letter, 1 in margins, 12 pt Times
+~ double-spaced, the heading block at the top left (author, then
+~ affiliation for the course and instructor, then the date), a centred
+~ title, MLA citations and Works Cited on its own page.
+
+reference ./paper.wit
+
+#wit_number_headings: none !!
+#wit_number_figures: true !!
+#wit_citation_style: mla !!
+
+@@style
+:root { --wit-sans: "Times New Roman", Times, "Liberation Serif", serif; --wit-page: 8.5in; --wit-pad: 1in; }
+@page {
+  size: letter;
+  margin: 1in;
+  @bottom-center { content: none; }
+  @top-right { content: counter(page); font-family: "Times New Roman", Times, serif; font-size: 12pt; }
+}
+body { font-size: 12pt; line-height: 2; }
+.wit-doc { hyphens: manual; }
+.wit-doc p { text-align: left; margin: 0; }
+.wit-doc :where(p:not([class])) { text-indent: 0.5in; }
+.wit-doc .wit-author, .wit-doc .wit-affiliation, .wit-doc .wit-date { font-size: 12pt; text-align: left; color: var(--wit-ink); margin: 0; }
+/* The heading block (author, course, date) comes before the title, however
+   the manuscript orders them. */
+.wit-doc { display: flex; flex-direction: column; }
+.wit-doc .wit-author, .wit-doc .wit-affiliation, .wit-doc .wit-date { order: -2; }
+.wit-doc .wit-title, .wit-doc .wit-subtitle { order: -1; }
+.wit-doc .wit-title { font-size: 12pt; font-weight: 400; text-align: center; margin: 0; }
+.wit-doc .wit-subtitle { font-size: 12pt; font-style: normal; text-align: center; color: var(--wit-ink); margin: 0; }
+.wit-doc .wit-abstract, .wit-doc .wit-keywords { display: none; }
+.wit-doc h1.wit-chapter, .wit-doc h2, .wit-doc h3 { font-size: 12pt; font-weight: 700; text-align: left; margin: 0; }
+.wit-doc blockquote { font-size: 12pt; margin: 0 0 0 0.5in; }
+.wit-doc figcaption, .wit-doc caption { font-size: 12pt; }
+.wit-doc .wit-bibliography { break-before: page; }
+.wit-doc .wit-bibliography h2 { text-align: center; font-weight: 400; margin: 0; }
+.wit-doc .wit-bibliography p { font-size: 12pt; padding-left: 0.5in; text-indent: -0.5in; margin: 0; }
+.wit-doc .wit-footnotes { font-size: 12pt; }
+style@@

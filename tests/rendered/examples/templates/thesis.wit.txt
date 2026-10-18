@@ -57,7 +57,16 @@ body { font-size: 12pt; line-height: 1.6; }
 .wit-doc .wit-references { break-before: page; }
 .wit-doc .wit-references h2 { font-size: 22pt; margin: 3em 0 1.5em; }
 .wit-doc .wit-references p { text-align: left; }
-@media print { .wit-doc a { color: inherit; text-decoration: none; } }</style><h1 class="wit-title">The Keeper&#39;s Log</h1>
+@media print { .wit-doc a { color: inherit; text-decoration: none; } }
+.wit-doc h1.wit-chapter .wit-number { display: block; font-size: 13pt; font-weight: 400; letter-spacing: 0.08em; margin-bottom: 0.4em; }
+.wit-doc h1.wit-chapter .wit-number::before { content: "Chapter "; }
+.wit-doc .wit-contents { break-before: page; }
+.wit-doc .wit-contents h2 { font-size: 22pt; margin: 3em 0 1.5em; }
+.wit-doc .wit-contents > ul > li { margin-top: 0.6em; font-weight: 700; }
+.wit-doc .wit-contents ul ul { font-weight: 400; }
+.wit-doc .wit-bibliography { break-before: page; }
+.wit-doc .wit-bibliography h2 { font-size: 22pt; margin: 3em 0 1.5em; }
+.wit-doc .wit-bibliography p { text-align: left; }</style><h1 class="wit-title">The Keeper&#39;s Log</h1>
 <p class="wit-subtitle">Light, Labour, and Solitude on the New Zealand Coast, 1870–1990</p>
 <p class="wit-author">Mara Finch</p>
 <p class="wit-affiliation">A thesis submitted for the degree of Doctor of Philosophy
@@ -71,16 +80,16 @@ keepers made sense of their lives.</p>
 </section>
 <section class="wit-dedication"><p>For the keepers, and those who waited for them.</p>
 </section>
-<h1 class="wit-chapter">Introduction</h1>
+<h1 class="wit-chapter"><span class="wit-number">1</span> Introduction</h1>
 <blockquote class="wit-epigraph"><p>The light must be kept burning, whatever else is neglected.
 — Marine Department instructions, 1874</p>
 </blockquote>
 <p>Lighthouse keeping in New Zealand began in 1859 with the light at Pencarrow
 Head, kept by Mary Bennett — the country&#39;s first and only woman keeper.</p>
-<h2>Sources and method</h2>
+<h2><span class="wit-number">1.1</span> Sources and method</h2>
 <p>The logs survive unevenly. Some stations kept every volume; others lost
 whole decades to damp, fire or tidy-minded officials.</p>
-<h1 class="wit-chapter">The Work of the Light</h1>
+<h1 class="wit-chapter"><span class="wit-number">2</span> The Work of the Light</h1>
 <p>A keeper&#39;s day was governed by the lamp. Wicks were trimmed, lenses
 polished, and the clockwork that turned the apparatus was wound every few
 hours through the night.</p>
@@ -107,17 +116,17 @@ This thesis reads the daily logs kept at six New Zealand lighthouses as a record
 
 For the keepers, and those who waited for them.
 
-# Introduction
+# 1 Introduction
 
 > The light must be kept burning, whatever else is neglected. — Marine Department instructions, 1874
 
 Lighthouse keeping in New Zealand began in 1859 with the light at Pencarrow Head, kept by Mary Bennett — the country's first and only woman keeper.
 
-## Sources and method
+## 1.1 Sources and method
 
 The logs survive unevenly. Some stations kept every volume; others lost whole decades to damp, fire or tidy-minded officials.
 
-# The Work of the Light
+# 2 The Work of the Light
 
 A keeper's day was governed by the lamp. Wicks were trimmed, lenses polished, and the clockwork that turned the apparatus was wound every few hours through the night.
 

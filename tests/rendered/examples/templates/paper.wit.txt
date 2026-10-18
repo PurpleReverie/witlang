@@ -57,7 +57,11 @@ body { font-size: 11pt; line-height: 1.45; }
 .wit-doc ul, .wit-doc ol { margin: 0.5em 0; }
 .wit-doc .wit-references h2 { margin-top: 2em; }
 .wit-doc .wit-references p { text-align: left; font-size: 10pt; }
-@media print { .wit-doc a { color: inherit; text-decoration: none; } }</style><h1 class="wit-title">Attention as a Moral Practice</h1>
+@media print { .wit-doc a { color: inherit; text-decoration: none; } }
+.wit-doc .wit-contents h2 { text-align: center; font-size: 11pt; }
+.wit-doc .wit-bibliography h2 { margin-top: 2em; }
+.wit-doc .wit-bibliography p { text-align: left; font-size: 10pt; }
+.wit-doc .wit-footnotes { font-size: 9pt; }</style><h1 class="wit-title">Attention as a Moral Practice</h1>
 <p class="wit-subtitle">Weil, Murdoch, and the Ethics of Looking</p>
 <p class="wit-author">T. Greig</p>
 <p class="wit-affiliation">School of Philosophy, Victoria University of Wellington</p>
@@ -70,7 +74,7 @@ gaze, it defends the claim that how we look at others is already a way of
 treating them.</p>
 </section>
 <p class="wit-keywords"><strong>Keywords:</strong> attention, moral perception, Weil, Murdoch</p>
-<h2>1. Introduction</h2>
+<h2><span class="wit-number">1</span> Introduction</h2>
 <p>Moral philosophy has tended to locate the ethical in choice: the moment at
 which an agent, having surveyed the options, decides. On this picture
 perception is morally neutral — a gathering of facts that precedes the
@@ -79,17 +83,17 @@ real work of deliberation.</p>
 rarest and purest form of generosity&quot;; for Murdoch, the moral life is
 something that goes on continually, not something switched off between
 explicit moral choices.</p>
-<h2>2. Attention as suspension</h2>
+<h2><span class="wit-number">2</span> Attention as suspension</h2>
 <p>Weil describes attention as a negative effort: a waiting, an emptying of
 the mind so that it may be penetrated by the object.</p>
 <blockquote><p>Attention consists of suspending our thought, leaving it detached, empty,
 and ready to be penetrated by the object.</p>
 </blockquote>
-<h3>2.1 The problem of the self</h3>
+<h3><span class="wit-number">2.1</span> The problem of the self</h3>
 <p>If attention requires the suppression of the self, it is unclear who does
 the attending. The answer, I suggest, is that attention is a skill whose
 exercise reshapes the one who exercises it.</p>
-<h2>3. Conclusion</h2>
+<h2><span class="wit-number">3</span> Conclusion</h2>
 <p>To attend well is already to act well toward someone. The ethics of
 looking is not a prelude to ethics; it is where ethics begins.</p>
 <section class="wit-references"><h2>References</h2>
@@ -116,13 +120,13 @@ This paper argues that attention is not a preliminary to moral action but a mora
 
 **Keywords:** attention, moral perception, Weil, Murdoch
 
-## 1. Introduction
+## 1 Introduction
 
 Moral philosophy has tended to locate the ethical in choice: the moment at which an agent, having surveyed the options, decides. On this picture perception is morally neutral — a gathering of facts that precedes the real work of deliberation.
 
 Weil and Murdoch both reject this picture. For Weil, attention is "the rarest and purest form of generosity"; for Murdoch, the moral life is something that goes on continually, not something switched off between explicit moral choices.
 
-## 2. Attention as suspension
+## 2 Attention as suspension
 
 Weil describes attention as a negative effort: a waiting, an emptying of the mind so that it may be penetrated by the object.
 
@@ -132,7 +136,7 @@ Weil describes attention as a negative effort: a waiting, an emptying of the min
 
 If attention requires the suppression of the self, it is unclear who does the attending. The answer, I suggest, is that attention is a skill whose exercise reshapes the one who exercises it.
 
-## 3. Conclusion
+## 3 Conclusion
 
 To attend well is already to act well toward someone. The ethics of looking is not a prelude to ethics; it is where ethics begins.
 

@@ -117,7 +117,7 @@ describe('runBuild', () => {
     const { io, cap } = mkIo();
     fs.writeFileSync(file, 'reference wit/paper\n\n(chapter One chapter)\n');
     expect(runBuild([file, '--fragment', '--template', 'thesis'], io)).toBe(0);
-    expect(cap.out).toContain('<h1 class="wit-chapter">One</h1>');
+    expect(cap.out).toContain('<h1 class="wit-chapter"><span class="wit-number">1</span> One</h1>');
     expect(cap.out).toContain('break-before: page');
     fs.writeFileSync(file, '(chapter One chapter)\n');
     cap.out = '';

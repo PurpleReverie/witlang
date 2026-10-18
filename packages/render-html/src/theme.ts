@@ -187,6 +187,21 @@ body {
 }
 .wit-doc .wit-unresolved { color: var(--wit-flag); text-decoration: underline dotted; }
 
+/* Academic pieces: numbers, contents, notes, display equations. */
+.wit-doc .wit-number { margin-right: 0.15em; }
+.wit-doc .wit-contents { margin: 1.5em 0 2em; }
+.wit-doc .wit-contents ul { list-style: none; padding-left: 0; margin: 0; }
+.wit-doc .wit-contents ul ul { padding-left: 1.5em; }
+.wit-doc .wit-contents a { color: inherit; text-decoration: none; }
+.wit-doc .wit-contents a:hover { text-decoration: underline; }
+.wit-doc .wit-fnref a { text-decoration: none; }
+.wit-doc .wit-footnotes { margin-top: 2em; padding-top: 0.6em; border-top: 1px solid var(--wit-rule); font-size: 0.88em; }
+.wit-doc .wit-footnotes li { margin: 0.3em 0; }
+.wit-doc .wit-backref { text-decoration: none; margin-left: 0.2em; }
+.wit-doc .wit-equation { display: flex; align-items: center; margin: 1em 0; }
+.wit-doc .wit-equation math { flex: 1; }
+.wit-doc .wit-equation-number { margin-left: 1em; }
+
 .wit-doc ::selection { background: var(--wit-accent-soft); }
 
 /* Narrow screens: drop the page frame and the desk, read edge to edge. */
@@ -230,6 +245,7 @@ body {
   .wit-doc figure, .wit-doc blockquote, .wit-doc aside,
   .wit-doc tr, .wit-doc img { break-inside: avoid; }
   .wit-doc caption { break-after: avoid; }
+  .wit-doc .wit-backref { display: none; }
   /* Code wraps on paper — a long line would run off the page. */
   .wit-doc pre { white-space: pre-wrap; overflow-wrap: anywhere; overflow: visible; }
   .wit-doc p { orphans: 3; widows: 3; }

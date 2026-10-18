@@ -35,19 +35,19 @@ describe('bundled templates', () => {
 describe('the bundled templates', () => {
   it('ships every template the docs name', () => {
     expect(templateNames()).toEqual(
-      ['article', 'book', 'document', 'letter', 'manuscript', 'paper', 'report', 'thesis'],
+      ['apa', 'article', 'book', 'document', 'letter', 'manuscript', 'mla', 'paper', 'report', 'thesis'],
     );
   });
 
   it('names the available templates when one is unknown', () => {
     const doc = parse('reference wit/nope\n', '/p/main.wit');
     expect(() => resolve(doc, { rootPath: '/p/main.wit' }))
-      .toThrow(/No template wit\/nope — available: article, book/);
+      .toThrow(/No template wit\/nope — available: apa, article, book/);
   });
 
   it('defines the same pieces in every template', () => {
     const pieces = (name: string) => [...resolve(parse(`reference wit/${name}\n`, '/p/m.wit'),
-      { rootPath: '/p/m.wit' }).definitions.keys()].sort();
+      { rootPath: '/p/m.wit' }).definitions.keys()].filter((k) => !k.startsWith('wit_')).sort();
     const shared = pieces('document');
     expect(shared).toContain('abstract');
     for (const name of templateNames()) expect(pieces(name)).toEqual(shared);

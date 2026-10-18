@@ -4,6 +4,9 @@
 
 reference ./shared/pieces.wit
 
+#wit_number_headings: h1 !!
+#wit_number_figures: true !!
+
 @@style
 :root { --wit-page: 210mm; --wit-pad: 22mm; }
 @page {
@@ -28,4 +31,8 @@ body { font-size: 10.5pt; line-height: 1.5; }
 .wit-doc tbody tr:nth-child(even) td { background: var(--wit-faint); }
 .wit-doc .wit-note { border-left-color: var(--wit-accent); }
 .wit-doc .wit-warning { border-left-color: #c47f00; background: #fff6e0; color: #202124; }
+.wit-doc .wit-contents { break-before: page; }
+.wit-doc .wit-contents h2 { font-size: 16pt; color: var(--wit-accent); }
+.wit-doc .wit-contents > ul > li { margin-top: 0.4em; font-weight: 700; }
+.wit-doc .wit-contents ul ul { font-weight: 400; }
 style@@

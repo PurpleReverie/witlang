@@ -80,9 +80,14 @@ export function plainText(items: readonly Item[]): string {
 
 // A body as inline content: a single paragraph's children, or the body.
 export function inlineBody(body: readonly Item[] | null): Item[] {
-  const content = (body ?? []).filter((b) => !(b.kind === 'text' && b.value.trim() === ''));
+  const content = (body ?? []).filter((b) => !isBlank(b));
   if (content.length === 1 && content[0]!.kind === 'paragraph') return [...content[0]!.children];
   return [...(body ?? [])];
+}
+
+function isBlank(item: Item): boolean {
+  if (item.kind === 'text') return item.value.trim() === '';
+  return item.kind === 'paragraph' && item.children.every(isBlank);
 }
 
 export function hasClass(node: Item, test: (cls: string) => boolean): boolean {

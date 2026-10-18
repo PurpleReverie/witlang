@@ -57,10 +57,19 @@ body { font-size: 12pt; line-height: 1.6; }
 .wit-doc .wit-references { break-before: page; }
 .wit-doc .wit-references h2 { font-size: 22pt; margin: 3em 0 1.5em; }
 .wit-doc .wit-references p { text-align: left; }
-@media print { .wit-doc a { color: inherit; text-decoration: none; } }</style><h1 class="wit-title">On Attention</h1>
+@media print { .wit-doc a { color: inherit; text-decoration: none; } }
+.wit-doc h1.wit-chapter .wit-number { display: block; font-size: 13pt; font-weight: 400; letter-spacing: 0.08em; margin-bottom: 0.4em; }
+.wit-doc h1.wit-chapter .wit-number::before { content: "Chapter "; }
+.wit-doc .wit-contents { break-before: page; }
+.wit-doc .wit-contents h2 { font-size: 22pt; margin: 3em 0 1.5em; }
+.wit-doc .wit-contents > ul > li { margin-top: 0.6em; font-weight: 700; }
+.wit-doc .wit-contents ul ul { font-weight: 400; }
+.wit-doc .wit-bibliography { break-before: page; }
+.wit-doc .wit-bibliography h2 { font-size: 22pt; margin: 3em 0 1.5em; }
+.wit-doc .wit-bibliography p { text-align: left; }</style><h1 class="wit-title">On Attention</h1>
 <p class="wit-author">Mara Finch</p>
 <p class="wit-date">2026</p>
-<h1 class="wit-chapter">Introduction</h1>
+<h1 class="wit-chapter"><span class="wit-number">1</span> Introduction</h1>
 <p>Attention, as Simone Weil, <em>Gravity and Grace</em> (1952), p. 117 argued, is the rarest form of
 generosity — and the easiest to mistake for something else.</p>
 <p>Berger complicates this (John Berger, <em>Ways of Seeing</em> (1972), p. 9) by insisting that we never
@@ -70,7 +79,7 @@ looker is willing to pay for.</p>
 <p>What this thesis adds is the claim that attention, so understood,
 is <em>labour</em> — and that the failure to recognise it as such has
 moral consequence.</p>
-<h1 class="wit-chapter">Labour</h1>
+<h1 class="wit-chapter"><span class="wit-number">2</span> Labour</h1>
 <div data-type="callout" data-tone="info"><p>Building on Hannah Arendt, <em>The Human Condition</em> (1958), ch. 3, this chapter distinguishes labour from
 work and locates attention firmly within the labour register.</p>
 </div>
@@ -91,7 +100,7 @@ Mara Finch
 
 2026
 
-# Introduction
+# 1 Introduction
 
 Attention, as Simone Weil, *Gravity and Grace* (1952), p. 117 argued, is the rarest form of generosity — and the easiest to mistake for something else.
 
@@ -99,7 +108,7 @@ Berger complicates this (John Berger, *Ways of Seeing* (1972), p. 9) by insistin
 
 What this thesis adds is the claim that attention, so understood, is *labour* — and that the failure to recognise it as such has moral consequence.
 
-# Labour
+# 2 Labour
 
 Building on Hannah Arendt, *The Human Condition* (1958), ch. 3, this chapter distinguishes labour from work and locates attention firmly within the labour register.
 
