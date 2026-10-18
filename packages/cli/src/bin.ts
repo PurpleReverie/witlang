@@ -16,6 +16,8 @@
 //                               you style yourself; --fragment emits the
 //                               bare <article> for embedding. PDF paginates
 //                               the document with a headless system Chrome.
+//   wit tokens [--parser] <file> | -e <source>
+//                               Print the token stream (debugging aid).
 //   wit --version | --help
 
 import { realpathSync } from 'node:fs';
@@ -25,6 +27,7 @@ import { runCheck } from './cmd-check.js';
 import { runBuild } from './cmd-build.js';
 import { runFmt } from './cmd-fmt.js';
 import { runTour } from './cmd-tour.js';
+import { runTokens } from './cmd-tokens.js';
 
 export const VERSION = '0.2.1';
 
@@ -38,6 +41,7 @@ export const HELP_TEXT = [
   '  wit build <file> [-o out.html|out.md|out.pdf] [--format html|md|pdf] [--raw | --fragment]',
   '                    [--sources wit.sources.json --allow-exec] [--env .env]',
   '  wit tour <file>',
+  '  wit tokens [--parser] <file> | -e <source>',
   '  wit --version | --help',
 ].join('\n');
 
@@ -65,6 +69,7 @@ async function dispatch(cmd: string, rest: readonly string[], io: CliIo): Promis
   if (cmd === 'fmt') return runFmt(rest, io);
   if (cmd === 'build') return runBuild(rest, io);
   if (cmd === 'tour') return runTour(rest, io);
+  if (cmd === 'tokens') return runTokens(rest, io);
   io.stderr(`wit: unknown command "${cmd}"\n${HELP_TEXT}\n`);
   return 2;
 }

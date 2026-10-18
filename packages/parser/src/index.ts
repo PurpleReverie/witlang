@@ -66,3 +66,10 @@ export {
 
 // Structural re-indenter — `wit fmt` and the VS Code formatter share this.
 export { format, type FormatOptions } from './format.js';
+
+// Token streams — for debugging tools (`wit tokens`). `lex` is the raw
+// lexer output; `parserTokens` is what the parser actually walks, after
+// stray structural markers are demoted back to prose.
+export { lex } from './lexer.js';
+export { parserTokens } from './parser.js';
+export type { Token, TokenKind } from './tokens.js';

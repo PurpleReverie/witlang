@@ -42,8 +42,7 @@ export function parse(rawSource: string, file: string = '<inline>'): Document {
   // Token offsets index the newline-normalized text, so the cursor's
   // raw-source slices must use the same text.
   const source = normalizeNewlines(rawSource);
-  const tokens = demoteStrayTokens(lexOrThrow(source, file), source);
-  const cursor = new TokenCursor(tokens, source);
+  const cursor = new TokenCursor(parserTokens(source, file), source);
   const children: Block[] = [];
   while (!cursor.isAtEnd()) {
     skipParagraphBreaks(cursor);
@@ -56,6 +55,13 @@ export function parse(rawSource: string, file: string = '<inline>'): Document {
     }
   }
   return makeDocument(children, source, file);
+}
+
+// The token stream the parser walks: lexed from newline-normalized
+// source, with stray structural markers demoted back to prose.
+export function parserTokens(rawSource: string, file: string = '<inline>'): Token[] {
+  const source = normalizeNewlines(rawSource);
+  return demoteStrayTokens(lexOrThrow(source, file), source);
 }
 
 function lexOrThrow(source: string, file: string): Token[] {
