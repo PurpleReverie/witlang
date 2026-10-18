@@ -74,8 +74,9 @@ function knownNames(src: string, extra: Iterable<string>): Set<string> {
 }
 
 export function normalizeNewlines(s: string): string {
-  // Collapse CRLF and bare CR into LF in one pre-pass.
-  return s.replace(/\r\n?/g, '\n');
+  // Collapse CRLF and bare CR into LF in one pre-pass, and drop a leading
+  // byte-order mark — it hid a first-line comment or `reference` (C5).
+  return s.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
 }
 
 function step(state: LexState): void {
