@@ -20,6 +20,7 @@ import type { Block, Inline, NodeUse, Param } from '@witlang/parser';
 
 import type { NodeBodyRenderer } from './render-table.js';
 import { coreAttrs } from './render-core-vocab.js';
+import { singleParagraph } from './escape.js';
 
 const ROW_NAMES = new Set<string>(['row', 'col', 'tr']);
 const CELL_NAMES = new Set<string>(['col', 'row', 'td', 'th']);
@@ -81,8 +82,7 @@ function renderRow(row: NodeUse, isHead: boolean, render: NodeBodyRenderer): str
 // unwrap it so a simple cell isn't `<td><p>x</p></td>`.
 function inline(cell: NodeUse, render: NodeBodyRenderer): string {
   const html = render(cell).trim();
-  const m = /^<p>([\s\S]*)<\/p>$/.exec(html);
-  return m === null ? html : m[1]!.trim();
+  return singleParagraph(html) ?? html;
 }
 
 // Child `NodeUse`s of a body, descending one level into a Paragraph — an

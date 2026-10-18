@@ -7,13 +7,15 @@
 <p>Pick a package manager:</p>
 <code>npm install widgetkit</code><code>pnpm add widgetkit</code><code>yarn add widgetkit</code><h2>Usage</h2>
 <p>A minimal widget:</p>
-<code>import { createWidget } from &#39;widgetkit&#39;;</p>
-<p>const button = createWidget({
+<code>import { createWidget } from &#39;widgetkit&#39;;
+
+const button = createWidget({
   kind: &#39;button&#39;,
   label: &#39;Click me&#39;,
   onClick: () =&gt; console.log(&#39;clicked&#39;),
-});</p>
-<p>document.body.append(button.element);</code><h2>Documentation</h2>
+});
+
+document.body.append(button.element);</code><h2>Documentation</h2>
 <p>Full docs live at <a href="https://example.org/widgetkit">https://example.org/widgetkit</a>.</p>
 <h2>Status</h2>
 <p>WidgetKit is in active development. Authored by Mara Finch (mfinch on GitHub). Contributions welcome.</p>

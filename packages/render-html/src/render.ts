@@ -28,7 +28,7 @@ import type {
   Param,
 } from '@witlang/parser';
 import type { ExpandedDocument } from '@witlang/runtime';
-import { escapeHtml } from './escape.js';
+import { escapeHtml, singleParagraph } from './escape.js';
 import { defaultThemeCss } from './theme.js';
 import { tryRenderCore, paramValue } from './render-core-vocab.js';
 import { tryRenderTable } from './render-table.js';
@@ -293,9 +293,9 @@ function renderBibliography(use: NodeUse): string {
     if (rendered.length === 0) continue;
     // Strip a single surrounding `<p>…</p>` so the entry is one clean
     // `<p>` even if the inner Paragraph already wraps it.
-    const m = /^<p>([\s\S]*)<\/p>$/.exec(rendered.trim());
-    const inner = m !== null ? m[1]!.trim() : rendered.trim();
-    if (inner.length > 0) parts.push(`<p>${inner}</p>`);
+    const one = singleParagraph(rendered);
+    if (one !== null) { if (one.length > 0) parts.push(`<p>${one}</p>`); }
+    else if (rendered.trim().length > 0) parts.push(rendered.trim());
   }
   return `<div class="wit-bibliography">${parts.join('')}</div>`;
 }

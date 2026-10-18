@@ -10,7 +10,7 @@
 
 import type { NodeUse, Param } from '@witlang/parser';
 import { isCoreVocabName, RESERVED_OPAQUE } from '@witlang/runtime';
-import { escapeHtml } from './escape.js';
+import { escapeHtml, singleParagraph } from './escape.js';
 
 export type BodyRenderer = (use: NodeUse) => string;
 
@@ -75,7 +75,7 @@ function renderGeneric(
   tag: string, use: NodeUse, renderBody: BodyRenderer,
 ): string {
   const attrs = coreAttrs(use.params, tag);
-  const body = renderBody(use);
+  const body = tag === 'pre' || tag === 'code' ? preText(renderBody(use)) : renderBody(use);
   return `<${tag}${attrs}>${flattenIfInline(tag, body)}</${tag}>`;
 }
 
@@ -91,11 +91,15 @@ const INLINE_CONTEXT_TAGS = new Set<string>([
   'p',
 ]);
 
+// C1: a `@pre` (or `@code`) body is preformatted text; its paragraphs are
+// lines separated by a blank line, not <p> elements inside it.
+function preText(body: string): string {
+  return body.trim().replace(/^<p>/, '').replace(/<\/p>$/, '').replace(/<\/p>\s*<p>/g, '\n\n');
+}
+
 function flattenIfInline(tag: string, body: string): string {
   if (!INLINE_CONTEXT_TAGS.has(tag)) return body;
-  const m = /^<p>([\s\S]*)<\/p>$/.exec(body.trim());
-  if (m === null) return body.trim();
-  return m[1]!.trim();
+  return singleParagraph(body) ?? body.trim();
 }
 
 function renderAnchor(use: NodeUse, renderBody: BodyRenderer): string {

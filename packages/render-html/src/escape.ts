@@ -21,3 +21,12 @@ const PATTERN = /[&<>"']/g;
 export function escapeHtml(input: string): string {
   return input.replace(PATTERN, (ch) => ENTITIES[ch] ?? ch);
 }
+
+// The inside of `html` when it is exactly one `<p>…</p>`, else null. A
+// body of two paragraphs (`<p>a</p><p>b</p>`) is not one paragraph, so it
+// is never unwrapped into broken markup (C2).
+export function singleParagraph(html: string): string | null {
+  const m = /^<p>([\s\S]*)<\/p>$/.exec(html.trim());
+  if (m === null || /<\/?p[\s>]/.test(m[1]!)) return null;
+  return m[1]!.trim();
+}
