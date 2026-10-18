@@ -42,7 +42,7 @@ describe('casesFromDir', () => {
   });
 
   it('reads pending ids, ignoring comments and blanks', () => {
-    writeFileSync(join(root, 'pending.txt'), '# header\nspec/a  # not yet\n\n');
-    expect([...readPending(join(root, 'pending.txt'))]).toEqual(['spec/a']);
+    writeFileSync(join(root, 'pending.txt'), '# header\nspec/a  # not yet\nspec.md › Records #4   # reason\n\n');
+    expect([...readPending(join(root, 'pending.txt'))]).toEqual(['spec/a', 'spec.md › Records #4']);
   });
 });

@@ -135,12 +135,13 @@ function expectationsFor(witPath: string): Expectation | null {
 // Pending list.
 // ---------------------------------------------------------------------------
 
-// tests/spec/pending.txt — one case id per line; `#` starts a comment.
+// tests/spec/pending.txt — one case id per line. A comment is `#`
+// followed by a space (so ids like `spec.md › Records #4` survive).
 export function readPending(path: string): Set<string> {
   if (!existsSync(path)) return new Set();
   return new Set(
     readFileSync(path, 'utf8').split('\n')
-      .map((l) => l.replace(/#.*$/, '').trim())
+      .map((l) => l.replace(/(^|\s)#(\s.*)?$/, '').trim())
       .filter((l) => l !== ''),
   );
 }
