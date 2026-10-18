@@ -13,7 +13,7 @@ const RULES = [
   ['', /\\[!-/:-@[-`{-~]/y],                                         // escape: literal
   ['tok-ctrl', /&lt;%[\s\S]*?%&gt;/y],                               // <% script %>
   ['tok-fence', /@@@?[A-Za-z][\w-]*|[A-Za-z][\w-]*@@@?(?!@)|!!/y],   // raw fences, !!
-  ['tok-ctrl', /\((?:if|each)\s[^)\n]*\)|\((?:else|end)\)/y],        // statements
+  ['tok-ctrl', /\((?:if|each)\s+(?:@|::)[^)\n]*\)|\((?:else|end)\)/y], // statements — `(if any)` is prose
   ['tok-interp', /\{\{[^}\n]*\}\}/y],                                // {{ path }}
   ['tok-kw', /::body::/y],                                           // body slot
   ['tok-interp', /::[A-Za-z_][\w-]*::/y],                            // ::capture::
@@ -24,7 +24,7 @@ const RULES = [
   ['tok-node', /(?<!\w)@[A-Za-z][\w-]*(?:\.[\p{L}\p{N}_-]+)*|(?<=\w)@[A-Za-z][\w-]*(?![.\w])/uy],
   ['tok-node', /(?<![\w-])[A-Za-z][\w-]*@(?![@\w])/y],               // name@
   ['tok-def', /\+?#[A-Za-z][\w-]*/y],                                // #name / +#name
-  ['tok-def', /(?<![\w-])[A-Za-z][\w-]*#(?!#)/y],                    // name#
+  ['tok-def', /(?<=^[ \t]*)[A-Za-z][\w-]*#(?=[ \t]*$)/my],            // name# alone on its line; `C#` is prose
   ['tok-key', /(?<=[(,]\s*|^\s+)[A-Za-z_][\w-]*:(?=\s|$)/my],        // key: in params
   ['tok-kw', /(?<![\w-])(?:reference|literal)(?=\s)/y],              // keywords
   ['tok-kw', /(?<![\S])wit(?=\s)/y],                                 // the CLI
