@@ -1,0 +1,15 @@
+#tags(items)
+(each @items as t)
+- @t
+(end)
+tags#
+
+#wrap(list)
+@tags(items: @list)
+wrap#
+
+#xs: [a, b] !!
+
+@wrap(list: @xs)
+
+@tags(items: [ Smith, Brown ])

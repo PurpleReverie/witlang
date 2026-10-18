@@ -52,7 +52,7 @@ import {
   isLiftedUse, paragraphOrLoneUse, spliceAsBlocks, toInlines, trimRunEdges,
 } from './expander-splice.js';
 import { createLhBridge } from './lh-bridge.js';
-import { rebindArgs, rebindCoreArgs, referencedScalars } from './expander-args.js';
+import { attachReferencedData, rebindArgs, rebindCoreArgs, referencedScalars } from './expander-args.js';
 import { runScripts } from './script-runner.js';
 import { parse } from '@witlang/parser';
 import { resolve } from './resolver.js';
@@ -299,9 +299,10 @@ function expandWithDef(rawUse: NodeUse, def: NodeDef, ctx: ExpandCtx): Splice {
   // scalar), push them as an iteration-env frame so `(each @name)` and
   // `@name.field` inside the def body can resolve against the param.
   const lookups = lookupsFromCtx(ctx);
-  const scalars = referencedScalars(use, (segments) =>
-    resolveAccessPath({ segments, loc: use.loc }, lookups));
-  const frame = buildTypedParamFrame(use, def);
+  const lookup = (segments: string[]): DataValue | null =>
+    resolveAccessPath({ segments, loc: use.loc }, lookups);
+  const scalars = referencedScalars(use, lookup);
+  const frame = buildTypedParamFrame(attachReferencedData(use, lookup), def);
   if (frame !== null) ctx.iterEnv.push(frame);
   try {
     const spliced = expandNodeDef({ use, def, scalars });

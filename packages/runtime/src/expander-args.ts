@@ -117,3 +117,18 @@ export function referencedScalars(
   }
   return out;
 }
+
+// C13: a value naming a record or collection (`@tags(items: @list)` inside
+// a definition whose `list` is a collection) carries that data, so the
+// definition can loop over it or read its fields.
+export function attachReferencedData(
+  use: NodeUse, lookup: (segments: string[]) => DataValue | null,
+): NodeUse {
+  const params = use.params.map((p) => {
+    if (p.typedValue !== undefined) return p;
+    const m = LONE_REF.exec(p.value.trim());
+    const v = m === null ? null : lookup(m[1]!.split('.'));
+    return v !== null && (v.kind === 'record' || v.kind === 'collection') ? { ...p, typedValue: v } : p;
+  });
+  return { ...use, params };
+}
