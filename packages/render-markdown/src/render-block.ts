@@ -96,10 +96,26 @@ function headingHandler(level: number): (use: NodeUse) => string {
   return (use) => `${hashes} ${renderInlineBody(use)}`;
 }
 
+// `@figure(src: …, caption: …)`, or a body holding `@img` and
+// `@figcaption` (B19) — both become `![caption](src)`.
 function figureHandler(use: NodeUse): string {
-  const src = paramValue(use.params, 'src') ?? '';
-  const caption = paramValue(use.params, 'caption') ?? renderInlineBody(use);
+  const kids = childNodeUses(use);
+  const img = kids.find((k) => k.name === 'img');
+  const cap = kids.find((k) => k.name === 'figcaption');
+  const src = paramValue(use.params, 'src') ?? (img && paramValue(img.params, 'src')) ?? '';
+  const caption = paramValue(use.params, 'caption') ??
+    (cap !== undefined ? renderInlineBody(cap) : undefined) ??
+    (img && paramValue(img.params, 'alt')) ?? (img === undefined ? renderInlineBody(use) : '');
   return `![${caption}](${src})`;
+}
+
+function childNodeUses(use: NodeUse): NodeUse[] {
+  const out: NodeUse[] = [];
+  for (const child of use.body ?? []) {
+    if (child.kind === 'nodeUse') out.push(child);
+    if (child.kind === 'paragraph') for (const c of child.children) if (c.kind === 'nodeUse') out.push(c);
+  }
+  return out;
 }
 
 function blockquoteHandler(use: NodeUse): string {

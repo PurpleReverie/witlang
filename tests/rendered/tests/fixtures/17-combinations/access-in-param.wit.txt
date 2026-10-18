@@ -1,5 +1,5 @@
 === html (exit 0) ===
-<article class="wit-doc"><figure></figure>
+<article class="wit-doc"><figure><img src="/lights/fresnel-12.png" alt=""></figure>
 </article>
 
 === md (exit 0) ===

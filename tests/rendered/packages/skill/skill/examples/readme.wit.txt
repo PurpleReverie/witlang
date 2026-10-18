@@ -14,7 +14,7 @@
   onClick: () =&gt; console.log(&#39;clicked&#39;),
 });</p>
 <p>document.body.append(button.element);</code><h2>Documentation</h2>
-<p>Full docs live at <a href="@project.homepage">https://example.org/widgetkit</a>.</p>
+<p>Full docs live at <a href="https://example.org/widgetkit">https://example.org/widgetkit</a>.</p>
 <h2>Status</h2>
 <p>WidgetKit is in active development. Authored by Mara Finch (mfinch on GitHub). Contributions welcome.</p>
 <h2>License</h2>

@@ -1,0 +1,3 @@
+@img(src: a.png, id: x, class: big)
+
+@a(href: y.org, id: l, class: c) link a@

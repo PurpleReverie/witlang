@@ -102,7 +102,7 @@ function renderAnchor(use: NodeUse, renderBody: BodyRenderer): string {
   const href = escapeHtml(paramValue(use.params, 'href') ?? '#');
   const target = paramValue(use.params, 'target');
   const targetAttr = target !== undefined ? ` target="${escapeHtml(target)}"` : '';
-  return `<a href="${href}"${targetAttr}>${flattenIfInline('a', renderBody(use))}</a>`;
+  return `<a href="${href}"${targetAttr}${coreAttrs(use.params, 'a')}>${flattenIfInline('a', renderBody(use))}</a>`;
 }
 
 function renderImg(use: NodeUse): string {
@@ -115,7 +115,7 @@ function renderImg(use: NodeUse): string {
   if (h !== undefined) extra += ` height="${escapeHtml(h)}"`;
   const style = layoutStyle(use.params, 'img');
   if (style !== '') extra += ` style="${escapeHtml(style)}"`;
-  return `<img src="${src}" alt="${alt}"${extra}>`;
+  return `<img src="${src}" alt="${alt}"${extra}${coreAttrs(use.params, 'img')}>`;
 }
 
 function renderFigure(use: NodeUse, renderBody: BodyRenderer): string {
@@ -127,7 +127,21 @@ function renderFigure(use: NodeUse, renderBody: BodyRenderer): string {
   const body = renderBody(use).replace(
     /<p>(\s*<figcaption[\s\S]*?<\/figcaption>\s*)<\/p>/g, '$1',
   );
-  return `<figure${styleAttr}>${body}</figure>`;
+  return `<figure${styleAttr}${coreAttrs(use.params, 'figure')}>${figureImage(use)}${body}${figureCaption(use)}</figure>`;
+}
+
+// B19: `@figure(src: lamp.png, caption: The lamp)` — the image and caption
+// as params, for a figure with no body to write.
+function figureImage(use: NodeUse): string {
+  const src = paramValue(use.params, 'src');
+  if (src === undefined) return '';
+  const alt = paramValue(use.params, 'alt') ?? paramValue(use.params, 'caption') ?? '';
+  return `<img src="${escapeHtml(src)}" alt="${escapeHtml(alt)}">`;
+}
+
+function figureCaption(use: NodeUse): string {
+  const caption = paramValue(use.params, 'caption');
+  return caption === undefined ? '' : `<figcaption>${escapeHtml(caption)}</figcaption>`;
 }
 
 // Invisible layout: `@row` is a flex band, each `@col` a side-by-side block.
@@ -138,7 +152,7 @@ const ROW_STYLE =
   'display:flex;gap:1.5rem;align-items:flex-start;flex-wrap:wrap;margin:1.2em 0';
 
 function renderRow(use: NodeUse, renderBody: BodyRenderer): string {
-  return `<div style="${ROW_STYLE}">${renderBody(use)}</div>`;
+  return `<div style="${ROW_STYLE}"${coreAttrs(use.params, 'div')}>${renderBody(use)}</div>`;
 }
 
 function renderColumn(use: NodeUse, renderBody: BodyRenderer): string {
@@ -146,7 +160,7 @@ function renderColumn(use: NodeUse, renderBody: BodyRenderer): string {
   const basis = size !== undefined ? resolveColumnBasis(size.trim().toLowerCase()) : null;
   const style =
     basis !== null ? `flex:0 0 ${basis};min-width:0` : 'flex:1 1 0;min-width:0';
-  return `<div style="${style}">${renderBody(use)}</div>`;
+  return `<div style="${style}"${coreAttrs(use.params, 'div')}>${renderBody(use)}</div>`;
 }
 
 // A column's `size` is its width: a preset (small/medium/large), a number
@@ -221,14 +235,14 @@ function renderMedia(
   const srcAttr = src !== undefined ? ` src="${escapeHtml(src)}"` : '';
   const controls = paramFlag(use.params, 'controls');
   const ctlAttr = controls ? ' controls' : '';
-  return `<${tag}${srcAttr}${ctlAttr}>${renderBody(use)}</${tag}>`;
+  return `<${tag}${srcAttr}${ctlAttr}${coreAttrs(use.params, tag)}>${renderBody(use)}</${tag}>`;
 }
 
 // ---------------------------------------------------------------------------
 // Per-tag attribute mapping (the lean: explicit allowlist; ignore extras).
 // ---------------------------------------------------------------------------
 
-function coreAttrs(params: readonly Param[], _tag: string): string {
+export function coreAttrs(params: readonly Param[], _tag: string): string {
   // Generic core elements get only an optional `id` and `class` attr if
   // explicitly supplied — keeps the renderer's surface area predictable.
   let out = '';
@@ -239,10 +253,20 @@ function coreAttrs(params: readonly Param[], _tag: string): string {
   return out;
 }
 
+// A value that names data (`src: @config.lamp_path`) reads the resolved
+// scalar the runtime attached; anything else reads as written.
 export function paramValue(
   params: readonly Param[], name: string,
 ): string | undefined {
-  for (const p of params) if (p.name === name) return p.value;
+  for (const p of params) if (p.name === name) return scalarOf(p) ?? p.value;
+  return undefined;
+}
+
+function scalarOf(p: Param): string | undefined {
+  const v = p.typedValue;
+  if (v === undefined || !p.value.trim().startsWith('@')) return undefined;
+  if (v.kind === 'stringValue' || v.kind === 'booleanValue') return String(v.value);
+  if (v.kind === 'numberValue') return v.raw ?? String(v.value);
   return undefined;
 }
 

@@ -1,0 +1,4 @@
+@figure
+@img(src: a.png, alt: Lamp)
+@figcaption The lamp figcaption@
+figure@

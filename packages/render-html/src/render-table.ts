@@ -20,14 +20,16 @@ import {
   tryParseCollectionFromText,
 } from '@witlang/parser';
 import type {
-  Block, Collection as CollectionNode, DataValue, Inline,
+  Collection as CollectionNode, DataValue,
   NodeUse, Param, Record as RecordNode,
 } from '@witlang/parser';
 import { escapeHtml } from './escape.js';
+import { renderBodyTable } from './render-table-body.js';
+import { coreAttrs } from './render-core-vocab.js';
 
 // Renders a node's body to HTML (shared with the main renderer) so
 // body-based table cells can hold the same rich content as any node.
-type NodeBodyRenderer = (use: NodeUse) => string;
+export type NodeBodyRenderer = (use: NodeUse) => string;
 
 export function tryRenderTable(
   use: NodeUse,
@@ -38,80 +40,12 @@ export function tryRenderTable(
   // No `rows` param: author the table from `@row`/`@col` (or `@tr`/`@td`/
   // `@th`) child nodes. Falls back to an empty `<table></table>` when the
   // body has no row children (preserving `@table table@`).
-  if (rows === null) return renderBodyTable(use, renderNodeBody);
+  if (rows === null) return renderBodyTable(use, renderNodeBody, captionHtml(paramOf(use.params, 'caption')));
   const schema = readSchemaParam(use.params) ?? deriveSchemaFromRecords(rows);
   const header = pickHeader(use.params, rows, schema);
   const body = pickBody(rows, schema, header.usedFromRows);
   const caption = paramOf(use.params, 'caption');
-  return renderHtmlTable(header.cells, body, schema, caption);
-}
-
-// ---------------------------------------------------------------------------
-// Body-based form: `@table` whose children are rows, each holding cells. The
-// outer node is the row and the inner node is the cell — `@row` and `@col`
-// are interchangeable for either role (as are the HTML-style `@tr`/`@td`),
-// so `@row @col … col@ row@` and `@col @row … row@ col@` render the same.
-// The first row is the header (its cells render as `<th>`) unless
-// `|header false|`; a `@th` cell is always a header cell. Cell bodies render
-// through the shared node-body renderer, so a cell may contain links,
-// emphasis, or nested nodes.
-// ---------------------------------------------------------------------------
-
-const ROW_NAMES = new Set<string>(['row', 'col', 'tr']);
-const CELL_NAMES = new Set<string>(['col', 'row', 'td', 'th']);
-
-function renderBodyTable(use: NodeUse, renderNodeBody: NodeBodyRenderer): string {
-  const rowNodes = childUses(use.body).filter((u) => ROW_NAMES.has(u.name));
-  const open = '<table>' + captionHtml(paramOf(use.params, 'caption'));
-  if (rowNodes.length === 0) return open + '</table>';
-  const headed = paramOf(use.params, 'header') !== 'false';
-  let out = open;
-  if (headed) out += `<thead>${renderNodeRow(rowNodes[0]!, true, renderNodeBody)}</thead>`;
-  out += '<tbody>';
-  for (let i = headed ? 1 : 0; i < rowNodes.length; i += 1) {
-    out += renderNodeRow(rowNodes[i]!, false, renderNodeBody);
-  }
-  return out + '</tbody></table>';
-}
-
-function renderNodeRow(
-  rowUse: NodeUse, isHead: boolean, renderNodeBody: NodeBodyRenderer,
-): string {
-  let out = '<tr>';
-  for (const cell of childUses(rowUse.body).filter((u) => CELL_NAMES.has(u.name))) {
-    const tag = isHead || cell.name === 'th' ? 'th' : 'td';
-    out += `<${tag}>${cellContent(cell, renderNodeBody)}</${tag}>`;
-  }
-  return out + '</tr>';
-}
-
-// A cell body arrives wrapped in `<p>…</p>` when it is a single paragraph;
-// unwrap it so a simple cell isn't `<td><p>x</p></td>` (matches the inline-
-// context flattening the generic renderer already does for `<td>`/`<th>`).
-function cellContent(cell: NodeUse, renderNodeBody: NodeBodyRenderer): string {
-  const html = renderNodeBody(cell).trim();
-  const m = /^<p>([\s\S]*)<\/p>$/.exec(html);
-  return m === null ? html : m[1]!.trim();
-}
-
-// Collect the child `NodeUse`s of a body, descending one level into a
-// Paragraph — an inline single-line `@row … row@` (or `@col … col@`) wraps
-// its children in a Paragraph, while a multi-line one keeps them as direct
-// block children. Both shapes must yield the same rows/cells.
-function childUses(body: readonly (Block | Inline)[] | null): NodeUse[] {
-  if (body === null) return [];
-  const out: NodeUse[] = [];
-  for (const child of body) {
-    const kind = (child as { kind: string }).kind;
-    if (kind === 'nodeUse') out.push(child as NodeUse);
-    else if (kind === 'paragraph') {
-      const kids = (child as unknown as { children: (Block | Inline)[] }).children;
-      for (const inner of kids) {
-        if ((inner as { kind: string }).kind === 'nodeUse') out.push(inner as NodeUse);
-      }
-    }
-  }
-  return out;
+  return renderHtmlTable(header.cells, body, schema, caption, coreAttrs(use.params, 'table'));
 }
 
 function captionHtml(caption: string | undefined): string {
@@ -278,8 +212,9 @@ function renderHtmlTable(
   bodyRows: DataValue[],
   schema: SchemaInfo | null,
   caption: string | undefined,
+  attrs: string,
 ): string {
-  let out = '<table>';
+  let out = `<table${attrs}>`;
   if (caption !== undefined) out += `<caption>${escapeHtml(caption)}</caption>`;
   if (header !== null) out += renderHead(header);
   out += '<tbody>';

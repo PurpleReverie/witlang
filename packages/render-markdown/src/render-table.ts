@@ -42,22 +42,38 @@ const CELL_NAMES = new Set<string>(['col', 'row', 'td', 'th']);
 function renderBodyTableMarkdown(
   use: NodeUse, renderCellBody: CellBodyRenderer,
 ): string {
-  const rowCells = childUses(use.body)
-    .filter((u) => ROW_NAMES.has(u.name))
+  const parts = tableParts(use);
+  const rows = [...parts.head, ...parts.body, ...parts.foot]
     .map((r) => childUses(r.body).filter((u) => CELL_NAMES.has(u.name)));
-  const caption = paramOf(use.params, 'caption');
-  const cols = Math.max(0, ...rowCells.map((cs) => cs.length));
-  if (rowCells.length === 0 || cols === 0) return '';
-  const headed = paramOf(use.params, 'header') !== 'false';
-  const lines: string[] = [];
-  if (caption !== undefined) lines.push(`**${caption}**`, '');
-  const headRow = headed ? cellTexts(rowCells[0]!, renderCellBody) : [];
-  lines.push(toPipeRow(padCells(headRow, cols)));
+  const cols = Math.max(0, ...rows.map((cs) => cs.length));
+  if (rows.length === 0 || cols === 0) return '';
+  const headed = parts.head.length > 0 || paramOf(use.params, 'header') !== 'false';
+  const caption = parts.caption !== null ? renderCellBody(parts.caption).trim() : paramOf(use.params, 'caption');
+  const lines: string[] = caption !== undefined ? [`**${caption}**`, ''] : [];
+  lines.push(toPipeRow(padCells(headed ? cellTexts(rows[0]!, renderCellBody) : [], cols)));
   lines.push(toPipeRow(Array(cols).fill('---')));
-  for (let i = headed ? 1 : 0; i < rowCells.length; i += 1) {
-    lines.push(toPipeRow(padCells(cellTexts(rowCells[i]!, renderCellBody), cols)));
+  for (const cells of rows.slice(headed ? 1 : 0)) {
+    lines.push(toPipeRow(padCells(cellTexts(cells, renderCellBody), cols)));
   }
   return lines.join('\n');
+}
+
+// Rows in order — `@thead`, then `@tbody` and rows written straight under
+// `@table`, then `@tfoot` — and an `@caption` child (B18). A pipe table has
+// one header row: a `@thead` row is it; further rows follow in the body.
+interface Parts { caption: NodeUse | null; head: NodeUse[]; body: NodeUse[]; foot: NodeUse[]; }
+
+function tableParts(use: NodeUse): Parts {
+  const parts: Parts = { caption: null, head: [], body: [], foot: [] };
+  const rowsOf = (s: NodeUse): NodeUse[] => childUses(s.body).filter((u) => ROW_NAMES.has(u.name));
+  for (const child of childUses(use.body)) {
+    if (child.name === 'caption') parts.caption = child;
+    else if (child.name === 'thead') parts.head.push(...rowsOf(child));
+    else if (child.name === 'tbody') parts.body.push(...rowsOf(child));
+    else if (child.name === 'tfoot') parts.foot.push(...rowsOf(child));
+    else if (ROW_NAMES.has(child.name)) parts.body.push(child);
+  }
+  return parts;
 }
 
 function cellTexts(cells: readonly NodeUse[], renderCellBody: CellBodyRenderer): string[] {
