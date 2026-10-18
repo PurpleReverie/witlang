@@ -36,8 +36,16 @@ export class DocumentCache {
     if (fsPath) this.overlay.delete(fsPath);
   }
 
+  // T4: when the new text fails to resolve (an unresolved reference, a
+  // missing file), keep the last good resolve so hover, definition and
+  // completion keep working while the author fixes it.
   update(uri: string, source: string): DocumentState {
     const state = this.computeState(uri, source);
+    const prev = this.states.get(uri);
+    if (state.resolved === null && prev?.resolved != null) {
+      state.resolved = prev.resolved;
+      state.referencedPaths = prev.referencedPaths;
+    }
     this.states.set(uri, state);
     return state;
   }

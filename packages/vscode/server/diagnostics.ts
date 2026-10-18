@@ -8,7 +8,9 @@ import {
 } from 'vscode-languageserver/node';
 import { parse, WitError, type Document } from '@witlang/parser';
 import { ResolverError } from '@witlang/runtime';
+import { basename, dirname, resolve as resolvePath } from 'node:path';
 import type { DocumentState } from './document-cache.js';
+import { fsPathFromUri, uriFromFsPath } from './cross-file.js';
 
 export interface ParseOutcome {
   ast: Document | null;
@@ -28,10 +30,35 @@ export function diagnosticsFromState(state: DocumentState): Diagnostic[] {
   const out: Diagnostic[] = [];
   for (const err of state.parseErrors) out.push(witErrorToDiagnostic(err));
   for (const err of state.resolveErrors) {
-    if (err instanceof ResolverError) out.push(resolverErrorToDiagnostic(err));
-    else if (err instanceof WitError) out.push(witErrorToDiagnostic(err));
+    if (!(err instanceof ResolverError) && !(err instanceof WitError)) continue;
+    out.push(inThisFile(err.loc.file, state) ? locToDiag(err.code, err.message, err.loc) : foreign(err, state));
   }
   return out;
+}
+
+function inThisFile(file: string, state: DocumentState): boolean {
+  return file === state.uri || file === fsPathFromUri(state.uri) || file === '<inline>';
+}
+
+// T2: an error in a referenced file is shown on the `reference` line that
+// brings that file in (the first reference, when it arrives transitively),
+// naming the real file and position, with a link to it.
+function foreign(err: WitError | ResolverError, state: DocumentState): Diagnostic {
+  const ref = referenceLine(err.loc.file, state);
+  const where = `${basename(err.loc.file)}:${err.loc.line}:${err.loc.col}`;
+  const diag = locToDiag(err.code, `${where}: ${err.message}`, ref ?? { line: 1, col: 1, length: 1 });
+  diag.relatedInformation = [{
+    location: { uri: uriFromFsPath(err.loc.file), range: locToDiag('', '', err.loc).range },
+    message: err.message,
+  }];
+  return diag;
+}
+
+function referenceLine(file: string, state: DocumentState): { line: number; col: number; length: number } | null {
+  const refs = (state.parsed?.children ?? []).filter((b) => b.kind === 'reference');
+  const root = fsPathFromUri(state.uri);
+  const direct = refs.find((r) => root !== null && resolvePath(dirname(root), (r as { path: string }).path) === file);
+  return (direct ?? refs[0])?.loc ?? null;
 }
 
 function toDiagnostic(err: unknown): Diagnostic {
@@ -46,10 +73,6 @@ function toDiagnostic(err: unknown): Diagnostic {
 }
 
 function witErrorToDiagnostic(err: WitError): Diagnostic {
-  return locToDiag(err.code, err.message, err.loc);
-}
-
-function resolverErrorToDiagnostic(err: ResolverError): Diagnostic {
   return locToDiag(err.code, err.message, err.loc);
 }
 
