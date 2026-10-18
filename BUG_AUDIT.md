@@ -507,6 +507,19 @@ close binding), C9 (` - ` re-splitting keys), C10 (mid-body pipe switching).
   grammar and LSP.
 - Phase 3 — rewrite docs and skill (333 website uses, 116 in skill `.md`),
   then the changelog.
+- **Last: update the VS Code syntax highlighter** (`packages/vscode/syntaxes/
+  wit.tmLanguage.json`) for the 0.3 syntax — parens params and def headers,
+  `::body::`, `@x(…): … !!`, `@name` glued to a word, the universal escape;
+  drop pipe, scatter and record-arg scopes. Bring over S2 (bare `~` comment)
+  at the same time. (User request, 2026-10-19.)
+
+**Test suite for the redesign (done 2026-10-19, branch `chore/spec-suite`):**
+`docs/spec.md` is the executable 0.3 spec; `tests/spec/` holds edge cases
+and 0.3 counterparts of the frozen fixtures; every example has an
+`.expected.html`; `tests/spec/pending.txt` lists what isn't implemented,
+with the reason (the ratchet fails the run when a pending case starts
+passing). The 0.2-syntax fixture categories and `tests/integration/` are
+frozen as the `wit migrate` corpus.
 
 ### Decisions on open questions (2026-10-18)
 
