@@ -55,7 +55,6 @@ import { createLhBridge } from './lh-bridge.js';
 import { attachReferencedData, rebindArgs, rebindCoreArgs, referencedScalars } from './expander-args.js';
 import { runScripts } from './script-runner.js';
 import { parse } from '@witlang/parser';
-import { resolve } from './resolver.js';
 
 const DEPTH_LIMIT = 256;
 
