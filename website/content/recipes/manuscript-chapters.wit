@@ -1,35 +1,55 @@
-@h1 A manuscript in chapters h1@
+(h1 A manuscript in chapters h1)
 
 Keep a long document as one file per chapter, shared vocabulary in its own file,
 and a thin master that assembles everything in order. Adding a chapter costs one
-new file and two lines.
+new file and two lines in the master.
 
-@h2 Step 1 — Shared vocabulary h2@
+@@@pre
+master.wit
+shared/schema.wit
+shared/sources.wit
+chapters/01-introduction.wit
+chapters/02-conclusion.wit
+pre@@@
 
-Put reusable templates and headings in @code shared/schema.wit code@, and
-bibliographic anchors in @code shared/sources.wit code@. A block-form definition
-declares its captures in double bars and wraps whatever the master splices in at
-the @code ... code@ point.
+(h2 Step 1 — Shared vocabulary h2)
+
+Put reusable templates in (code shared/schema.wit code). None of these
+definitions has a @@@code ::body:: code@@@ slot, so a use takes no body and needs
+no close: @@@code @chapter(1, Introduction) code@@@ on its own line is complete.
 
 @@@pre
 ~ shared/schema.wit
 
-#cite: ::author:: (::year::) !!
+#cite(author, year): ::author:: (::year::) !!
 
-#section ||title||
-@h2 ::title:: h2@
-...
-section#
+#chapter(number, title)
+(h2 Chapter ::number:: — ::title:: h2)
+chapter#
+
+#heading(title)
+(h3 ::title:: h3)
+heading#
+
+#watermark: _Draft — not for distribution._ !!
 pre@@@
 
-@aside(class: note) 💡 Put a blank line after any comment that is the first line
-inside a definition body — without it, the following block collapses into a stray
-paragraph. aside@
+Pin each idea to its source once in (code shared/sources.wit code), so prose
+cites by idea:
 
-@h2 Step 2 — One file per chapter h2@
+@@@pre
+~ shared/sources.wit
 
-Each chapter references the shared files, then wraps its body in a block-form
-definition so the master can place it wherever it likes.
+reference ./schema.wit
+
+#weil_attention: @cite(Weil, 1952) !!
+#berger_looking: @cite(Berger, 1972) !!
+pre@@@
+
+(h2 Step 2 — One file per chapter h2)
+
+Each chapter references the shared files and wraps its text in one block
+definition. The master decides where it goes.
 
 @@@pre
 ~ chapters/01-introduction.wit
@@ -38,75 +58,89 @@ reference ../shared/schema.wit
 reference ../shared/sources.wit
 
 #chapter_one
-@section |title The problem|
+@chapter(1, Introduction)
 
-Attention, as any careful reader knows, is the rarest form of generosity.
+@heading(The problem)
+
+Attention, as @weil_attention argued, is the rarest form of generosity.
 chapter_one#
 pre@@@
 
-@h2 Step 3 — The master file h2@
+(code chapters/02-conclusion.wit code) has the same shape, defining
+(code chapter_two code).
 
-Reference the shared files and every chapter, add single-line metadata, then emit
-the chapters in order.
+(h2 Step 3 — The master file h2)
+
+Reference the shared files and every chapter, add the metadata, then place the
+chapters in order. Each chapter definition has no body slot, so
+@@@code @chapter_one code@@@ alone on a line is the whole use.
 
 @@@pre
 ~ master.wit
 
 reference ./shared/schema.wit
-reference ./chapters/00-frontmatter.wit
 reference ./chapters/01-introduction.wit
+reference ./chapters/02-conclusion.wit
 
-#thesis: { title - Attention as a Moral Practice, author - T Greig, status - draft } !!
+#thesis: { title: Attention as a Moral Practice, author: T Greig, status: draft } !!
 
-@h1 @thesis.title h1@
+(h1 @thesis.title h1)
 
 By @thesis.author
 
 (if @thesis.status is draft)
-@watermark()
+@watermark
 (end)
 
-@frontmatter frontmatter@
-@chapter_one chapter_one@
+@chapter_one
+
+@chapter_two
 pre@@@
 
-@h2 Step 4 — Build the master h2@
+(h2 Step 4 — Build the master h2)
 
 @@@pre
 wit build master.wit --fragment
 pre@@@
 
-Or @code -o thesis.pdf code@, or @code -o thesis.md code@ — the CLI infers the
+Or (code -o thesis.pdf code), or (code -o thesis.md code) — the CLI picks the
 format from the extension.
 
-@strong Result. strong@ One document assembled from several files: the metadata
-header, a draft watermark (because @code status code@ is @code draft code@), the
-frontmatter, and every chapter in order. The worked @code examples/thesis code@
-builds green and is the reference spine.
+(strong Result. strong)
 
-@h2 Pitfalls h2@
+@@@pre
+<h1>Attention as a Moral Practice</h1>
+<p>By T Greig</p>
+<p><em>Draft — not for distribution.</em></p>
+<h2>Chapter 1 — Introduction</h2>
+<h3>The problem</h3>
+<p>Attention, as Weil (1952) argued, is the rarest form of generosity.</p>
+<h2>Chapter 2 — Conclusion</h2>
+…
+pre@@@
+
+The full worked version is (code examples/thesis code) in the repository.
+
+(h2 Pitfalls h2)
 
 @ul
-@li @strong No commas inside a record. strong@ Commas separate fields, so
-@code subtitle - Attention, Perception code@ throws a malformed-record error.
-Keep metadata comma-free, or model it as a collection. li@
-@li @strong Prefer single-line records for metadata. strong@ A record spanning
-several lines is not reliably classified as data under the current parser —
-write it on one line. li@
-@li @strong Emit real headings. strong@ If a section template lays down
-@code ## code@-style text it renders as literal characters in HTML. Define the
-header with @@@code @h2 ::title:: h2@ code@@@ for a genuine heading. li@
+(li (strong Giving a closeless use a body. strong)
+@@@code @chapter_one More text. chapter_one@ code@@@ is an error (@@@code E_BODY_WITHOUT_SLOT code@@@): the definition has nowhere to
+put a body. Add @@@code ::body:: code@@@ to the definition if you want one. li)
+(li (strong A container definition needs its close. strong) If a definition does
+have @@@code ::body:: code@@@ — say @@@code #part(title) … ::body:: … part# code@@@ —
+a use that opens a block must end with @@@code part@ code@@@. li)
 ul@
 
-@h2 Variations h2@
+(h2 Variations h2)
 
-Gate a draft with a conditional on @code status code@; share citations across
-every chapter by referencing @code shared/sources.wit code@ — see
-@a(href: /docs/recipes/bibliography/) A bibliography across files a@.
+Gate a draft with a conditional on (code status code), as above. Let every
+chapter add its own sources to one list — see
+(a(href: /docs/recipes/bibliography/) A bibliography across files a).
 
-@h2 See also h2@
+(h2 See also h2)
 
-@a(href: /docs/recipes/bibliography/) A bibliography across files a@ builds a
-self-gathering reference list across these same chapters;
-@a(href: /docs/recipes/thesis/) A thesis to a print-ready PDF a@ covers the
+(a(href: /docs/guides/multi-file/) Multi-file documents a) covers
+@@@code reference code@@@ in full;
+(a(href: /docs/recipes/thesis/) A thesis to a print-ready PDF a) covers the
 single-file case.

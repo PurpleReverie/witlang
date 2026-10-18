@@ -1,130 +1,198 @@
-@h1 A thesis to a print-ready PDF h1@
+(h1 A thesis to a print-ready PDF h1)
 
-Turn one @code .wit code@ file into a print-ready PDF essay — title, byline,
-epigraph, numbered sections, a data table, a captioned figure, and a Works Cited
-list — with no LaTeX preamble and no toolchain to set up. It is the whole
-academic spine in plain text, and every piece of it is core vocabulary, so
-nothing here needs a definition.
+Turn one (code .wit code) file into a print-ready PDF essay — title, byline,
+epigraph, sections, a data table, a captioned figure and a Works Cited list.
+Steps 1–7 use only core vocabulary; step 8 splits the essay into chapter files.
 
-@h2 Step 1 — Title and byline h2@
+(h2 Step 1 — Title and byline h2)
 
-Give the paper an @strong h1 strong@ title, then a byline whose lines are joined
-by the void @code br code@ node so they stack inside one paragraph.
+Give the paper an (strong h1 strong) title, then a byline whose lines end in the
+void (code br code) node so they stack inside one paragraph.
 
 @@@pre
-@h1 Let Them Sleep: The Case for Later School Start Times h1@
+(h1 Let Them Sleep: The Case for Later School Start Times h1)
 
-Jordan Ellis @br br@
-Ms. Rivera — English 11 @br br@
+Jordan Ellis@br
+Ms. Rivera — English 11@br
 5 July 2026
 pre@@@
 
-The three byline lines collapse into a single
-@@@code <p>Jordan Ellis <br>Ms. Rivera …</p> code@@@ — consecutive non-blank
-lines are one paragraph, and @@@code @br br@ code@@@ forces the visible break.
+The three lines become one
+@@@code <p>Jordan Ellis<br> Ms. Rivera …</p> code@@@ — consecutive non-blank
+lines are one paragraph, and @@@code @br code@@@ glued to the word forces the
+visible break. It is void, so it never takes a close.
 
-@h2 Step 2 — Epigraph h2@
+(h2 Step 2 — Epigraph h2)
 
-A @strong blockquote strong@ holds the quotation and its attribution.
+A (strong blockquote strong) holds the quotation and its attribution.
 
 @@@pre
-@blockquote "Sleep is the golden chain that ties health and our bodies together." — Thomas Dekker blockquote@
+(blockquote "Sleep is the golden chain that ties health and our bodies together." — Thomas Dekker blockquote)
 pre@@@
 
-@h2 Step 3 — Thesis and sections h2@
+(h2 Step 3 — Thesis and sections h2)
 
-Body text is just prose — no indentation, a blank line between paragraphs. Open
-each section with an @strong h2 strong@ and mark emphasis with @code _italics_ code@
-or @code *bold* code@ (or the @strong em strong@ and @strong strong strong@ nodes).
+Body text is prose — no indentation, a blank line between paragraphs. Open each
+section with an (strong h2 strong) and mark emphasis with @@@code _italics_ code@@@,
+@@@code *bold* code@@@ or the (strong em strong) node.
 
 @@@pre
-@h2 The Teenage Clock Runs Late h2@
+(h2 The Teenage Clock Runs Late h2)
 
 The heart of the problem is not attitude but chemistry — teenagers lose an hour
-or more of the rest their developing brain requires @em every single night em@.
+or more of the rest their developing brain requires (em every single night em).
 pre@@@
 
-@h2 Step 4 — A data table h2@
+(h2 Step 4 — A data table h2)
 
-Pass the rows inline. The @strong first strong@ inner array is the header row and
-becomes @code th code@ cells; every later array is a @code tr code@ of @code td code@.
+Pass the rows inline, one row per line. The first row is the header and becomes
+(code th code) cells; every later row is a (code tr code) of (code td code).
 
 @@@pre
-@table |caption Recommended versus actual sleep for adolescents| |rows [[Group, Recommended sleep, Typical school night], [Teens 13 to 18, 8 to 10 hours, 6.5 to 7 hours]]|
+@table(caption: Recommended versus actual sleep for adolescents, rows: [
+  [Group, Recommended sleep, Typical school night]
+  [Teens 13 to 18, 8 to 10 hours, 6.5 to 7 hours]
+])
 pre@@@
 
-Cells are comma-separated @em within a row array em@ — that is safe. The comma
-restriction is on record fields inside @@@code { } code@@@, not on table rows.
+(h2 Step 5 — A captioned figure h2)
 
-@h2 Step 5 — A captioned figure h2@
-
-@strong figure strong@ wraps an @strong img strong@ and a @strong figcaption strong@.
-Figures centre by default; @code size code@ is a preset — @code small code@ (220px),
-@code medium code@ (380px), @code large code@ (600px), @code full code@ (100%) — or a
-number or percentage.
+(strong figure strong) wraps an (strong img strong) and a
+(strong figcaption strong). Figures centre by default; (code size code) is a
+preset — (code small code) (220px), (code medium code) (380px),
+(code large code) (600px), (code full code) (100%) — or a number or percentage.
 
 @@@pre
 @figure
-  @img |src assets/attendance.svg| |alt Bar chart: attendance rising from 82 to 94 percent after a later start| |size medium|
-  @figcaption Figure 1. On-time attendance before and after a district shifted its start from 7:30 to 8:35. figcaption@
+@img(src: assets/attendance.svg, alt: Bar chart: attendance rising from 82 to 94 percent after a later start, size: medium)
+(figcaption Figure 1. On-time attendance before and after a district shifted its start from 7:30 to 8:35. figcaption)
 figure@
 pre@@@
 
-The @code src code@ path is relative to the @code .wit code@ file, and
-@code alt code@ text is required for accessibility.
+The (code alt code) value may hold colons and commas: it runs to the next
+declared parameter. The (code src code) path is relative to the
+(code .wit code) file.
 
-@h2 Step 6 — Works Cited h2@
+(h2 Step 6 — Works Cited h2)
 
-An ordered list of entries; italicise source titles with @strong em strong@.
+An ordered list of entries; italicise source titles with (strong em strong).
 
 @@@pre
-@h2 Works Cited h2@
+(h2 Works Cited h2)
 
 @ol
-  @li American Academy of Pediatrics. "School Start Times for Adolescents." @em Pediatrics em@, vol. 134, no. 3, 2014, pp. 642–649. li@
-  @li Dekker, Thomas. @em The Pleasant Comedy of Patient Grissell em@. 1603. li@
+(li American Academy of Pediatrics. "School Start Times for Adolescents." (em Pediatrics em), vol. 134, no. 3, 2014, pp. 642–649. li)
+(li Dekker, Thomas. (em The Pleasant Comedy of Patient Grissell em). 1603. li)
 ol@
 pre@@@
 
-@h2 Step 7 — Render to PDF h2@
+For a list that each chapter adds to, see
+(a(href: /docs/recipes/bibliography/) A bibliography across files a).
+
+(h2 Step 7 — Render to PDF h2)
 
 @@@pre
 wit build essay.wit -o essay.pdf
 pre@@@
 
-@strong Result. strong@ A three-page PDF with the title, byline, epigraph, five sections, the sleep
-table, the attendance figure, and the four-entry Works Cited list. PDF output
-paginates the default HTML theme through a headless system Chrome — swap
-@code -o essay.html code@ for a styled web page, or add @code --fragment code@ to
-inspect the raw markup.
+(strong Result. strong) A PDF with the title, byline, epigraph, sections, the
+sleep table, the attendance figure and the Works Cited list. PDF output
+paginates the default HTML theme through a headless system Chrome, so Chrome
+must be installed. Use (code -o essay.html code) for a styled web page, or
+(code --fragment code) to inspect the markup.
 
-@h2 Pitfalls h2@
+(h2 Step 8 — Split into chapters h2)
+
+When the essay grows, give each chapter its own file. A chapter is a block
+definition without @@@code ::body:: code@@@, so its use in the master file is
+just its name on a line — no close. Each chapter adds its own sources with
+@@@code +#bibliography code@@@, and the master renders the collected list with a
+loop. Citations use a header, so values go by position.
+
+@@@pre
+~ shared/schema.wit
+#cite(author, year): ::author:: (::year::) !!
+pre@@@
+
+@@@pre
+~ chapters/01-intro.wit
+reference ../shared/schema.wit
+
++#bibliography: Dekker, Thomas. _The Pleasant Comedy of Patient Grissell_. 1603. !!
+
+#chapter_one
+(h2 The Teenage Clock Runs Late h2)
+
+Sleep, as @cite(Dekker, 1603) put it, is a golden chain.
+chapter_one#
+pre@@@
+
+@@@pre
+~ essay.wit
+reference ./chapters/01-intro.wit
+reference ./chapters/02-evidence.wit
+
+(h1 Let Them Sleep h1)
+
+@chapter_one
+
+@chapter_two
+
+(h2 Works Cited h2)
+
+@ol
+(each @bibliography as entry)
+(li @entry li)
+(end)
+ol@
+pre@@@
+
+(strong Result. strong) (code chapters/02-evidence.wit code) follows the same
+shape. The build prints both chapters, then
+
+@@@pre
+<h2>Works Cited</h2><ol>
+<li>Dekker, Thomas. <em>The Pleasant Comedy of Patient Grissell</em>. 1603.</li>
+<li>Wahlstrom, Kyla. &quot;Changing Times.&quot; <em>NASSP Bulletin</em>, 2002.</li></ol>
+pre@@@
+
+Entries arrive in the order the files are referenced, each once however many
+files reference it. Build the master file; (code wit build code) scans the whole
+reference graph first, so it knows (code chapter_one code) needs no close.
+
+(h2 Pitfalls h2)
 
 @ul
-@li @strong Use real headings. strong@ Don't reach for the older thesis example's
-@code ## code@-style templates — those emit literal text in HTML, not headings.
-Write @@@code @h2 … h2@ code@@@ directly, as this recipe does. li@
-@li @strong Nest emphasis outer-italic. strong@ @@@code _*x*_ code@@@ leaves the
-inner @code * code@ literal; write @@@code *_x_* code@@@ instead. li@
-@li @strong No commas inside a record. strong@ A value like
-@code Attention, Perception code@ inside @@@code { } code@@@ splits into two
-fields. Inline table rows are fine — the comma there is a cell separator. li@
+(li (strong Nest emphasis bold-outside. strong) @@@code _*x*_ code@@@ leaves the
+inner (code * code) literal; write @@@code *_x_* code@@@ instead. li)
+(li (strong Don't close a chapter. strong) @@@code @chapter_one … chapter_one@ code@@@
+raises (code E_BODY_WITHOUT_SLOT code): the definition has no
+@@@code ::body:: code@@@. li)
+(li (strong Don't close a void node. strong) Write @@@code @br code@@@,
+@@@code @hr code@@@ and @@@code @img(…) code@@@ alone. li)
+(li (strong Alt text with a key in it. strong) A value ends at the next
+@@@code , key: code@@@ the node declares, so
+@@@code alt: A dial, size: large code@@@ sets the size. Escape the colon to keep
+it as text: @@@code alt: A dial, size\: large code@@@. li)
 ul@
 
-@h2 Variations h2@
+(h2 Variations h2)
 
 @ul
-@li @strong In-text citations. strong@ Define a short cite template and named-idea
-definitions once, then cite by idea in prose — see
-@a(href: /docs/recipes/bibliography/) A bibliography across files a@. li@
-@li @strong Web instead of print. strong@ @code -o essay.html code@ gives the
-styled document; @code --raw code@ gives a reset-only page you style yourself. li@
+(li (strong Citation with a page. strong) Add a parameter:
+@@@code #citepage(author, year, page): ::author:: (::year::, p. ::page::) !! code@@@
+and write @@@code @citepage(Weil, 1952, 117) code@@@. See
+(a(href: /docs/recipes/bibliography/) A bibliography across files a). li)
+(li (strong Web instead of print. strong) (code -o essay.html code) gives the
+styled document; (code --raw code) gives a reset-only page you style yourself. li)
+(li (strong Chapters with parameters. strong) Number and title each chapter from
+one definition, as in
+(a(href: /docs/recipes/manuscript-chapters/) A manuscript in chapters a). li)
 ul@
 
-@h2 See also h2@
+(h2 See also h2)
 
-@a(href: /docs/recipes/annotated-essay/) The annotated essay a@ walks this exact
-file line by line;
-@a(href: /docs/recipes/creative-writing/) Creative writing a@ covers flat prose;
-the @a(href: /docs/reference/core-vocabulary/) core vocabulary reference a@ lists
-every built-in node used here.
+(a(href: /docs/recipes/annotated-essay/) The annotated essay a) walks a full
+file block by block;
+(a(href: /docs/reference/core-vocabulary/) Core vocabulary a) lists every
+built-in node used here.
