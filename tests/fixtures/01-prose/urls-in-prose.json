@@ -15,16 +15,7 @@
           },
           {
             "kind": "text",
-            "value": "He left a note pointing to https://example.com/x?y=1 and a second line reading mailto:"
-          }
-        ],
-        "kind": "paragraph"
-      },
-      {
-        "children": [
-          {
-            "kind": "text",
-            "value": "example.org, neither of which the storm would let him send."
+            "value": "He left a note pointing to https://example.com/x?y=1 and a second line reading mailto:keeper@example.org, neither of which the storm would let him send."
           }
         ],
         "kind": "paragraph"

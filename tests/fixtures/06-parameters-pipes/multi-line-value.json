@@ -10,7 +10,7 @@
         "params": [
           {
             "name": "key",
-            "value": "valuespanning linescontent"
+            "value": "valuespanning lines|content"
           }
         ],
         "paramsSource": "pipes"

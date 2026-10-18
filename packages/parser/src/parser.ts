@@ -10,7 +10,7 @@
 //
 // Functions ≤ 20 lines (RULES 2). File ≤ 350 lines (RULES 1).
 
-import { lex } from './lexer.js';
+import { lex, normalizeNewlines } from './lexer.js';
 import { LexerError } from './lexer-internals.js';
 import { parseNodeDef } from './parser-defs.js';
 import { ParseError } from './parser-errors.js';
@@ -19,6 +19,7 @@ import { parseInline, parseInlineComment } from './parser-inline.js';
 import { parseNodeUse } from './parser-nodes.js';
 import { parseRawNodeUse } from './parser-raw.js';
 import { parseScriptBlock } from './parser-script.js';
+import { demoteStrayTokens } from './parser-stray.js';
 import {
   isStatementStart,
   parseStatementAfterParen,
@@ -37,8 +38,11 @@ import type { ReferenceDirectiveToken, Token, TokenKind } from './tokens.js';
 
 export { ParseError };
 
-export function parse(source: string, file: string = '<inline>'): Document {
-  const tokens = lexOrThrow(source, file);
+export function parse(rawSource: string, file: string = '<inline>'): Document {
+  // Token offsets index the newline-normalized text, so the cursor's
+  // raw-source slices must use the same text.
+  const source = normalizeNewlines(rawSource);
+  const tokens = demoteStrayTokens(lexOrThrow(source, file), source);
   const cursor = new TokenCursor(tokens, source);
   const children: Block[] = [];
   while (!cursor.isAtEnd()) {

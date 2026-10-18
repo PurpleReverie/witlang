@@ -76,7 +76,8 @@ in later categories and are deliberately absent from every fixture below.
   parser will need a non-word-boundary rule for `@`. A mid-word `@`
   preceded by alphanumerics (as in an email) should not start a
   NodeUse. Fixture surfaces this; 04-using-nodes will assert the
-  positive cases.
+  positive cases. **Status (prose-safety pass):** the address now stays
+  whole — a node close with no open node is demoted to text.
 
 ## Tilde mid-line (PLAN.md I.1 / DS-3 row 3.U.3)
 

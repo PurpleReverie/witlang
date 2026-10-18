@@ -1,0 +1,118 @@
+// Prose safety — ordinary prose must survive verbatim (BUG_AUDIT.md A1–A8).
+//
+// Structural markers (`name@`, `C#`, `!!`, `...`, `(if`, `|`) that appear
+// where no construct can use them used to be swallowed: the text vanished
+// or the paragraph split, silently. They now render as the literal text.
+
+import { describe, expect, it } from 'vitest';
+import { parse } from '@witlang/parser';
+import { resolve, expand } from '@witlang/runtime';
+import { renderHtml } from './render.js';
+
+function html(src: string): string {
+  const expanded = expand(resolve(parse(src, 't.wit')));
+  return renderHtml(expanded, { fragment: true } as never);
+}
+
+function onePara(src: string): string {
+  const out = html(src);
+  const paras = out.match(/<p>[\s\S]*?<\/p>/g) ?? [];
+  expect(paras, out).toHaveLength(1);
+  return paras[0];
+}
+
+describe('stray closers stay literal (A8)', () => {
+  it('keeps email addresses', () => {
+    expect(onePara('Contact jane.doe@uni.edu today.\n'))
+      .toContain('jane.doe@uni.edu today.');
+  });
+
+  it('keeps C# and F#', () => {
+    expect(onePara('We used C# and F# here.\n')).toContain('C# and F# here.');
+  });
+
+  it('keeps URL fragments', () => {
+    expect(onePara('See https://x.org/docs#intro for more.\n'))
+      .toContain('docs#intro for more.');
+  });
+
+  it('keeps a hashtag that is not a definition', () => {
+    expect(onePara('Movements such as #MeToo spread online.\n'))
+      .toContain('#MeToo spread online.');
+  });
+});
+
+describe('`!!` outside a value-block stays literal (A3)', () => {
+  it('keeps `!!` in prose', () => {
+    expect(onePara('The result was surprising!! Really.\n'))
+      .toContain('surprising!! Really.');
+  });
+
+  it('keeps `!!` inside a block-form def body', () => {
+    const out = html('#intro\nIt worked!! Really.\nintro#\n\n@intro\n');
+    expect(out).toContain('It worked!! Really.');
+  });
+
+  it('still closes a single-line def', () => {
+    expect(html('#d: hello !!\n\n@d\n')).toContain('hello');
+  });
+});
+
+describe('`...` outside a def stays literal (A2)', () => {
+  it('keeps an elided quotation', () => {
+    expect(onePara('"the data [...] were incomplete"\n'))
+      .toContain('[...] were');
+  });
+
+  it('keeps a spaced ellipsis', () => {
+    expect(onePara('It goes on ... and on.\n')).toContain('on ... and');
+  });
+
+  it('still marks the body slot inside a def', () => {
+    const out = html('#w\n[...]\nw#\n\n@w filled w@\n');
+    expect(out).toContain('filled');
+    expect(out).not.toContain('...');
+  });
+});
+
+describe('statement keywords in prose stay literal (A1)', () => {
+  it('keeps "(if any)"', () => {
+    expect(onePara('Report all effects (if any) in the table.\n'))
+      .toContain('effects (if any) in');
+  });
+
+  it('keeps "(each of whom ...)"', () => {
+    expect(onePara('Participants (each of whom consented) were paid.\n'))
+      .toContain('(each of whom consented) were');
+  });
+
+  it('keeps "(end)" and "(else)" when no statement is open', () => {
+    expect(onePara('The (end) and the (else) case.\n'))
+      .toContain('The (end) and the (else) case.');
+  });
+
+  it('still runs a real conditional', () => {
+    const out = html('#c: { on: true } !!\n\n(if @c.on)\nYES\n(else)\nNO\n(end)\n');
+    expect(out).toContain('YES');
+    expect(out).not.toContain('NO');
+  });
+});
+
+describe('pipes in prose stay literal (A4)', () => {
+  it('keeps a conditional probability', () => {
+    expect(onePara('We compute P(A|B) using Bayes.\n')).toContain('P(A|B)');
+  });
+
+  it('keeps an absolute value', () => {
+    expect(onePara('The norm |x| is positive.\n')).toContain('|x| is');
+  });
+
+  it('keeps a logical or', () => {
+    expect(onePara('The condition a || b holds.\n')).toContain('a || b');
+  });
+
+  it('still reads a pipe param', () => {
+    expect(html('@a |href https://x.org| site a@\n'))
+      .toContain('href="https://x.org"');
+  });
+});

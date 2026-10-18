@@ -62,7 +62,7 @@ export function lex(source: string, file: string = '<anonymous>'): Token[] {
   return state.tokens;
 }
 
-function normalizeNewlines(s: string): string {
+export function normalizeNewlines(s: string): string {
   // Collapse CRLF and bare CR into LF in one pre-pass.
   return s.replace(/\r\n?/g, '\n');
 }

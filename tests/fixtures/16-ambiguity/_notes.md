@@ -130,6 +130,11 @@ verify digit-before-`@` (e.g. `agent007@example.com`) — flag as a
 follow-up probe **(no PLAN.md entry — new I.review item)** if not
 already covered.
 
+**Status (prose-safety pass):** the snapshot now matches this intent.
+The lexer still emits `keeper@` as a node close, but
+`parser-stray.ts` demotes a close with no open node back to text, so
+each address stays whole and its paragraph is not split.
+
 ## Cross-cutting summary
 
 All ten probes AFFIRM prior leans. No prior rule was revealed wrong

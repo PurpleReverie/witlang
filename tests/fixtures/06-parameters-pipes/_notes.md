@@ -232,6 +232,9 @@ Cross-refs: PLAN.md DS-1, DS-5, 5.U.7, I.6.
 
 - `pipe-in-body-text.wit` is the line `The signal flag read red
   | white | red across the channel.` inside a `@scene` body.
+  **Status (prose-safety pass):** the pipes now survive as literal
+  text — `parser-stray.ts` demotes a `|` that does not follow a node or
+  start a line inside a node body.
   The pipe-shaped bytes look like three slots `|`, ` white `,
   `|`, ` red across the channel.` but they sit inside running
   prose with prose on both sides of every `|`.
@@ -429,3 +432,6 @@ Cross-refs: PLAN.md DS-5, 5.U.1, 5.U.2,
   diagnoses `E_UNCLOSED_NODE`. M16 brief notes this as a known bug —
   the fixture's snapshot captures the diagnostic. Fixing the lexer
   to allow newlines inside pipes is deferred to a later milestone.
+  **Status (prose-safety pass):** the second-line `|` is no longer
+  dropped silently; it survives as text in the value. Still a known bug —
+  pipes are slated for removal (BUG_AUDIT.md, "remove pipe syntax").

@@ -5,7 +5,7 @@
         "children": [
           {
             "kind": "text",
-            "value": "Contact "
+            "value": "Contact keeper@example.org for archive access."
           }
         ],
         "kind": "paragraph"
@@ -14,7 +14,7 @@
         "children": [
           {
             "kind": "text",
-            "value": "example.org for archive access."
+            "value": "You can also reach admin@example.com or support@vendor.io directly."
           }
         ],
         "kind": "paragraph"
@@ -23,43 +23,7 @@
         "children": [
           {
             "kind": "text",
-            "value": "You can also reach "
-          }
-        ],
-        "kind": "paragraph"
-      },
-      {
-        "children": [
-          {
-            "kind": "text",
-            "value": "example.com or "
-          }
-        ],
-        "kind": "paragraph"
-      },
-      {
-        "children": [
-          {
-            "kind": "text",
-            "value": "vendor.io directly."
-          }
-        ],
-        "kind": "paragraph"
-      },
-      {
-        "children": [
-          {
-            "kind": "text",
-            "value": "Even mid-sentence the address "
-          }
-        ],
-        "kind": "paragraph"
-      },
-      {
-        "children": [
-          {
-            "kind": "text",
-            "value": "host stays prose; @ binds left here."
+            "value": "Even mid-sentence the address user@host stays prose; @ binds left here."
           }
         ],
         "kind": "paragraph"

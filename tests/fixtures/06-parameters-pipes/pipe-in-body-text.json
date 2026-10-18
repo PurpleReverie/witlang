@@ -7,23 +7,7 @@
             "children": [
               {
                 "kind": "text",
-                "value": "The signal flag read red "
-              },
-              {
-                "kind": "text",
-                "value": ""
-              },
-              {
-                "kind": "text",
-                "value": " white "
-              },
-              {
-                "kind": "text",
-                "value": ""
-              },
-              {
-                "kind": "text",
-                "value": " red across the channel."
+                "value": "The signal flag read red | white | red across the channel."
               }
             ],
             "kind": "paragraph"
