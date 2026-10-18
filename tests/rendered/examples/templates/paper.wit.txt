@@ -74,18 +74,19 @@ gaze, it defends the claim that how we look at others is already a way of
 treating them.</p>
 </section>
 <p class="wit-keywords"><strong>Keywords:</strong> attention, moral perception, Weil, Murdoch</p>
-<h2><span class="wit-number">1</span> Introduction</h2>
+<h2 id="intro"><span class="wit-number">1</span> Introduction</h2>
 <p>Moral philosophy has tended to locate the ethical in choice: the moment at
 which an agent, having surveyed the options, decides. On this picture
 perception is morally neutral — a gathering of facts that precedes the
 real work of deliberation.</p>
 <p>Weil and Murdoch both reject this picture. For Weil, attention is &quot;the
-rarest and purest form of generosity&quot;; for Murdoch, the moral life is
-something that goes on continually, not something switched off between
-explicit moral choices.</p>
+rarest and purest form of generosity&quot; (Weil, 1952, p. 117); for Murdoch,
+the moral life is something that goes on continually, not something switched
+off between explicit moral choices (Murdoch, 1970, p. 37).<sup class="wit-fnref"><a href="#fn-1" id="fnref-1">1</a></sup></p>
 <h2><span class="wit-number">2</span> Attention as suspension</h2>
 <p>Weil describes attention as a negative effort: a waiting, an emptying of
 the mind so that it may be penetrated by the object.</p>
+<p>Weil makes the point most plainly in an essay on schoolwork (Weil, 1951):</p>
 <blockquote><p>Attention consists of suspending our thought, leaving it detached, empty,
 and ready to be penetrated by the object.</p>
 </blockquote>
@@ -94,12 +95,16 @@ and ready to be penetrated by the object.</p>
 the attending. The answer, I suggest, is that attention is a skill whose
 exercise reshapes the one who exercises it.</p>
 <h2><span class="wit-number">3</span> Conclusion</h2>
-<p>To attend well is already to act well toward someone. The ethics of
+<p>To attend well is already to act well toward someone — the claim <a href="#intro">Section 1</a> began with. The ethics of
 looking is not a prelude to ethics; it is where ethics begins.</p>
-<section class="wit-references"><h2>References</h2>
-<p>Murdoch, I. (1970). <em>The Sovereignty of Good</em>. London: Routledge.</p>
-<p>Weil, S. (1952). <em>Gravity and Grace</em>. Trans. E. Crawford and M. von der Ruhr. London: Routledge.</p>
-<p>Weil, S. (1951). Reflections on the right use of school studies with a view to the love of God. In <em>Waiting for God</em> (pp. 105–116). New York: Putnam.</p>
+<section class="wit-footnotes"><ol><li id="fn-1">Murdoch&#39;s lectures were
+first given in 1962–1967 and collected in 1970. <a href="#fnref-1" class="wit-backref">↩</a></li>
+</ol>
+</section>
+<section class="wit-bibliography"><h2>References</h2>
+<p>Murdoch, I. (1970). <em>The Sovereignty of Good</em>. Routledge.</p>
+<p>Weil, S. (1951). <em>Reflections on the right use of school studies with a view to the love of God</em>. Putnam.</p>
+<p>Weil, S. (1952). <em>Gravity and Grace</em>. Routledge.</p>
 </section>
 </article>
 
@@ -124,11 +129,13 @@ This paper argues that attention is not a preliminary to moral action but a mora
 
 Moral philosophy has tended to locate the ethical in choice: the moment at which an agent, having surveyed the options, decides. On this picture perception is morally neutral — a gathering of facts that precedes the real work of deliberation.
 
-Weil and Murdoch both reject this picture. For Weil, attention is "the rarest and purest form of generosity"; for Murdoch, the moral life is something that goes on continually, not something switched off between explicit moral choices.
+Weil and Murdoch both reject this picture. For Weil, attention is "the rarest and purest form of generosity" (Weil, 1952, p. 117); for Murdoch, the moral life is something that goes on continually, not something switched off between explicit moral choices (Murdoch, 1970, p. 37).<sup>[1](#fn-1)</sup>
 
 ## 2 Attention as suspension
 
 Weil describes attention as a negative effort: a waiting, an emptying of the mind so that it may be penetrated by the object.
+
+Weil makes the point most plainly in an essay on schoolwork (Weil, 1951):
 
 > Attention consists of suspending our thought, leaving it detached, empty, and ready to be penetrated by the object.
 
@@ -138,12 +145,15 @@ If attention requires the suppression of the self, it is unclear who does the at
 
 ## 3 Conclusion
 
-To attend well is already to act well toward someone. The ethics of looking is not a prelude to ethics; it is where ethics begins.
+To attend well is already to act well toward someone — the claim [Section 1](#intro) began with. The ethics of looking is not a prelude to ethics; it is where ethics begins.
+
+1. Murdoch's lectures were
+first given in 1962–1967 and collected in 1970. [↩](#fnref-1)
 
 ## References
 
-Murdoch, I. (1970). *The Sovereignty of Good*. London: Routledge.
+Murdoch, I. (1970). *The Sovereignty of Good*. Routledge.
 
-Weil, S. (1952). *Gravity and Grace*. Trans. E. Crawford and M. von der Ruhr. London: Routledge.
+Weil, S. (1951). *Reflections on the right use of school studies with a view to the love of God*. Putnam.
 
-Weil, S. (1951). Reflections on the right use of school studies with a view to the love of God. In *Waiting for God* (pp. 105–116). New York: Putnam.
+Weil, S. (1952). *Gravity and Grace*. Routledge.

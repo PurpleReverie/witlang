@@ -1,0 +1,62 @@
+reference wit/mla
+
+(title Attention as a Moral Practice title)
+(subtitle Weil, Murdoch, and the Ethics of Looking subtitle)
+(author T. Greig author)
+(affiliation School of Philosophy, Victoria University of Wellington affiliation)
+(date October 2026 date)
+
+#sources: [
+  { id: weil-gravity, author: Weil, Simone, year: 1952, title: Gravity and Grace, publisher: Routledge },
+  { id: weil-school, author: Weil, Simone, year: 1951, title: Reflections on the right use of school studies with a view to the love of God, publisher: Putnam },
+  { id: murdoch, author: Murdoch, Iris, year: 1970, title: The Sovereignty of Good, publisher: Routledge },
+] !!
+
+(abstract
+This paper argues that attention is not a preliminary to moral action but
+a moral act in its own right. Drawing on Simone Weil's account of attention
+as a suspension of thought and Iris Murdoch's notion of the just and loving
+gaze, it defends the claim that how we look at others is already a way of
+treating them.
+abstract)
+
+(keywords attention, moral perception, Weil, Murdoch keywords)
+
+(h2(id: intro) Introduction h2)
+
+Moral philosophy has tended to locate the ethical in choice: the moment at
+which an agent, having surveyed the options, decides. On this picture
+perception is morally neutral — a gathering of facts that precedes the
+real work of deliberation.
+
+Weil and Murdoch both reject this picture. For Weil, attention is "the
+rarest and purest form of generosity" @cite(weil-gravity, 117); for Murdoch,
+the moral life is something that goes on continually, not something switched
+off between explicit moral choices @cite(murdoch, 37).(fn Murdoch's lectures were
+first given in 1962–1967 and collected in 1970. fn)
+
+(h2 Attention as suspension h2)
+
+Weil describes attention as a negative effort: a waiting, an emptying of
+the mind so that it may be penetrated by the object.
+
+Weil makes the point most plainly in an essay on schoolwork @cite(weil-school):
+
+(blockquote
+Attention consists of suspending our thought, leaving it detached, empty,
+and ready to be penetrated by the object.
+blockquote)
+
+(h3 The problem of the self h3)
+
+If attention requires the suppression of the self, it is unclear who does
+the attending. The answer, I suggest, is that attention is a skill whose
+exercise reshapes the one who exercises it.
+
+(h2 Conclusion h2)
+
+To attend well is already to act well toward someone — the claim
+@ref(intro) began with. The ethics of
+looking is not a prelude to ethics; it is where ethics begins.
+
+@bibliography

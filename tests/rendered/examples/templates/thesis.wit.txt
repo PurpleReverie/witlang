@@ -80,22 +80,34 @@ keepers made sense of their lives.</p>
 </section>
 <section class="wit-dedication"><p>For the keepers, and those who waited for them.</p>
 </section>
-<h1 class="wit-chapter"><span class="wit-number">1</span> Introduction</h1>
+<nav class="wit-contents"><h2>Contents</h2>
+<ul><li><a href="#introduction"><span class="wit-number">1</span> Introduction</a><ul><li><a href="#sources-and-method"><span class="wit-number">1.1</span> Sources and method</a></li>
+</ul>
+</li>
+<li><a href="#the-work-of-the-light"><span class="wit-number">2</span> The Work of the Light</a></li>
+</ul>
+</nav>
+<h1 id="introduction" class="wit-chapter"><span class="wit-number">1</span> Introduction</h1>
 <blockquote class="wit-epigraph"><p>The light must be kept burning, whatever else is neglected.
 — Marine Department instructions, 1874</p>
 </blockquote>
 <p>Lighthouse keeping in New Zealand began in 1859 with the light at Pencarrow
-Head, kept by Mary Bennett — the country&#39;s first and only woman keeper.</p>
-<h2><span class="wit-number">1.1</span> Sources and method</h2>
+Head, kept by Mary Bennett — the country&#39;s first and only woman keeper.<sup class="wit-fnref"><a href="#fn-1" id="fnref-1">1</a></sup> The charting
+of the coast that made the lights necessary is told by (Ross, 1975).</p>
+<h2 id="sources-and-method"><span class="wit-number">1.1</span> Sources and method</h2>
 <p>The logs survive unevenly. Some stations kept every volume; others lost
 whole decades to damp, fire or tidy-minded officials.</p>
-<h1 class="wit-chapter"><span class="wit-number">2</span> The Work of the Light</h1>
-<p>A keeper&#39;s day was governed by the lamp. Wicks were trimmed, lenses
+<section class="wit-footnotes"><ol><li id="fn-1">Bennett
+kept the light from 1859 to 1865, after her husband drowned. <a href="#fnref-1" class="wit-backref">↩</a></li>
+</ol>
+</section>
+<h1 id="the-work-of-the-light" class="wit-chapter"><span class="wit-number">2</span> The Work of the Light</h1>
+<p>A keeper&#39;s day was governed by the lamp, and the log shows it (Finch, 2024, p. 51). Wicks were trimmed, lenses
 polished, and the clockwork that turned the apparatus was wound every few
 hours through the night.</p>
-<section class="wit-references"><h2>References</h2>
-<p>Finch, M. (2024). Writing the weather. <em>Journal of Maritime History</em>, 12(2), 44–61.</p>
-<p>Ross, J. O&#39;C. (1975). <em>This Stern Coast: The Story of the Charting of the New Zealand Coast</em>. Wellington: Reed.</p>
+<section class="wit-bibliography"><h2>References</h2>
+<p>Finch, M. (2024). Writing the weather. <em>Journal of Maritime History</em>, <em>12</em>(2), 44–61.</p>
+<p>Ross, J. O. (1975). <em>This Stern Coast</em>. Reed.</p>
 </section>
 </article>
 
@@ -116,22 +128,31 @@ This thesis reads the daily logs kept at six New Zealand lighthouses as a record
 
 For the keepers, and those who waited for them.
 
+## Contents
+
+- [1 Introduction](#introduction)
+  - [1.1 Sources and method](#sources-and-method)
+- [2 The Work of the Light](#the-work-of-the-light)
+
 # 1 Introduction
 
 > The light must be kept burning, whatever else is neglected. — Marine Department instructions, 1874
 
-Lighthouse keeping in New Zealand began in 1859 with the light at Pencarrow Head, kept by Mary Bennett — the country's first and only woman keeper.
+Lighthouse keeping in New Zealand began in 1859 with the light at Pencarrow Head, kept by Mary Bennett — the country's first and only woman keeper.<sup>[1](#fn-1)</sup> The charting of the coast that made the lights necessary is told by (Ross, 1975).
 
 ## 1.1 Sources and method
 
 The logs survive unevenly. Some stations kept every volume; others lost whole decades to damp, fire or tidy-minded officials.
 
+1. Bennett
+kept the light from 1859 to 1865, after her husband drowned. [↩](#fnref-1)
+
 # 2 The Work of the Light
 
-A keeper's day was governed by the lamp. Wicks were trimmed, lenses polished, and the clockwork that turned the apparatus was wound every few hours through the night.
+A keeper's day was governed by the lamp, and the log shows it (Finch, 2024, p. 51). Wicks were trimmed, lenses polished, and the clockwork that turned the apparatus was wound every few hours through the night.
 
 ## References
 
-Finch, M. (2024). Writing the weather. *Journal of Maritime History*, 12(2), 44–61.
+Finch, M. (2024). Writing the weather. *Journal of Maritime History*, *12*(2), 44–61.
 
-Ross, J. O'C. (1975). *This Stern Coast: The Story of the Charting of the New Zealand Coast*. Wellington: Reed.
+Ross, J. O. (1975). *This Stern Coast*. Reed.

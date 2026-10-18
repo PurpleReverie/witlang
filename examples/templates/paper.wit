@@ -6,6 +6,12 @@ reference wit/paper
 (affiliation School of Philosophy, Victoria University of Wellington affiliation)
 (date October 2026 date)
 
+#sources: [
+  { id: weil-gravity, author: Weil, Simone, year: 1952, title: Gravity and Grace, publisher: Routledge },
+  { id: weil-school, author: Weil, Simone, year: 1951, title: Reflections on the right use of school studies with a view to the love of God, publisher: Putnam },
+  { id: murdoch, author: Murdoch, Iris, year: 1970, title: The Sovereignty of Good, publisher: Routledge },
+] !!
+
 (abstract
 This paper argues that attention is not a preliminary to moral action but
 a moral act in its own right. Drawing on Simone Weil's account of attention
@@ -16,7 +22,7 @@ abstract)
 
 (keywords attention, moral perception, Weil, Murdoch keywords)
 
-(h2 Introduction h2)
+(h2(id: intro) Introduction h2)
 
 Moral philosophy has tended to locate the ethical in choice: the moment at
 which an agent, having surveyed the options, decides. On this picture
@@ -24,14 +30,17 @@ perception is morally neutral — a gathering of facts that precedes the
 real work of deliberation.
 
 Weil and Murdoch both reject this picture. For Weil, attention is "the
-rarest and purest form of generosity"; for Murdoch, the moral life is
-something that goes on continually, not something switched off between
-explicit moral choices.
+rarest and purest form of generosity" @cite(weil-gravity, 117); for Murdoch,
+the moral life is something that goes on continually, not something switched
+off between explicit moral choices @cite(murdoch, 37).(fn Murdoch's lectures were
+first given in 1962–1967 and collected in 1970. fn)
 
 (h2 Attention as suspension h2)
 
 Weil describes attention as a negative effort: a waiting, an emptying of
 the mind so that it may be penetrated by the object.
+
+Weil makes the point most plainly in an essay on schoolwork @cite(weil-school):
 
 (blockquote
 Attention consists of suspending our thought, leaving it detached, empty,
@@ -46,13 +55,8 @@ exercise reshapes the one who exercises it.
 
 (h2 Conclusion h2)
 
-To attend well is already to act well toward someone. The ethics of
+To attend well is already to act well toward someone — the claim
+@ref(intro) began with. The ethics of
 looking is not a prelude to ethics; it is where ethics begins.
 
-(references
-Murdoch, I. (1970). _The Sovereignty of Good_. London: Routledge.
-
-Weil, S. (1952). _Gravity and Grace_. Trans. E. Crawford and M. von der Ruhr. London: Routledge.
-
-Weil, S. (1951). Reflections on the right use of school studies with a view to the love of God. In _Waiting for God_ (pp. 105–116). New York: Putnam.
-references)
+@bibliography

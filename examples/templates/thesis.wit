@@ -16,6 +16,13 @@ abstract)
 
 (dedication For the keepers, and those who waited for them. dedication)
 
+@contents
+
+#sources: [
+  { id: finch, author: Finch, Mara, year: 2024, title: Writing the weather, journal: Journal of Maritime History, volume: 12, issue: 2, pages: 44–61 },
+  { id: ross, author: Ross, John O'C., year: 1975, title: This Stern Coast, publisher: Reed, place: Wellington },
+] !!
+
 (chapter Introduction chapter)
 
 (epigraph
@@ -24,7 +31,9 @@ The light must be kept burning, whatever else is neglected.
 epigraph)
 
 Lighthouse keeping in New Zealand began in 1859 with the light at Pencarrow
-Head, kept by Mary Bennett — the country's first and only woman keeper.
+Head, kept by Mary Bennett — the country's first and only woman keeper.(fn Bennett
+kept the light from 1859 to 1865, after her husband drowned. fn) The charting
+of the coast that made the lights necessary is told by @cite(ross).
 
 (h2 Sources and method h2)
 
@@ -33,12 +42,8 @@ whole decades to damp, fire or tidy-minded officials.
 
 (chapter The Work of the Light chapter)
 
-A keeper's day was governed by the lamp. Wicks were trimmed, lenses
+A keeper's day was governed by the lamp, and the log shows it @cite(finch, 51). Wicks were trimmed, lenses
 polished, and the clockwork that turned the apparatus was wound every few
 hours through the night.
 
-(references
-Finch, M. (2024). Writing the weather. _Journal of Maritime History_, 12(2), 44–61.
-
-Ross, J. O'C. (1975). _This Stern Coast: The Story of the Charting of the New Zealand Coast_. Wellington: Reed.
-references)
+@bibliography
