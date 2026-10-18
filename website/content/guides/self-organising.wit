@@ -21,6 +21,10 @@ tocrow#
 
 (h2 Contents h2)
 
+A table of contents of the headings is built in: @@@code @contents code@@@ (see
+(a(href: /docs/write/academic/) Papers & theses a)). The pattern below makes any
+other list — chapters with page counts, figures, a glossary.
+
 @ul
 (each @chapters as ch)
 @tocrow(@ch.number, @ch.title, @ch.pages)

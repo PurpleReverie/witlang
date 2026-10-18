@@ -3,6 +3,10 @@
 <p>Turn one <code>.wit</code> file into a print-ready PDF essay — title, byline,
 epigraph, sections, a data table, a captioned figure and a Works Cited list.
 Steps 1–7 use only core vocabulary; step 8 splits the essay into chapter files.</p>
+<aside class="note"><p>The quick route is a template: <code>reference wit/thesis</code> or <code>wit/mla</code> gives the title page, numbering, citations and the reference list
+— see <a href="/docs/write/academic/">Papers &amp; theses</a>. This recipe builds the
+same by hand.</p>
+</aside>
 <h2>Step 1 — Title and byline</h2>
 <p>Give the paper an <strong>h1</strong> title, then a byline whose lines end in the
 void <code>br</code> node so they stack inside one paragraph.</p>
@@ -121,6 +125,8 @@ built-in node used here.</p>
 # A thesis to a print-ready PDF
 
 Turn one `.wit` file into a print-ready PDF essay — title, byline, epigraph, sections, a data table, a captioned figure and a Works Cited list. Steps 1–7 use only core vocabulary; step 8 splits the essay into chapter files.
+
+> The quick route is a template: `reference wit/thesis` or `wit/mla` gives the title page, numbering, citations and the reference list — see [Papers & theses](/docs/write/academic/). This recipe builds the same by hand.
 
 ## Step 1 — Title and byline
 

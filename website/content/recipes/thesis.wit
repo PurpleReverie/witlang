@@ -4,6 +4,11 @@ Turn one (code .wit code) file into a print-ready PDF essay — title, byline,
 epigraph, sections, a data table, a captioned figure and a Works Cited list.
 Steps 1–7 use only core vocabulary; step 8 splits the essay into chapter files.
 
+(aside(class: note) The quick route is a template: (code reference wit/thesis code) or
+(code wit/mla code) gives the title page, numbering, citations and the reference list
+— see (a(href: /docs/write/academic/) Papers & theses a). This recipe builds the
+same by hand. aside)
+
 (h2 Step 1 — Title and byline h2)
 
 Give the paper an (strong h1 strong) title, then a byline whose lines end in the

@@ -3,6 +3,10 @@
 <p>Let each chapter declare its own sources and have one reference list assemble
 itself at the end. Add a chapter and the list grows — no central index to
 maintain.</p>
+<aside class="note"><p>For formatted citations in APA, MLA or Chicago, use the
+built-in <code>@cite</code> and <code>@bibliography</code> — see <a href="/docs/write/academic/">Papers &amp; theses</a>. This recipe shows the
+(code +) entry pattern behind them, for lists of your own.</p>
+</aside>
 <h2>Step 1 — A citation template</h2>
 <p>Declare the parameters in a header, then cite by position in prose.</p>
 <pre>~ shared/schema.wit
@@ -84,6 +88,8 @@ multi-file spine this builds on.</p>
 # A bibliography across files
 
 Let each chapter declare its own sources and have one reference list assemble itself at the end. Add a chapter and the list grows — no central index to maintain.
+
+> For formatted citations in APA, MLA or Chicago, use the built-in `@cite` and `@bibliography` — see [Papers & theses](/docs/write/academic/). This recipe shows the (code +) entry pattern behind them, for lists of your own.
 
 ## Step 1 — A citation template
 
