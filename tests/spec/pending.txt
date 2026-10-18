@@ -4,7 +4,6 @@
 
 
 spec.md › Quick taste #1                                 # ::body:: slot
-spec.md › Comments #4                                    # C6 comment line glues words
 spec.md › Escapes #1                                     # universal backslash escape
 spec.md › Parameters #3                                  # values run to the next declared param (P0-5)
 spec.md › Parameters #4                                  # glued statement after a reference

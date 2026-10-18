@@ -170,6 +170,8 @@ Cross-refs: PLAN.md DS-3.
 
 Cross-refs: PLAN.md I.1, I.2.
 
+- **Status (0.3):** the two prose lines are joined by one space
+  ("1847. He served"), not glued.
 - `comment-between-prose-lines.wit` is a three-line file: prose,
   line comment, prose. No blank lines anywhere. Per the
   paragraph-boundary rule (I.2) blank lines split paragraphs;

@@ -28,9 +28,10 @@ describe('lex — line comments', () => {
       'The lighthouse was commissioned in 1847.\n~ verify date\nHe served thirty-one years.',
     );
     expect(kinds(toks)).toEqual(['textRun', 'lineComment', 'textRun', 'eof']);
-    // Trailing \n stripped (bug-1 fix).
+    // The break before the comment flushes as one space, so the two prose
+    // lines don't glue together ("1847.He served").
     expect((toks[0] as TextRun).value).toBe(
-      'The lighthouse was commissioned in 1847.',
+      'The lighthouse was commissioned in 1847. ',
     );
     expect((toks[1] as LineComment).text).toBe('verify date');
     // Leading \n stripped (bug-1 fix).

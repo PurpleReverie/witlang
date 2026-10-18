@@ -17,7 +17,9 @@ import { LexerError } from './lexer-internals.js';
 import type { Cursor, LexState, RunBuf } from './lexer-internals.js';
 import {
   advance,
+  bufHasAnyContent,
   flushTextRun,
+  flushTextRunBeforeInline,
   locFrom,
   snapshot,
 } from './lexer-internals.js';
@@ -37,7 +39,11 @@ import type {
 export function tryLineComment(state: LexState, buf: RunBuf): boolean {
   if (!matchLineCommentLead(state)) return false;
   if (!isAtLineStart(state)) return false;
-  flushTextRun(state, buf);
+  // A comment line between two prose lines of one paragraph must not glue
+  // them: the break before it flushes as a space (the break after it is
+  // stripped), so "First line\n~ note\nsecond" reads "First line second".
+  if (bufHasAnyContent(buf)) flushTextRunBeforeInline(state, buf);
+  else flushTextRun(state, buf);
   emitLineComment(state);
   return true;
 }
