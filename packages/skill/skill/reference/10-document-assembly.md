@@ -20,12 +20,10 @@ reference wit/paper
 
 A folder stands for its `main.wit`; `wit/<name>` is a bundled template.
 
-- A file sees its own definitions and those of the files it references,
-  transitively. A referenced file does **not** see the root's or a
-  sibling's definitions (`E_UNRESOLVED_REFERENCE`) — each file references
-  what it uses (a chapter using `(note …)` references the template
-  itself). Definitions are hoisted — a use may come before the
-  `reference` that brings it in.
+- Definitions from every file of the graph are visible everywhere: a
+  chapter may use `(note …)` from the template the root references, or a
+  name a sibling defines. Definitions are hoisted — a use may come before
+  the `reference` that brings it in.
 - A shared file referenced twice loads once.
 - A file's own definition overrides a referenced one of the same name,
   everywhere it is used. Two *referenced* files defining one name raise
