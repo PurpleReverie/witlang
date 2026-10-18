@@ -463,7 +463,7 @@ function parseQuotedString(s: Scanner): StringValue {
     }
     if (c === '"') {
       s.pos += 1;
-      return { kind: 'stringValue', value, loc: locOfRange(s, start, s.pos) };
+      return { kind: 'stringValue', value, literal: true, loc: locOfRange(s, start, s.pos) };
     }
     value += c;
     s.pos += 1;

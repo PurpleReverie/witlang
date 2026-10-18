@@ -10,6 +10,7 @@
               "key": "author",
               "value": {
                 "kind": "stringValue",
+                "literal": true,
                 "value": "Came, H."
               }
             },

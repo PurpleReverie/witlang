@@ -1,0 +1,3 @@
+#p: { email: "ada@example.org", note: "a _b_ c" }
+
+@p.email and @p.note

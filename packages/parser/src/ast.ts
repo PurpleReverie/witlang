@@ -34,6 +34,9 @@ export interface AccessPath extends HasLoc {
 export interface StringValue extends HasLoc {
   kind: 'stringValue';
   value: string;
+  // Quoted in the source (`"a _b_ c"`) or loaded from a data file: the
+  // value is text exactly as written, never read as markup (B16).
+  literal?: boolean;
 }
 
 export interface NumberValue extends HasLoc {

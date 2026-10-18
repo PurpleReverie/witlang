@@ -10,6 +10,7 @@
               "key": "note",
               "value": {
                 "kind": "stringValue",
+                "literal": true,
                 "value": "multi\nline content"
               }
             }

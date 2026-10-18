@@ -150,7 +150,7 @@ function readParams(
 export function toDataValue(value: unknown, loc: Loc): DataValue {
   const at = structuredClone(loc);
   if (value === null || value === undefined) return { kind: 'nullValue', loc: at };
-  if (typeof value === 'string') return { kind: 'stringValue', value, loc: at };
+  if (typeof value === 'string') return { kind: 'stringValue', value, literal: true, loc: at };
   if (typeof value === 'number') return { kind: 'numberValue', value, loc: at };
   if (typeof value === 'boolean') return { kind: 'booleanValue', value, loc: at };
   if (Array.isArray(value)) {
@@ -162,7 +162,7 @@ export function toDataValue(value: unknown, loc: Loc): DataValue {
     );
     return { kind: 'record', fields, loc: at };
   }
-  return { kind: 'stringValue', value: String(value), loc: at };
+  return { kind: 'stringValue', value: String(value), literal: true, loc: at };
 }
 
 // ---------------------------------------------------------------------------

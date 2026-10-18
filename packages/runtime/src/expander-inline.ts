@@ -121,6 +121,7 @@ export function expandDataValue(use: NodeUse, root: DataValue): Splice | null {
   // renders as real blocks at block positions and as inline at inline
   // positions. The caller (expander.ts) does positional splicing.
   if (value.kind === 'stringValue') {
+    if (value.literal === true) return [textNode(value.value, use.loc)];
     return expandInterpolationValue(value.value, use.loc);
   }
   const rendered = renderTerminal(value, use.loc);
