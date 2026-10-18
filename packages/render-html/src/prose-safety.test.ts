@@ -266,3 +266,10 @@ describe('a lone pipe after a reference is prose', () => {
       .toBe('<p>As Weil | said, and Weil | wrote.</p>');
   });
 });
+
+describe('an indented statement line keeps the space before it', () => {
+  it('reads the line break as a space', () => {
+    expect(onePara('#xs: [a, b] !!\n\nPatterns:\n  (each @xs as x)@x (end)'))
+      .toBe('<p>Patterns: a b </p>');
+  });
+});

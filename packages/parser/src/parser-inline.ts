@@ -88,7 +88,10 @@ function lineBreakGap(source: string, prev: Inline | undefined, next: Inline): T
   if (prev.kind === 'text' && /\s$/.test(prev.value)) return null;
   if (next.kind === 'text' && /^\s/.test(next.value)) return null;
   const end = prev.loc.offset + prev.loc.length;
-  const between = source.slice(end, next.loc.offset);
+  // A text token's span may end in a line break and indentation its value
+  // dropped (`Patterns:\n  (each …)`); count those too.
+  const dropped = prev.kind === 'text' ? /\s*$/.exec(source.slice(prev.loc.offset, end))![0] : '';
+  const between = dropped + source.slice(end, next.loc.offset);
   if (!/\n/.test(between) || /\S/.test(between)) return null;
   return { kind: 'text', value: ' ', loc: { ...prev.loc, offset: end, length: 0 } };
 }
