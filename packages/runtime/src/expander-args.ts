@@ -105,7 +105,7 @@ function fail(use: NodeUse, code: RuntimeErrorCodeName, message: string): never 
 // B12: a value that is one data reference (`@m.met` inside a loop) is
 // looked up once here, so a condition on its capture (`(if ::met::)`)
 // tests the data — `false` — rather than the reference text, which is
-// always present. Only scalars are kept; the capture text is unchanged.
+// always present. Only scalars are kept, and they replace the capture text.
 const LONE_REF = /^@([A-Za-z][\w-]*(?:\.[\w-]+)*)$/;
 
 export function referencedScalars(

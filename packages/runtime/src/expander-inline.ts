@@ -52,7 +52,12 @@ export interface ExpandDefArgs {
 
 export function expandNodeDef(args: ExpandDefArgs): Splice {
   const env = buildCaptureEnv(args.def.captures, args.use.params);
-  for (const [name, v] of args.scalars ?? []) env.set(conditionKey(name), v);
+  // A value naming one scalar (`@l1(@ch.id)`) substitutes that scalar, so
+  // it also reads inside other text (`href: #::id::`), and conditions test it.
+  for (const [name, v] of args.scalars ?? []) {
+    env.set(name, v);
+    env.set(conditionKey(name), v);
+  }
   // W-9: bodySlot is a def-side marker. Any `...` in the USE's body is
   // literal content and must not be re-substituted when the def-side
   // bodySlot splices the use body in. Convert use-body bodySlots to

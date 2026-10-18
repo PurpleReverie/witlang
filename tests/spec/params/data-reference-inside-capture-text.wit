@@ -1,0 +1,4 @@
+#ch: { id: lamp-room } !!
+#jump(id): @a(href: #::id::) the ::id:: a@ !!
+
+See @jump(@ch.id).
