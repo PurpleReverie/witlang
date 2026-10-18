@@ -4,22 +4,22 @@
 ~ renders to. Exposed as #page_examples.
 
 #page_examples
-@section |class section| |id examples|
-  @div(class wrap)
+@section(class: section, id: examples)
+  @div(class: wrap)
     @h2 Three documents, one language h2@
-    @p(class lead) A journal-style thesis, a novel that never indents, and a branching game script — same tool, same source rules. Click a panel to open it. p@
+    @p(class: lead) A journal-style thesis, a novel that never indents, and a branching game script — same tool, same source rules. Click a panel to open it. p@
 
-    @div(class examples)
-      @div |class example open|
-        @div(class example-head)
-          @div(class example-title) 🎓 A thesis chapter div@
-          @div(class example-badge) Academic div@
-          @div(class example-toggle) Collapse ↑ div@
+    @div(class: examples)
+      @div(class: example open)
+        @div(class: example-head)
+          @div(class: example-title) 🎓 A thesis chapter div@
+          @div(class: example-badge) Academic div@
+          @div(class: example-toggle) Collapse ↑ div@
         div@
-        @div(class example-body)
-          @div(class demo-pane)
-            @div(class demo-label) Wit source div@
-            @div(class demo-src)
+        @div(class: example-body)
+          @div(class: demo-pane)
+            @div(class: demo-label) Wit source div@
+            @div(class: demo-src)
               @@@pre
 reference ./sources.wit        ~ the bibliography, written once
 
@@ -43,14 +43,14 @@ a point @cite sutton sutton@ makes forcefully.
 pre@@@
             div@
           div@
-          @div(class demo-pane)
-            @div(class demo-label) Renders to div@
-            @div(class demo-out)
+          @div(class: demo-pane)
+            @div(class: demo-label) Renders to div@
+            @div(class: demo-out)
               @h2 3 · Method h2@
               We pre-train on a masked-language objective, following @strong Devlin et al. strong@ (2019), then fine-tune each task in turn.
 
-              @table |rows [[Split, Documents, Tokens], [Train, 40k, 12.4M], [Dev, 5k, 1.5M], [Test, 5k, 1.5M]]|
-              @aside(class note) Table 3.1 — Corpus statistics by split. aside@
+              @table(rows: [[Split, Documents, Tokens], [Train, 40k, 12.4M], [Dev, 5k, 1.5M], [Test, 5k, 1.5M]])
+              @aside(class: note) Table 3.1 — Corpus statistics by split. aside@
 
               As @strong §3 strong@ shows, scale beats architecture — a point @strong Sutton strong@ (2019) makes forcefully.
 
@@ -61,20 +61,20 @@ pre@@@
               ul@
             div@
           div@
-          @div(class demo-vs) @strong Why not LaTeX? strong@ the citation, the table, and the cross-reference all resolve from one source — no preamble, no package hunt, no re-compile roulette. div@
+          @div(class: demo-vs) @strong Why not LaTeX? strong@ the citation, the table, and the cross-reference all resolve from one source — no preamble, no package hunt, no re-compile roulette. div@
         div@
       div@
 
-      @div |class example|
-        @div(class example-head)
-          @div(class example-title) ✍ A novel that never indents div@
-          @div(class example-badge) Prose div@
-          @div(class example-toggle) Expand ↓ div@
+      @div(class: example)
+        @div(class: example-head)
+          @div(class: example-title) ✍ A novel that never indents div@
+          @div(class: example-badge) Prose div@
+          @div(class: example-toggle) Expand ↓ div@
         div@
-        @div(class example-body)
-          @div(class demo-pane)
-            @div(class demo-label) Wit source — flat, no indentation div@
-            @div(class demo-src)
+        @div(class: example-body)
+          @div(class: demo-pane)
+            @div(class: demo-label) Wit source — flat, no indentation div@
+            @div(class: demo-src)
               @@@pre
 @h2 One · The Harbour h2@
 
@@ -93,35 +93,35 @@ that saying could fix.
 pre@@@
             div@
           div@
-          @div(class demo-pane)
-            @div(class demo-label) Renders to div@
-            @div(class demo-out)
+          @div(class: demo-pane)
+            @div(class: demo-label) Renders to div@
+            @div(class: demo-out)
               @h2 One · The Harbour h2@
               The rain had not stopped for three days.
 
               Mara pressed her palm to the cold glass and counted the boats that were no longer there. @em One. Two. em@ The third had been her father's.
 
-              @div(class break) ✦ ✦ ✦ div@
+              @div(class: break) ✦ ✦ ✦ div@
 
               "You can't stay," the harbourmaster said.
 
               She said nothing. There was nothing, she had learned, that saying could fix.
             div@
           div@
-          @div(class demo-vs) @strong Why not Markdown? strong@ for pure prose Wit gets out of the way entirely — but a scene break, an epigraph, or a chapter component is one node away, not a drop into raw HTML. div@
+          @div(class: demo-vs) @strong Why not Markdown? strong@ for pure prose Wit gets out of the way entirely — but a scene break, an epigraph, or a chapter component is one node away, not a drop into raw HTML. div@
         div@
       div@
 
-      @div |class example|
-        @div(class example-head)
-          @div(class example-title) 🎲 A branching game script div@
-          @div(class example-badge) Interactive div@
-          @div(class example-toggle) Expand ↓ div@
+      @div(class: example)
+        @div(class: example-head)
+          @div(class: example-title) 🎲 A branching game script div@
+          @div(class: example-badge) Interactive div@
+          @div(class: example-toggle) Expand ↓ div@
         div@
-        @div(class example-body)
-          @div(class demo-pane)
-            @div(class demo-label) Wit source — data, conditions, iteration div@
-            @div(class demo-src)
+        @div(class: example-body)
+          @div(class: demo-pane)
+            @div(class: demo-label) Wit source — data, conditions, iteration div@
+            @div(class: demo-src)
               @@@pre
 #hero: { name - Vera, hp - 8, gold - 12 } !!
 
@@ -143,13 +143,13 @@ Pack: (each @hero.pack) ::this::  (end)
 pre@@@
             div@
           div@
-          @div(class demo-pane)
-            @div(class demo-label) Renders to (one playthrough) div@
-            @div(class demo-out)
+          @div(class: demo-pane)
+            @div(class: demo-label) Renders to (one playthrough) div@
+            @div(class: demo-out)
               @h3 The Crossroads h3@
               @strong Vera strong@, the road forks beneath a broken signpost. You are carrying 12 gold.
 
-              @aside(class note) ⚔ You are wounded — the dark path may kill you. aside@
+              @aside(class: note) ⚔ You are wounded — the dark path may kill you. aside@
 
               @strong Choose: strong@
               @ul
@@ -160,7 +160,7 @@ pre@@@
               @em Pack: em@ torch · rope · a letter you should have burned.
             div@
           div@
-          @div(class demo-vs) @strong Why not HTML? strong@ the stats, the wounded-check, and the inventory are data and logic in the document — not a wall of tags you hand-edit for every state. div@
+          @div(class: demo-vs) @strong Why not HTML? strong@ the stats, the wounded-check, and the inventory are data and logic in the document — not a wall of tags you hand-edit for every state. div@
         div@
       div@
 

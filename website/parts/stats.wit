@@ -60,18 +60,18 @@ style@@
 local_styles#
 
 #page_stats
-@section |class section| |id why|
-  @div(class wrap)
+@section(class: section, id: why)
+  @div(class: wrap)
     @h2 It's just a parser and an AST h2@
-    @p(class lead) Wit parses your document into a small, typed AST. HTML, Markdown, and PDF are renderers over that tree — so when you need a different target, you write a function, not a fork. p@
+    @p(class: lead) Wit parses your document into a small, typed AST. HTML, Markdown, and PDF are renderers over that tree — so when you need a different target, you write a function, not a fork. p@
 
     ~ wrapper div that references the local CSS, then the table it styles
-    @div(class spec-table)
+    @div(class: spec-table)
       @local_styles local_styles@
-      @table |rows [[Format, Renderer, Output], [HTML, built in, clean semantic markup], [Markdown, built in, portable plain text], [PDF, headless Chrome, paginated pages], [Anything, a function you write, whatever you need]]| table@
+      @table(rows: [[Format, Renderer, Output], [HTML, built in, clean semantic markup], [Markdown, built in, portable plain text], [PDF, headless Chrome, paginated pages], [Anything, a function you write, whatever you need]]) table@
     div@
 
-    @div(class api-card)
+    @div(class: api-card)
       @@@pre
 import { parse } from "@witlang/parser";
 
@@ -81,7 +81,7 @@ const mine = myRenderer(ast);    // so bring your own target
 pre@@@
     div@
 
-    @p(class api-cap) Every built-in renderer is written exactly this way. p@
+    @p(class: api-cap) Every built-in renderer is written exactly this way. p@
   div@
 section@
 page_stats#
