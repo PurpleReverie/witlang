@@ -20,6 +20,7 @@ import {
   bufHasMidLineContent,
   flushTextRun,
   flushTextRunBeforeInline,
+  hasUnclosedEmphasisInParagraph,
   locFrom,
   snapshot,
 } from './lexer-internals.js';
@@ -100,7 +101,7 @@ function emitNodeOpen(state: LexState): void {
   const start = snapshot(state.cur);
   advance(state); // `@`
   const nameStart = state.cur.offset;
-  while (isHandleChar(state.src.charAt(state.cur.offset))) advance(state);
+  advanceHandle(state);
   const name = state.src.slice(nameStart, state.cur.offset);
   const tok: NodeOpen = {
     kind: 'nodeOpen',
@@ -108,6 +109,18 @@ function emitNodeOpen(state: LexState): void {
     loc: locFrom(state.file, start, state.cur),
   };
   state.tokens.push(tok);
+}
+
+// A handle; inside an open `_…_` its trailing `_` is the italic's close,
+// not part of the name — `_@r.title_` (C7).
+function advanceHandle(state: LexState): void {
+  let end = state.cur.offset;
+  while (isHandleChar(state.src.charAt(end))) end += 1;
+  const closesItalic = end - 1 > state.cur.offset && state.src.charAt(end - 1) === '_' &&
+    !(state.src.charAt(end) === '.' && isHandleChar(state.src.charAt(end + 1))) &&
+    hasUnclosedEmphasisInParagraph(state, '_');
+  if (closesItalic) end -= 1;
+  while (state.cur.offset < end) advance(state);
 }
 
 function consumeAccessPath(state: LexState): void {
@@ -134,7 +147,7 @@ function emitDotThenSegment(state: LexState): void {
 function emitSegment(state: LexState): void {
   const start = snapshot(state.cur);
   const nameStart = state.cur.offset;
-  while (isHandleChar(state.src.charAt(state.cur.offset))) advance(state);
+  advanceHandle(state);
   const tok: AccessSegment = {
     kind: 'accessSegment',
     name: state.src.slice(nameStart, state.cur.offset),

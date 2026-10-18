@@ -172,3 +172,26 @@ function shiftedLoc(
     length: baseLength - trailing,
   };
 }
+
+// Scan the tokens emitted since the last paragraph break for an
+// unmatched emphasisOpen of `marker`. Walks back to the paragraph
+// boundary; an emphasisClose seen first (counted as pending) must be
+// matched by an emphasisOpen further back. If we encounter an open
+// while no close is pending, that open is unmatched and we return true.
+export function hasUnclosedEmphasisInParagraph(
+  state: LexState, marker: '_' | '*',
+): boolean {
+  let pendingCloses = 0;
+  for (let i = state.tokens.length - 1; i >= 0; i--) {
+    const t = state.tokens[i]!;
+    if (t.kind === 'paragraphBreak') return false;
+    if (t.kind === 'emphasisClose' && t.marker === marker) {
+      pendingCloses += 1;
+    } else if (t.kind === 'emphasisOpen' && t.marker === marker) {
+      if (pendingCloses === 0) return true;
+      pendingCloses -= 1;
+    }
+  }
+  return false;
+}
+

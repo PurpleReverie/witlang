@@ -1,0 +1,3 @@
+#r: { title: Being }
+
+Read _@r.title_. And _@r.title_ too.
