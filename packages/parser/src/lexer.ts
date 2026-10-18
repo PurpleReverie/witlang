@@ -9,7 +9,7 @@
 // FUTURE-IMPROVEMENT: CRLF / bare-CR are normalized to LF in a single
 // pre-pass; error locations therefore reflect the normalized text.
 
-import { isAsciiDigit, isAsciiLetter, isHandleChar } from './char.js';
+import { isAsciiDigit, isAsciiLetter, isAsciiPunctuation, isHandleChar } from './char.js';
 import {
   tryAdditivePrefix,
   tryBangBang,
@@ -189,23 +189,18 @@ function freshBuf(state: LexState): RunBuf {
   return { value: '', start: snapshot(state.cur) };
 }
 
-// Backslash escapes for the characters that lead a recognizer in prose
-// context: the param pipe (`\|`), the node/def openers (`\@`, `\#`), the
-// emphasis marks (`\*`, `\_`), and the line-comment lead (`\~`). The
-// backslash is dropped and the char becomes literal text, suppressing the
-// recognizer that would otherwise fire — so `\@handle` renders a literal
-// `@handle` instead of parsing a reference, and `\*star\*` stays literal.
+// Universal escape: a backslash before any ASCII punctuation makes that
+// character literal text and drops the backslash — `\@weil`, `\#tag`,
+// `\*not bold\*`, `\<%`, `\(if`, `\!!`. A backslash before a letter, digit
+// or space is an ordinary character (`C:\Users`).
 //
-// Other escapes (`:`, `"`, `{`, `}`, `,`, `\\`) are handled later (the
-// param-state lexer inside brackets, or the body post-processor for prose):
-// leaving the backslash + char unchanged in the text run lets the
-// post-processor see it (e.g. `name\:Tauraj` must NOT be lifted by the
-// colon-scatter scan).
-const PROSE_ESCAPABLE = '|@#*_~';
+// `\:` and `\,` are left in the text for now: the body post-processor
+// reads them (colon-scatter opt-out, record values) and strips them there.
+const DEFERRED_ESCAPES = ':,';
 function tryBackslashEscape(state: LexState, buf: RunBuf): boolean {
   if (state.src.charAt(state.cur.offset) !== '\\') return false;
   const next = state.src.charAt(state.cur.offset + 1);
-  if (next === '' || !PROSE_ESCAPABLE.includes(next)) return false;
+  if (!isAsciiPunctuation(next) || DEFERRED_ESCAPES.includes(next)) return false;
   buf.value += next;
   advance(state);
   advance(state);

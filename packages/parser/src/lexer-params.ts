@@ -21,6 +21,7 @@ import {
   snapshot,
 } from './lexer-internals.js';
 import type { LexState, RunBuf } from './lexer-internals.js';
+import { isAsciiPunctuation } from './char.js';
 import type {
   Bang,
   Comma,
@@ -104,9 +105,9 @@ function handleEscape(state: LexState, buf: RunBuf): boolean {
   return true;
 }
 
+// Inside params every ASCII punctuation character is escapable.
 function isEscapable(c: string): boolean {
-  return c === '|' || c === ',' || c === '!' || c === '\\' ||
-         c === ':' || c === '"' || c === '{' || c === '}';
+  return isAsciiPunctuation(c);
 }
 
 function handleQuotedString(state: LexState, buf: RunBuf): boolean {

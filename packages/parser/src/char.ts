@@ -36,3 +36,9 @@ export function isWhitespace(c: string): boolean {
   // Space and tab only — line terminators tracked separately.
   return c === ' ' || c === '\t';
 }
+
+// ASCII punctuation: `!`–`/`, `:`–`@`, `[`–`` ` ``, `{`–`~`. Any of these
+// after a backslash is an escape.
+export function isAsciiPunctuation(c: string): boolean {
+  return c.length === 1 && /[!-/:-@[-`{-~]/.test(c);
+}

@@ -269,7 +269,7 @@ space is an ordinary character.
 
 ```wit
 Use \@weil, \#tag, \*not bold\*, \_not italic\_ and \~ here.
-Write \(if @x) or \<% in docs. C:\Users\mara stays as typed.
+Write \(if \@x) or \<% in docs. C:\Users\mara stays as typed.
 ```
 
 ```html expected
