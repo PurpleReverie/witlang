@@ -28,10 +28,12 @@ export function buildHover(
   return null;
 }
 
+// A definition the author wrote wins over a core name of the same name
+// (`#cite`, `#figure`), as it does when the document is built (T5).
 function hoverNodeUse(use: NodeUse, state: DocumentState): HoverResult {
-  if (use.name === RESERVED_OPAQUE) return md(opaqueLines());
-  if (isCoreVocabName(use.name)) return md(coreVocabLines(use.name));
   const binding = state.resolved?.bindings.get(use);
+  if (binding === undefined && use.name === RESERVED_OPAQUE) return md(opaqueLines());
+  if (binding === undefined && isCoreVocabName(use.name)) return md(coreVocabLines(use.name));
   if (!binding) return md([`\`@${use.name}\` — *unresolved*`]);
   if (binding.kind === 'nodeDef') return md(formatNodeDefHover(binding, use.name));
   return md(formatDataDefHover(binding));

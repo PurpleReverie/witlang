@@ -50,3 +50,12 @@ describe('buildHover', () => {
     expect(hover?.contents.toLowerCase()).toContain('field');
   });
 });
+
+describe('buildHover — a user definition named like core vocabulary (T5)', () => {
+  it('describes the author\'s definition, not the core element', () => {
+    const state = stateFromSource('#cite(author): ::author:: !!\n\nSee @cite(author: Weil).\n');
+    const hover = buildHover(state, 3, 6);
+    expect(JSON.stringify(hover)).not.toContain('core vocabulary');
+    expect(JSON.stringify(hover)).toContain('cite');
+  });
+});
