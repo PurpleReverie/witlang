@@ -1,0 +1,16 @@
+reference wit/lighthouse-review
+
+#sources: [
+  { id: weil, author: Weil, Simone, year: 1952, title: Gravity and Grace, publisher: Routledge },
+  { id: smith, author: Smith, Ann; Jones, Bo, year: 2020, title: Lights at Sea, journal: Maritime History, volume: 12, pages: 44–61 },
+] !!
+
+(title Keeping the Light title)
+(author Mara Finch author)
+
+(h2 Attention h2)
+
+Keeping a light is an exercise in attention @cite(weil, 117), and the logs
+show how keepers practised it @cite(smith, 50).
+
+@bibliography

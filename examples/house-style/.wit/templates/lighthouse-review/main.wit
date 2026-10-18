@@ -1,0 +1,23 @@
+~ The Lighthouse Review's house style — a template this project keeps in
+~ .wit/templates, used as `reference wit/lighthouse-review`. It builds on
+~ wit/paper and formats citations its own way, in Wit: no change to Wit
+~ itself.
+
+reference wit/paper
+
+~ In-text: (Weil 1952: 117)
+#wit_citation(surnames, year, locator)
+::surnames:: ::year::(if ::locator::): ::locator::(end)
+wit_citation#
+
+~ Literature: Weil, Simone (1952): Gravity and Grace. Routledge. (small caps)
+#wit_reference(author, year, title, journal, volume, pages, publisher)
+@span(class: lr-author) ::author:: span@ (::year::): _::title::_.(if ::journal::) ::journal:: ::volume::, ::pages::.(end)(if ::publisher::) ::publisher::.(end)
+wit_reference#
+
+#wit_labels: { references: Literature } !!
+
+@@style
+.wit-doc .lr-author { font-variant: small-caps; letter-spacing: 0.02em; }
+.wit-doc .wit-bibliography h2 { text-transform: uppercase; letter-spacing: 0.1em; font-size: 10pt; }
+style@@
