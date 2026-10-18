@@ -1164,7 +1164,8 @@ A script that throws raises `E_SCRIPT_ERROR`.
 
 `reference` followed by a path pulls in another file's definitions and data.
 The path starts with `./`, `../`, `/` or `~/`, or ends in `.wit`; paths are
-relative to the referencing file. A folder stands for its `main.wit`, and
+relative to the referencing file. A `.bib` file is read as citation sources
+(see Academic writing). A folder stands for its `main.wit`, and
 `wit/<name>` is a template (`reference wit/paper`): the nearest
 `.wit/templates/<name>` above the file, then `~/.wit/templates`, then
 `WIT_TEMPLATES_PATH`, then the templates bundled with Wit.

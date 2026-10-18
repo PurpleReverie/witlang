@@ -24,6 +24,7 @@ import { parse } from '@witlang/parser';
 
 import type { ResolvedDocument } from './resolved-ast.js';
 import { ResolverError, RuntimeErrorCode } from './errors.js';
+import { bibtexDocument } from './bibtex.js';
 import { findTemplate, folderMain, templateName, templateNames } from './template-paths.js';
 
 export type FileReader = (absPath: string) => string;
@@ -146,7 +147,9 @@ function resolveChild(
 ): ResolvedDocument {
   ctx.resolving.add(absPath);
   try {
-    const parsed = parse(source, absPath, { closeless: ctx.closeless, names: ctx.names });
+    const parsed = absPath.endsWith('.bib')
+      ? bibtexDocument(source, absPath)
+      : parse(source, absPath, { closeless: ctx.closeless, names: ctx.names });
     const childDoc = ctx.prepare === undefined ? parsed : ctx.prepare(parsed);
     const resolvedChild = ctx.resolveDocument(childDoc, ctx, absPath);
     ctx.resolved.set(absPath, resolvedChild);

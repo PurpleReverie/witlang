@@ -1,0 +1,5 @@
+reference ./refs.bib
+
+As @cite(weil1952, 3) and @cite(smith2020) show.
+
+@bibliography

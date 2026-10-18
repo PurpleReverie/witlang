@@ -26,7 +26,7 @@ export function scanNames(
   const out: GraphNames = { closeless: new Set(), defined: new Set() };
   const seen = new Set<string>();
   const visit = (path: string, source: string): void => {
-    if (seen.has(path)) return;
+    if (seen.has(path) || path.endsWith('.bib')) return; // a .bib holds no Wit names
     seen.add(path);
     const tokens = safeTokens(source, path);
     for (const name of closelessNames(tokens)) out.closeless.add(name);
