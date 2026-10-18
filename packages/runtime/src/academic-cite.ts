@@ -81,12 +81,15 @@ function readSources(resolved: ResolvedDocument): Map<string, Source> {
   return out;
 }
 
+// Every source: a `#sources` collection (or record), `+#sources` entries,
+// and referenced .bib files (which arrive as entries).
 function sourceRecords(resolved: ResolvedDocument): RecordNode[] {
   const data = resolved.dataDefs.get('sources')?.value;
-  if (data?.kind === 'collection') return data.items.filter((v): v is RecordNode => v.kind === 'record');
-  if (data?.kind === 'record') return [data];
+  const listed = data?.kind === 'collection' ? data.items.filter((v): v is RecordNode => v.kind === 'record')
+    : data?.kind === 'record' ? [data] : [];
   const merged = resolved.definitions.get('sources') as MergedNodeDef | undefined;
-  return (merged?.entries ?? []).flatMap((e) => e.body.filter((b): b is RecordNode => b.kind === 'record'));
+  const entries = (merged?.entries ?? []).flatMap((e) => e.body.filter((b): b is RecordNode => b.kind === 'record'));
+  return [...listed, ...entries];
 }
 
 function toSource(record: RecordNode): Source | null {

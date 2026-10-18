@@ -1,0 +1,6 @@
+reference ./refs.bib
+
+#sources: [{ id: murdoch, author: Murdoch, Iris, year: 1970, title: The Sovereignty of Good }] !!
++#sources: { id: berger, author: Berger, John, year: 1972, title: Ways of Seeing } !!
+
+All three @cite(weil1952; murdoch; berger).
