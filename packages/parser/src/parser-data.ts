@@ -551,6 +551,7 @@ function parseCollectionItem(s: Scanner): DataValue | null {
   if (c === '{') return parseRecord(s);
   if (c === '[') return parseCollection(s);
   if (c === '!') return parseBangValue(s);
+  if (c === '"') return parseQuotedString(s); // `"Came, H."` keeps its comma
   return parseStringValue(s, ']');
 }
 

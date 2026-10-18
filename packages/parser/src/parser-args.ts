@@ -56,8 +56,11 @@ function keyOf(piece: Piece, declared: readonly string[] | null): string | null 
 }
 
 function param(name: string | null, rawValue: string, loc: Loc): Param {
-  const p: Param = { name, value: unescape(rawValue.trim()), loc };
-  const typed = probeParamValue(p.value, loc);
+  const raw = rawValue.trim();
+  const p: Param = { name, value: unescape(raw), loc };
+  // A list or record is read from the text as written, so an escaped comma
+  // (`[Weil\, S., 1952]`) stays inside its item.
+  const typed = probeParamValue(/^[[{]/.test(raw) ? raw : p.value, loc);
   if (typed !== null) p.typedValue = typed;
   return p;
 }
