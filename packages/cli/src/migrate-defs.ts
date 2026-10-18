@@ -106,8 +106,8 @@ function fixField(field: string, at: number, inRecord: boolean, edits: Edit[]): 
   if (!inRecord) return;
   const m = /^([^:{}[\]"\n]+?)[ \t]+-[ \t]+/.exec(field);
   if (m !== null) edits.push({ start: at, end: at + m[0].length, text: `${m[1]}: ` });
-  const colon = field.indexOf(':');
-  if (colon !== -1) fixRecords(field.slice(colon + 1), at + colon + 1, edits);
+  const nested = field.search(/[{[]/);
+  if (nested > 0) fixRecords(field.slice(nested), at + nested, edits);
 }
 
 function matching(text: string, open: number): number {

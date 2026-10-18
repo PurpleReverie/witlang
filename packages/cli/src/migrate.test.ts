@@ -86,6 +86,10 @@ describe('migrate — definitions', () => {
     expect(run('#keeper: {\n  name - Aldous Vane\n  years at post - 31\n}')).toBe('#keeper: {\n  name: Aldous Vane\n  years at post: 31\n}');
   });
 
+  it('rewrites fields of nested brace-form records', () => {
+    expect(run('#x: { y { z { w - deep } } } !!')).toBe('#x: { y { z { w: deep } } } !!');
+  });
+
   it('turns `equals` into `is`', () => {
     expect(run('(if @w.year equals 2) a (end)')).toBe('(if @w.year is 2) a (end)');
   });
