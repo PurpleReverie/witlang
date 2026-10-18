@@ -2,13 +2,10 @@
   "ast": {
     "children": [
       {
+        "argsRaw": "key: @x(arg good)",
         "body": [
           {
             "children": [
-              {
-                "kind": "text",
-                "value": " "
-              },
               {
                 "kind": "text",
                 "value": " "
@@ -27,7 +24,7 @@
             "value": "@x(arg good)"
           }
         ],
-        "paramsSource": "pipes"
+        "paramsSource": "parens"
       }
     ],
     "kind": "document"

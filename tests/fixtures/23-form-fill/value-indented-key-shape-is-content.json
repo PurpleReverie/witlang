@@ -36,18 +36,27 @@
         "shape": "block"
       },
       {
-        "body": [],
-        "closeStyle": "named",
+        "argsRaw": "\n  description:\n    year: 1942 (the lamp went dim).\n    keeper: A. Vane.\n",
+        "body": null,
+        "closeStyle": "bare",
         "inline": false,
         "kind": "nodeUse",
         "name": "entry",
         "params": [
           {
             "name": "description",
-            "value": "year: 1942 (the lamp went dim).\nkeeper: A. Vane."
+            "value": ""
+          },
+          {
+            "name": "year",
+            "value": "1942 (the lamp went dim)."
+          },
+          {
+            "name": "keeper",
+            "value": "A. Vane."
           }
         ],
-        "paramsSource": "form-fill"
+        "paramsSource": "parens"
       }
     ],
     "kind": "document"

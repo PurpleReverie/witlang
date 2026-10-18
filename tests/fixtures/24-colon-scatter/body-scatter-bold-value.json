@@ -2,13 +2,10 @@
   "ast": {
     "children": [
       {
+        "argsRaw": "key: *bold*",
         "body": [
           {
             "children": [
-              {
-                "kind": "text",
-                "value": " "
-              },
               {
                 "kind": "text",
                 "value": " "
@@ -27,7 +24,7 @@
             "value": "*bold*"
           }
         ],
-        "paramsSource": "pipes"
+        "paramsSource": "parens"
       }
     ],
     "kind": "document"

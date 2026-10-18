@@ -2,14 +2,10 @@
   "ast": {
     "children": [
       {
-        "argsRaw": "mode: fast",
+        "argsRaw": "mode: fast, key: @a body-a a@",
         "body": [
           {
             "children": [
-              {
-                "kind": "text",
-                "value": " "
-              },
               {
                 "kind": "text",
                 "value": " "

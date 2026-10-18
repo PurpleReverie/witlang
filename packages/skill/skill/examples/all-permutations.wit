@@ -504,11 +504,11 @@ The lamp, @card(title: Mu, status: draft) card@, was relit.
 
 ~ 12.6  Comments inside a form-fill body are dropped, not parsed as fields.
 
-@card
+@card(
   ~ comment line — ignored entirely
   title: Iota
   status: draft
-card@
+)
 
 
 ~ ════════════════════════════════════════════════════════════════════

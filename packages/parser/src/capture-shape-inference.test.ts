@@ -1,6 +1,6 @@
 // W-16: shape-probed typed param values.
 //
-// Pipe-form, form-fill, and parens param values get a typed `typedValue`
+// Parens param values get a typed `typedValue`
 // when the captured text looks like a collection, record, or scalar
 // literal. Pure prose strings stay untyped (only `value` populated).
 
@@ -60,21 +60,21 @@ describe('W-16 — capture shape inference', () => {
     expect(params[0]!.typedValue).toBeUndefined();
   });
 
-  it('form-fill: collection value typedValue is a collection', () => {
-    const src = `@x
+  it('multi-line parens: collection value typedValue is a collection', () => {
+    const src = `@x(
   authors: [ Smith, Brown ]
   filler: x
-x@`;
+)`;
     const params = paramsOf(src);
     const authors = params.find((p) => p.name === 'authors');
     expect(authors?.typedValue?.kind).toBe('collection');
   });
 
-  it('form-fill: numeric value typed', () => {
-    const src = `@x
+  it('multi-line parens: numeric value typed', () => {
+    const src = `@x(
   year: 2024
   name: Robert
-x@`;
+)`;
     const params = paramsOf(src);
     const year = params.find((p) => p.name === 'year');
     expect(year?.typedValue?.kind).toBe('numberValue');

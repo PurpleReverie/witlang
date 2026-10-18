@@ -94,9 +94,8 @@ describe('expander — inline NodeDef expansion', () => {
     expect(flat).not.toContain('3069nights');
   });
 
-  it('re-parses emphasis markers inside captured form-fill values', () => {
-    // Form-fill captures values verbatim (M15-followup avoids content
-    // loss). At expand time the placeholder substitution re-parses the
+  it('re-parses emphasis markers inside captured values', () => {
+    // Params capture values verbatim. At expand time the placeholder substitution re-parses the
     // raw string as inline so `_x_` / `*y*` become Italic / Bold AST
     // nodes — without this, renderers (HTML in particular) emit the
     // underscores as literal bytes.
@@ -104,10 +103,10 @@ describe('expander — inline NodeDef expansion', () => {
       '#cite(author, journal)\n' +
       '::author:: in ::journal::\n' +
       'cite#\n\n' +
-      '@cite\n' +
+      '@cite(\n' +
       '  author: A. Researcher\n' +
       '  journal: _Journal of Studies_ and *findings*\n' +
-      'cite@\n';
+      ')\n';
     const doc = parse(src, '<inline>');
     const resolved = resolve(doc);
     const expanded = expand(resolved);
@@ -118,15 +117,12 @@ describe('expander — inline NodeDef expansion', () => {
     expect(flat).toContain('findings');
   });
 
-  it('treats empty captured form-fill value as a no-op splice', () => {
+  it('treats an empty captured value as a no-op splice', () => {
     const src =
       '#cite(a, b)\n' +
       '[::a::~::b::]\n' +
       'cite#\n\n' +
-      '@cite\n' +
-      '  a: x\n' +
-      '  b:\n' +
-      'cite@\n';
+      '@cite(a: x, b:)\n';
     const doc = parse(src, '<inline>');
     const resolved = resolve(doc);
     const expanded = expand(resolved);

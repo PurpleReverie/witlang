@@ -1,1 +1,1 @@
-@thing(mode: fast) key:@a body-a a@ thing@
+@thing(mode: fast, key: @a body-a a@) thing@

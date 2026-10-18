@@ -2,7 +2,7 @@
   "ast": {
     "children": [
       {
-        "argsRaw": "mode: a, mode: b",
+        "argsRaw": "mode: b",
         "body": [
           {
             "children": [
@@ -19,10 +19,6 @@
         "kind": "nodeUse",
         "name": "thing",
         "params": [
-          {
-            "name": "mode",
-            "value": "a"
-          },
           {
             "name": "mode",
             "value": "b"

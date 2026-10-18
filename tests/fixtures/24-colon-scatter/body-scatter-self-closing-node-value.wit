@@ -1,1 +1,1 @@
-@thing key:@x(arg good) thing@
+@thing(key: @x(arg good)) thing@

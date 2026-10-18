@@ -110,11 +110,11 @@ Record arg with colon @cite(author: Smith, year: 2024) inline.
   year: 2024
 )
 
-@cite(author: Smith, year: 2024) cite@
+@cite(author: Smith, year: 2024)
 
 Quoted-string record arg @cite(author: Came, H., year: 2024) inline.
 
-@cite(year: 2024) author:@strong Smith strong@ cite@
+@cite(year: 2024, author: @strong Smith strong@)
 
 The variable name\:Tauraj is bad — backslash escape demo.
 
@@ -153,18 +153,6 @@ function shout(s) {
 %>
 
 The system says: @scriptCall(shout, "hello")
-
-~ ---------------------------------------------------------------------
-~ Multi-line param value via form-fill (M16).
-~ ---------------------------------------------------------------------
-
-@card
-  title: Long card
-  body:
-    Multi
-    line
-    value
-card@
 
 ~ ---------------------------------------------------------------------
 ~ Block-aware capture substitution (M17).

@@ -1,1 +1,1 @@
-@thing key:*bold* thing@
+@thing(key: *bold*) thing@

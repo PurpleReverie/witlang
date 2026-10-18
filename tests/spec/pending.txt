@@ -5,9 +5,6 @@
 
 
 # 0.3 counterparts of the frozen old-syntax fixtures
-tests/spec/body/form-fill-use-is-prose                   # ::body:: slot; form-fill uses removed
-tests/spec/body/scatter-is-prose                         # ::body::; colon-scatter removed
 
 # examples rewritten to 0.3 syntax
 examples/18-math                                         # display limits munderover (B21); raw-node key: value params (P0-6)
-tests/spec/body/form-fill-use-without-slot               # E_BODY_WITHOUT_SLOT once form-fill uses are removed

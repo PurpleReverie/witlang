@@ -537,14 +537,6 @@
               }
             ],
             "paramsSource": "parens"
-          },
-          {
-            "kind": "text",
-            "value": " "
-          },
-          {
-            "kind": "text",
-            "value": "!!"
           }
         ],
         "captures": [],
@@ -815,13 +807,8 @@
       },
       {
         "argsRaw": "author: Smith, year: 2024",
-        "body": [
-          {
-            "kind": "text",
-            "value": " "
-          }
-        ],
-        "closeStyle": "named",
+        "body": null,
+        "closeStyle": "bare",
         "inline": false,
         "kind": "nodeUse",
         "name": "cite",
@@ -880,18 +867,9 @@
         "kind": "paragraph"
       },
       {
-        "argsRaw": "year: 2024",
-        "body": [
-          {
-            "kind": "text",
-            "value": " "
-          },
-          {
-            "kind": "text",
-            "value": " "
-          }
-        ],
-        "closeStyle": "named",
+        "argsRaw": "year: 2024, author: @strong Smith strong@",
+        "body": null,
+        "closeStyle": "bare",
         "inline": false,
         "kind": "nodeUse",
         "name": "cite",
@@ -1235,39 +1213,6 @@
           }
         ],
         "kind": "paragraph"
-      },
-      {
-        "inline": false,
-        "kind": "comment",
-        "text": "---------------------------------------------------------------------"
-      },
-      {
-        "inline": false,
-        "kind": "comment",
-        "text": "Multi-line param value via form-fill (M16)."
-      },
-      {
-        "inline": false,
-        "kind": "comment",
-        "text": "---------------------------------------------------------------------"
-      },
-      {
-        "body": [],
-        "closeStyle": "named",
-        "inline": false,
-        "kind": "nodeUse",
-        "name": "card",
-        "params": [
-          {
-            "name": "title",
-            "value": "Long card"
-          },
-          {
-            "name": "body",
-            "value": "Multi\nline\nvalue"
-          }
-        ],
-        "paramsSource": "form-fill"
       },
       {
         "inline": false,

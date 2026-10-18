@@ -49,8 +49,9 @@
         "shape": "block"
       },
       {
-        "body": [],
-        "closeStyle": "named",
+        "argsRaw": "\n  ~ first field\n  author: Smith\n  ~ second field\n  year: 2024\n",
+        "body": null,
+        "closeStyle": "bare",
         "inline": false,
         "kind": "nodeUse",
         "name": "cite",
@@ -69,7 +70,7 @@
             "value": "2024"
           }
         ],
-        "paramsSource": "form-fill"
+        "paramsSource": "parens"
       }
     ],
     "kind": "document"
