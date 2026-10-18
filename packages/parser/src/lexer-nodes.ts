@@ -286,8 +286,11 @@ function emitNodeClose(state: LexState, atOffset: number): void {
 // mid-prose `|` runs (lean (a), 06-parameters-pipes notes).
 // ---------------------------------------------------------------------------
 
+// A removed 0.2 `|k v|` run starts with its key; a `|` followed by a space
+// or line end (`@weil | said`, a table drawn in prose) is text.
 export function tryPipeOpen(state: LexState, buf: RunBuf): boolean {
   if (state.src.charAt(state.cur.offset) !== '|') return false;
+  if (/^[ \t\n]?$/.test(state.src.charAt(state.cur.offset + 1))) return false;
   const inline = pipeInlineLookahead(state.src, state.cur.offset);
   if (inline && bufHasAnyContent(buf)) flushTextRunBeforeInline(state, buf);
   else flushTextRun(state, buf);

@@ -259,3 +259,10 @@ describe('non-ASCII letters are word characters, not emphasis edges (B1)', () =>
     expect(onePara('the _naïve_ view')).toBe('<p>the <em>naïve</em> view</p>');
   });
 });
+
+describe('a lone pipe after a reference is prose', () => {
+  it('keeps the pipe and the text after it', () => {
+    expect(onePara('#weil: Weil !!\n\nAs @weil | said, and @weil | wrote.'))
+      .toBe('<p>As Weil | said, and Weil | wrote.</p>');
+  });
+});

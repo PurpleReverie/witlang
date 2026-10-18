@@ -107,13 +107,8 @@ describe('lex — pipes (param state)', () => {
     ]);
   });
 
-  it('pipe-shaped run in body prose: greedy lex, parser disambiguates', () => {
-    // Per 06/_notes.md lean (a), parser treats these as literal mid-prose.
-    // The lexer is allowed to emit pipe tokens; pairing is parser's job.
-    const toks = lex('red | white | red');
-    expect(kinds(toks)).toEqual([
-      'textRun', 'pipeOpen', 'textRun', 'pipeClose', 'textRun', 'eof',
-    ]);
+  it('a pipe followed by a space is text', () => {
+    expect(kinds(lex('red | white | red'))).toEqual(['textRun', 'eof']);
   });
 });
 
