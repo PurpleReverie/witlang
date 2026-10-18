@@ -1,11 +1,13 @@
 // `(each @name as entry)` over an additive list (B15): `name` collects
 // `+#name` entries (resolver-entries.ts), and the loop binds `entry` to
 // each one in turn — as a definition, so `@entry` renders that entry's
-// content. `@entry.index` / `.count` / `.last` work as for data loops.
+// content, or, for an entry that is one record, as that record, so
+// `@entry.caption` reads its field. `@entry.index` / `.count` / `.last`
+// work as for data loops.
 //
 // Functions ≤ 20 lines (RULES 2). File ≤ 350 lines (RULES 1).
 
-import type { Block, EachStatement, NodeDef } from '@witlang/parser';
+import type { Block, EachStatement, NodeDef, Record as RecordNode } from '@witlang/parser';
 
 import type { MergedNodeDef } from './resolved-ast.js';
 import { positionFrame, type IterFrame } from './expander-iteration.js';
@@ -32,8 +34,7 @@ export function expandEntries(
   const out: Block[] = [];
   try {
     entries.forEach((entry, index) => {
-      ctx.defs.set(name, { ...entry, name, additive: false });
-      ctx.pushFrame(positionFrame(name, index, entries.length, each.collection.loc));
+      ctx.pushFrame(bindEntry(each, entry, index, entries.length, ctx));
       try { out.push(...ctx.expandBody(each.body)); } finally { ctx.popFrame(); }
     });
   } finally {
@@ -41,4 +42,20 @@ export function expandEntries(
     else ctx.defs.set(name, shadowed);
   }
   return out;
+}
+
+function bindEntry(
+  each: EachStatement, entry: NodeDef, index: number, count: number, ctx: EntryLoopCtx,
+): IterFrame {
+  const name = each.itemName;
+  const frame = positionFrame(name, index, count, each.collection.loc);
+  const record = soleRecord(entry);
+  if (record === null) ctx.defs.set(name, { ...entry, name, additive: false });
+  else frame.set(name, record);
+  return frame;
+}
+
+function soleRecord(entry: NodeDef): RecordNode | null {
+  const items = entry.body.filter((b) => !(b.kind === 'text' && b.value.trim() === ''));
+  return items.length === 1 && items[0]!.kind === 'record' ? items[0] as RecordNode : null;
 }

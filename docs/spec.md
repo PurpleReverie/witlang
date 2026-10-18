@@ -843,6 +843,23 @@ ol@
 <ol><li>Weil, S. (1952). <em>Gravity and Grace</em>.</li><li>Berger, J. (1972). <em>Ways of Seeing</em>.</li></ol>
 ```
 
+An entry may be a record; the loop reads its fields.
+
+```wit
++#figure: { caption: The lamp room, src: lamp.png } !!
++#figure: { caption: The gallery, src: gallery.png } !!
+
+@ul
+(each @figure as f)
+(li @f.caption — @f.src li)
+(end)
+ul@
+```
+
+```html expected
+<ul><li>The lamp room — lamp.png</li><li>The gallery — gallery.png</li></ul>
+```
+
 Used bare on its own line, the list renders one paragraph per entry.
 
 ```wit
