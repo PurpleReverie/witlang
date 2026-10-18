@@ -47,7 +47,7 @@ export function tryRawNode(state: LexState, buf: RunBuf): boolean {
   // the body) stays body, keeping existing raw nodes unaffected.
   const { params, bodyStart } = scanRawParams(src, nameEnd);
   const closer = name + (frozen ? '@@@' : '@@');
-  const closeAt = src.indexOf(closer, bodyStart);
+  const closeAt = findCloser(src, closer, bodyStart);
   const inline = src.charAt(bodyStart) !== '\n';
   const start = snapshot(cur);
   if (closeAt === -1) throwUnclosed(state, start, bodyStart, name);
@@ -60,10 +60,20 @@ export function tryRawNode(state: LexState, buf: RunBuf): boolean {
   return true;
 }
 
+// The closer `name@@` must start a word — `mycode@@` is body text (C22).
+function findCloser(src: string, closer: string, from: number): number {
+  let at = src.indexOf(closer, from);
+  while (at > from && isHandleChar(src.charAt(at - 1))) at = src.indexOf(closer, at + 1);
+  return at;
+}
+
+// Glued `(…)` groups are params only when they read as `key: value` —
+// `@@math(engine: asciimath)`. `@@code(f x) code@@` is code that starts
+// with a paren, so it stays body (C22).
 function scanRawParams(src: string, from: number): { params: string; bodyStart: number } {
   let params = '';
   let pos = from;
-  while (src.charAt(pos) === '(') {
+  while (src.charAt(pos) === '(' && /^\(\s*[A-Za-z_][\w-]*:(?:\s|\))/.test(src.slice(pos))) {
     const close = src.indexOf(')', pos);
     if (close === -1) break;
     params += src.slice(pos, close + 1);

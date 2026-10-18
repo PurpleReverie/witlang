@@ -98,6 +98,6 @@ describe('renderMarkdown — @@diagram', () => {
   });
 
   it('tags the fence with the engine param', () => {
-    expect(render('@@diagram(engine graphviz) digraph{a->b} diagram@@')).toContain('```graphviz');
+    expect(render('@@diagram(engine: graphviz) digraph{a->b} diagram@@')).toContain('```graphviz');
   });
 });

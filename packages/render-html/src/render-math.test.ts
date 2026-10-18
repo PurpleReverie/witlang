@@ -81,7 +81,7 @@ describe('renderHtml — @@diagram nodes', () => {
   });
 
   it('names the class from the engine param and is not wrapped in <p>', () => {
-    const html = render('see @@diagram(engine graphviz) digraph{a->b} diagram@@ here');
+    const html = render('see @@diagram(engine: graphviz) digraph{a->b} diagram@@ here');
     expect(html).toContain('<pre class="wit-diagram graphviz">');
     expect(html).not.toContain('<p><pre');
   });

@@ -1,4 +1,4 @@
-// Params glued to a raw node's name: `@@math(engine asciimath) … math@@`.
+// Params glued to a raw node's name: `@@math(engine: asciimath) … math@@`.
 
 import { describe, it, expect } from 'vitest';
 import { parse } from './index.js';
@@ -14,9 +14,9 @@ function firstNodeUse(node: AnyNode): AnyNode | null {
   return null;
 }
 
-describe('raw node params — @@name(k v)', () => {
-  it('captures a glued (engine asciimath) param, body stays verbatim', () => {
-    const use = firstNodeUse(parse('@@math(engine asciimath) x^2 math@@', 't')) as
+describe('raw node params — @@name(k: v)', () => {
+  it('captures a glued (engine: asciimath) param, body stays verbatim', () => {
+    const use = firstNodeUse(parse('@@math(engine: asciimath) x^2 math@@', 't')) as
       { name: string; raw: boolean; paramsSource: string;
         params: { name: string | null; value: string }[]; body: { value: string }[] };
     expect(use.name).toBe('math');
