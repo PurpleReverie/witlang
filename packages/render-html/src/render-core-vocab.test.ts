@@ -68,6 +68,11 @@ describe('renderHtml — core vocab', () => {
     expect(out).toContain('<li>B</li>');
   });
 
+  it('renders a span alone on its line without a nested paragraph', () => {
+    expect(render('@span note span@\n')).toBe('<article class="wit-doc"><p><span>note</span></p></article>');
+    expect(render('(span(class: x) note span)\n')).toContain('<p><span class="x">note</span></p>');
+  });
+
   it('keeps a class and id on hr and br', () => {
     expect(render('@hr(class: wit-scenebreak, id: s1)')).toContain('<hr id="s1" class="wit-scenebreak">');
     expect(render('a@br(class: soft)b')).toContain('<br class="soft">');

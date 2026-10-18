@@ -86,7 +86,7 @@ function renderGeneric(
 // invalid `<p><p>x</p></p>`.
 const INLINE_CONTEXT_TAGS = new Set<string>([
   'h1', 'h2', 'h3', 'h4', 'h5', 'h6',
-  'em', 'strong', 'code', 'u', 's', 'sub', 'sup', 'mark', 'small',
+  'em', 'strong', 'code', 'u', 's', 'sub', 'sup', 'mark', 'small', 'span',
   'a', 'figcaption', 'caption', 'th', 'td', 'li', 'dt', 'dd', 'cite',
   'p',
 ]);
