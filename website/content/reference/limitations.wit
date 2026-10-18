@@ -10,15 +10,11 @@ row was checked against the current build.
 @tr (th Limitation th) (th What happens th) (th Workaround th) tr@
 thead@
 @tbody
-@tr (td a definition missing its @@@code name# code@@@ td) (td it ends at the next blank line, silently; the rest of its body is dropped — no @@@code E_UNCLOSED_DEFINITION code@@@ td) (td close every block definition td) tr@
-@tr (td @@@code (end) code@@@ or @@@code (else) code@@@ glued to a letter, as in @@@code word(end) code@@@ td) (td not read as a statement — @@@code E_UNCLOSED_STATEMENT code@@@ td) (td put a space or punctuation before it td) tr@
-@tr (td a lone @@@code | code@@@ after a reference, as in @@@code @a | b code@@@ td) (td @@@code E_PIPE_SYNTAX_REMOVED code@@@ td) (td escape it: @@@code \| code@@@ td) tr@
-@tr (td a quoted item with a comma in a collection, @@@code [ "Came, H." ] code@@@ td) (td split into two items (records are fine) td) (td escape the comma: @@@code Came\, H. code@@@ td) tr@
-@tr (td a misspelt key on a core node, @@@code @img(src: a.png, atl: A) code@@@ td) (td no error; the text joins the previous value — @@@code src="a.png, atl: A" code@@@ td) (td check keys against (a(href: /docs/reference/core-vocabulary/) core vocabulary a) td) tr@
+@tr (td a block definition missing its @@@code name# code@@@ td) (td it stays prose — @@@code #chapter code@@@ and its text print as written, and a use of it is @@@code E_UNRESOLVED_REFERENCE code@@@ td) (td close every block definition td) tr@
+@tr (td a misspelt key on a core node, @@@code @img(src: a.png, atl: A) code@@@ td) (td no error; the text joins the previous value — @@@code src="a.png, atl: A" code@@@ — and (code wit check code) warns @@@code W_SUSPECT_PARAM code@@@ td) (td check keys against (a(href: /docs/reference/core-vocabulary/) core vocabulary a) td) tr@
 @tr (td a positional value with a comma td) (td @@@code E_TOO_MANY_ARGUMENTS code@@@ — by design td) (td pass it by name td) tr@
 @tr (td @@@code ::body:: code@@@ outside a definition td) (td removed from the text td) (td escape it: @@@code \::body:: code@@@ td) tr@
 @tr (td @@@code @load code@@@ inside a sentence td) (td @@@code E_UNRESOLVED_REFERENCE code@@@ for @@@code @load code@@@ td) (td give it its own lines td) tr@
-@tr (td no warnings pass td) (td nothing reports content the runtime drops without an error td) (td compare (code wit build code) output; (code wit tokens --parser code) for one snippet td) tr@
 tbody@
 table@
 
@@ -29,9 +25,7 @@ table@
 @tr (th Limitation th) (th What happens th) (th Workaround th) tr@
 thead@
 @tbody
-@tr (td a bare reference to an entry list, @@@code @sources code@@@ td) (td the entries run together in one paragraph td) (td loop: @@@code (each @sources as s) code@@@ td) tr@
 @tr (td a bare reference to a record or collection td) (td an empty @@@code <div class="wit-node"> code@@@ td) (td read a field, loop, or use @@@code @table(rows: @x) code@@@ td) tr@
-@tr (td @@@code @span … span@ code@@@ alone on its line td) (td a @@@code <p> code@@@ inside the @@@code <span> code@@@ td) (td use @@@code span code@@@ inside a sentence, or @@@code div code@@@ td) tr@
 @tr (td @@@code title code@@@ on @@@code a code@@@, @@@code poster code@@@ on @@@code video code@@@ td) (td accepted, not emitted td) (td a definition over @@@code @node code@@@, or post-process the HTML td) tr@
 @tr (td the HTML renderer has no options per node td) (td one fixed HTML shape per core name td) (td restyle with CSS, or write a renderer td) tr@
 @tr (td table centring comes from the theme td) (td @@@code --raw code@@@ tables are not centred td) (td add your own CSS td) tr@
