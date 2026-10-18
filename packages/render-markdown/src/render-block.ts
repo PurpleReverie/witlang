@@ -158,7 +158,7 @@ function listItemText(chunks: readonly string[], indent: number): string {
   for (const chunk of chunks.map((c) => c.trim()).filter((c) => c !== '')) {
     if (/^(?:[-*+]|\d+\.)\s/.test(chunk)) {
       out += '\n' + chunk.split('\n').map((l) => ' '.repeat(indent) + l).join('\n');
-    } else out += (out === '' ? '' : ' ') + chunk;
+    } else out += (out === '' ? '' : ' ') + chunk.replace(/\n/g, `\n${' '.repeat(indent)}`);
   }
   return out;
 }
@@ -166,7 +166,7 @@ function listItemText(chunks: readonly string[], indent: number): string {
 function renderList(use: NodeUse, ordered: boolean): string {
   if (use.body === null) return '';
   const lines: string[] = [];
-  let i = 1;
+  let i = ordered ? Number(paramValue(use.params, 'start') ?? 1) || 1 : 1;
   for (const child of use.body) {
     if ((child as { kind: string }).kind !== 'nodeUse') continue;
     const liUse = child as NodeUse;

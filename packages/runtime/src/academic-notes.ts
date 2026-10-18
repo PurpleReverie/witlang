@@ -63,8 +63,9 @@ function marker(fn: NodeUse, notes: Notes): NodeUse {
 function flush(notes: Notes, loc: Loc): Item[] {
   const due = notes.pending.splice(0);
   if (due.length === 0) return [];
-  const items = due.map((note) =>
-    use('li', { id: `fn-${note.n}` }, [...note.body, text(' ', note.loc), backref(note)], note.loc, false));
+  const items = due.map((note) => use('li', { id: `fn-${note.n}` }, [
+    { kind: 'paragraph', children: [...note.body, text(' ', note.loc), backref(note)], loc: note.loc } as Item,
+  ], note.loc, false));
   const start = due[0]!.n;
   const list = use('ol', start === 1 ? {} : { start: String(start) }, items, loc, false);
   return [use('section', { class: 'wit-footnotes' }, [list], loc, false)];

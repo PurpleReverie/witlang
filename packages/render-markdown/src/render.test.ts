@@ -81,6 +81,13 @@ describe('renderMarkdown — emphasis', () => {
   });
 });
 
+describe('renderMarkdown — lists', () => {
+  it('keeps an ordered list\'s start', () => {
+    const out = renderMarkdown(expand(resolve(parse('@ol(start: 3)\n@li first\nline li@\nol@\n'))));
+    expect(out).toBe('3. first line\n');
+  });
+});
+
 describe('renderMarkdown — headings', () => {
   it('keeps inline nodes in a heading, such as a section number', () => {
     const out = renderMarkdown(expand(resolve(parse('#wit_number_headings: h2 !!\n\n(h2 Intro h2)\n'))));
