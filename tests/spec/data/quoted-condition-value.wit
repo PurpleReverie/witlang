@@ -1,0 +1,7 @@
+#s: { u: Two Words, n: 3 }
+
+(if @s.u is "Two Words") quoted (end)
+
+(if @s.u is Two Words) bare (end)
+
+(if @s.n is "3") num (end)

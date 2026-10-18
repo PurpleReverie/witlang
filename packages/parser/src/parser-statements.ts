@@ -302,7 +302,11 @@ function parseRhsValue(cursor: TokenCursor): DataValue {
     value += tokenSourceText(tok);
     endLoc = tok.loc;
   }
-  return classifyScalar(value, spanLoc(startLoc, endLoc));
+  const loc = spanLoc(startLoc, endLoc);
+  // C14: `(if @x is "Two Words")` compares the text inside the quotes.
+  const quoted = /^\s*"([^"]*)"\s*$/.exec(value);
+  if (quoted !== null) return { kind: 'stringValue', value: quoted[1]!, literal: true, loc };
+  return classifyScalar(value, loc);
 }
 
 function isRhsTerminator(tok: Token): boolean {
