@@ -2,17 +2,17 @@
   "ast": {
     "children": [
       {
+        "inline": false,
+        "kind": "comment",
+        "text": "emphasis as the first and last token of a paragraph"
+      },
+      {
+        "inline": false,
+        "kind": "comment",
+        "text": "also: asterisks adjacent to blank lines (paragraph boundaries)"
+      },
+      {
         "children": [
-          {
-            "inline": true,
-            "kind": "comment",
-            "text": "emphasis as the first and last token of a paragraph"
-          },
-          {
-            "inline": true,
-            "kind": "comment",
-            "text": "also: asterisks adjacent to blank lines (paragraph boundaries)"
-          },
           {
             "children": [
               {

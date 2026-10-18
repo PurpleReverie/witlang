@@ -2,12 +2,12 @@
   "ast": {
     "children": [
       {
+        "inline": false,
+        "kind": "comment",
+        "text": "CRLF line endings throughout."
+      },
+      {
         "children": [
-          {
-            "inline": true,
-            "kind": "comment",
-            "text": "CRLF line endings throughout."
-          },
           {
             "kind": "text",
             "value": "First paragraph."

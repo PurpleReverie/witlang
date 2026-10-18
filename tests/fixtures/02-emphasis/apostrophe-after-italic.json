@@ -2,12 +2,12 @@
   "ast": {
     "children": [
       {
+        "inline": false,
+        "kind": "comment",
+        "text": "the italic mark closes on the second underscore; the trailing 's stays plain"
+      },
+      {
         "children": [
-          {
-            "inline": true,
-            "kind": "comment",
-            "text": "the italic mark closes on the second underscore; the trailing 's stays plain"
-          },
           {
             "kind": "text",
             "value": "The "

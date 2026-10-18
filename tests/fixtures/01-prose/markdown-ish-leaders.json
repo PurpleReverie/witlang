@@ -2,17 +2,17 @@
   "ast": {
     "children": [
       {
+        "inline": false,
+        "kind": "comment",
+        "text": "lines that LOOK like markdown block syntax must parse as plain prose."
+      },
+      {
+        "inline": false,
+        "kind": "comment",
+        "text": "Wit has no blockquote, no bullet list, no ordered list."
+      },
+      {
         "children": [
-          {
-            "inline": true,
-            "kind": "comment",
-            "text": "lines that LOOK like markdown block syntax must parse as plain prose."
-          },
-          {
-            "inline": true,
-            "kind": "comment",
-            "text": "Wit has no blockquote, no bullet list, no ordered list."
-          },
           {
             "kind": "text",
             "value": "> she said, and the word hung in the air like a held breath."

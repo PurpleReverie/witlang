@@ -2,17 +2,17 @@
   "ast": {
     "children": [
       {
+        "inline": false,
+        "kind": "comment",
+        "text": "a single paragraph mixing plain prose, italic, bold, and plain prose"
+      },
+      {
+        "inline": false,
+        "kind": "comment",
+        "text": "smoke test for 2.C.1: marks interleave with prose without disturbing it"
+      },
+      {
         "children": [
-          {
-            "inline": true,
-            "kind": "comment",
-            "text": "a single paragraph mixing plain prose, italic, bold, and plain prose"
-          },
-          {
-            "inline": true,
-            "kind": "comment",
-            "text": "smoke test for 2.C.1: marks interleave with prose without disturbing it"
-          },
           {
             "kind": "text",
             "value": "The keeper polished the "

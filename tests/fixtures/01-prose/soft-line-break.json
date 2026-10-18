@@ -2,17 +2,17 @@
   "ast": {
     "children": [
       {
+        "inline": false,
+        "kind": "comment",
+        "text": "a single newline inside one paragraph (no blank line between)."
+      },
+      {
+        "inline": false,
+        "kind": "comment",
+        "text": "Probes PLAN.md I.2: collapse to space, or preserve as soft break?"
+      },
+      {
         "children": [
-          {
-            "inline": true,
-            "kind": "comment",
-            "text": "a single newline inside one paragraph (no blank line between)."
-          },
-          {
-            "inline": true,
-            "kind": "comment",
-            "text": "Probes PLAN.md I.2: collapse to space, or preserve as soft break?"
-          },
           {
             "kind": "text",
             "value": "The keeper had not spoken aloud in eleven days,\nand his silence had begun to feel less like an absence than a furnishing."

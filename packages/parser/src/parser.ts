@@ -256,11 +256,13 @@ function isMatchingHashClose(cursor: TokenCursor, name: string): boolean {
   return tok.kind === 'hashClose' && tok.name === name;
 }
 
+// A comment at the start of a block stands alone when nothing follows it
+// in the paragraph, or when it is a `~` line: what comes on the next line
+// then starts a block of its own (`~ note` above `@aside … aside@`).
 function isStandaloneComment(cursor: TokenCursor): boolean {
   const tok = cursor.current();
-  if (tok.kind !== 'lineComment' && tok.kind !== 'blockCommentOpen') {
-    return false;
-  }
+  if (tok.kind === 'lineComment') return true;
+  if (tok.kind !== 'blockCommentOpen') return false;
   return commentRunEndsParagraph(cursor);
 }
 

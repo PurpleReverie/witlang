@@ -35,9 +35,8 @@ document
 │       ├── numberValue 1
 │       ├── numberValue 2
 │       └── numberValue 3
-├── paragraph
-│   ├── comment (inline, "Typed scalars — number / boolean / null …")
-│   └── comment (inline, "literals and the conditional RHS (v0.1.0…")
+├── comment (line, "Typed scalars — number / boolean / null …")
+├── comment (line, "literals and the conditional RHS (v0.1.0…")
 ├── dataDef #flags [type: record]
 │   └── record [keys: total,enabled,optional]
 │       ├── field "total"
@@ -78,28 +77,24 @@ document
 │       ├── text "Hello, "
 │       ├── interpolation ::name::
 │       └── text "."
-├── paragraph
-│   └── comment (inline, "Implicit captures — no ||...|| list, par…")
+├── comment (line, "Implicit captures — no ||...|| list, par…")
 ├── nodeDef #farewell [shape: block, captures: name]
 │   └── paragraph
 │       ├── text "Goodbye, "
 │       ├── interpolation ::name::
 │       └── text "."
-├── paragraph
-│   └── comment (inline, "Single-line def with captures + interpol…")
+├── comment (line, "Single-line def with captures + interpol…")
 ├── nodeDef #cite [shape: single-line, captures: author,year]
 │   ├── interpolation ::author::
 │   ├── text " ("
 │   ├── interpolation ::year::
 │   └── text ")"
-├── paragraph
-│   └── comment (inline, "Body-slot def (value-block shape).")
+├── comment (line, "Body-slot def (value-block shape).")
 ├── nodeDef #aside [shape: value-block]
 │   ├── text "  An aside wraps "
 │   ├── bodySlot
 │   └── text " and emits the wrapped body verbatim."
-├── paragraph
-│   └── comment (inline, "Additive prefix — contributions accumula…")
+├── comment (line, "Additive prefix — contributions accumula…")
 ├── nodeDef +#bibliography [shape: single-line]
 │   └── nodeUse @cite [paramsSource: parens, params: 2]
 │       ├── param name="author" value="Smith"
@@ -115,25 +110,22 @@ document
 │   ├── text "A bare reference inline: "
 │   ├── nodeUse @greeting [paramsSource: none, params: 0]
 │   └── text "."
-├── paragraph
-│   ├── comment (inline, "A body goes to a definition with a body …")
-│   └── nodeUse @aside [paramsSource: none, params: 0]
+├── comment (line, "A body goes to a definition with a body …")
+├── nodeUse @aside [paramsSource: none, params: 0]
+│   └── paragraph
 │       └── text "body content for the aside."
-├── paragraph
-│   ├── comment (inline, "Parens, space-separated — standalone sel…")
-│   └── nodeUse @cite [paramsSource: parens, params: 2]
-│       ├── param name="author" value="Smith"
-│       └── param name="year" value="2024"
-├── paragraph
-│   ├── comment (inline, "Parens, colon-separated — standalone sel…")
-│   └── nodeUse @cite [paramsSource: parens, params: 2]
-│       ├── param name="author" value="Smith"
-│       └── param name="year" value="2024"
-├── paragraph
-│   ├── comment (inline, "Pipes form on its own line — self-closin…")
-│   └── nodeUse @cite [paramsSource: parens, params: 2]
-│       ├── param name="author" value="Smith"
-│       └── param name="year" value="2024"
+├── comment (line, "Parens, space-separated — standalone sel…")
+├── nodeUse @cite [paramsSource: parens, params: 2]
+│   ├── param name="author" value="Smith"
+│   └── param name="year" value="2024"
+├── comment (line, "Parens, colon-separated — standalone sel…")
+├── nodeUse @cite [paramsSource: parens, params: 2]
+│   ├── param name="author" value="Smith"
+│   └── param name="year" value="2024"
+├── comment (line, "Pipes form on its own line — self-closin…")
+├── nodeUse @cite [paramsSource: parens, params: 2]
+│   ├── param name="author" value="Smith"
+│   └── param name="year" value="2024"
 ├── paragraph
 │   ├── text "Record arg with hyphen "
 │   ├── nodeUse @cite [paramsSource: parens, params: 2]

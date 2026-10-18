@@ -2,12 +2,12 @@
   "ast": {
     "children": [
       {
+        "inline": false,
+        "kind": "comment",
+        "text": "em-dashes, apostrophes, colons, semicolons — none are syntax in prose."
+      },
+      {
         "children": [
-          {
-            "inline": true,
-            "kind": "comment",
-            "text": "em-dashes, apostrophes, colons, semicolons — none are syntax in prose."
-          },
           {
             "kind": "text",
             "value": "He had three rules — written, unwritten, and forgotten; the keeper's own list, in that order: pragmatic, sentimental, lost."

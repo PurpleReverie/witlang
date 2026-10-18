@@ -2,17 +2,17 @@
   "ast": {
     "children": [
       {
+        "inline": false,
+        "kind": "comment",
+        "text": "both orderings of nested marks: bold outside italic, then italic outside bold"
+      },
+      {
+        "inline": false,
+        "kind": "comment",
+        "text": "each token is one word so the inner mark closes before the outer"
+      },
+      {
         "children": [
-          {
-            "inline": true,
-            "kind": "comment",
-            "text": "both orderings of nested marks: bold outside italic, then italic outside bold"
-          },
-          {
-            "inline": true,
-            "kind": "comment",
-            "text": "each token is one word so the inner mark closes before the outer"
-          },
           {
             "kind": "text",
             "value": "He read the inscription "

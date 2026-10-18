@@ -273,3 +273,21 @@ describe('an indented statement line keeps the space before it', () => {
       .toBe('<p>Patterns: a b </p>');
   });
 });
+
+describe('a comment or prose line right above a block use', () => {
+  it('leaves the block a block after a comment line', () => {
+    expect(html('~ note\n@aside x aside@\n')).toContain('<aside><p>x</p></aside>');
+    expect(html('~ note\n@img(src: a.png)\n')).not.toContain('<p><img');
+  });
+
+  it('lets a block opened under prose span paragraphs', () => {
+    expect(html('Some prose.\n(section\nA.\n\nB.\nsection)\n'))
+      .toContain('<p>Some prose.</p><section><p>A.</p><p>B.</p></section>');
+    expect(html('~ c\n(section\nA.\n\nB.\nsection)\n'))
+      .toContain('<section><p>A.</p><p>B.</p></section>');
+  });
+
+  it('keeps an emphasis alone on a line inside its paragraph', () => {
+    expect(onePara('the text\n@em word em@\nmore')).toBe('<p>the text <em>word</em> more</p>');
+  });
+});

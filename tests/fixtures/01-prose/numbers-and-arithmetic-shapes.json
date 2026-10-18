@@ -2,17 +2,17 @@
   "ast": {
     "children": [
       {
+        "inline": false,
+        "kind": "comment",
+        "text": "numeric shapes that resemble syntax in other languages must remain prose."
+      },
+      {
+        "inline": false,
+        "kind": "comment",
+        "text": "Notably \"1970. It was\" looks ordered-list-ish; \"5*6*7\" looks bold-ish; \"3.14\" is a literal."
+      },
+      {
         "children": [
-          {
-            "inline": true,
-            "kind": "comment",
-            "text": "numeric shapes that resemble syntax in other languages must remain prose."
-          },
-          {
-            "inline": true,
-            "kind": "comment",
-            "text": "Notably \"1970. It was\" looks ordered-list-ish; \"5*6*7\" looks bold-ish; \"3.14\" is a literal."
-          },
           {
             "kind": "text",
             "value": "It was 1970. It was the year the keeper bought his lamp, paid 5*6*7 shillings for the wick, and read the same 3.14-page pamphlet every evening until winter."

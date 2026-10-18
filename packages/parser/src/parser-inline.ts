@@ -71,6 +71,7 @@ import type {
 export function parseInline(cursor: TokenCursor): Inline[] {
   const out: Inline[] = [];
   while (!cursor.isAtEnd() && !isParagraphBoundary(cursor.current())) {
+    if (out.length > 0 && opensBlockAcrossParagraphs(cursor)) break;
     const inline = parseOneInline(cursor);
     if (inline === null) break;
     const gap = lineBreakGap(cursor.source(), out[out.length - 1], inline);
@@ -116,6 +117,21 @@ export function parseInlineFromText(
 
 // A `reference` line ends the paragraph above it (after a comment line it
 // used to be swallowed and silently ignored).
+// A use opened at the start of a line whose body runs past a blank line
+// (`Some prose.` then `(section` … `section)`) can only be a block: the
+// paragraph above ends before it. Inline uses never cross a blank line.
+function opensBlockAcrossParagraphs(cursor: TokenCursor): boolean {
+  const tok = cursor.current();
+  if (tok.kind !== 'nodeOpen' || tok.closeless || tok.paired !== true) return false;
+  const source = cursor.source();
+  if (!/(^|\n)[ \t]*$/.test(source.slice(0, tok.loc.offset))) return false;
+  for (let i = 1; ; i += 1) {
+    const t = cursor.peek(i);
+    if (t.kind === 'eof' || t.loc.offset >= (tok.closeEnd ?? 0)) return false;
+    if (t.kind === 'paragraphBreak') return true;
+  }
+}
+
 function isParagraphBoundary(tok: Token): boolean {
   return tok.kind === 'paragraphBreak' || tok.kind === 'eof' || tok.kind === 'referenceDirective';
 }

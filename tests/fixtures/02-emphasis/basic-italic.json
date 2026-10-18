@@ -2,12 +2,12 @@
   "ast": {
     "children": [
       {
+        "inline": false,
+        "kind": "comment",
+        "text": "the underscore mark wraps a single token to produce italic"
+      },
+      {
         "children": [
-          {
-            "inline": true,
-            "kind": "comment",
-            "text": "the underscore mark wraps a single token to produce italic"
-          },
           {
             "kind": "text",
             "value": "The keeper called it a "

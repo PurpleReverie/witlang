@@ -2,12 +2,12 @@
   "ast": {
     "children": [
       {
+        "inline": false,
+        "kind": "comment",
+        "text": "baseline positive case: a single paragraph of plain prose, no markup."
+      },
+      {
         "children": [
-          {
-            "inline": true,
-            "kind": "comment",
-            "text": "baseline positive case: a single paragraph of plain prose, no markup."
-          },
           {
             "kind": "text",
             "value": "The keeper had not spoken aloud in eleven days, and his silence had begun to feel less like an absence than a furnishing."

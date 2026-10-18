@@ -2,12 +2,12 @@
   "ast": {
     "children": [
       {
+        "inline": false,
+        "kind": "comment",
+        "text": "LF then CRLF then CR within one file. parser must normalize."
+      },
+      {
         "children": [
-          {
-            "inline": true,
-            "kind": "comment",
-            "text": "LF then CRLF then CR within one file. parser must normalize."
-          },
           {
             "kind": "text",
             "value": "LF-terminated line.\nCRLF-terminated line.\nCR-terminated line."

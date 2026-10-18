@@ -2,12 +2,12 @@
   "ast": {
     "children": [
       {
+        "inline": false,
+        "kind": "comment",
+        "text": "a tilde followed by a slash appears mid-line, NOT in column 0. It must stay prose, not open a comment."
+      },
+      {
         "children": [
-          {
-            "inline": true,
-            "kind": "comment",
-            "text": "a tilde followed by a slash appears mid-line, NOT in column 0. It must stay prose, not open a comment."
-          },
           {
             "kind": "text",
             "value": "The keeper kept his notes in ~/Documents, indifferent to whichever shell first invented the shorthand."

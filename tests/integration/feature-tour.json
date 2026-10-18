@@ -174,19 +174,14 @@
         }
       },
       {
-        "children": [
-          {
-            "inline": true,
-            "kind": "comment",
-            "text": "Typed scalars — number / boolean / null inside record + collection"
-          },
-          {
-            "inline": true,
-            "kind": "comment",
-            "text": "literals and the conditional RHS (v0.1.0 wires up these producers)."
-          }
-        ],
-        "kind": "paragraph"
+        "inline": false,
+        "kind": "comment",
+        "text": "Typed scalars — number / boolean / null inside record + collection"
+      },
+      {
+        "inline": false,
+        "kind": "comment",
+        "text": "literals and the conditional RHS (v0.1.0 wires up these producers)."
       },
       {
         "kind": "dataDef",
@@ -363,14 +358,9 @@
         "shape": "block"
       },
       {
-        "children": [
-          {
-            "inline": true,
-            "kind": "comment",
-            "text": "Implicit captures — no ||...|| list, parser derives from interpolations."
-          }
-        ],
-        "kind": "paragraph"
+        "inline": false,
+        "kind": "comment",
+        "text": "Implicit captures — no ||...|| list, parser derives from interpolations."
       },
       {
         "additive": false,
@@ -401,14 +391,9 @@
         "shape": "block"
       },
       {
-        "children": [
-          {
-            "inline": true,
-            "kind": "comment",
-            "text": "Single-line def with captures + interpolation."
-          }
-        ],
-        "kind": "paragraph"
+        "inline": false,
+        "kind": "comment",
+        "text": "Single-line def with captures + interpolation."
       },
       {
         "additive": false,
@@ -439,14 +424,9 @@
         "shape": "single-line"
       },
       {
-        "children": [
-          {
-            "inline": true,
-            "kind": "comment",
-            "text": "Body-slot def (value-block shape)."
-          }
-        ],
-        "kind": "paragraph"
+        "inline": false,
+        "kind": "comment",
+        "text": "Body-slot def (value-block shape)."
       },
       {
         "additive": false,
@@ -469,14 +449,9 @@
         "shape": "value-block"
       },
       {
-        "children": [
-          {
-            "inline": true,
-            "kind": "comment",
-            "text": "Additive prefix — contributions accumulate under one name."
-          }
-        ],
-        "kind": "paragraph"
+        "inline": false,
+        "kind": "comment",
+        "text": "Additive prefix — contributions accumulate under one name."
       },
       {
         "additive": true,
@@ -582,130 +557,115 @@
         "kind": "paragraph"
       },
       {
-        "children": [
+        "inline": false,
+        "kind": "comment",
+        "text": "A body goes to a definition with a body slot (#aside, above)."
+      },
+      {
+        "body": [
           {
-            "inline": true,
-            "kind": "comment",
-            "text": "A body goes to a definition with a body slot (#aside, above)."
-          },
-          {
-            "body": [
+            "children": [
               {
                 "kind": "text",
                 "value": "body content for the aside."
               }
             ],
-            "closeStyle": "named",
-            "inline": true,
-            "kind": "nodeUse",
-            "name": "aside",
-            "params": [],
-            "paramsSource": "none"
+            "kind": "paragraph"
           }
         ],
-        "kind": "paragraph"
+        "closeStyle": "named",
+        "inline": false,
+        "kind": "nodeUse",
+        "name": "aside",
+        "params": [],
+        "paramsSource": "none"
       },
       {
-        "children": [
-          {
-            "inline": true,
-            "kind": "comment",
-            "text": "Parens, space-separated — standalone self-closing."
-          },
-          {
-            "argsRaw": "author: Smith, year: 2024",
-            "body": null,
-            "closeStyle": "bare",
-            "inline": true,
-            "kind": "nodeUse",
-            "name": "cite",
-            "params": [
-              {
-                "name": "author",
-                "value": "Smith"
-              },
-              {
-                "name": "year",
-                "typedValue": {
-                  "kind": "numberValue",
-                  "raw": "2024",
-                  "value": 2024
-                },
-                "value": "2024"
-              }
-            ],
-            "paramsSource": "parens"
-          }
-        ],
-        "kind": "paragraph"
+        "inline": false,
+        "kind": "comment",
+        "text": "Parens, space-separated — standalone self-closing."
       },
       {
-        "children": [
+        "argsRaw": "author: Smith, year: 2024",
+        "body": null,
+        "closeStyle": "bare",
+        "inline": false,
+        "kind": "nodeUse",
+        "name": "cite",
+        "params": [
           {
-            "inline": true,
-            "kind": "comment",
-            "text": "Parens, colon-separated — standalone self-closing."
+            "name": "author",
+            "value": "Smith"
           },
           {
-            "argsRaw": "author: Smith, year: 2024",
-            "body": null,
-            "closeStyle": "bare",
-            "inline": true,
-            "kind": "nodeUse",
-            "name": "cite",
-            "params": [
-              {
-                "name": "author",
-                "value": "Smith"
-              },
-              {
-                "name": "year",
-                "typedValue": {
-                  "kind": "numberValue",
-                  "raw": "2024",
-                  "value": 2024
-                },
-                "value": "2024"
-              }
-            ],
-            "paramsSource": "parens"
+            "name": "year",
+            "typedValue": {
+              "kind": "numberValue",
+              "raw": "2024",
+              "value": 2024
+            },
+            "value": "2024"
           }
         ],
-        "kind": "paragraph"
+        "paramsSource": "parens"
       },
       {
-        "children": [
+        "inline": false,
+        "kind": "comment",
+        "text": "Parens, colon-separated — standalone self-closing."
+      },
+      {
+        "argsRaw": "author: Smith, year: 2024",
+        "body": null,
+        "closeStyle": "bare",
+        "inline": false,
+        "kind": "nodeUse",
+        "name": "cite",
+        "params": [
           {
-            "inline": true,
-            "kind": "comment",
-            "text": "Pipes form on its own line — self-closing without `cite@`."
+            "name": "author",
+            "value": "Smith"
           },
           {
-            "argsRaw": "author: Smith, year: 2024",
-            "body": null,
-            "closeStyle": "bare",
-            "inline": true,
-            "kind": "nodeUse",
-            "name": "cite",
-            "params": [
-              {
-                "name": "author",
-                "value": "Smith"
-              },
-              {
-                "name": "year",
-                "typedValue": {
-                  "kind": "numberValue",
-                  "raw": "2024",
-                  "value": 2024
-                },
-                "value": "2024"
-              }
-            ],
-            "paramsSource": "parens"
+            "name": "year",
+            "typedValue": {
+              "kind": "numberValue",
+              "raw": "2024",
+              "value": 2024
+            },
+            "value": "2024"
           }
         ],
-        "kind": "paragraph"
+        "paramsSource": "parens"
+      },
+      {
+        "inline": false,
+        "kind": "comment",
+        "text": "Pipes form on its own line — self-closing without `cite@`."
+      },
+      {
+        "argsRaw": "author: Smith, year: 2024",
+        "body": null,
+        "closeStyle": "bare",
+        "inline": false,
+        "kind": "nodeUse",
+        "name": "cite",
+        "params": [
+          {
+            "name": "author",
+            "value": "Smith"
+          },
+          {
+            "name": "year",
+            "typedValue": {
+              "kind": "numberValue",
+              "raw": "2024",
+              "value": 2024
+            },
+            "value": "2024"
+          }
+        ],
+        "paramsSource": "parens"
       },
       {
         "children": [

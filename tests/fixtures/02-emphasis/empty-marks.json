@@ -2,22 +2,22 @@
   "ast": {
     "children": [
       {
+        "inline": false,
+        "kind": "comment",
+        "text": "adjacent mark characters with no token between them"
+      },
+      {
+        "inline": false,
+        "kind": "comment",
+        "text": "open question: do __ and ** parse as literal punctuation, as an error, or as"
+      },
+      {
+        "inline": false,
+        "kind": "comment",
+        "text": "an empty emphasis node — fixture pins the input, decision deferred to review"
+      },
+      {
         "children": [
-          {
-            "inline": true,
-            "kind": "comment",
-            "text": "adjacent mark characters with no token between them"
-          },
-          {
-            "inline": true,
-            "kind": "comment",
-            "text": "open question: do __ and ** parse as literal punctuation, as an error, or as"
-          },
-          {
-            "inline": true,
-            "kind": "comment",
-            "text": "an empty emphasis node — fixture pins the input, decision deferred to review"
-          },
           {
             "kind": "text",
             "value": "He drew __ on the slate, then ** beside it, and shrugged."

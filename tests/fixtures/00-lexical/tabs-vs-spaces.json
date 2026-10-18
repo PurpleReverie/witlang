@@ -2,12 +2,12 @@
   "ast": {
     "children": [
       {
+        "inline": false,
+        "kind": "comment",
+        "text": "leading tab, leading spaces, mixed tab+space on different lines."
+      },
+      {
         "children": [
-          {
-            "inline": true,
-            "kind": "comment",
-            "text": "leading tab, leading spaces, mixed tab+space on different lines."
-          },
           {
             "kind": "text",
             "value": "\tTab-indented prose line.\n    Space-indented prose line.\n \t Mixed leading whitespace prose line."

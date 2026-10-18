@@ -2,12 +2,12 @@
   "ast": {
     "children": [
       {
+        "inline": false,
+        "kind": "comment",
+        "text": "remember to verify this date before publishing"
+      },
+      {
         "children": [
-          {
-            "inline": true,
-            "kind": "comment",
-            "text": "remember to verify this date before publishing"
-          },
           {
             "kind": "text",
             "value": "The lighthouse was commissioned in 1847."
