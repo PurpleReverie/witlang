@@ -1,6 +1,6 @@
 {
   "name": "@witlang/skill",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Authoring skill for the Wit markup language, distributed as a Claude Code SKILL.md. Run `wit-skill init` in a downstream project to install.",
   "keywords": ["wit", "markup", "skill", "claude", "claude-code", "agent"],
   "license": "MIT",

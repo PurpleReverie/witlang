@@ -1,7 +1,15 @@
 // Smoke tests for the CLI dispatcher.
 
+import { readFileSync } from 'node:fs';
 import { describe, it, expect } from 'vitest';
 import { runCli, HELP_TEXT, VERSION } from './bin.js';
+
+describe('VERSION', () => {
+  it('matches the package version', () => {
+    const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')) as { version: string };
+    expect(VERSION).toBe(pkg.version);
+  });
+});
 
 interface Capture {
   out: string;

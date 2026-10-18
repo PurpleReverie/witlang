@@ -33,7 +33,7 @@ import { runTour } from './cmd-tour.js';
 import { runTokens } from './cmd-tokens.js';
 import { runMigrate } from './cmd-migrate.js';
 
-export const VERSION = '0.2.1';
+export const VERSION = '0.3.0';
 
 export const HELP_TEXT = [
   'wit v' + VERSION,
