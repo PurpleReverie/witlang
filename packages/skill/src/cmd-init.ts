@@ -26,6 +26,10 @@ export function runInit(args: readonly string[], io: CliIo): number {
     return 1;
   }
   try {
+    // --force replaces a previous install wholesale, so files the new
+    // version dropped don't linger (only a folder holding SKILL.md is
+    // ever removed).
+    if (opts.force && fs.existsSync(skillMdTarget)) fs.rmSync(targetDir, { recursive: true });
     fs.mkdirSync(targetDir, { recursive: true });
     copyDir(SKILL_DIR, targetDir);
   } catch (err) {
@@ -65,6 +69,12 @@ function parseArgs(args: readonly string[], io: CliIo): InitOptions | null {
       opts.name = v; i += 1; continue;
     }
     io.stderr(`wit-skill init: unknown argument "${arg}"\n`);
+    return null;
+  }
+  // A name is one folder: `--name ""` or `--name ../x` would install
+  // outside .claude/skills.
+  if (!/^[A-Za-z0-9][\w.-]*$/.test(opts.name) || opts.name.includes('..')) {
+    io.stderr(`wit-skill init: --name must be a plain folder name (got "${opts.name}")\n`);
     return null;
   }
   return opts;
