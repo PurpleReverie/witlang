@@ -179,6 +179,11 @@ function readSchemaParam(params: readonly Param[]): SchemaInfo | null {
     const keys = p.typedValue.items.map(asStringValueCell);
     return { keys, labels: keys, isLabelled: false };
   }
+  // `schema: { name: Site, status: Status }` — data key → header label.
+  if (p.typedValue !== undefined && p.typedValue.kind === 'record') {
+    const fields = p.typedValue.fields;
+    return { keys: fields.map((f) => f.key), labels: fields.map((f) => asStringValueCell(f.value)), isLabelled: true };
+  }
   const trimmed = p.value.trim();
   if (trimmed.startsWith('{')) return parseLabelledSchema(trimmed);
   if (trimmed.startsWith('[')) return parsePositionalSchema(trimmed);
