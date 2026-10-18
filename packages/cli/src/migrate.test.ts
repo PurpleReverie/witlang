@@ -31,6 +31,10 @@ describe('migrate — pipe params', () => {
     expect(run('a | b | c')).toBe('a | b | c');
   });
 
+  it('joins a multi-word key into one identifier', () => {
+    expect(run('@panel |background colour - dark slate| panel@')).toBe('@panel(background_colour: dark slate) panel@');
+  });
+
   it('escapes an unbalanced paren in a value', () => {
     expect(run('@img |alt a) b|')).toBe('@img(alt: a\\) b)');
   });

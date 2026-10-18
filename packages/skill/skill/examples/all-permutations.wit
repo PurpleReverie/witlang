@@ -635,7 +635,7 @@ widget#
 
 ~ 15.5  Multi-word boolean flag.
 
-@widget(multi word special flag: true) widget@
+@widget(multi_word_special_flag: true) widget@
 
 ~ 15.6  Mid-value `!` is just punctuation, never a flag marker.
 

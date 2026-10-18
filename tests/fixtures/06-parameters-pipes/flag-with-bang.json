@@ -2,7 +2,7 @@
   "ast": {
     "children": [
       {
-        "argsRaw": "full width: true",
+        "argsRaw": "full_width: true",
         "body": [],
         "closeStyle": "named",
         "inline": false,
@@ -10,8 +10,12 @@
         "name": "figure",
         "params": [
           {
-            "name": null,
-            "value": "full width: true"
+            "name": "full_width",
+            "typedValue": {
+              "kind": "booleanValue",
+              "value": true
+            },
+            "value": "true"
           }
         ],
         "paramsSource": "parens"

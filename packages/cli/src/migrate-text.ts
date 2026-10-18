@@ -78,9 +78,11 @@ function balanced(s: string): boolean {
   return depth === 0;
 }
 
-// `name: value` or a bare positional value.
+// `name: value` or a bare positional value. A 0.2 multi-word key
+// (`|background colour - slate|`) becomes one identifier.
 export function param(name: string | null, value: string): string {
-  return name === null ? paramValue(value, true) : `${name}: ${paramValue(value, false)}`;
+  if (name === null) return paramValue(value, true);
+  return `${name.trim().replace(/\s+/g, '_')}: ${paramValue(value, false)}`;
 }
 
 export function lineCol(src: string, offset: number): { line: number; col: number } {
