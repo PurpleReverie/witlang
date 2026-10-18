@@ -22,6 +22,28 @@ Also add a `wit check` warning for any dropped/unmatched token (see T1).
 
 Severity is weighted for academic prose.
 
+## Status — 2026-10-19, branch `feat/0.3`
+
+The 0.3 redesign and the bug list are done on `feat/0.3` (not merged or
+pushed). Spec conformance: every case in `docs/spec.md` and `tests/spec/` passes.
+
+- **Redesign:** pipes, `||captures||`, `{…}` calls, colon-scatter, form-fill uses,
+  `...`, `key - value` and `equals` are removed with named errors; params live in
+  `@x(k: v)` (values run to the next declared key), headers `#x(a, literal b)`,
+  `::body::`, closeless uses, value-block uses, loop positions, `+` entry lists.
+  `wit migrate` rewrites 0.2 sources; checked against main's rendering of every
+  document in the repo. All content, fixtures and tests are migrated.
+- **Fixed since step 1:** A14, A15, B1, B3–B21 (all), B22, B23, C1, C2, C4–C8,
+  C11–C22, T2–T5, P0-1…P0-6, S1, S2 and the low items (escapes, quoted condition
+  values, flag `false`, fields of text defs, Unicode field names, case-insensitive
+  reference paths, `run` relative to the sources file, dark-mode `mark`, LSP `::`
+  completion, `wit-skill init`). Obsolete with the removals: C9, C10, the
+  mixed-params and `|| ` residue items.
+- **Not done:** C3 (the diagram/figcaption unwrap regexes — low risk, left as is);
+  a warnings pass for silently-dropped content (T1's second half); the docs,
+  website, skill and README rewrite for 0.3; changelog and version bump. The
+  VS Code grammar is updated but not checked in a real TextMate engine.
+
 ## Status — 2026-10-18, branch `fix/prose-safety`
 
 Fix-order step 1 (prose safety) is done. **Fixed:** A1, A2, A3, A5, A6

@@ -7,7 +7,7 @@ packages/parser           lex → demote stray tokens → parse → AST
 packages/runtime          resolve (refs, partials) → expand (defs, if/each, scripts)
 packages/render-html      HTML (+ AsciiMath → MathML, theme)
 packages/render-markdown  Markdown
-packages/cli              `wit` — parse | check | fmt | build | tour | tokens
+packages/cli              `wit` — parse | check | fmt | build | tour | tokens | migrate
 packages/skill            Claude Code authoring skill for Wit (SKILL.md + reference/)
 packages/vscode           LSP + TextMate grammar
 website/                  witlang.org; content/*.wit compiled by generate.mjs
@@ -56,8 +56,13 @@ the spec case first, mark it pending, implement, delete the pending line.
   `packages/render-html/src/prose-safety.test.ts` (source in → HTML out).
 - Docs (`website/content`) are a terse, example-first cookbook — no persuasion, no
   repetition.
-- Pipes (`||captures||`, `|key value|`) are being removed — don't add new uses in docs,
-  examples, skill or fixtures. Use record-arg `{ … }`, parens `( … )` or form-fill.
+- Syntax is 0.3 (see `docs/spec.md`): params only in glued parens `@x(k: v)`, headers
+  `#x(a, b)`, the body slot `::body::`, `key: value` records, `is` in conditions. The 0.2
+  forms (pipes, `||captures||`, `{…}` calls, colon-scatter, form-fill uses, `...`,
+  `key - value`, `equals`) raise errors; `wit migrate <path> [-w]` rewrites them. Only run
+  migrate on 0.2 files — on 0.3 prose a `word:value` would be read as scatter.
+- Commit only on a green suite (`pnpm test`); `tests/runner/fmt-preserves.test.ts` checks that
+  `wit fmt` leaves every document's rendering unchanged.
 
 ## Where things are
 
