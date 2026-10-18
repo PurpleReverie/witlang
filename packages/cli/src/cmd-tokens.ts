@@ -35,7 +35,7 @@ function parseArgs(args: readonly string[], io: CliIo): TokensArgs | null {
   if (rest[0] === '-e' && rest[1] !== undefined) {
     return { source: rest[1].replace(/\\n/g, '\n'), label: '<-e>', parser };
   }
-  if (rest[0] === undefined || rest[0].startsWith('-')) {
+  if (rest[0] === undefined || rest[0].startsWith('-') || rest.length > 1) {
     io.stderr('wit tokens: usage: wit tokens [--parser] <file> | -e <source>\n');
     return null;
   }

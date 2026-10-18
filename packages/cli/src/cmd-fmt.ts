@@ -1,5 +1,6 @@
-// `wit fmt <file> [-w|--write]` — re-indent a .wit file to match its
-// structural nesting. Prints to stdout by default; `-w` writes in place.
+// `wit fmt <file> [-w|--write | --check]` — re-indent a .wit file to match
+// its structural nesting. Prints to stdout by default; `-w` writes in
+// place; `--check` writes nothing and exits 1 when the file would change.
 // Formatting requires the file to parse; a parse error is reported and
 // nothing is written.
 
@@ -25,19 +26,23 @@ export function runFmt(args: readonly string[], io: CliIo): number {
 interface FmtArgs {
   file: string;
   write: boolean;
+  check: boolean;
 }
 
 function collectArgs(args: readonly string[], io: CliIo): FmtArgs | null {
   let file: string | undefined;
   let write = false;
+  let check = false;
   for (const a of args) {
     if (a === '-w' || a === '--write') { write = true; continue; }
+    if (a === '--check') { check = true; continue; }
+    if (a.startsWith('-')) { io.stderr(`wit fmt: unknown option ${a}\n`); return null; }
     if (file === undefined) { file = a; continue; }
-    io.stderr(`wit fmt: unexpected arg "${a}"\n`);
+    io.stderr(`wit fmt: unexpected arg "${a}" — one file at a time\n`);
     return null;
   }
   if (file === undefined) { io.stderr('wit fmt: missing <file>\n'); return null; }
-  return { file, write };
+  return { file, write, check };
 }
 
 function readSource(file: string, io: CliIo): string | null {
@@ -49,6 +54,11 @@ function readSource(file: string, io: CliIo): string | null {
 }
 
 function emit(out: string, source: string, args: FmtArgs, io: CliIo): number {
+  if (args.check) {
+    if (out === source) return 0;
+    io.stderr(`${args.file}: not formatted (run wit fmt -w)\n`);
+    return 1;
+  }
   if (!args.write) { io.stdout(out); return 0; }
   if (out === source) { io.stdout(`unchanged ${args.file}\n`); return 0; }
   try {

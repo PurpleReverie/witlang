@@ -6,8 +6,8 @@ import type { CliIo } from './bin.js';
 
 export function runParse(args: readonly string[], io: CliIo): number {
   const file = args[0];
-  if (file === undefined) {
-    io.stderr('wit parse: missing <file> argument\n');
+  if (file === undefined || file.startsWith('-') || args.length > 1) {
+    io.stderr('wit parse: usage: wit parse <file> (one file)\n');
     return 2;
   }
   const source = readOrFail(file, io);
