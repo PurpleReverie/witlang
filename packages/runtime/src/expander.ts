@@ -51,7 +51,7 @@ import {
   isLiftedUse, paragraphOrLoneUse, spliceAsBlocks, toInlines, trimRunEdges,
 } from './expander-splice.js';
 import { createLhBridge } from './lh-bridge.js';
-import { rebindArgs, referencedScalars } from './expander-args.js';
+import { rebindArgs, rebindCoreArgs, referencedScalars } from './expander-args.js';
 import { runScripts } from './script-runner.js';
 import { parse } from '@witlang/parser';
 import { resolve } from './resolver.js';
@@ -265,7 +265,7 @@ function expandUse(use: NodeUse, ctx: ExpandCtx): Splice {
 }
 
 function expandReservedUse(use: NodeUse, ctx: ExpandCtx): NodeUse {
-  const clone = structuredClone(use) as NodeUse;
+  const clone = structuredClone(rebindCoreArgs(use)) as NodeUse;
   resolveRefParams(clone, lookupsFromCtx(ctx));
   if (use.body === null) return clone;
   clone.body = expandSplice(use.body, ctx) as (typeof clone.body);

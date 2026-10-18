@@ -28,13 +28,13 @@
 ~ Wrapper defs.
 
 #info
-@node(type callout, tone info)
+@node(type: callout, tone: info)
 ::body::
 node@
 info#
 
 #warn
-@node(type callout, tone warn)
+@node(type: callout, tone: warn)
 ::body::
 node@
 warn#

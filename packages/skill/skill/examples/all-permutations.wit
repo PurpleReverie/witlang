@@ -987,13 +987,13 @@ table@
 ~       body is passed through and the consumer renderer decides how
 ~       to handle the named type.
 
-@node(type custom)
+@node(type: custom)
 Body content the consumer renderer handles by name.
 node@
 
 ~ 27.2  Opaque node with additional params (alongside `type`).
 
-@node(type chart, layout horizontal)
+@node(type: chart, layout: horizontal)
 Series A: 1, 2, 3
 Series B: 4, 5, 6
 node@

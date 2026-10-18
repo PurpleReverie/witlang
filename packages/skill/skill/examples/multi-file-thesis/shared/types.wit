@@ -2,19 +2,19 @@
 ~ instead of bare @node(type X) so the `type` param lives in one place.
 
 #info
-@node(type callout, tone info)
+@node(type: callout, tone: info)
 ::body::
 node@
 info#
 
 #warn
-@node(type callout, tone warn)
+@node(type: callout, tone: warn)
 ::body::
 node@
 warn#
 
 #aside
-@node(type aside)
+@node(type: aside)
 ::body::
 node@
 aside#

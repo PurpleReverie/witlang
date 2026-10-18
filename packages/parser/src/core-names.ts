@@ -28,3 +28,13 @@ export const CORE_VOCAB_NAMES: readonly string[] = [
   'cite',
 ];
 
+
+// The parameter names core nodes read. A core use's `(…)` is split against
+// these, so a value runs until the next one of them (`alt: Note: a ruler`
+// keeps its colon), and `name value` with one of them is the removed 0.2
+// form.
+export const CORE_PARAMS: readonly string[] = [
+  'href', 'src', 'alt', 'title', 'caption', 'rows', 'schema', 'type', 'header', 'size',
+  'align', 'width', 'height', 'id', 'class', 'style', 'target', 'controls', 'cite', 'lang',
+  'from', 'as', 'start', 'poster', 'loop', 'autoplay', 'muted',
+];

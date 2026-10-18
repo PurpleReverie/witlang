@@ -13,13 +13,13 @@
 ~ Wrapper defs — in a real project these live in shared/types.wit.
 
 #info
-@node(type callout, tone info)
+@node(type: callout, tone: info)
 ::body::
 node@
 info#
 
 #pull_quote
-@node(type pull_quote)
+@node(type: pull_quote)
 ::body::
 node@
 pull_quote#

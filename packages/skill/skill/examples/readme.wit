@@ -15,13 +15,13 @@
 ~ Wrapper defs — `shared/types.wit` material.
 
 #info
-@node(type callout, tone info)
+@node(type: callout, tone: info)
 ::body::
 node@
 info#
 
 #code(lang)
-@node(type code, lang ::lang::)
+@node(type: code, lang: ::lang::)
 ::body::
 node@
 code#

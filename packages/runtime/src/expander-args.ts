@@ -14,7 +14,7 @@
 //
 // Functions ≤ 20 lines (RULES 2). File ≤ 350 lines (RULES 1).
 
-import { splitArgs, type DataValue, type NodeDef, type NodeUse, type Param } from '@witlang/parser';
+import { CORE_PARAMS, splitArgs, type DataValue, type NodeDef, type NodeUse, type Param } from '@witlang/parser';
 import { ExpanderError, RuntimeErrorCode, type RuntimeErrorCodeName } from './errors.js';
 
 const KEY_RE = /^([A-Za-z_][\w-]*):(?:\s|$)/;
@@ -29,6 +29,23 @@ export function rebindArgs(use: NodeUse, def: NodeDef): NodeUse {
   const params = [...positional.map((p, i) => ({ ...p, name: def.header![i]!.name })), ...named];
   checkMissing(use, def, declared, params);
   return { ...use, params: params.map((p) => (isLiteral(def, p.name) ? asLiteral(p) : p)) };
+}
+
+// A core use (`@img(src: a.png, alt: Note: a ruler)`) is split against
+// the names core nodes read; `class note` with one of them is the removed
+// space-separated form.
+export function rebindCoreArgs(use: NodeUse): NodeUse {
+  if (use.argsRaw === undefined) return use;
+  // `@node` passes any attribute through: every identifier is a key.
+  const params = splitArgs(use.argsRaw, use.name === 'node' ? null : CORE_PARAMS, use.loc);
+  for (const p of params.filter((q) => q.name === null)) {
+    const old = CORE_PARAMS.find((d) => p.value.startsWith(`${d} `));
+    if (old !== undefined) {
+      fail(use, RuntimeErrorCode.E_REMOVED_SYNTAX,
+        `\`${old} …\` is the removed 0.2 form — write \`${old}: …\` (or run wit migrate)`);
+    }
+  }
+  return { ...use, params };
 }
 
 function isLiteral(def: NodeDef, name: string | null): boolean {
