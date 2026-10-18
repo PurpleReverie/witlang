@@ -4,7 +4,7 @@
 //
 // Functions ≤ 20 lines (RULES 2). File ≤ 350 lines (RULES 1).
 
-import type { NodeDef, NodeUse, Loc } from '@witlang/parser';
+import type { DataValue, NodeDef, NodeUse, Loc } from '@witlang/parser';
 
 import { walkAccess } from './canonical-key.js';
 import { ExpanderError, RuntimeErrorCode } from './errors.js';
@@ -82,7 +82,8 @@ export function resolveRefParams(use: NodeUse, ctx: DataLookups): void {
     const m = PARAM_REF.exec(param.value.trim());
     if (m === null) continue;
     const head = m[1]!;
-    const root = lookupIterEnv(ctx.iterEnv ?? [], head) ?? ctx.dataDefs.get(head)?.value;
+    const root = lookupIterEnv(ctx.iterEnv ?? [], head) ?? ctx.dataDefs.get(head)?.value ??
+      (m[2] ? undefined : textDefValue(ctx.defs.get(head)));
     if (root === undefined) continue;
     const segments = m[2] ? m[2].split('.').filter((s) => s.length > 0) : [];
     const value = segments.length === 0 ? root : walkAccess(root, segments);
@@ -90,3 +91,25 @@ export function resolveRefParams(use: NodeUse, ctx: DataLookups): void {
   }
 }
 
+
+// `caption: @cap` with `#cap: Dunmore _Head_ !!` — an attribute takes the
+// definition's words; emphasis can't sit in an attribute.
+function textDefValue(def: NodeDef | undefined): DataValue | undefined {
+  if (def === undefined || def.captures.length > 0) return undefined;
+  const words = flatWords(def.body as readonly unknown[]);
+  return words === null ? undefined : { kind: 'stringValue', value: words.trim(), literal: true, loc: def.loc };
+}
+
+function flatWords(items: readonly unknown[]): string | null {
+  let out = '';
+  for (const raw of items) {
+    const n = raw as { kind: string; value?: string; children?: unknown[] };
+    if (n.kind === 'text') out += n.value ?? '';
+    else if (n.kind === 'italic' || n.kind === 'bold') {
+      const inner = flatWords(n.children ?? []);
+      if (inner === null) return null;
+      out += inner;
+    } else return null;
+  }
+  return out;
+}

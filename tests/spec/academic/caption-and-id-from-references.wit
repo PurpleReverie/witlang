@@ -1,0 +1,8 @@
+#cap: Dunmore _Head_ !!
+#p: { caption: The gallery, id: gal } !!
+
+@figure(src: a.jpg, caption: @cap, id: d)
+
+@figure(src: b.jpg, caption: @p.caption, id: @p.id)
+
+See @ref(d) and @ref(gal).

@@ -38,12 +38,21 @@ export function isUse(node: Item, name?: string): node is NodeUse {
   return node.kind === 'nodeUse' && (name === undefined || (node as NodeUse).name === name);
 }
 
+// A parameter's value, read through a data reference (`id: @p.id`) the
+// expander resolved.
 export function param(use: NodeUse, name: string): string | undefined {
-  return use.params.find((p) => p.name === name)?.value.trim();
+  const p = use.params.find((q) => q.name === name);
+  return p === undefined ? undefined : valueOf(p);
 }
 
 export function positional(use: NodeUse): string[] {
-  return use.params.filter((p) => p.name === null).map((p) => p.value.trim());
+  return use.params.filter((p) => p.name === null).map(valueOf);
+}
+
+function valueOf(p: Param): string {
+  const v = p.typedValue;
+  if (v?.kind === 'stringValue' || v?.kind === 'numberValue' || v?.kind === 'booleanValue') return String(v.value).trim();
+  return p.value.trim();
 }
 
 export function setParam(use: NodeUse, name: string, value: string): void {
