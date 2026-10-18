@@ -110,7 +110,7 @@ const APA: Style = {
   },
   entry(s, loc) {
     const head = `${stop(apaNames(s.authors))} (${year(s)}). `;
-    if (s.journal === undefined) return pieces([head, { em: s.title ?? '' }, '. ', s.publisher === undefined ? '' : stop(s.publisher), link(s)], loc);
+    if (s.journal === undefined) return pieces([head, { em: s.title ?? '' }, '.', s.publisher === undefined ? '' : ` ${stop(s.publisher)}`, link(s)], loc);
     const vol: Piece[] = s.volume === undefined ? [] : [', ', { em: s.volume }, s.issue === undefined ? '' : `(${s.issue})`];
     return pieces([head, stop(s.title ?? ''), ' ', { em: s.journal }, ...vol, s.pages === undefined ? '' : `, ${s.pages}`, '.', link(s)], loc);
   },
@@ -170,7 +170,7 @@ const CHICAGO: Style = {
     const head = `${stop(chicagoNames(s.authors))} ${year(s)}. `;
     if (s.journal === undefined) {
       const pub = s.publisher === undefined ? '' : stop(s.place === undefined ? s.publisher : `${s.place}: ${s.publisher}`);
-      return pieces([head, { em: s.title ?? '' }, '. ', pub, link(s)], loc);
+      return pieces([head, { em: s.title ?? '' }, '.', pub === '' ? '' : ` ${pub}`, link(s)], loc);
     }
     const vol = `${s.volume ?? ''}${s.issue === undefined ? '' : ` (${s.issue})`}${s.pages === undefined ? '' : `: ${s.pages}`}`;
     return pieces([head, `“${stop(s.title ?? '')}” `, { em: s.journal }, vol === '' ? '.' : ` ${vol}.`, link(s)], loc);
