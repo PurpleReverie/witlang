@@ -39,7 +39,7 @@ not become a core node.
 
 @h2 Not Turing-complete h2@
 
-Wit is not a programming language. The script bridge, @code <% %> code@, is the
+Wit is not a programming language. The script bridge, @code \<% %> code@, is the
 single explicit escape hatch for general computation — everything else is
 declarative. That boundary is deliberate: it keeps documents analysable and
 their output deterministic.

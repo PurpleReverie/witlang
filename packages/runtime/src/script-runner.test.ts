@@ -91,6 +91,18 @@ describe('runScripts — function decls become available to @scriptCall', () => 
   });
 });
 
+describe('runScripts — scripts inside node bodies (B14)', () => {
+  it('runs an inline script inside a section body', () => {
+    const { expanded } = pipeline('@section Sum: <% 1 + 2 %>. section@\n');
+    expect(JSON.stringify(expanded.children)).toContain('"value":"3"');
+  });
+
+  it('an empty inline script yields nothing', () => {
+    const { expanded } = pipeline('a <% %> b\n');
+    expect(JSON.stringify(expanded.children)).not.toContain('scriptBlock');
+  });
+});
+
 // ---------------------------------------------------------------------------
 // Helper: synthesize a block-level ScriptBlock for runScripts.
 // ---------------------------------------------------------------------------

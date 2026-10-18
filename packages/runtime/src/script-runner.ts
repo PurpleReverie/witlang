@@ -23,6 +23,7 @@ import type {
   Block,
   Inline,
   Loc,
+  NodeUse,
   Paragraph,
   ScriptBlock,
   ScriptCall,
@@ -66,7 +67,25 @@ function processBlocks(
 
 function processBlock(block: Block, bridge: LhBridge, env: ScriptEnv): Block {
   if (block.kind === 'paragraph') return processParagraph(block, bridge, env);
+  if (block.kind === 'nodeUse') return processUseBody(block, bridge, env);
   return block;
+}
+
+// B14: scripts inside a node's body (`@section … <% … %> … section@`) run
+// like any other — they used to be skipped silently.
+function processUseBody(use: NodeUse, bridge: LhBridge, env: ScriptEnv): NodeUse {
+  if (use.body === null || use.raw === true) return use;
+  const body = use.body.map((n) => (isInline(n)
+    ? processInline(n as Inline, bridge, env)
+    : processBlocks([n as Block], bridge, env)
+  )).flat() as (Block | Inline)[];
+  return { ...use, body };
+}
+
+function isInline(n: Block | Inline): boolean {
+  return n.kind === 'text' || n.kind === 'italic' || n.kind === 'bold' ||
+    n.kind === 'scriptCall' || (n.kind === 'scriptBlock' && n.inline === true) ||
+    n.kind === 'interpolation' || (n.kind === 'nodeUse' && n.inline === true);
 }
 
 function processParagraph(
@@ -104,6 +123,7 @@ function processInline(
   if (item.kind === 'italic' || item.kind === 'bold') {
     return [{ ...item, children: processInlines(item.children, bridge, env) }];
   }
+  if (item.kind === 'nodeUse') return [processUseBody(item, bridge, env)];
   return [item];
 }
 
@@ -129,7 +149,8 @@ function spliceInlineScript(
   env: ScriptEnv,
 ): { value: unknown } {
   // Inline scripts evaluate to a single expression. Wrap in `return (...)`
-  // so the runner sees the value.
+  // so the runner sees the value. An empty `<% %>` yields nothing.
+  if (block.content.trim() === '') return { value: '' };
   const wrapped = `return (${block.content});`;
   return { value: invokeWrappedRaw(block, wrapped, bridge, env) };
 }

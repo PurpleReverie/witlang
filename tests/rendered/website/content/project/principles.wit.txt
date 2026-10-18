@@ -27,7 +27,7 @@ highlight#
 <p>The core stays small on purpose. If a definition can express something, it does
 not become a core node.</p>
 <h2>Not Turing-complete</h2>
-<p>Wit is not a programming language. The script bridge, <code></code>, is the
+<p>Wit is not a programming language. The script bridge, <code>&lt;% %&gt;</code>, is the
 single explicit escape hatch for general computation — everything else is
 declarative. That boundary is deliberate: it keeps documents analysable and
 their output deterministic.</p>
@@ -82,7 +82,7 @@ The core stays small on purpose. If a definition can express something, it does 
 
 ## Not Turing-complete
 
-Wit is not a programming language. The script bridge, ``, is the single explicit escape hatch for general computation — everything else is declarative. That boundary is deliberate: it keeps documents analysable and their output deterministic.
+Wit is not a programming language. The script bridge, `<% %>`, is the single explicit escape hatch for general computation — everything else is declarative. That boundary is deliberate: it keeps documents analysable and their output deterministic.
 
 ## A file format, not a system
 
