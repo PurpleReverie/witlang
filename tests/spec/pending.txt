@@ -6,7 +6,6 @@
 spec.md › Parameters #4                                  # glued statement after a reference
 spec.md › Attaching a node to a word #1                  # A14 glue to a word
 spec.md › Value-block use #1                             # @x(...): ... !! use form
-spec.md › How values are read #1                         # literal modifier; header
 spec.md › Single-line and value-block definitions #3     # E_CONDITIONAL_DEFINITION (C15)
 spec.md › Additive partials #1                           # + entries form an iterable list (B15)
 spec.md › Records #4                                     # numbers keep source form (B3)

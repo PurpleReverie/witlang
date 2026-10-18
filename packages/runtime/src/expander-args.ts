@@ -28,7 +28,19 @@ export function rebindArgs(use: NodeUse, def: NodeDef): NodeUse {
   const named = split.filter((p) => p.name !== null);
   const params = [...positional.map((p, i) => ({ ...p, name: def.header![i]!.name })), ...named];
   checkMissing(use, def, declared, params);
-  return { ...use, params };
+  return { ...use, params: params.map((p) => (isLiteral(def, p.name) ? asLiteral(p) : p)) };
+}
+
+function isLiteral(def: NodeDef, name: string | null): boolean {
+  return def.header?.some((h) => h.literal && h.name === name) ?? false;
+}
+
+// A `literal` parameter's value is used exactly as written. Escaping its
+// punctuation once (the universal `\` escape) means every later re-parse
+// reads it as plain text. `:` and `,` are left alone: prose keeps their
+// escapes, and they carry no markup meaning there.
+function asLiteral(p: Param): Param {
+  return { ...p, value: p.value.replace(/[!-+\-/;-@[-`{-~]/g, '\\$&') };
 }
 
 function checkPositional(

@@ -1,0 +1,5 @@
+#show(literal code)
+The code is ::code::.
+show#
+
+@show(code: a_b_c *x*)

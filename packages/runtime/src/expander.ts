@@ -417,7 +417,7 @@ function flattenSpliceForInline(splice: Splice, loc: Loc): Splice {
       // the surrounding paragraph.
       continue;
     }
-    out.push(node);
+    out.push(inlineUse(node));
     pendingSep = false;
   }
   return out;
@@ -520,6 +520,15 @@ function paragraphOrLoneUse(run: Inline[], loc: Loc): Block {
   const only = content.length === 1 ? content[0] : undefined;
   if (only?.kind === 'nodeUse') return { ...(only as NodeUse), inline: false };
   return { kind: 'paragraph', children: run, loc: structuredClone(loc) };
+}
+
+// R10: a use spliced in from an inline use's definition (`@a(…) ::label:: a@`
+// as the whole body of `#link`) is inline content there — unless it is a
+// block-level core element.
+function inlineUse(node: Block | Inline): Block | Inline {
+  if (node.kind !== 'nodeUse') return node;
+  const use = node as NodeUse;
+  return use.inline || isCoreBlockName(use.name) ? use : { ...use, inline: true };
 }
 
 // A use that leaves its paragraph: marked block by the parser, or a
