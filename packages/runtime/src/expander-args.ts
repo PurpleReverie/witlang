@@ -20,7 +20,11 @@ import { ExpanderError, RuntimeErrorCode, type RuntimeErrorCodeName } from './er
 const KEY_RE = /^([A-Za-z_][\w-]*):(?:\s|$)/;
 
 export function rebindArgs(use: NodeUse, def: NodeDef): NodeUse {
-  if (use.argsRaw === undefined) return use;
+  if (use.argsRaw === undefined) {
+    // A bare `@cite` of a definition whose header declares parameters.
+    if (def.header !== undefined) checkMissing(use, def, def.header.map((h) => h.name), use.params);
+    return use;
+  }
   const declared = def.header?.map((h) => h.name) ?? def.captures;
   const split = splitArgs(use.argsRaw, declared, use.loc);
   const positional = split.filter((p) => p.name === null);

@@ -27,7 +27,7 @@ A bare reference inline: @greeting.`;
     } catch (e) {
       expect(e).toBeInstanceOf(ExpanderError);
       expect((e as ExpanderError).code).toBe(
-        RuntimeErrorCode.E_UNRESOLVED_REFERENCE,
+        RuntimeErrorCode.E_MISSING_PARAM,
       );
     }
   });
