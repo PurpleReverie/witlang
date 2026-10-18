@@ -1,0 +1,5 @@
+#one
+@img(src: figs/lamp.png, alt: Lamp)
+
+See @a(href: notes.html) the notes a@ and @a(href: https://x.org) x a@.
+one#

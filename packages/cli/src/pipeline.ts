@@ -10,6 +10,7 @@ import {
   type ExpandedDocument,
 } from '@witlang/runtime';
 import { makeDataLoader } from './data-sources.js';
+import { rebaseAssetPaths } from './asset-paths.js';
 
 export interface DataOptions {
   sourcesPath: string | undefined;
@@ -28,7 +29,9 @@ export function compile(file: string, source: string, data: DataOptions): Expand
   const loader = makeDataLoader({ ...data, cwd: path.dirname(path.resolve(file)) });
   const doc = loadExternalData(parsed, loader);
   const resolved = resolve(doc, { rootPath, closeless });
-  return expand(resolved);
+  const expanded = expand(resolved);
+  rebaseAssetPaths(expanded, file);
+  return expanded;
 }
 
 // `file:line:col: CODE: message`, naming the file the error is actually

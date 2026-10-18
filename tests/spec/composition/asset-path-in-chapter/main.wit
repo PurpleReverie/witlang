@@ -1,0 +1,6 @@
+reference ./chapters/one.wit
+reference ./shared/fig.wit
+
+@one
+
+@fig(src: root.png)

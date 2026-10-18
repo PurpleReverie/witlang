@@ -1,0 +1,3 @@
+#fig(src)
+@img(src: ::src::)
+fig#
