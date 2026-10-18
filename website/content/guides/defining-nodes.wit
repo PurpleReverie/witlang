@@ -74,8 +74,7 @@ middle
 panel@
 pre@@@
 
-That yields @code START code@, then @code middle code@, then @code END code@
-.
+That yields @code START code@, then @code middle code@, then @code END code@.
 
 @h2 Forward references and defs that use defs h2@
 

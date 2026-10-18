@@ -176,6 +176,22 @@ describe('identifiers with colons survive colon-scatter (A7)', () => {
   });
 });
 
+describe('a line break after inline content is a space (A9)', () => {
+  it('after a citation that ends the line', () => {
+    expect(onePara('#weil: Weil (1952) !!\n\nAttention, as argued by @weil\nis a moral act.\n'))
+      .toContain('Weil (1952) is a moral act.');
+  });
+
+  it('after a data reference that ends the line', () => {
+    expect(onePara('#a: { name - Mara } !!\n\nBy @a.name\nand more.\n'))
+      .toContain('Mara and more.');
+  });
+
+  it('after an inline close that ends the line', () => {
+    expect(onePara('And @em z em@\nword.\n')).toContain('</em> word.');
+  });
+});
+
 describe('pipes in prose stay literal (A4)', () => {
   it('keeps a conditional probability', () => {
     expect(onePara('We compute P(A|B) using Bayes.\n')).toContain('P(A|B)');

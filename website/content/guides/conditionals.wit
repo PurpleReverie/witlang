@@ -15,8 +15,7 @@ truthiness. Use them for status banners, draft asides, and gated variants.
 pre@@@
 
 That renders the watermark. The comparison keyword is @strong is
-strong@ or @strong equals strong@ — they are @strong exact synonyms strong@
-. There is @strong no
+strong@ or @strong equals strong@ — they are @strong exact synonyms strong@. There is @strong no
 strong@ other operator: no @code == code@, @code != code@, @code < code@,
 @code > code@, and no @code not code@, @code and code@, @code or code@, or
 @code contains code@.

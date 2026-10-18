@@ -43,13 +43,18 @@ export function tryNodeOpen(state: LexState, buf: RunBuf): boolean {
   // us inline-form (prose follows) vs block-form (newline ⇒ body).
   // Only inline-form preserves newlines as spaces around the splice.
   const inline = inlineFormLookahead(src, cur.offset);
+  // A reference ending a prose line (`as argued by @weil\nis …`) is still
+  // inline: the line break after it must read as a space. Unless a close
+  // follows — then it opens a block body on the next line.
+  const afterProse = bufHasMidLineContent(buf) &&
+    !hasCloseAhead(src, cur.offset + 1, openName(src, cur.offset));
   if (inline && bufHasAnyContent(buf)) flushTextRunBeforeInline(state, buf);
   else flushTextRun(state, buf);
   emitNodeOpen(state);
   consumeAccessPath(state);
   tryAttachParens(state);
   tryAttachRecordArg(state);
-  if (inline) state.afterInline = true;
+  if (inline || afterProse) state.afterInline = true;
   return true;
 }
 
@@ -201,10 +206,41 @@ export function tryNodeClose(state: LexState, buf: RunBuf): boolean {
   // BeforeInline only to absorb a trailing newline when the close sits
   // mid-line right after prose on a prior line; otherwise plain strip
   // suffices and avoids introducing trailing whitespace.
-  if (bufHasMidLineContent(buf)) flushTextRunBeforeInline(state, buf);
+  const midLine = bufHasMidLineContent(buf);
+  if (midLine) flushTextRunBeforeInline(state, buf);
   else flushTextRun(state, buf);
+  const name = src.slice(cur.offset, i);
+  const wholeLine = lineOpensWith(src, cur.offset, name);
   emitNodeClose(state, i);
+  // A close ending a prose line (`@em z em@\nword`) borders inline
+  // content, so the following line break reads as a space. A use that
+  // fills its own line (`@paren aside paren@`) is block-level.
+  if (midLine && !wholeLine) state.afterInline = true;
   return true;
+}
+
+function openName(src: string, atOffset: number): string {
+  let i = atOffset + 1;
+  while (isHandleChar(src.charAt(i))) i += 1;
+  return src.slice(atOffset + 1, i);
+}
+
+// True when a `name@` close appears later in the source.
+function hasCloseAhead(src: string, from: number, name: string): boolean {
+  let at = src.indexOf(`${name}@`, from);
+  while (at !== -1) {
+    if (at === 0 || !isHandleChar(src.charAt(at - 1))) return true;
+    at = src.indexOf(`${name}@`, at + 1);
+  }
+  return false;
+}
+
+// True when the line holding `offset` starts (after indentation) with
+// `@name` — the close belongs to a use that fills the whole line.
+function lineOpensWith(src: string, offset: number, name: string): boolean {
+  const lineStart = src.lastIndexOf('\n', offset - 1) + 1;
+  const line = src.slice(lineStart, offset).trimStart();
+  return line.startsWith(`@${name}`) && !isHandleChar(line.charAt(name.length + 1));
 }
 
 function isCloseStart(state: LexState): boolean {
