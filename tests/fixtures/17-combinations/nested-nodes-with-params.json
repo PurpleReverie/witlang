@@ -10,17 +10,8 @@
               {
                 "children": [
                   {
-                    "body": null,
-                    "closeStyle": "bare",
-                    "inline": true,
-                    "kind": "nodeUse",
-                    "name": "em",
-                    "params": [],
-                    "paramsSource": "none"
-                  },
-                  {
                     "kind": "text",
-                    "value": " the lens kept its vigil !!"
+                    "value": "@em the lens kept its vigil !!"
                   }
                 ],
                 "kind": "paragraph"

@@ -252,17 +252,8 @@
                 "additive": false,
                 "body": [
                   {
-                    "body": null,
-                    "closeStyle": "bare",
-                    "inline": true,
-                    "kind": "nodeUse",
-                    "name": "cite",
-                    "params": [],
-                    "paramsSource": "none"
-                  },
-                  {
                     "kind": "text",
-                    "value": "! Simone Weil, Gravity and Grace, 1952, p. 42"
+                    "value": "@cite! Simone Weil, Gravity and Grace, 1952, p. 42"
                   }
                 ],
                 "captures": [],

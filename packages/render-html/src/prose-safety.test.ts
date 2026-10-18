@@ -307,3 +307,15 @@ describe('@node in a sentence', () => {
     expect(onePara('Mail ops@node.example.com today.')).toBe('<p>Mail ops@node.example.com today.</p>');
   });
 });
+
+describe('an inline node with no close in its paragraph is prose', () => {
+  it('keeps the marker as text instead of an empty element', () => {
+    expect(onePara('Use @code accent @ here.')).toBe('<p>Use @code accent @ here.</p>');
+    expect(onePara('The @code style@ block at the top.')).toBe('<p>The @code style@ block at the top.</p>');
+    expect(onePara('Say @em really, then stop.')).toBe('<p>Say @em really, then stop.</p>');
+  });
+
+  it('still reads a closed one', () => {
+    expect(onePara('Use @code accent code@ here.')).toBe('<p>Use <code>accent</code> here.</p>');
+  });
+});
