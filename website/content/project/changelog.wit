@@ -27,7 +27,9 @@ A use's body is always content. li)
 and its uses need no close, across referenced files; closing one is
 @@@code E_BODY_WITHOUT_SLOT code@@@. A close pairs with the nearest open of its
 name. li)
-(li The parenthesis form @@@code (name … name) code@@@ for any known node. li)
+(li The parenthesis form @@@code (name … name) code@@@ for any known node,
+including names defined in referenced files; with both ends on lines of their
+own it spans paragraphs. li)
 (li Value-block uses @@@code @name(…): code@@@ … @@@code !! code@@@. li)
 (li Loop positions @@@code @x.index code@@@, @@@code @x.count code@@@,
 @@@code @x.last code@@@; those field names are reserved
@@ -41,7 +43,18 @@ inside a line stay inline. A definition inside @@@code (if) code@@@ or
 (li A known node may follow a word: @@@code H@sub 2 sub@O code@@@. li)
 (li Numbers render as written (@@@code 0.050 code@@@); quoted and loaded values
 are literal text. li)
+(li A file's own definition overrides a referenced one; a referenced file's
+top-level @@@code @@style code@@@ applies; a folder reference reads its
+@@@code main.wit code@@@. li)
 ul@
+
+(h3 Templates h3)
+
+@@@code reference wit/paper code@@@ — bundled
+(a(href: /docs/write/templates/) templates a) with shared pieces (title, author,
+abstract, chapter, …): document, paper, thesis, report, letter, article, book,
+manuscript. @@@code wit build --template thesis code@@@ swaps one without editing
+the file.
 
 (h3 Removed h3)
 
@@ -64,6 +77,7 @@ document renders. li)
 (li @@@code wit check code@@@ runs the full build pipeline over several files;
 errors name the file they are in. li)
 (li @@@code wit tokens [--parser] code@@@ shows how a snippet lexes. li)
+(li @@@code wit build --paper a4|a5|letter|legal code@@@ sets the page size. li)
 (li Strict arguments for parse, tokens and fmt. CSV/TSV sources read quoted
 fields; a source's @@@code run code@@@ is relative to the sources file;
 @@@code @load code@@@ works in referenced files and node bodies; asset paths in

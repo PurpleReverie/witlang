@@ -1,0 +1,173 @@
+=== html (exit 0) ===
+<article class="wit-doc"><h1>Templates</h1>
+<p>A template gives a manuscript its pieces — title, author, abstract, chapter — and
+its look: fonts, page size, margins, page numbers. Reference one at the top.</p>
+<pre>reference wit/paper
+
+(title Attention as a Moral Practice title)
+(author T. Greig author)
+(date October 2026 date)
+
+(abstract
+This paper argues that attention is a moral act.
+abstract)
+
+(h2 Introduction h2)</pre>
+<pre>wit build essay.wit -o essay.pdf</pre>
+<h2>Bundled templates</h2>
+<table><thead><tr><th>Template</th><th>For</th><th>Page</th></tr>
+</thead>
+<tbody><tr><td><code>wit/document</code></td><td>the default word-processor look</td><td>Letter</td></tr>
+<tr><td><code>wit/paper</code></td><td>an academic article</td><td>A4</td></tr>
+<tr><td><code>wit/thesis</code></td><td>a thesis: title page, chapters on new pages, binding margin</td><td>A4</td></tr>
+<tr><td><code>wit/report</code></td><td>a report: cover, summary page, &quot;Page N of M&quot;</td><td>A4</td></tr>
+<tr><td><code>wit/letter</code></td><td>a formal letter</td><td>A4</td></tr>
+<tr><td><code>wit/article</code></td><td>a long read for the web</td><td>—</td></tr>
+<tr><td><code>wit/book</code></td><td>a printed book: mirrored margins, drop caps</td><td>6 × 9 in</td></tr>
+<tr><td><code>wit/manuscript</code></td><td>standard manuscript format for fiction</td><td>Letter</td></tr>
+</tbody>
+</table>
+<h2>The pieces</h2>
+<p>Every template defines the same pieces, so a manuscript builds with any of them.</p>
+<table><thead><tr><th>Piece</th><th>Use</th></tr>
+</thead>
+<tbody><tr><td><code>title</code>, <code>subtitle</code>, <code>author</code>, <code>affiliation</code>, <code>date</code></td><td>the title block</td></tr>
+<tr><td><code>abstract</code>, <code>summary</code>, <code>keywords</code></td><td>front matter</td></tr>
+<tr><td><code>dedication</code>, <code>epigraph</code></td><td>front matter for books and theses</td></tr>
+<tr><td><code>chapter</code></td><td>a chapter heading; a new page in thesis, report and book</td></tr>
+<tr><td><code>note</code>, <code>warning</code></td><td>callouts</td></tr>
+<tr><td><code>references</code></td><td>a reference list with hanging indents</td></tr>
+<tr><td><code>from</code>, <code>to</code>, <code>subject</code>, <code>closing</code>, <code>signature</code></td><td>letters</td></tr>
+<tr><td><code>@pagebreak</code>, <code>@scenebreak</code></td><td>a new page; a break between scenes</td></tr>
+</tbody>
+</table>
+<p>A piece that spans paragraphs opens and closes on lines of its own:</p>
+<pre>(abstract
+First paragraph.
+
+Second paragraph.
+abstract)</pre>
+<h2>Switch template without editing</h2>
+<pre>wit build essay.wit --template thesis -o essay.pdf
+wit build essay.wit --paper letter -o essay.pdf    # the flag beats the template&#39;s size</pre>
+<p><code>--template</code> replaces the manuscript&#39;s <code>reference wit/…</code> line, or adds
+one.</p>
+<h2>Change one piece</h2>
+<p>Define it yourself; your definition wins over the template&#39;s, everywhere.</p>
+<pre>reference wit/paper
+
+#title
+@h1(class: wit-title) ::body:: — draft h1@
+title#</pre>
+<p>A style block restyles a piece — each has a <code>wit-</code> class:</p>
+<pre>@@style
+.wit-doc .wit-title { color: #2b6a4f; }
+style@@</pre>
+<h2>Your own template</h2>
+<p>A template is a Wit file of definitions plus a top-level <code>@@style</code>. Put it
+in a folder with its fonts and images, and reference the folder — it stands for
+its <code>main.wit</code>:</p>
+<pre>reference ./templates/acme</pre>
+<p>Start from a bundled one: <code>reference wit/document</code> inside your template gives you
+all the pieces to restyle.</p>
+</article>
+
+=== md (exit 0) ===
+# Templates
+
+A template gives a manuscript its pieces — title, author, abstract, chapter — and its look: fonts, page size, margins, page numbers. Reference one at the top.
+
+```
+reference wit/paper
+
+(title Attention as a Moral Practice title)
+(author T. Greig author)
+(date October 2026 date)
+
+(abstract
+This paper argues that attention is a moral act.
+abstract)
+
+(h2 Introduction h2)
+```
+
+```
+wit build essay.wit -o essay.pdf
+```
+
+## Bundled templates
+
+| Template | For | Page |
+| --- | --- | --- |
+| `wit/document` | the default word-processor look | Letter |
+| `wit/paper` | an academic article | A4 |
+| `wit/thesis` | a thesis: title page, chapters on new pages, binding margin | A4 |
+| `wit/report` | a report: cover, summary page, "Page N of M" | A4 |
+| `wit/letter` | a formal letter | A4 |
+| `wit/article` | a long read for the web | — |
+| `wit/book` | a printed book: mirrored margins, drop caps | 6 × 9 in |
+| `wit/manuscript` | standard manuscript format for fiction | Letter |
+
+## The pieces
+
+Every template defines the same pieces, so a manuscript builds with any of them.
+
+| Piece | Use |
+| --- | --- |
+| `title`, `subtitle`, `author`, `affiliation`, `date` | the title block |
+| `abstract`, `summary`, `keywords` | front matter |
+| `dedication`, `epigraph` | front matter for books and theses |
+| `chapter` | a chapter heading; a new page in thesis, report and book |
+| `note`, `warning` | callouts |
+| `references` | a reference list with hanging indents |
+| `from`, `to`, `subject`, `closing`, `signature` | letters |
+| `@pagebreak`, `@scenebreak` | a new page; a break between scenes |
+
+A piece that spans paragraphs opens and closes on lines of its own:
+
+```
+(abstract
+First paragraph.
+
+Second paragraph.
+abstract)
+```
+
+## Switch template without editing
+
+```
+wit build essay.wit --template thesis -o essay.pdf
+wit build essay.wit --paper letter -o essay.pdf    # the flag beats the template's size
+```
+
+`--template` replaces the manuscript's `reference wit/…` line, or adds one.
+
+## Change one piece
+
+Define it yourself; your definition wins over the template's, everywhere.
+
+```
+reference wit/paper
+
+#title
+@h1(class: wit-title) ::body:: — draft h1@
+title#
+```
+
+A style block restyles a piece — each has a `wit-` class:
+
+```
+@@style
+.wit-doc .wit-title { color: #2b6a4f; }
+style@@
+```
+
+## Your own template
+
+A template is a Wit file of definitions plus a top-level `@@style`. Put it in a folder with its fonts and images, and reference the folder — it stands for its `main.wit`:
+
+```
+reference ./templates/acme
+```
+
+Start from a bundled one: `reference wit/document` inside your template gives you all the pieces to restyle.

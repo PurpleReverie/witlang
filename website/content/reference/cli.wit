@@ -7,9 +7,10 @@ Source: (code packages/cli/src/ code).
 
 @@@pre
 wit parse <file>
-wit check <file>… [--sources wit.sources.json --allow-exec] [--env .env]
+wit check <file>… [--template name] [--sources wit.sources.json --allow-exec] [--env .env]
 wit fmt <file> [-w|--write | --check]
 wit build <file> [-o out.html|out.md|out.pdf] [--format html|md|pdf] [--raw | --fragment]
+                 [--template name] [--paper a4|a5|letter|legal]
                  [--sources wit.sources.json --allow-exec] [--env .env]
 wit tour <file> [--report | --no-report]
 wit tokens [--parser] <file> | -e <source>
@@ -25,7 +26,7 @@ The full pipeline: parse → load → resolve → expand → render. Definitions
 every referenced file are scanned first, so a use of a definition from another
 file needs no close there either.
 
-@table(caption: build flags, rows: [[Flag, Meaning, Default], [-o or --out PATH, write to a file; format from the extension, stdout], [--format html|md|pdf, set the format explicitly, html], [--fragment, only the article element, off], [--raw, full page with a reset-only stylesheet, off], [--sources FILE, external-data source config, none], [--env FILE, dotenv merged into the env source and child processes, none], [--allow-exec, allow running configured source programs, off]])
+@table(caption: build flags, rows: [[Flag, Meaning, Default], [-o or --out PATH, write to a file; format from the extension, stdout], [--format html|md|pdf, set the format explicitly, html], [--fragment, only the article element, off], [--raw, full page with a reset-only stylesheet, off], [--template NAME, build with a bundled template instead of the one referenced, none], [--paper a4|a5|letter|legal, page size; beats the template's, the template's], [--sources FILE, external-data source config, none], [--env FILE, dotenv merged into the env source and child processes, none], [--allow-exec, allow running configured source programs, off]])
 
 @table(caption: Format from the extension, rows: [[Extension, Format], [.html or .htm, html], [.md or .markdown, md], [.pdf, pdf], [anything else, E_UNKNOWN_OUTPUT_FORMAT — exit 1]])
 

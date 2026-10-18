@@ -4,9 +4,10 @@
 Source: <code>packages/cli/src/</code>.</p>
 <h2>Synopsis</h2>
 <pre>wit parse &lt;file&gt;
-wit check &lt;file&gt;… [--sources wit.sources.json --allow-exec] [--env .env]
+wit check &lt;file&gt;… [--template name] [--sources wit.sources.json --allow-exec] [--env .env]
 wit fmt &lt;file&gt; [-w|--write | --check]
 wit build &lt;file&gt; [-o out.html|out.md|out.pdf] [--format html|md|pdf] [--raw | --fragment]
+                 [--template name] [--paper a4|a5|letter|legal]
                  [--sources wit.sources.json --allow-exec] [--env .env]
 wit tour &lt;file&gt; [--report | --no-report]
 wit tokens [--parser] &lt;file&gt; | -e &lt;source&gt;
@@ -29,6 +30,8 @@ file needs no close there either.</p>
 <tr><td>--format html|md|pdf</td><td>set the format explicitly</td><td>html</td></tr>
 <tr><td>--fragment</td><td>only the article element</td><td>off</td></tr>
 <tr><td>--raw</td><td>full page with a reset-only stylesheet</td><td>off</td></tr>
+<tr><td>--template NAME</td><td>build with a bundled template instead of the one referenced</td><td>none</td></tr>
+<tr><td>--paper a4|a5|letter|legal</td><td>page size; beats the template&#39;s</td><td>the template&#39;s</td></tr>
 <tr><td>--sources FILE</td><td>external-data source config</td><td>none</td></tr>
 <tr><td>--env FILE</td><td>dotenv merged into the env source and child processes</td><td>none</td></tr>
 <tr><td>--allow-exec</td><td>allow running configured source programs</td><td>off</td></tr>
@@ -121,9 +124,10 @@ Every `wit` subcommand, flag, exit code and environment variable. Source: `packa
 
 ```
 wit parse <file>
-wit check <file>… [--sources wit.sources.json --allow-exec] [--env .env]
+wit check <file>… [--template name] [--sources wit.sources.json --allow-exec] [--env .env]
 wit fmt <file> [-w|--write | --check]
 wit build <file> [-o out.html|out.md|out.pdf] [--format html|md|pdf] [--raw | --fragment]
+                 [--template name] [--paper a4|a5|letter|legal]
                  [--sources wit.sources.json --allow-exec] [--env .env]
 wit tour <file> [--report | --no-report]
 wit tokens [--parser] <file> | -e <source>
@@ -151,6 +155,8 @@ The full pipeline: parse → load → resolve → expand → render. Definitions
 | --format html|md|pdf | set the format explicitly | html |
 | --fragment | only the article element | off |
 | --raw | full page with a reset-only stylesheet | off |
+| --template NAME | build with a bundled template instead of the one referenced | none |
+| --paper a4|a5|letter|legal | page size; beats the template's | the template's |
 | --sources FILE | external-data source config | none |
 | --env FILE | dotenv merged into the env source and child processes | none |
 | --allow-exec | allow running configured source programs | off |

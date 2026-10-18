@@ -49,6 +49,7 @@ wit build <file>
   [-o out.html | out.md | out.pdf]
   [--format html | md | pdf]
   [--raw | --fragment]
+  [--template name] [--paper a4 | a5 | letter | legal]
   [--sources wit.sources.json --allow-exec]
   [--env .env]
 pre@@@
@@ -64,6 +65,9 @@ The output format is inferred from the (code -o code) extension
 full page. li)
 (li (code --raw code) — use (code rawThemeCss code) (the mechanical reset) instead
 of the house style. li)
+(li (code --template code) — build with a bundled (a(href: /docs/write/templates/) template a),
+replacing the file's (code reference wit/… code) line or adding one. li)
+(li (code --paper code) — the page size, over the template's or the file's own. li)
 (li (strong PDF strong) — renders document-mode HTML, then prints it with a
 discovered headless Chrome (no browser header or footer).
 (code WIT_CHROME code) overrides the binary. li)

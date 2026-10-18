@@ -17,7 +17,9 @@ A use&#39;s body is always content.</li>
 <li>Closeless uses: a definition without <code>::body::</code> takes no body
 and its uses need no close, across referenced files; closing one is <code>E_BODY_WITHOUT_SLOT</code>. A close pairs with the nearest open of its
 name.</li>
-<li>The parenthesis form <code>(name … name)</code> for any known node.</li>
+<li>The parenthesis form <code>(name … name)</code> for any known node,
+including names defined in referenced files; with both ends on lines of their
+own it spans paragraphs.</li>
 <li>Value-block uses <code>@name(…):</code> … <code>!!</code>.</li>
 <li>Loop positions <code>@x.index</code>, <code>@x.count</code>, <code>@x.last</code>; those field names are reserved
 (<code>E_RESERVED_FIELD</code>).</li>
@@ -29,7 +31,14 @@ inside a line stay inline. A definition inside <code>(if)</code> or <code>(each)
 <li>A known node may follow a word: <code>H@sub 2 sub@O</code>.</li>
 <li>Numbers render as written (<code>0.050</code>); quoted and loaded values
 are literal text.</li>
+<li>A file&#39;s own definition overrides a referenced one; a referenced file&#39;s
+top-level <code>@@style</code> applies; a folder reference reads its <code>main.wit</code>.</li>
 </ul>
+<h3>Templates</h3>
+<p><code>reference wit/paper</code> — bundled <a href="/docs/write/templates/">templates</a> with shared pieces (title, author,
+abstract, chapter, …): document, paper, thesis, report, letter, article, book,
+manuscript. <code>wit build --template thesis</code> swaps one without editing
+the file.</p>
 <h3>Removed</h3>
 <p>Pipe parameters <code>|k v|</code> and capture lists <code>||a, b||</code> (<code>E_PIPE_SYNTAX_REMOVED</code>); <code>{ … }</code> calls and
 space-separated parens (<code>E_REMOVED_SYNTAX</code>); colon-scatter and
@@ -43,6 +52,7 @@ document renders.</li>
 <li><code>wit check</code> runs the full build pipeline over several files;
 errors name the file they are in.</li>
 <li><code>wit tokens [--parser]</code> shows how a snippet lexes.</li>
+<li><code>wit build --paper a4|a5|letter|legal</code> sets the page size.</li>
 <li>Strict arguments for parse, tokens and fmt. CSV/TSV sources read quoted
 fields; a source&#39;s <code>run</code> is relative to the sources file; <code>@load</code> works in referenced files and node bodies; asset paths in
 referenced files are rebased; a PDF build fails rather than keep a stale PDF.</li>
@@ -137,13 +147,18 @@ A syntax redesign: one way to pass parameters, a real body slot, and prose that 
 - Definition headers `#cite(author, year)`: positional values `@cite(Weil, 1952)`, `literal` parameters, and `E_UNKNOWN_PARAM`, `E_MISSING_PARAM`, `E_TOO_MANY_ARGUMENTS`, `E_POSITIONAL_WITHOUT_HEADER`.
 - `::body::` is the body slot; `...` is always prose. A use's body is always content.
 - Closeless uses: a definition without `::body::` takes no body and its uses need no close, across referenced files; closing one is `E_BODY_WITHOUT_SLOT`. A close pairs with the nearest open of its name.
-- The parenthesis form `(name … name)` for any known node.
+- The parenthesis form `(name … name)` for any known node, including names defined in referenced files; with both ends on lines of their own it spans paragraphs.
 - Value-block uses `@name(…):` … `!!`.
 - Loop positions `@x.index`, `@x.count`, `@x.last`; those field names are reserved (`E_RESERVED_FIELD`).
 - `+#name` entries form a list, collected once from every file and rendered with a loop.
 - Conditions test simple definitions and parameters (`(if ::met::)`); quoted values compare their text; statements inside a line stay inline. A definition inside `(if)` or `(each)` is `E_CONDITIONAL_DEFINITION`.
 - A known node may follow a word: `H@sub 2 sub@O`.
 - Numbers render as written (`0.050`); quoted and loaded values are literal text.
+- A file's own definition overrides a referenced one; a referenced file's top-level `@@style` applies; a folder reference reads its `main.wit`.
+
+### Templates
+
+`reference wit/paper` — bundled [templates](/docs/write/templates/) with shared pieces (title, author, abstract, chapter, …): document, paper, thesis, report, letter, article, book, manuscript. `wit build --template thesis` swaps one without editing the file.
 
 ### Removed
 
@@ -155,6 +170,7 @@ Pipe parameters `|k v|` and capture lists `||a, b||` (`E_PIPE_SYNTAX_REMOVED`); 
 - `wit fmt --check`; `wit fmt` never changes what a document renders.
 - `wit check` runs the full build pipeline over several files; errors name the file they are in.
 - `wit tokens [--parser]` shows how a snippet lexes.
+- `wit build --paper a4|a5|letter|legal` sets the page size.
 - Strict arguments for parse, tokens and fmt. CSV/TSV sources read quoted fields; a source's `run` is relative to the sources file; `@load` works in referenced files and node bodies; asset paths in referenced files are rebased; a PDF build fails rather than keep a stale PDF.
 - VS Code: 0.3 highlighting, errors from referenced files, `::` completion of the enclosing definition's parameters.
 
