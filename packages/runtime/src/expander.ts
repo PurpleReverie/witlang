@@ -53,7 +53,7 @@ import {
   isLiftedUse, paragraphOrLoneUse, spliceAsBlocks, toInlines, trimRunEdges,
 } from './expander-splice.js';
 import { createLhBridge } from './lh-bridge.js';
-import { attachReferencedData, rebindArgs, rebindCoreArgs, referencedScalars } from './expander-args.js';
+import { attachReferencedData, buildTypedParamFrame, rebindArgs, rebindCoreArgs, referencedScalars } from './expander-args.js';
 import { academicPass } from './academic-pass.js';
 import { runScripts } from './script-runner.js';
 import { parse } from '@witlang/parser';
@@ -313,35 +313,6 @@ function expandWithDef(rawUse: NodeUse, def: NodeDef, ctx: ExpandCtx): Splice {
     ctx.depth--;
     if (frame !== null) ctx.iterEnv.pop();
   }
-}
-
-function buildTypedParamFrame(
-  use: NodeUse,
-  def: NodeDef,
-): IterFrame | null {
-  if (use.params.length === 0) return null;
-  const frame: IterFrame = new Map();
-  // Field-keyed: match each param name against the def's captures.
-  // Positional: zip in capture order.
-  const fieldByName = new Map<string, DataValue>();
-  let posIdx = 0;
-  for (const p of use.params) {
-    if (p.typedValue === undefined) {
-      if (p.name === null) posIdx++;
-      continue;
-    }
-    if (p.name !== null) {
-      fieldByName.set(p.name, p.typedValue);
-      continue;
-    }
-    const target = def.captures[posIdx++];
-    if (target !== undefined) frame.set(target, p.typedValue);
-  }
-  for (const cap of def.captures) {
-    const v = fieldByName.get(cap);
-    if (v !== undefined) frame.set(cap, v);
-  }
-  return frame.size > 0 ? frame : null;
 }
 
 function guardDepth(ctx: ExpandCtx, use: NodeUse): void {

@@ -14,6 +14,7 @@
 //
 // Functions ≤ 20 lines (RULES 2). File ≤ 350 lines (RULES 1).
 
+import type { IterFrame } from './expander-iteration.js';
 import { CORE_PARAMS, splitArgs, type DataValue, type NodeDef, type NodeUse, type Param } from '@witlang/parser';
 import { ExpanderError, RuntimeErrorCode, type RuntimeErrorCodeName } from './errors.js';
 
@@ -135,4 +136,35 @@ export function attachReferencedData(
     return v !== null && (v.kind === 'record' || v.kind === 'collection') ? { ...p, typedValue: v } : p;
   });
   return { ...use, params };
+}
+
+// A use's typed values (records, collections) as an iteration frame for
+// its definition's body: by name, or positional in capture order.
+export function buildTypedParamFrame(
+  use: NodeUse,
+  def: NodeDef,
+): IterFrame | null {
+  if (use.params.length === 0) return null;
+  const frame: IterFrame = new Map();
+  // Field-keyed: match each param name against the def's captures.
+  // Positional: zip in capture order.
+  const fieldByName = new Map<string, DataValue>();
+  let posIdx = 0;
+  for (const p of use.params) {
+    if (p.typedValue === undefined) {
+      if (p.name === null) posIdx++;
+      continue;
+    }
+    if (p.name !== null) {
+      fieldByName.set(p.name, p.typedValue);
+      continue;
+    }
+    const target = def.captures[posIdx++];
+    if (target !== undefined) frame.set(target, p.typedValue);
+  }
+  for (const cap of def.captures) {
+    const v = fieldByName.get(cap);
+    if (v !== undefined) frame.set(cap, v);
+  }
+  return frame.size > 0 ? frame : null;
 }
