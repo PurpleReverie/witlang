@@ -57,7 +57,7 @@ export function migrateUse(ctx: MigrateCtx, i: number): number {
     return run.next;
   }
   if (ctx.tokens[k]?.kind === 'recordArg') return migrateRecordArg(ctx, k, nameEnd);
-  if (parens === null && open.paired === true) migrateBody(ctx, i, k, nameEnd, target);
+  if (open.paired === true) migrateBody(ctx, i, k, nameEnd, target, parens);
   return k;
 }
 
@@ -209,7 +209,7 @@ function parensParams(parens: ParenArgs, target: UseTarget): Param[] {
   });
 }
 
-function lastWins(params: Param[]): Param[] {
+export function lastWins(params: Param[]): Param[] {
   const out: Param[] = [];
   for (const p of params) {
     const at = p.name === null ? -1 : out.findIndex((q) => q.name === p.name);

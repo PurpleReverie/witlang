@@ -59,6 +59,7 @@ export function migrate(source: string, file: string, opts: MigrateOptions): Mig
 
 function step(ctx: MigrateCtx, i: number): number {
   const tok = ctx.tokens[i]!;
+  if (ctx.consumed.has(i)) return i + 1; // moved into a use's params as written
   if (tok.kind === 'nodeOpen') return migrateUse(ctx, i);
   if (tok.kind === 'hashOpen') migrateDef(ctx, i);
   else if (tok.kind === 'bodySlotMarker') replace(ctx, tok, '::body::');

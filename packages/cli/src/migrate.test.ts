@@ -102,6 +102,24 @@ describe('migrate — body forms', () => {
       .toBe(`${def}@cite(\n  author: Smith\n  year: 2024\n)`);
   });
 
+  it('lifts a scatter value that is emphasis or a node use', () => {
+    expect(run('@thing key:*bold* k:@a body-a a@ s:@x(y: 1) thing@')).toBe('@thing(key: *bold*, k: @a body-a a@, s: @x(y: 1)) thing@');
+  });
+
+  it('adds scatter params to existing parens', () => {
+    expect(run('@thing(mode: fast) key:@a body-a a@ thing@')).toBe('@thing(mode: fast, key: @a body-a a@) thing@');
+  });
+
+  it('keeps the last of a repeated scatter key', () => {
+    expect(run('@thing mode:a mode:b prose thing@')).toBe('@thing(mode: b) prose thing@');
+  });
+
+  it('keeps comment lines and key-shaped continuations in a form-fill body', () => {
+    const def = '#cite(author, year) ::author:: (::year::) cite#\n\n';
+    expect(run(`${def}@cite\n  ~ first\n  author: Smith\n    year: not a field\n  year: 2024\ncite@`))
+      .toBe(`${def}@cite(\n  ~ first\n  author: Smith\n    year: not a field\n  year: 2024\n)`);
+  });
+
   it('lifts colon-scatter params', () => {
     expect(run('@card title:Kappa status:draft card@')).toBe('@card(title: Kappa, status: draft) card@');
   });
