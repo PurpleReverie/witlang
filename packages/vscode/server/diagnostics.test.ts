@@ -1,7 +1,7 @@
 // LSP diagnostics for errors in referenced files (T2), and keeping the
 // last good resolve when an edit breaks it (T4).
 
-import { mkdtempSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, realpathSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -11,7 +11,7 @@ import { uriFromFsPath } from './cross-file.js';
 import { diagnosticsFromState } from './diagnostics.js';
 
 function project(files: Record<string, string>): string {
-  const dir = mkdtempSync(join(tmpdir(), 'wit-lsp-'));
+  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'wit-lsp-')));
   for (const [name, text] of Object.entries(files)) writeFileSync(join(dir, name), text);
   return dir;
 }

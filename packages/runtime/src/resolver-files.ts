@@ -10,7 +10,7 @@
 // - E_CIRCULAR_REFERENCE — same path reached while still resolving.
 // - E_DUPLICATE_DEFINITION — non-additive name collision between files.
 
-import { readFileSync } from 'node:fs';
+import { readFileSync, realpathSync } from 'node:fs';
 import { dirname, isAbsolute, resolve as resolvePath } from 'node:path';
 
 import type {
@@ -60,9 +60,18 @@ class MissingFile extends Error {
   }
 }
 
+// The file's true path, so `./Shared.wit` and `./shared.wit` on a
+// case-insensitive disk are one file, not a spurious duplicate.
 export function computeAbsPath(rootPath: string, refPath: string): string {
-  if (isAbsolute(refPath)) return refPath;
-  return resolvePath(dirname(rootPath), refPath);
+  return truePath(isAbsolute(refPath) ? refPath : resolvePath(dirname(rootPath), refPath));
+}
+
+function truePath(p: string): string {
+  try {
+    return realpathSync.native(p);
+  } catch {
+    return p; // not on disk (an in-memory reader) — keep it as written
+  }
 }
 
 // Walks the doc's ReferenceDirective entries and merges each referenced

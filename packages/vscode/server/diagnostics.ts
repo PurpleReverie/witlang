@@ -8,6 +8,7 @@ import {
 } from 'vscode-languageserver/node';
 import { parse, WitError, type Document } from '@witlang/parser';
 import { ResolverError } from '@witlang/runtime';
+import { realpathSync } from 'node:fs';
 import { basename, dirname, resolve as resolvePath } from 'node:path';
 import type { DocumentState } from './document-cache.js';
 import { fsPathFromUri, uriFromFsPath } from './cross-file.js';
@@ -57,8 +58,12 @@ function foreign(err: WitError | ResolverError, state: DocumentState): Diagnosti
 function referenceLine(file: string, state: DocumentState): { line: number; col: number; length: number } | null {
   const refs = (state.parsed?.children ?? []).filter((b) => b.kind === 'reference');
   const root = fsPathFromUri(state.uri);
-  const direct = refs.find((r) => root !== null && resolvePath(dirname(root), (r as { path: string }).path) === file);
+  const direct = refs.find((r) => root !== null && realOr(resolvePath(dirname(root), (r as { path: string }).path)) === file);
   return (direct ?? refs[0])?.loc ?? null;
+}
+
+function realOr(p: string): string {
+  try { return realpathSync.native(p); } catch { return p; }
 }
 
 function toDiagnostic(err: unknown): Diagnostic {
