@@ -71,7 +71,7 @@ function dataSpan(ctx: MigrateCtx, i: number): { start: number; end: number } | 
 }
 
 function closesDef(t: Token, name: string): boolean {
-  return t.kind === 'bangBang' || t.kind === 'hashOpen' ||
+  return t.kind === 'bangBang' || t.kind === 'hashOpen' || t.kind === 'eof' ||
     (t.kind === 'hashClose' && t.name === name);
 }
 

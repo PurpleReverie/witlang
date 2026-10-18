@@ -74,6 +74,10 @@ describe('migrate — definitions', () => {
     expect(run('#w: { location - Bag End, year: 2 } !!')).toBe('#w: { location: Bag End, year: 2 } !!');
   });
 
+  it('rewrites a record definition that runs to the end of the file', () => {
+    expect(run('#keeper: {\n  name - Aldous Vane\n  years at post - 31\n}')).toBe('#keeper: {\n  name: Aldous Vane\n  years at post: 31\n}');
+  });
+
   it('turns `equals` into `is`', () => {
     expect(run('(if @w.year equals 2) a (end)')).toBe('(if @w.year is 2) a (end)');
   });
