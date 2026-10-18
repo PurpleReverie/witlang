@@ -20,6 +20,10 @@
           },
           {
             "kind": "text",
+            "value": " "
+          },
+          {
+            "kind": "text",
             "value": "The keeper logged the lamp at dawn."
           }
         ],

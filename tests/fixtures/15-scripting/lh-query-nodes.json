@@ -19,6 +19,10 @@
             "paramsSource": "parens"
           },
           {
+            "kind": "text",
+            "value": " "
+          },
+          {
             "argsRaw": "claim: \"B holds\"",
             "body": null,
             "closeStyle": "parens",
@@ -32,6 +36,10 @@
               }
             ],
             "paramsSource": "parens"
+          },
+          {
+            "kind": "text",
+            "value": " "
           },
           {
             "argsRaw": "claim: \"C holds\"",

@@ -33,7 +33,7 @@ import type {
   Loc,
   Text,
 } from '@witlang/parser';
-import { parse } from '@witlang/parser';
+import { parse, splitArgs } from '@witlang/parser';
 import { walkAccess } from './canonical-key.js';
 import { isCoreBlockName } from './core-vocab.js';
 import { ExpanderError, RuntimeErrorCode } from './errors.js';
@@ -244,11 +244,27 @@ function substituteContainer(
   if (item.kind === 'italic' || item.kind === 'bold') {
     return { ...item, children: substituteInlines(item.children, env, bodyContent) };
   }
-  if (item.kind === 'nodeUse' && item.body !== null) {
-    const newBody = substituteAll(item.body, env, bodyContent);
-    return { ...item, body: newBody };
+  if (item.kind !== 'nodeUse') return item;
+  const use = substituteParams(item, env);
+  if (use.body === null) return use;
+  return { ...use, body: substituteAll(use.body, env, bodyContent) };
+}
+
+// B11: `::name::` inside a nested use's params — `@img(src: ::src::)` in a
+// definition body — takes the captured value. The raw `(…)` text is
+// re-split afterwards so typed values (`[a, b]`, numbers) are re-read.
+function substituteParams(use: NodeUse, env: Map<string, string>): NodeUse {
+  if (use.argsRaw !== undefined) {
+    const argsRaw = fillCaptures(use.argsRaw, env);
+    if (argsRaw === use.argsRaw) return use;
+    return { ...use, argsRaw, params: splitArgs(argsRaw, null, use.loc) };
   }
-  return item;
+  if (!use.params.some((p) => p.value.includes('::'))) return use;
+  return { ...use, params: use.params.map((p) => ({ ...p, value: fillCaptures(p.value, env) })) };
+}
+
+function fillCaptures(text: string, env: Map<string, string>): string {
+  return text.replace(/::([A-Za-z_][\w-]*)::/g, (m, name: string) => env.get(name) ?? m);
 }
 
 // Substitute interpolations inside a Paragraph's children. If any
@@ -263,13 +279,31 @@ function substituteParagraph(
   bodyContent: readonly (Block | Inline)[],
 ): (Block | Inline)[] {
   const mixed: (Block | Inline)[] = [];
+  const inlineSlot = p.children.some((c) => c.kind !== 'bodySlot' && !isBlankText(c));
   for (const child of p.children) {
-    for (const s of substituteOne(child, env, bodyContent)) mixed.push(s);
+    const out = child.kind === 'bodySlot' && inlineSlot
+      ? inlineBody(substituteOne(child, env, bodyContent))
+      : substituteOne(child, env, bodyContent);
+    for (const s of out) mixed.push(s);
   }
   if (!mixed.some((n) => isBlockShape(n))) {
     return [{ ...p, children: mixed as Inline[] }];
   }
   return liftMixedToBlocks(mixed, p.loc);
+}
+
+// `::body::` written inside a line of prose ("stopped: ::body::") takes a
+// one-paragraph body as inline content, so the line isn't split.
+function inlineBody(body: (Block | Inline)[]): (Block | Inline)[] {
+  const content = body.filter((n) => !isBlankText(n));
+  if (content.length === 1 && content[0]!.kind === 'paragraph') {
+    return (content[0] as Paragraph).children;
+  }
+  return body;
+}
+
+function isBlankText(n: Block | Inline): boolean {
+  return n.kind === 'text' && (n as Text).value.trim() === '';
 }
 
 function isBlockShape(node: Block | Inline): boolean {

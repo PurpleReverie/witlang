@@ -68,7 +68,12 @@ export function parseNodeUse(
   const use = finalizeNodeUse(cursor, open, access, params, paramsSource, opts);
   // Keep the raw `(…)` text: the expander re-splits it against the
   // node's declared parameters (parser-args.ts).
-  if (argsTok.kind === 'parenArgs') use.argsRaw = argsTok.raw;
+  if (argsTok.kind === 'parenArgs') {
+    use.argsRaw = argsTok.raw;
+    // A body-less use spans its `(…)` too, so neighbouring prose is
+    // measured from the real end of the call.
+    if (use.body === null) use.loc = spanLoc(open.loc, argsTok.loc);
+  }
   return use;
 }
 
