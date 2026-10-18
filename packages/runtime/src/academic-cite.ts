@@ -57,7 +57,7 @@ function citesOf(cite: NodeUse, sources: Map<string, Source>, cited: Source[]): 
 
 function bibliography(at: NodeUse, list: Source[], style: Style): NodeUse {
   const sorted = [...list].sort(bySortKey);
-  const entries = sorted.map((s) => use('p', {}, style.entry(s, at.loc), at.loc, false));
+  const entries: Item[] = sorted.map((s) => ({ kind: 'paragraph', children: style.entry(s, at.loc), loc: at.loc }));
   const heading = use('h2', {}, [text(style.heading, at.loc)], at.loc, false);
   return use('section', { class: 'wit-bibliography' }, [heading, ...entries], at.loc, false);
 }

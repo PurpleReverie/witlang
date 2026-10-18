@@ -82,6 +82,11 @@ describe('renderMarkdown — emphasis', () => {
 });
 
 describe('renderMarkdown — headings', () => {
+  it('keeps inline nodes in a heading, such as a section number', () => {
+    const out = renderMarkdown(expand(resolve(parse('#wit_number_headings: h2 !!\n\n(h2 Intro h2)\n'))));
+    expect(out).toBe('## 1 Intro\n');
+  });
+
   it('h1..h6 map to # .. ######', () => {
     for (let level = 1; level <= 6; level++) {
       const u = useBlock(`h${level}`, [text(`title ${level}`)]);

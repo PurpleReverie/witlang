@@ -85,7 +85,7 @@ function renderInlineCoreVocab(use: NodeUse): string | null {
   if (use.name === 'sub') return `<sub>${body}</sub>`;
   if (use.name === 'sup') return `<sup>${body}</sup>`;
   if (use.name === 'mark') return `==${body}==`;
-  if (use.name === 'small') return body;
+  if (use.name === 'small' || use.name === 'span') return body;
   if (use.name === 'br') return '  \n';
   if (use.name === 'a') return inlineLink(use, body);
   if (use.name === 'img') return inlineImg(use);

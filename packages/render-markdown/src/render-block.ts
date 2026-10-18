@@ -315,7 +315,7 @@ function renderInlineBody(use: NodeUse): string {
       for (const inl of para.children) parts.push(renderInline(inl));
       continue;
     }
-    if (isInlineKind(kind)) {
+    if (isInlineKind(kind) || (kind === 'nodeUse' && (child as NodeUse).inline)) {
       parts.push(renderInline(child as Inline));
     }
   }
