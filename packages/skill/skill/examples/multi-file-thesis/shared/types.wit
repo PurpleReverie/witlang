@@ -1,5 +1,4 @@
-~ Project-wide wrapper defs for custom node types. Authors call these
-~ instead of bare @node(type X) so the `type` param lives in one place.
+~ Project-wide wrappers over @node, so the `type` lives in one place.
 
 #info
 @node(type: callout, tone: info)
@@ -12,9 +11,3 @@ info#
 ::body::
 node@
 warn#
-
-#aside
-@node(type: aside)
-::body::
-node@
-aside#

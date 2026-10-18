@@ -1,18 +1,77 @@
 === html (exit 0) ===
-<article class="wit-doc"><h1>On Attention</h1>
-<p>By Mara Finch · 2026</p>
-<h2>Chapter 1 — Introduction</h2>
-<p>Attention, as Simone Weil, <em>Gravity and Grace</em> (1952). p. 117. argued, is the rarest form of
+<article class="wit-doc"><style>.wit-doc .wit-title { margin: 0 0 0.2em; }
+.wit-doc .wit-subtitle { font-size: 1.25em; color: var(--wit-muted); margin: 0 0 0.8em; }
+.wit-doc .wit-author, .wit-doc .wit-affiliation, .wit-doc .wit-date { margin: 0; }
+.wit-doc .wit-affiliation, .wit-doc .wit-date { color: var(--wit-muted); }
+.wit-doc .wit-date { margin-bottom: 1.5em; }
+.wit-doc .wit-abstract, .wit-doc .wit-summary { margin: 1.5em 0; }
+.wit-doc .wit-abstract h2, .wit-doc .wit-summary h2 {
+  font-size: 1em; font-weight: 700; margin: 0 0 0.4em;
+}
+.wit-doc .wit-keywords { margin: 0 0 1.5em; }
+.wit-doc .wit-dedication { font-style: italic; margin: 2em 0; }
+.wit-doc .wit-dedication p { text-align: center; }
+.wit-doc .wit-epigraph { border: 0; font-style: italic; margin: 1.5em 2em; }
+.wit-doc .wit-pagebreak { break-after: page; }
+.wit-doc hr.wit-scenebreak { border: 0; margin: 1.2em 0; text-align: center; overflow: visible; }
+.wit-doc hr.wit-scenebreak::after { content: "*\2003*\2003*"; color: var(--wit-muted); }
+.wit-doc .wit-warning { border-left-color: #c47f00; }
+.wit-doc .wit-references p { padding-left: 1.5em; text-indent: -1.5em; margin-bottom: 0.5em; }
+.wit-doc .wit-from, .wit-doc .wit-to, .wit-doc .wit-signature, .wit-doc .wit-affiliation,
+.wit-doc .wit-epigraph p, .wit-doc .wit-dedication p { white-space: pre-line; }
+.wit-doc .wit-subject { font-weight: 700; }
+.wit-doc .wit-closing { margin-top: 1.5em; }
+.wit-doc .wit-signature { margin-top: 2.5em; }
+@media screen {
+  .wit-doc .wit-pagebreak { border-top: 1px dashed var(--wit-rule); margin: 2em 0; }
+}</style><style>:root {
+  --wit-sans: "Charter", "Bitstream Charter", "Sitka Text", Cambria, "Iowan Old Style", Georgia, serif;
+  --wit-page: 210mm;
+  --wit-pad: 25mm 25mm 25mm 35mm;
+}
+@page {
+  size: A4;
+  margin: 25mm 25mm 28mm 35mm;
+  @bottom-center { font-family: Charter, Cambria, Georgia, serif; font-size: 10pt; }
+}
+@page :first { @bottom-center { content: none; } }
+body { font-size: 12pt; line-height: 1.6; }
+.wit-doc { hyphens: auto; }
+.wit-doc p { margin: 0; text-align: justify; }
+.wit-doc :where(p:not([class]) + p:not([class])) { text-indent: 1.5em; }
+.wit-doc .wit-title { font-size: 24pt; font-weight: 700; line-height: 1.2; text-align: center; margin: 60mm 0 0.5em; }
+.wit-doc .wit-subtitle { font-size: 15pt; text-align: center; color: var(--wit-ink); margin-bottom: 4em; }
+.wit-doc .wit-author { font-size: 14pt; text-align: center; }
+.wit-doc .wit-affiliation, .wit-doc .wit-date { text-align: center; color: var(--wit-ink); }
+.wit-doc .wit-affiliation { margin-top: 1em; }
+.wit-doc .wit-abstract, .wit-doc .wit-dedication, .wit-doc .wit-summary { break-before: page; }
+.wit-doc .wit-abstract h2, .wit-doc .wit-summary h2 { font-size: 16pt; margin: 0 0 1em; }
+.wit-doc .wit-dedication { margin-top: 70mm; }
+.wit-doc .wit-epigraph { margin: 3em 3em 2em auto; max-width: 60%; font-size: 11pt; }
+.wit-doc h1, .wit-doc h2, .wit-doc h3, .wit-doc h4 { color: var(--wit-ink); font-weight: 700; }
+.wit-doc h1.wit-chapter { break-before: page; font-size: 22pt; margin: 3em 0 1.5em; }
+.wit-doc h2 { font-size: 15pt; margin: 1.8em 0 0.6em; }
+.wit-doc h3 { font-size: 12.5pt; margin: 1.4em 0 0.4em; }
+.wit-doc blockquote { color: var(--wit-ink); border: 0; padding: 0; margin: 1em 2.5em; font-size: 11pt; line-height: 1.45; }
+.wit-doc figcaption, .wit-doc caption { font-size: 10.5pt; color: var(--wit-ink); }
+.wit-doc .wit-references { break-before: page; }
+.wit-doc .wit-references h2 { font-size: 22pt; margin: 3em 0 1.5em; }
+.wit-doc .wit-references p { text-align: left; }
+@media print { .wit-doc a { color: inherit; text-decoration: none; } }</style><h1 class="wit-title">On Attention</h1>
+<p class="wit-author">Mara Finch</p>
+<p class="wit-date">2026</p>
+<h1 class="wit-chapter">Introduction</h1>
+<p>Attention, as Simone Weil, <em>Gravity and Grace</em> (1952), p. 117 argued, is the rarest form of
 generosity — and the easiest to mistake for something else.</p>
-<p>Berger complicates this John Berger, <em>Ways of Seeing</em> (1972). p. 9. by insisting that we never
+<p>Berger complicates this (John Berger, <em>Ways of Seeing</em> (1972), p. 9) by insisting that we never
 look at one thing alone: the act of looking is laden with the
 histories of prior looking, with what the institution funding the
 looker is willing to pay for.</p>
 <p>What this thesis adds is the claim that attention, so understood,
-is <em>labour</em> — and that the failure to recognize it as such has
+is <em>labour</em> — and that the failure to recognise it as such has
 moral consequence.</p>
-<h2>Chapter 2 — Labour</h2>
-<div data-type="callout" data-tone="info"><p>Building on Hannah Arendt, <em>The Human Condition</em> (1958). ch. 3., this chapter distinguishes labour from
+<h1 class="wit-chapter">Labour</h1>
+<div data-type="callout" data-tone="info"><p>Building on Hannah Arendt, <em>The Human Condition</em> (1958), ch. 3, this chapter distinguishes labour from
 work and locates attention firmly within the labour register.</p>
 </div>
 <p>The labour reading hinges on three points. First, attention is
@@ -28,19 +87,21 @@ The connection is mine.</p>
 === md (exit 0) ===
 # On Attention
 
-By Mara Finch · 2026
+Mara Finch
 
-## Chapter 1 — Introduction
+2026
 
-Attention, as Simone Weil, *Gravity and Grace* (1952). p. 117. argued, is the rarest form of generosity — and the easiest to mistake for something else.
+# Introduction
 
-Berger complicates this John Berger, *Ways of Seeing* (1972). p. 9. by insisting that we never look at one thing alone: the act of looking is laden with the histories of prior looking, with what the institution funding the looker is willing to pay for.
+Attention, as Simone Weil, *Gravity and Grace* (1952), p. 117 argued, is the rarest form of generosity — and the easiest to mistake for something else.
 
-What this thesis adds is the claim that attention, so understood, is *labour* — and that the failure to recognize it as such has moral consequence.
+Berger complicates this (John Berger, *Ways of Seeing* (1972), p. 9) by insisting that we never look at one thing alone: the act of looking is laden with the histories of prior looking, with what the institution funding the looker is willing to pay for.
 
-## Chapter 2 — Labour
+What this thesis adds is the claim that attention, so understood, is *labour* — and that the failure to recognise it as such has moral consequence.
 
-Building on Hannah Arendt, *The Human Condition* (1958). ch. 3., this chapter distinguishes labour from work and locates attention firmly within the labour register.
+# Labour
+
+Building on Hannah Arendt, *The Human Condition* (1958), ch. 3, this chapter distinguishes labour from work and locates attention firmly within the labour register.
 
 The labour reading hinges on three points. First, attention is expended — it takes time and energy. Second, that expenditure is not recoverable; one cannot put attention back into the pot the way one can with capital. Third, the asymmetry of who attends, and for whom, is political.
 

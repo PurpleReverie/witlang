@@ -1,13 +1,11 @@
-~ Chapter 2 — The labour reading. Owns the #chapter_two def.
+~ Chapter 2. Exports #chapter_two.
 
 reference ../shared/sources.wit
 reference ../shared/types.wit
 
-#arendt_labour: @arendt ch. 3. !!
+#arendt_labour: @arendt, ch. 3 !!
 
 #chapter_two
-@h2 Chapter 2 — Labour h2@
-
 @info
 Building on @arendt_labour, this chapter distinguishes labour from
 work and locates attention firmly within the labour register.

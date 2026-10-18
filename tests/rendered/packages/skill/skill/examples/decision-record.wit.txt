@@ -11,7 +11,14 @@ so the same chapter list drives the TOC, the navigation, and the
 chapter bodies — and that supports an argument-map citation pattern
 without forcing every reference into a footnote.</p>
 <h2>Options considered</h2>
-<table></table>
+<table><thead><tr><th>Option</th><th>Pros</th><th>Cons</th></tr>
+</thead>
+<tbody><tr><td>Markdown</td><td>Familiar and ubiquitous tooling</td><td>Weak structure — breaks on tables and citations</td></tr>
+<tr><td>AsciiDoc</td><td>Powerful and well-structured</td><td>Heavyweight syntax — smaller ecosystem</td></tr>
+<tr><td>reStructuredText</td><td>Strong directives in the Python ecosystem</td><td>Awkward syntax — sparse tooling outside Sphinx</td></tr>
+<tr><td>Wit</td><td>Prose-first and data-driven with a custom-renderer hook</td><td>New language with a smaller community</td></tr>
+</tbody>
+</table>
 <h2>Decision</h2>
 <p>We adopt Wit. The argument-map citation pattern alone justifies the
 switch; the self-organising document layer (data drives content) is
@@ -44,6 +51,13 @@ Our documentation has outgrown Markdown. Citations are increasingly informal, cr
 We need a markup language that lets us treat structure as data — so the same chapter list drives the TOC, the navigation, and the chapter bodies — and that supports an argument-map citation pattern without forcing every reference into a footnote.
 
 ## Options considered
+
+| Option | Pros | Cons |
+| --- | --- | --- |
+| Markdown | Familiar and ubiquitous tooling | Weak structure — breaks on tables and citations |
+| AsciiDoc | Powerful and well-structured | Heavyweight syntax — smaller ecosystem |
+| reStructuredText | Strong directives in the Python ecosystem | Awkward syntax — sparse tooling outside Sphinx |
+| Wit | Prose-first and data-driven with a custom-renderer hook | New language with a smaller community |
 
 ## Decision
 

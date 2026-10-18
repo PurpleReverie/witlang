@@ -1,6 +1,5 @@
-~ An architecture decision record (ADR) — Wit version.
-~ Demonstrates: metadata records, schema-array tables, callouts, ADR
-~ structure (context / options / decision / consequences).
+~ An architecture decision record (ADR) — metadata record, a table built
+~ from a list of records, callouts.
 
 #adr: {
   number: 0014
@@ -8,7 +7,7 @@
   status: accepted
   date: 2026-03-14
   authors: Mara Finch and Aldous Vane
-}
+} !!
 
 #options: [
   { name: Markdown,
@@ -23,7 +22,7 @@
   { name: Wit,
     pros: Prose-first and data-driven with a custom-renderer hook,
     cons: New language with a smaller community }
-]
+] !!
 
 ~ Wrapper defs.
 
@@ -41,11 +40,11 @@ warn#
 
 ~ The ADR proper.
 
-@h1 ADR @adr.number — @adr.title h1@
+(h1 ADR @adr.number — @adr.title h1)
 
 *Status*: @adr.status · *Date*: @adr.date · *Authors*: @adr.authors
 
-@h2 Context h2@
+(h2 Context h2)
 
 Our documentation has outgrown Markdown. Citations are increasingly
 informal, cross-references rot when sections move, and we now
@@ -57,12 +56,11 @@ so the same chapter list drives the TOC, the navigation, and the
 chapter bodies — and that supports an argument-map citation pattern
 without forcing every reference into a footnote.
 
-@h2 Options considered h2@
+(h2 Options considered h2)
 
-@table(schema: name, pros, cons, from: @options)
-table@
+@table(schema: { name: Option, pros: Pros, cons: Cons }, rows: @options)
 
-@h2 Decision h2@
+(h2 Decision h2)
 
 We adopt Wit. The argument-map citation pattern alone justifies the
 switch; the self-organising document layer (data drives content) is
@@ -71,7 +69,7 @@ a substantial bonus for our multi-author manual.
 We commit to the v0.1.0 release and accept the smaller-community
 risk in exchange for the ergonomic gains.
 
-@h2 Consequences h2@
+(h2 Consequences h2)
 
 @info
 Authors will need a brief onboarding. The witlang/skill package

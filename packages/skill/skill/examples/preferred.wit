@@ -1,61 +1,56 @@
-~ Preferred shapes — a realistic mini-document using only the five
-~ preferred Wit shapes from SKILL.md's cheat sheet. Copy-paste-friendly.
+~ Preferred shapes — a realistic mini-document using only the shapes
+~ from SKILL.md's cheat sheet. Copy and adapt.
 
-~ ─── value-block defs: named content blocks (preferred for citations
-~     and fixed sections).
+~ Named content: a value-block definition, used with a bare @name.
 
 #epigraph:
 The sea does not forgive forgetting.
 — coastal proverb
 !!
 
-#weil_attention:
-Weil, _Gravity and Grace_ (1952), p. 117.
-!!
+#weil_attention: Weil, _Gravity and Grace_ (1952), p. 117 !!
 
-~ ─── block-form def: a wrapper for a manuscript section (preferred
-~     for breaking long content into per-file pieces).
+~ A node with a header and a body slot.
 
-#section
-@h2 ::title:: h2@
+#finding(title)
+@section
+(h2 ::title:: h2)
 ::body::
-section#
+section@
+finding#
 
-~ Wait — that def uses captures. Block-form with captures looks like:
-
-#section_titled(title)
-@h2 ::title:: h2@
-::body::
-section_titled#
-
-~ ─── record-arg with colon delimiter (preferred for structured calls).
+~ A closeless node: no ::body::, so its uses need no close.
 
 #card(title, status)
-::title:: [::status::]
+(strong ::title:: strong) [::status::]
 card#
 
-@card(title: Beta, status: draft)
+~ Data: a record and a list.
 
-~ Multi-line variant for complex calls:
+#station: { name: Dunmore Head, keeper: Mara Finch, lit: 1847 } !!
+#logs: [ wind, fog, a ship's light ] !!
 
-@card(
-  title: Delta
-  status: draft
-)
-
-~ ─── colon scatter (preferred for terse inline calls with a body).
-
-@card(title: Kappa, status: draft) card@
-
-~ ─── bare reference in prose (preferred for in-text citations).
+(h1 @station.name h1)
 
 @epigraph
 
-A lighthouse keeper trims a wick before the dusk turns absolute.
+A lighthouse keeper trims a wick before the dusk turns (em absolute em).
+@station.keeper keeps the light first lit in @station.lit.
 
 Attention, as @weil_attention argued, is a moral act — not a service
 the world is owed.
 
-@section_titled(title: Findings)
-The watch logs show three patterns worth naming.
-section_titled@
+@card(Beta, draft)
+
+@card(
+  title: Delta
+  status: final
+)
+
+@finding(title: Findings)
+The watch logs show three patterns: (each @logs as l)@l(if @l.last).(else), (end)(end)
+finding@
+
+(if @station.lit is 1847)
+The lamp is older than the town.
+(end)

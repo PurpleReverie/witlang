@@ -1,19 +1,19 @@
-~ Root file — pulls in every chapter via `reference` and renders the
-~ assembled thesis. Order of `reference` lines determines chapter order.
-~
-~ Each chapter is invoked with an explicit close (`@chapter_one
-~ chapter_one@`) — block-form defs require it. Value-block defs
-~ (#name: … !!) can be invoked bare from inside a paragraph but not
-~ at top level cross-file, so block form is the right shape for
-~ chapter exports.
+~ Root file. `reference wit/thesis` brings the bundled thesis template
+~ (title block, chapter headings, page layout). Each chapter file exports
+~ one definition; the root owns the headings and the order.
 
+reference wit/thesis
 reference ./chapters/01-introduction.wit
 reference ./chapters/02-argument.wit
 
-@h1 On Attention h1@
+(title On Attention title)
+(author Mara Finch author)
+(date 2026 date)
 
-By Mara Finch · 2026
+(chapter Introduction chapter)
 
-@chapter_one chapter_one@
+@chapter_one
 
-@chapter_two chapter_two@
+(chapter Labour chapter)
+
+@chapter_two

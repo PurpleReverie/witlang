@@ -1,29 +1,33 @@
 === html (exit 0) ===
-<article class="wit-doc"><p>Beta [draft]</p>
-<p>Delta [draft]</p>
-<p>Kappa [draft]</p>
+<article class="wit-doc"><h1>Dunmore Head</h1>
 <p>The sea does not forgive forgetting.
 — coastal proverb</p>
-<p>A lighthouse keeper trims a wick before the dusk turns absolute.</p>
-<p>Attention, as Weil, <em>Gravity and Grace</em> (1952), p. 117. argued, is a moral act — not a service
+<p>A lighthouse keeper trims a wick before the dusk turns <em>absolute</em>. Mara Finch keeps the light first lit in 1847.</p>
+<p>Attention, as Weil, <em>Gravity and Grace</em> (1952), p. 117 argued, is a moral act — not a service
 the world is owed.</p>
-<h2>Findings</h2>
-<p>The watch logs show three patterns worth naming.</p>
+<p><strong>Beta</strong> [draft]</p>
+<p><strong>Delta</strong> [final]</p>
+<section><h2>Findings</h2>
+<p>The watch logs show three patterns: wind, fog, a ship&#39;s light.</p>
+</section>
+<p>The lamp is older than the town.</p>
 </article>
 
 === md (exit 0) ===
-Beta \[draft\]
-
-Delta \[draft\]
-
-Kappa \[draft\]
+# Dunmore Head
 
 The sea does not forgive forgetting. — coastal proverb
 
-A lighthouse keeper trims a wick before the dusk turns absolute.
+A lighthouse keeper trims a wick before the dusk turns *absolute*. Mara Finch keeps the light first lit in 1847.
 
-Attention, as Weil, *Gravity and Grace* (1952), p. 117. argued, is a moral act — not a service the world is owed.
+Attention, as Weil, *Gravity and Grace* (1952), p. 117 argued, is a moral act — not a service the world is owed.
+
+**Beta** \[draft\]
+
+**Delta** \[final\]
 
 ## Findings
 
-The watch logs show three patterns worth naming.
+The watch logs show three patterns: wind, fog, a ship's light.
+
+The lamp is older than the town.

@@ -1,14 +1,12 @@
-~ A short blog post / essay — realistic Wit demonstrating preferred shapes.
-~ Demonstrates: data-def metadata, value-block citations, wrapped custom
-~ nodes for callouts and pull quotes, italic + bold prose, the argument-
-~ map citation pattern.
+~ A short blog post — metadata record, named citations, callout and
+~ pull-quote wrappers over @node for a custom renderer.
 
 #meta: {
   title: Why I Like Lighthouses
   author: Mara Finch
   date: 2026-03-14
-  reading_time: 5 min
-}
+  reading time: 5 min
+} !!
 
 ~ Wrapper defs — in a real project these live in shared/types.wit.
 
@@ -24,21 +22,17 @@ info#
 node@
 pull_quote#
 
-~ Citation argument map — ideas named, pages locked in one place.
+~ Citations — each idea named once, page included.
 
-#weil_attention:
-Weil, _Gravity and Grace_ (1952), p. 117.
-!!
+#weil_attention: Weil, _Gravity and Grace_ (1952), p. 117 !!
 
-#berger_looking:
-Berger, _Ways of Seeing_ (1972), p. 9.
-!!
+#berger_looking: Berger, _Ways of Seeing_ (1972), p. 9 !!
 
 ~ The essay.
 
-@h1 @meta.title h1@
+(h1 @meta.title h1)
 
-By @meta.author · @meta.date · @meta.reading_time
+By @meta.author · @meta.date · @meta.reading_time read
 
 Lighthouses signal *safety* across the _darkest_ nights. The keepers
 who tended them performed a kind of attention I find moving:
@@ -61,7 +55,7 @@ unless the lamp went out.
 Attention is the rarest form of generosity.
 pull_quote@
 
-Berger complicates the picture @berger_looking by insisting that
+Berger complicates the picture (@berger_looking) by insisting that
 we never look at one thing alone — the act of looking is laden with
 the histories of prior looking, with what the looker expects to find.
 The keeper's attention is no exception: it carries the weight of

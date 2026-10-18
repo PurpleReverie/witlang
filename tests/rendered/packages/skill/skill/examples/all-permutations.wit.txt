@@ -1,5 +1,290 @@
-=== html (exit 1) ===
-packages/skill/skill/examples/all-permutations.wit:205:1: E_BODY_WITHOUT_SLOT: @aside takes no body — its definition has no ::body:: slot
+=== html (exit 0) ===
+<article class="wit-doc"><h1>Every form</h1>
+<h2>1. Prose</h2>
+<p>A blank line starts a paragraph. A single line break
+stays inside it.</p>
+<p>This is <em>italic</em> and this is <strong>bold</strong>. <strong>Bold may end with punctuation.</strong> A <em>mark may span
+a line break</em>.</p>
+<p>5*6*7, snake_case_names, jane.doe@uni.edu, C#, #MeToo, (see figure 2),
+P(A|B) and surprising!! all stay prose.</p>
+<p>The bell  rang on the hour.</p>
+<p>Escapes: @weil, #tag, *not bold*, _not italic_, ~, (if @x) and &lt;%.
+C:\Users\mara stays as typed — a backslash before a letter is a backslash.</p>
+<h2>2. Using nodes</h2>
+<p>She crossed the last threshold alone.</p>
+<aside><p>Fresnel lenses rarely fail. Keepers do.</p>
+</aside>
+<p>She crossed the <em>last</em> threshold.</p>
+<p>She crossed the <em>last</em> threshold, then <strong>ran</strong>.</p>
+<h3>A heading in parenthesis form</h3>
+<section><p>The beam swept the harbour.</p>
+<p>The keeper slept.</p>
+</section>
+<img src="lamp.png" alt="The second-order Fresnel lens"><img src="a.png" alt="Note: a ruler, 12 inches long"><p>See <a href="https://en.wikipedia.org/wiki/Mercury_(planet)">Mercury</a>.</p>
+<img src="lamp.png" alt="The second-order Fresnel lens"><p>See <a href="https://x.org">the site</a>, or <a href="https://x.org">the site</a>.</p>
+<p>As the last threshold (1952) argued.</p>
+<p>As Weil (1952) argued, and Berger (1972) agreed.</p>
+<p>Yours, — M. Finch, Keeper and with thanks.</p>
+<p>Above the rule.</p>
+<hr><p>Below the rule.</p>
+<p>Water is H<sub>2</sub>O and the area is 12 km<sup>2</sup>.
+Line one<br> line two.</p>
+<section><h3>Delta</h3>
+<p>The beam swept the harbour.</p>
+<p>A second paragraph, before the close.</p>
+</section>
+<section><h3>Echo</h3>
+<p>The same card, closed by name.</p>
+</section>
+<section><aside><p>Keepers do.</p>
+</aside>
+<p>  He read the letter twice.</p>
+</section>
+<h2>3. Defining nodes</h2>
+<h3>I — The Keeper</h3>
+<p>For eleven days the lamp had burned untended.</p>
+<p>Goodbye, Tauraj.</p>
+<p>Read <a href="https://x.org/a_b_c">the <em>paper</em></a>.</p>
+<p>He said ... and stopped: Enough.</p>
+<p>In 1923 at Dunmore Head.</p>
+<p>The sea does not forgive forgetting.
+— coastal proverb</p>
+<p>As Weil ’52 put it.</p>
+<p>Status: Draft.</p>
+<ol><li>Weil, S. (1952). <em>Gravity and Grace</em>.</li>
+<li>Berger, J. (1972). <em>Ways of Seeing</em>.</li>
+</ol>
+<h2>4. Data</h2>
+<p>Aldous Vane served 31 years.</p>
+<p>Short, plain, and honest. (2026)</p>
+<p>2 incidents at Dunmore Head.</p>
+<p>Weil, S. (1952)</p>
+<p>p = 0.050, ISBN 0262033844, version 3.10, by Came, H.</p>
+<p>perception, and Attention precedes perception.</p>
+<p>31 years.</p>
+<h2>5. Conditionals</h2>
+<p>Draft — do not distribute.</p>
+<p>Draft. Thirty-one.</p>
+<h2>6. Iteration</h2>
+<p>By Smith, Brown, Jones.</p>
+<ol><li>attention (0 of 3)</li>
+<li>perception (1 of 3)</li>
+<li>moral failure (2 of 3)</li>
+</ol>
+<ul><li><strong>Attention precedes perception</strong> — strong</li>
+<li><strong>Looking is never neutral</strong> — moderate</li>
+</ul>
+<h2>7. Raw and scripts</h2>
+<code>x &lt; y, accent teal</code><pre>#not_a_def: stays text !!</pre>
+<code>nothing {{expands}} here</code><style>.lead { color: teal }</style><math><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><msup><mi>z</mi><mn>2</mn></msup></mrow></math><p>The paper has 4200 words; two plus two is 4.</p>
+<p>The system says: hello, world.</p>
+<div data-type="callout" data-tone="info"><p>A callout a custom renderer draws.</p>
+</div>
+<h2>8. Tables</h2>
+<table><caption>Practicum hours</caption><thead><tr><th>Client hours</th><th>COUN603</th><th>Total</th></tr>
+</thead>
+<tbody><tr><td>One to one</td><td>62.75</td><td>104</td></tr>
+</tbody>
+</table>
+<table><thead><tr><th>Site</th><th>Status</th></tr>
+</thead>
+<tbody><tr><td>Dunmore Head</td><td>operational</td></tr>
+<tr><td>Carrick Point</td><td>maintenance</td></tr>
+</tbody>
+</table>
+<table><thead><tr><th>Lens</th><th>Range</th></tr>
+</thead>
+<tbody><tr><td><em>First-order</em></td><td>20 nmi</td></tr>
+</tbody>
+</table>
+<h2 id="core">8. Core vocabulary</h2>
+<ul><li>Inline: <em>em</em>, <strong>strong</strong>, <code>code</code>, <u>u</u>, <s>s</s>, x<sub>sub</sub>, x<sup>sup</sup>, <mark>mark</mark>, <small>small</small>, <span class="k">span</span>, <cite>cite</cite>.</li>
+<li>Lists: ul, ol, li, dl, dt, dd.</li>
+</ul>
+<dl><dt>Keeper</dt>
+<dd>One who tends a light.</dd>
+</dl>
+<figure><img src="lamp.png" alt="A lamp"><figcaption>The second-order lens.</figcaption>
+</figure>
+<blockquote><p>Interviewer: How was it?
+P12: Honestly, fine.</p>
+</blockquote>
+<header><p class="kicker">Sectioning</p>
+</header>
+<footer><small>footer, nav, main, article, div work the same.</small></footer>
+</article>
 
-=== md (exit 1) ===
-packages/skill/skill/examples/all-permutations.wit:205:1: E_BODY_WITHOUT_SLOT: @aside takes no body — its definition has no ::body:: slot
+=== md (exit 0) ===
+# Every form
+
+## 1. Prose
+
+A blank line starts a paragraph. A single line break stays inside it.
+
+This is *italic* and this is **bold**. **Bold may end with punctuation.** A *mark may span a line break*.
+
+5\*6\*7, snake_case_names, jane.doe@uni.edu, C#, #MeToo, (see figure 2), P(A|B) and surprising!! all stay prose.
+
+The bell rang on the hour.
+
+Escapes: @weil, #tag, \*not bold\*, \_not italic\_, ~, (if @x) and \<%. C:\\Users\\mara stays as typed — a backslash before a letter is a backslash.
+
+## 2. Using nodes
+
+She crossed the last threshold alone.
+
+> Fresnel lenses rarely fail. Keepers do.
+
+She crossed the *last* threshold.
+
+She crossed the *last* threshold, then **ran**.
+
+### A heading in parenthesis form
+
+The beam swept the harbour.
+
+The keeper slept.
+
+![The second-order Fresnel lens](lamp.png)
+
+![Note: a ruler, 12 inches long](a.png)
+
+See [Mercury](<https://en.wikipedia.org/wiki/Mercury_(planet)>).
+
+![The second-order Fresnel lens](lamp.png)
+
+See [the site](https://x.org), or [the site](https://x.org).
+
+As the last threshold (1952) argued.
+
+As Weil (1952) argued, and Berger (1972) agreed.
+
+Yours, — M. Finch, Keeper and with thanks.
+
+Above the rule.
+
+---
+
+Below the rule.
+
+Water is H<sub>2</sub>O and the area is 12 km<sup>2</sup>. Line one line two.
+
+### Delta
+
+The beam swept the harbour.
+
+A second paragraph, before the close.
+
+### Echo
+
+The same card, closed by name.
+
+> Keepers do.
+
+He read the letter twice.
+
+## 3. Defining nodes
+
+### I — The Keeper
+
+For eleven days the lamp had burned untended.
+
+Goodbye, Tauraj.
+
+Read [the *paper*](https://x.org/a_b_c).
+
+He said ... and stopped: Enough.
+
+In 1923 at Dunmore Head.
+
+The sea does not forgive forgetting. — coastal proverb
+
+As Weil ’52 put it.
+
+Status: Draft.
+
+1. Weil, S. (1952). *Gravity and Grace*.
+2. Berger, J. (1972). *Ways of Seeing*.
+
+## 4. Data
+
+Aldous Vane served 31 years.
+
+Short, plain, and honest. (2026)
+
+2 incidents at Dunmore Head.
+
+Weil, S. (1952)
+
+p = 0.050, ISBN 0262033844, version 3.10, by Came, H.
+
+perception, and Attention precedes perception.
+
+31 years.
+
+## 5. Conditionals
+
+Draft — do not distribute.
+
+Draft. Thirty-one.
+
+## 6. Iteration
+
+By Smith, Brown, Jones.
+
+1. attention (0 of 3)
+2. perception (1 of 3)
+3. moral failure (2 of 3)
+
+- **Attention precedes perception** — strong
+- **Looking is never neutral** — moderate
+
+## 7. Raw and scripts
+
+`x < y, accent teal`
+
+```
+#not_a_def: stays text !!
+```
+
+`nothing {{expands}} here`
+
+x^2 + y^2 = z^2
+
+The paper has 4200 words; two plus two is 4.
+
+The system says: hello, world.
+
+A callout a custom renderer draws.
+
+## 8. Tables
+
+**Practicum hours**
+
+| Client hours | COUN603 | Total |
+| --- | --- | --- |
+| One to one | 62.75 | 104 |
+
+| Site | Status |
+| --- | --- |
+| Dunmore Head | operational |
+| Carrick Point | maintenance |
+
+| Lens | Range |
+| --- | --- |
+| *First-order* | 20 nmi |
+
+## 8. Core vocabulary
+
+- Inline: *em*, **strong**, `code`, <u>u</u>, ~~s~~, x<sub>sub</sub>, x<sup>sup</sup>, ==mark==, small, span, cite.
+- Lists: ul, ol, li, dl, dt, dd.
+
+**Keeper**: One who tends a light.
+
+![The second-order lens.](lamp.png)
+
+> Interviewer: How was it? P12: Honestly, fine.
+
+Sectioning
+
+footer, nav, main, article, div work the same.

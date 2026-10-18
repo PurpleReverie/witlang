@@ -1,5 +1,4 @@
-~ A software README — realistic Wit demonstrating data-def metadata,
-~ wrapped code-block custom nodes, callouts, and core vocab lists.
+~ A software README — metadata record, a callout, and code blocks.
 
 #project: {
   name: WidgetKit
@@ -7,12 +6,12 @@
   version: 1.2.0
   homepage: https://example.org/widgetkit
   license: MIT
-  node_version: 20+
-}
+  node version: 20+
+} !!
 
-#author: { name: Mara Finch, github: mfinch }
+#author: { name: Mara Finch, github: mfinch } !!
 
-~ Wrapper defs — `shared/types.wit` material.
+~ A wrapper def — in a real project it lives in shared/types.wit.
 
 #info
 @node(type: callout, tone: info)
@@ -20,44 +19,31 @@
 node@
 info#
 
-#code(lang)
-@node(type: code, lang: ::lang::)
-::body::
-node@
-code#
-
-~ The README.
-
-@h1 @project.name h1@
+(h1 @project.name h1)
 
 @project.tagline
 
 @info
 Version @project.version · Requires Node @project.node_version ·
-@project.license-licensed.
+@project.license licensed.
 info@
 
-@h2 Install h2@
+(h2 Install h2)
 
 Pick a package manager:
 
-@code(lang: shell)
+@@@pre
 npm install widgetkit
-code@
-
-@code(lang: shell)
 pnpm add widgetkit
-code@
-
-@code(lang: shell)
 yarn add widgetkit
-code@
+pre@@@
 
-@h2 Usage h2@
+(h2 Usage h2)
 
-A minimal widget:
+A minimal widget — code in a frozen @@@code @@@pre code@@@ block is never
+read as Wit:
 
-@code(lang: typescript)
+@@@pre
 import { createWidget } from 'widgetkit';
 
 const button = createWidget({
@@ -67,17 +53,17 @@ const button = createWidget({
 });
 
 document.body.append(button.element);
-code@
+pre@@@
 
-@h2 Documentation h2@
+(h2 Documentation h2)
 
-Full docs live at @a(href: @project.homepage) @project.homepage a@.
+Full docs live at (a(href: https://example.org/widgetkit) example.org/widgetkit a).
 
-@h2 Status h2@
+(h2 Status h2)
 
 WidgetKit is in active development. Authored by @author.name
 (@author.github on GitHub). Contributions welcome.
 
-@h2 License h2@
+(h2 License h2)
 
-@project.license. See `LICENSE` for full text.
+@project.license. See (code LICENSE code) for the full text.

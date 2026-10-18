@@ -1,7 +1,4 @@
-~ Citation schema — the rendering contract for every source cited
-~ from a chapter. Define here once; rendering style changes by
-~ editing this single def.
+~ The citation shape, defined once. Change it here to restyle every
+~ source.
 
-#cite(author, title, year, page)
-::author:: (::year::, p. ::page::). _::title::_.
-cite#
+#source(author, title, year): ::author::, _::title::_ (::year::) !!
