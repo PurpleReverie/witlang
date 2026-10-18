@@ -2,7 +2,7 @@
   "ast": {
     "children": [
       {
-        "argsRaw": "tone good, verified!",
+        "argsRaw": "tone: good, verified: true",
         "body": null,
         "closeStyle": "parens",
         "inline": false,
@@ -10,12 +10,16 @@
         "name": "badge",
         "params": [
           {
-            "name": null,
-            "value": "tone good"
+            "name": "tone",
+            "value": "good"
           },
           {
-            "name": null,
-            "value": "verified!"
+            "name": "verified",
+            "typedValue": {
+              "kind": "booleanValue",
+              "value": true
+            },
+            "value": "true"
           }
         ],
         "paramsSource": "parens"

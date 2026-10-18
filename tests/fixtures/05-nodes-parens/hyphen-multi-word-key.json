@@ -2,7 +2,7 @@
   "ast": {
     "children": [
       {
-        "argsRaw": "background colour - dark slate",
+        "argsRaw": "background_colour: dark slate",
         "body": null,
         "closeStyle": "parens",
         "inline": false,
@@ -10,8 +10,8 @@
         "name": "panel",
         "params": [
           {
-            "name": null,
-            "value": "background colour - dark slate"
+            "name": "background_colour",
+            "value": "dark slate"
           }
         ],
         "paramsSource": "parens"

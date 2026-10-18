@@ -2,7 +2,7 @@
   "ast": {
     "children": [
       {
-        "argsRaw": "tone good",
+        "argsRaw": "tone: good",
         "body": null,
         "closeStyle": "parens",
         "inline": false,
@@ -10,8 +10,8 @@
         "name": "badge",
         "params": [
           {
-            "name": null,
-            "value": "tone good"
+            "name": "tone",
+            "value": "good"
           }
         ],
         "paramsSource": "parens"

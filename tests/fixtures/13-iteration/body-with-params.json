@@ -59,7 +59,7 @@
                     "value": " "
                   },
                   {
-                    "argsRaw": "keeper: @item.name, station @item.post",
+                    "argsRaw": "keeper: @item.name, station: @item.post",
                     "body": [
                       {
                         "kind": "text",
@@ -73,7 +73,11 @@
                     "params": [
                       {
                         "name": "keeper",
-                        "value": "@item.name, station @item.post"
+                        "value": "@item.name"
+                      },
+                      {
+                        "name": "station",
+                        "value": "@item.post"
                       }
                     ],
                     "paramsSource": "parens"

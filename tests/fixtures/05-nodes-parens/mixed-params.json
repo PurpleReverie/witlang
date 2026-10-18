@@ -2,7 +2,7 @@
   "ast": {
     "children": [
       {
-        "argsRaw": "src: lamp.png, full width!, caption: The lens",
+        "argsRaw": "src: lamp.png, full_width: true, caption: The lens",
         "body": null,
         "closeStyle": "parens",
         "inline": false,
@@ -11,7 +11,15 @@
         "params": [
           {
             "name": "src",
-            "value": "lamp.png, full width!"
+            "value": "lamp.png"
+          },
+          {
+            "name": "full_width",
+            "typedValue": {
+              "kind": "booleanValue",
+              "value": true
+            },
+            "value": "true"
           },
           {
             "name": "caption",

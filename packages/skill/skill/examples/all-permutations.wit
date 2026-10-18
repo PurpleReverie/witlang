@@ -534,12 +534,12 @@ badge#
 
 ~ 13.4  Boolean flag inside parens.
 
-@badge(verified!)
+@badge(verified: true)
 
 ~ 13.5  Mixed flag + named.
 
-@badge(tone: good, verified!)
-@badge(tone: good, verified!)
+@badge(tone: good, verified: true)
+@badge(tone: good, verified: true)
 
 ~ 13.6  Mixed colon + space-style in the same parens (each pair is
 ~       parsed independently).
