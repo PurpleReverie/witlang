@@ -780,6 +780,20 @@ In @year at @place.
 — coastal proverb</p>
 ```
 
+A `#name:` that ends its line opens a value block; without its `!!` the
+definition is unclosed.
+
+```wit
+#epigraph:
+The sea does not forgive forgetting.
+
+@epigraph
+```
+
+```text expected-error
+E_UNCLOSED_DEFINITION at 1:1
+```
+
 A header works on single-line definitions too.
 
 ```wit

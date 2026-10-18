@@ -44,7 +44,7 @@ function parseDefAfterHeader(
   opts: NodeDefOptions, header: HeaderParam[] | null,
 ): NodeDef | DataDef {
   let captures = header?.map((h) => h.name) ?? consumeCaptures(cursor);
-  const shape = detectDefShape(cursor, open.name);
+  const shape = detectDefShape(cursor, open);
   // W-1: single-line / value-block defs can write `#name: ||a, b|| body !!`
   // — the capture list comes AFTER the leading colon. consumeCaptures
   // already ran with the colon in the way, so try again past it.
@@ -119,11 +119,18 @@ function skipInlineWhitespace(cursor: TokenCursor): void {
 
 type DefShape = 'block' | 'single-line' | 'value-block';
 
-function detectDefShape(cursor: TokenCursor, name: string): DefShape {
+function detectDefShape(cursor: TokenCursor, open: HashOpen): DefShape {
+  const name = open.name;
   // `name#` before `!!` ⇒ block. Otherwise `!!` over a line break ⇒
   // value-block; same-line or absent `!!` ⇒ single-line (rule (b)).
   const terminator = lookaheadTerminator(cursor, name);
   if (terminator === 'hashClose') return 'block';
+  if (terminator === 'eof' && colonEndsLine(cursor)) {
+    // `#name:` ending its line opens a value block; without `!!` its text
+    // used to be read up to the blank line and silently kept from view.
+    throw new ParseError(ErrorCode.E_UNCLOSED_DEFINITION,
+      `unclosed #${name}: a value block needs !! on its own line`, open.loc);
+  }
   if (terminator === 'bangBang' && scansAcrossBreak(cursor)) return 'value-block';
   return 'single-line';
 }
@@ -143,6 +150,11 @@ function lookaheadTerminator(
     }
     i += 1;
   }
+}
+
+function colonEndsLine(cursor: TokenCursor): boolean {
+  const tok = cursor.current();
+  return tok.kind === 'textRun' && /^[ \t]*:[ \t]*\n/.test(tok.value);
 }
 
 function scansAcrossBreak(cursor: TokenCursor): boolean {
