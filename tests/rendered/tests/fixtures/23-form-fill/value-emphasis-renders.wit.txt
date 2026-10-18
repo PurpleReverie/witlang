@@ -1,0 +1,6 @@
+=== html (exit 0) ===
+<article class="wit-doc"><p>A. Researcher in <em>Journal of Studies</em> and <strong>important findings</strong></p>
+</article>
+
+=== md (exit 0) ===
+A. Researcher in *Journal of Studies* and **important findings**

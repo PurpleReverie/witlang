@@ -1,0 +1,5 @@
+=== html (exit 1) ===
+tests/fixtures/22-record-args/multi-line-record.wit:1:1: E_UNRESOLVED_REFERENCE: Unresolved reference @reference_entry
+
+=== md (exit 1) ===
+tests/fixtures/22-record-args/multi-line-record.wit:1:1: E_UNRESOLVED_REFERENCE: Unresolved reference @reference_entry

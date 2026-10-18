@@ -1,0 +1,31 @@
+=== html (exit 0) ===
+<article class="wit-doc"><p>Beta [draft]</p>
+<p>Delta [draft]</p>
+<p>Kappa [draft]</p>
+<p>
+The sea does not forgive forgetting.
+— coastal proverb</p>
+<p>A lighthouse keeper trims a wick before the dusk turns absolute.</p>
+<p>Attention, as 
+Weil, <em>Gravity and Grace</em> (1952), p. 117. argued, is a moral act — not a service
+the world is owed.</p>
+<h2>Findings</h2>
+<p>The watch logs show three patterns worth naming.</p>
+</article>
+
+=== md (exit 0) ===
+Beta [draft]
+
+Delta [draft]
+
+Kappa [draft]
+
+The sea does not forgive forgetting. — coastal proverb
+
+A lighthouse keeper trims a wick before the dusk turns absolute.
+
+Attention, as Weil, *Gravity and Grace* (1952), p. 117. argued, is a moral act — not a service the world is owed.
+
+## Findings
+
+The watch logs show three patterns worth naming.

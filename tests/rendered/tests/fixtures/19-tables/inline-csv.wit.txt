@@ -1,0 +1,16 @@
+=== html (exit 0) ===
+<article class="wit-doc"><table><caption>Practicum Hours</caption><thead><tr><th>Client Hours</th><th>COUN603</th><th>COUN704</th><th>TOTAL</th></tr>
+</thead>
+<tbody><tr><td>One to One</td><td>62.75</td><td>41.25</td><td>104</td></tr>
+<tr><td>Couple</td><td>0.75</td><td>0</td><td>0.75</td></tr>
+</tbody>
+</table>
+</article>
+
+=== md (exit 0) ===
+**Practicum Hours**
+
+| Client Hours | COUN603 | COUN704 | TOTAL |
+| --- | --- | --- | --- |
+| One to One | 62.75 | 41.25 | 104 |
+| Couple | 0.75 | 0 | 0.75 |

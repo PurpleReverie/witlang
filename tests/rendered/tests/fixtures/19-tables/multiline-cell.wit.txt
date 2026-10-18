@@ -1,0 +1,14 @@
+=== html (exit 0) ===
+<article class="wit-doc"><table><thead><tr><th>Article</th><th>Note</th></tr>
+</thead>
+<tbody><tr><td>Kāwanatanga</td><td>The practice of good governance, spanning multiple lines.</td></tr>
+<tr><td>Tino rangatiratanga</td><td>Self-determination.</td></tr>
+</tbody>
+</table>
+</article>
+
+=== md (exit 0) ===
+| Article | Note |
+| --- | --- |
+| Kāwanatanga | The practice of good governance, spanning multiple lines. |
+| Tino rangatiratanga | Self-determination. |

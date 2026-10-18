@@ -1,0 +1,23 @@
+=== html (exit 0) ===
+<article class="wit-doc"><section><aside><p> Keepers do. </p>
+</aside>
+<p>He read the letter twice.</p>
+</section>
+<section><aside><p> Keepers do. </p>
+</aside>
+<p>    He read the letter twice.</p>
+</section>
+<section><p>The bell began to ring.</p>
+</section>
+</article>
+
+=== md (exit 0) ===
+> Keepers do.
+
+He read the letter twice.
+
+> Keepers do.
+
+He read the letter twice.
+
+The bell began to ring.

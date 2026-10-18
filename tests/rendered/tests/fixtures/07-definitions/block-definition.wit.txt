@@ -1,0 +1,7 @@
+=== html (exit 0) ===
+<article class="wit-doc"><p>A panel that sits beside the main column. It carries supplementary
+prose, citations, or marginalia.</p>
+</article>
+
+=== md (exit 0) ===
+A panel that sits beside the main column. It carries supplementary prose, citations, or marginalia.

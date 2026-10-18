@@ -1,0 +1,6 @@
+=== html (exit 0) ===
+<article class="wit-doc"><p>The lighthouse was commissioned in 1847.</p>
+</article>
+
+=== md (exit 0) ===
+The lighthouse was commissioned in 1847.

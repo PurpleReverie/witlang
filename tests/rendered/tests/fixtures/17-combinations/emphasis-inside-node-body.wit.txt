@@ -1,0 +1,7 @@
+=== html (exit 0) ===
+<article class="wit-doc"><aside><p> She <em>crossed</em> the <strong>threshold</strong> </p>
+</aside>
+</article>
+
+=== md (exit 0) ===
+> She *crossed* the **threshold**

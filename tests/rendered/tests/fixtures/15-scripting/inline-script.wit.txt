@@ -1,0 +1,5 @@
+=== html (exit 1) ===
+tests/fixtures/15-scripting/inline-script.wit:1:15: E_SCRIPT_ERROR: Script error in scriptBlock: Cannot read properties of undefined (reading 'wordCount')
+
+=== md (exit 1) ===
+tests/fixtures/15-scripting/inline-script.wit:1:15: E_SCRIPT_ERROR: Script error in scriptBlock: Cannot read properties of undefined (reading 'wordCount')

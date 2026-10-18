@@ -1,0 +1,12 @@
+=== html (exit 0) ===
+<article class="wit-doc"><p>First paragraph.</p>
+<p>Second paragraph after three blank lines.</p>
+<p>Third paragraph after four blank lines.</p>
+</article>
+
+=== md (exit 0) ===
+First paragraph.
+
+Second paragraph after three blank lines.
+
+Third paragraph after four blank lines.

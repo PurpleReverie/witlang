@@ -1,0 +1,326 @@
+=== html (exit 0) ===
+<article class="wit-doc"><h1>Structure &amp; layout</h1>
+<p>Headings give a document its outline; sectioning wrappers give it a skeleton;
+lists, quotes, and rules set pieces apart; rows and columns place blocks side by
+side. Every one is a node — no CSS, no floats.</p>
+<h2>Headings</h2>
+<p>Six levels, <code>@h1</code> through <code>@h6</code>. Level one is the
+title; deeper levels nest under it to trace your argument.</p>
+<pre>@h1 Coastal survey 2024 h1@
+@h2 Methods h2@
+@h3 Tide-gauge calibration h3@</pre>
+<p>Each renders straight into its tag — <code>&lt;h1&gt;Coastal survey 2024&lt;/h1&gt;</code> —
+with no paragraph around the text. Don&#39;t skip a level for a smaller heading; the
+jump breaks the outline, and size is a <a href="/docs/write/rendering/">rendering</a> concern.</p>
+<h2>Sectioning wrappers</h2>
+<p>Semantic containers describe the shape of the page. Each maps to the same-named
+HTML element that a screen reader, print engine, or search index looks for:</p>
+<pre>@article … article@   a self-contained piece
+@section … section@   a thematic division
+@header  … header@    an opening block (title, byline)
+@footer  … footer@    a closing block (date, credits)
+@nav     … nav@        navigation links
+@aside   … aside@      supporting or marginal content
+@main    … main@       the primary content region</pre>
+<p>Nest them and the document gains real structure:</p>
+<pre>@article
+@header
+@h1 A survey of the northern reef h1@
+header@
+
+@section
+The season opened early this year.
+section@
+
+@footer
+@small Published 2024. small@
+footer@
+article@</pre>
+<p>That builds an <code>&lt;article&gt;</code> holding a <code>&lt;header&gt;</code>, <code>&lt;section&gt;</code>, and <code>&lt;footer&gt;</code>. A <code>@section</code> already paragraph-wraps its prose, so don&#39;t add an inner <code>@p … p@</code>.</p>
+<h2>Generic containers</h2>
+<p>When you need a box to style or label and no semantic wrapper fits, use the
+block <code>@div</code> or inline <code>@span</code>. Both accept <code class="…"></code> and <code id="…"></code> to hook them for CSS:</p>
+<pre>@div |class callout-card|
+A boxed note, grouped for styling.
+div@
+
+An @span |id lede| opening clause span@ inside a sentence.</pre>
+<p>The block becomes a <code>&lt;div&gt;</code>, the inline one a <code>&lt;span&gt;</code>. <a href="/docs/write/rendering/">Rendering</a> covers how a
+class name reaches your stylesheet.</p>
+<h2>Bulleted &amp; numbered lists</h2>
+<p>A list is a list node holding one <code>@li</code> per item. The theme draws
+the markers — never type a dash or a number yourself.</p>
+<pre>@ul
+@li Salt marsh li@
+@li Mud flat li@
+@li Shingle bank li@
+ul@</pre>
+<p>Swap <code>@ul</code> for <code>@ol</code> and the numbers come
+automatically; reorder items and they renumber for free:</p>
+<pre>@ol
+@li Record the water level. li@
+@li Note wind direction. li@
+@li Photograph the transect. li@
+ol@</pre>
+<h2>Definition lists</h2>
+<p>A <code>@dl</code> pairs a term (<code>@dt</code>) with its description
+(<code>@dd</code>) — a glossary, a field key, a set of parameters:</p>
+<pre>@dl
+@dt Transect dt@
+@dd A fixed line along which measurements are repeated. dd@
+@dt Datum dt@
+@dd The reference level all heights are measured from. dd@
+dl@</pre>
+<h2>Items hold rich content</h2>
+<p>An item is inline-context: a one-line item flattens to just its text, with no
+inner paragraph. But it can still carry marks, links, or a nested list — drop a
+whole list node inside an item&#39;s body to nest:</p>
+<pre>@ul
+@li The _daily_ readings, taken at dawn. li@
+@li Supplies aboard the tender:
+@ul
+@li spare batteries li@
+@li calibration weights li@
+ul@
+li@
+ul@</pre>
+<h2>Block quotations</h2>
+<p>A <code>@blockquote</code> lifts a passage off the page — an epigraph, a
+pulled quote, a cited paragraph. The theme adds a left rule and muted colour:</p>
+<pre>@blockquote
+&quot;The sea, once it casts its spell, holds one in its net of wonder forever.&quot;
+— Jacques Cousteau
+blockquote@</pre>
+<p>For a short quoted phrase inside a sentence, plain quotation marks are enough.</p>
+<h2>Preformatted text</h2>
+<p>A <code>@pre</code> block renders monospaced — a code sample, a data
+fragment, anything shown in a fixed-width face:</p>
+<pre>@pre gauge.read() -&gt; 2.41 m pre@</pre>
+<aside class="note"><p> 💡 An honest limit: <code>@pre</code> renders monospaced,
+but its body still passes through normal paragraph-wrapping, so it is not a
+strict significant-whitespace block. Where exact indentation and line breaks <em>must</em> survive, build the file and check the output. </p>
+</aside>
+<h2>Horizontal rule</h2>
+<p>A self-closing divider — a visual break with no heading. It takes no body:</p>
+<pre>The first movement ends here.
+
+@hr
+
+The second begins.</pre>
+<p>That produces a plain <code>&lt;hr&gt;</code>.</p>
+<h2>Side-by-side: rows &amp; columns</h2>
+<p>A <code>@row</code> is an invisible flexbox that lays its columns out
+horizontally. A <code>@col |size 260|</code> fixes a column&#39;s width; a bare <code>@col</code> fills whatever space is left. Put anything in a column —
+prose, an image, a table:</p>
+<pre>@row
+@col |size 260|
+@img |src ./gauge.png| |alt The tide gauge|
+col@
+@col
+The gauge logged every hour of every tide, its readings the backbone of the
+season&#39;s survey.
+col@
+row@</pre>
+<p>The fixed-plus-flexible pair is the workhorse for an image beside its
+explanation. Two bare columns split the row evenly — here it is live:</p>
+<div style="display:flex;gap:1.5rem;align-items:flex-start;flex-wrap:wrap;margin:1.2em 0"><div style="flex:1 1 0;min-width:0"><p><em>The lamp room.</em> Glass on every side and a lens that threw the beam twenty miles
+out to the shipping lanes.</p>
+</div>
+<div style="flex:1 1 0;min-width:0"><p><em>The watch room.</em> Below the light, a desk, a barometer, and the log where every
+hour of every night was accounted for.</p>
+</div>
+</div>
+<p>A size takes a named preset (small, medium, large — 220, 380, 600 pixels), a
+pixel number, or a percentage; several bare columns share the leftover equally.
+The row wraps: when the viewport or printed page is too narrow, the columns stack
+— two columns on a wide screen, one readable column on a phone, no media query.
+Separate a row from surrounding prose with blank lines so it stays top-level.</p>
+<h2>See also</h2>
+<ul><li><a href="/docs/write/prose/">Writing prose</a> — text, emphasis, and the inline marks these blocks hold.</li>
+<li><a href="/docs/write/tables/">Tables</a> — a captioned table to place inside a column.</li>
+<li><a href="/docs/write/media/">Images &amp; media</a> — sizing a figure in a fixed column.</li>
+</ul>
+</article>
+
+=== md (exit 0) ===
+# Structure & layout
+
+Headings give a document its outline; sectioning wrappers give it a skeleton; lists, quotes, and rules set pieces apart; rows and columns place blocks side by side. Every one is a node — no CSS, no floats.
+
+## Headings
+
+Six levels, `@h1` through `@h6`. Level one is the title; deeper levels nest under it to trace your argument.
+
+```
+@h1 Coastal survey 2024 h1@
+@h2 Methods h2@
+@h3 Tide-gauge calibration h3@
+```
+
+Each renders straight into its tag — `<h1>Coastal survey 2024</h1>` — with no paragraph around the text. Don't skip a level for a smaller heading; the jump breaks the outline, and size is a [rendering](/docs/write/rendering/) concern.
+
+## Sectioning wrappers
+
+Semantic containers describe the shape of the page. Each maps to the same-named HTML element that a screen reader, print engine, or search index looks for:
+
+```
+@article … article@   a self-contained piece
+@section … section@   a thematic division
+@header  … header@    an opening block (title, byline)
+@footer  … footer@    a closing block (date, credits)
+@nav     … nav@        navigation links
+@aside   … aside@      supporting or marginal content
+@main    … main@       the primary content region
+```
+
+Nest them and the document gains real structure:
+
+```
+@article
+@header
+@h1 A survey of the northern reef h1@
+header@
+
+@section
+The season opened early this year.
+section@
+
+@footer
+@small Published 2024. small@
+footer@
+article@
+```
+
+That builds an `<article>` holding a `<header>`, `<section>`, and `<footer>`. A `@section` already paragraph-wraps its prose, so don't add an inner `@p … p@`.
+
+## Generic containers
+
+When you need a box to style or label and no semantic wrapper fits, use the block `@div` or inline `@span`. Both accept `` and `` to hook them for CSS:
+
+```
+@div |class callout-card|
+A boxed note, grouped for styling.
+div@
+
+An @span |id lede| opening clause span@ inside a sentence.
+```
+
+The block becomes a `<div>`, the inline one a `<span>`. [Rendering](/docs/write/rendering/) covers how a class name reaches your stylesheet.
+
+## Bulleted & numbered lists
+
+A list is a list node holding one `@li` per item. The theme draws the markers — never type a dash or a number yourself.
+
+```
+@ul
+@li Salt marsh li@
+@li Mud flat li@
+@li Shingle bank li@
+ul@
+```
+
+Swap `@ul` for `@ol` and the numbers come automatically; reorder items and they renumber for free:
+
+```
+@ol
+@li Record the water level. li@
+@li Note wind direction. li@
+@li Photograph the transect. li@
+ol@
+```
+
+## Definition lists
+
+A `@dl` pairs a term (`@dt`) with its description (`@dd`) — a glossary, a field key, a set of parameters:
+
+```
+@dl
+@dt Transect dt@
+@dd A fixed line along which measurements are repeated. dd@
+@dt Datum dt@
+@dd The reference level all heights are measured from. dd@
+dl@
+```
+
+## Items hold rich content
+
+An item is inline-context: a one-line item flattens to just its text, with no inner paragraph. But it can still carry marks, links, or a nested list — drop a whole list node inside an item's body to nest:
+
+```
+@ul
+@li The _daily_ readings, taken at dawn. li@
+@li Supplies aboard the tender:
+@ul
+@li spare batteries li@
+@li calibration weights li@
+ul@
+li@
+ul@
+```
+
+## Block quotations
+
+A `@blockquote` lifts a passage off the page — an epigraph, a pulled quote, a cited paragraph. The theme adds a left rule and muted colour:
+
+```
+@blockquote
+"The sea, once it casts its spell, holds one in its net of wonder forever."
+— Jacques Cousteau
+blockquote@
+```
+
+For a short quoted phrase inside a sentence, plain quotation marks are enough.
+
+## Preformatted text
+
+A `@pre` block renders monospaced — a code sample, a data fragment, anything shown in a fixed-width face:
+
+```
+@pre gauge.read() -> 2.41 m pre@
+```
+
+> 💡 An honest limit: `@pre` renders monospaced, but its body still passes through normal paragraph-wrapping, so it is not a strict significant-whitespace block. Where exact indentation and line breaks *must* survive, build the file and check the output.
+
+## Horizontal rule
+
+A self-closing divider — a visual break with no heading. It takes no body:
+
+```
+The first movement ends here.
+
+@hr
+
+The second begins.
+```
+
+That produces a plain `<hr>`.
+
+## Side-by-side: rows & columns
+
+A `@row` is an invisible flexbox that lays its columns out horizontally. A `@col |size 260|` fixes a column's width; a bare `@col` fills whatever space is left. Put anything in a column — prose, an image, a table:
+
+```
+@row
+@col |size 260|
+@img |src ./gauge.png| |alt The tide gauge|
+col@
+@col
+The gauge logged every hour of every tide, its readings the backbone of the
+season's survey.
+col@
+row@
+```
+
+The fixed-plus-flexible pair is the workhorse for an image beside its explanation. Two bare columns split the row evenly — here it is live:
+
+*The lamp room.* Glass on every side and a lens that threw the beam twenty miles out to the shipping lanes.
+
+*The watch room.* Below the light, a desk, a barometer, and the log where every hour of every night was accounted for.
+
+A size takes a named preset (small, medium, large — 220, 380, 600 pixels), a pixel number, or a percentage; several bare columns share the leftover equally. The row wraps: when the viewport or printed page is too narrow, the columns stack — two columns on a wide screen, one readable column on a phone, no media query. Separate a row from surrounding prose with blank lines so it stays top-level.
+
+## See also
+
+- [Writing prose](/docs/write/prose/) — text, emphasis, and the inline marks these blocks hold.
+- [Tables](/docs/write/tables/) — a captioned table to place inside a column.
+- [Images & media](/docs/write/media/) — sizing a figure in a fixed column.

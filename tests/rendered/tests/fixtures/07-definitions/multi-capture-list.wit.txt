@@ -1,0 +1,5 @@
+=== html (exit 1) ===
+tests/fixtures/07-definitions/multi-capture-list.wit:2:1: E_UNRESOLVED_REFERENCE: Unresolved reference @metriccard
+
+=== md (exit 1) ===
+tests/fixtures/07-definitions/multi-capture-list.wit:2:1: E_UNRESOLVED_REFERENCE: Unresolved reference @metriccard

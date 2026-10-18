@@ -1,0 +1,20 @@
+=== html (exit 0) ===
+<article class="wit-doc"><p>Attention, as Simone Weil, Gravity and Grace, 1952, Routledge, p. 42 argued, is the rarest form of generosity.
+Berger complicates this John Berger, Ways of Seeing, 1972, Penguin, p. 9 by insisting that we never look
+at one thing alone.</p>
+<p>The lamp burned, as Simone Weil, Gravity and Grace, 1952, Routledge, knew it would.</p>
+<p><em>Lighthouse Engineering — a Practical Guide</em>, Trinity House (1981), p. 203</p>
+<p><em>Ways of Seeing</em>, Berger (1972), p. 9</p>
+<p><em>Mémoire sur un nouveau système</em>, Fresnel (1822), p. 14</p>
+</article>
+
+=== md (exit 0) ===
+Attention, as Simone Weil, Gravity and Grace, 1952, Routledge, p. 42 argued, is the rarest form of generosity. Berger complicates this John Berger, Ways of Seeing, 1972, Penguin, p. 9 by insisting that we never look at one thing alone.
+
+The lamp burned, as Simone Weil, Gravity and Grace, 1952, Routledge, knew it would.
+
+*Lighthouse Engineering — a Practical Guide*, Trinity House (1981), p. 203
+
+*Ways of Seeing*, Berger (1972), p. 9
+
+*Mémoire sur un nouveau système*, Fresnel (1822), p. 14

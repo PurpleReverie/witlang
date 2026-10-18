@@ -1,0 +1,18 @@
+=== html (exit 0) ===
+<article class="wit-doc"><p> Marlow, </p>
+<p> Singleton, </p>
+<p> Wait, </p>
+<p> Donkin, </p>
+<p> and the deck was full.</p>
+</article>
+
+=== md (exit 0) ===
+Marlow,
+
+Singleton,
+
+Wait,
+
+Donkin,
+
+and the deck was full.

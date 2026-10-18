@@ -1,0 +1,5 @@
+=== html (exit 1) ===
+examples/load-demo/report.wit:12:1: E_LOAD_FAILED: @load meta: no source configured for alias "meta" — add it to a --sources file
+
+=== md (exit 1) ===
+examples/load-demo/report.wit:12:1: E_LOAD_FAILED: @load meta: no source configured for alias "meta" — add it to a --sources file

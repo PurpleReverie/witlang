@@ -1,0 +1,12 @@
+=== html (exit 0) ===
+<article class="wit-doc"><p>Contact keeper@example.org for archive access.</p>
+<p>You can also reach admin@example.com or support@vendor.io directly.</p>
+<p>Even mid-sentence the address user@host stays prose; @ binds left here.</p>
+</article>
+
+=== md (exit 0) ===
+Contact keeper@example.org for archive access.
+
+You can also reach admin@example.com or support@vendor.io directly.
+
+Even mid-sentence the address user@host stays prose; @ binds left here.

@@ -1,0 +1,166 @@
+=== html (exit 0) ===
+<article class="wit-doc"><h1>Error codes</h1>
+<p>Every stable diagnostic Wit can raise: 12 parser codes plus 14 runtime codes,
+and the one non-coded <code>wit build</code> message. Paste a code here to find
+its cause and fix.</p>
+<aside class="note"><strong>Format everywhere:</strong><p> <code>file:line:col: E_CODE: message</code>. <strong>Exit codes:</strong> <code>0</code> ok · <code>1</code> stage or IO error · <code>2</code> usage error. <strong>Class hierarchy:</strong> <code>WitError</code>(parser); <code>RuntimeError</code> → <code>ResolverError</code> / <code>ExpanderError</code> (runtime).</p>
+</aside>
+<h2>Parser codes — 12</h2>
+<p>Raised during lex and parse, before any name is resolved. Source: <code>packages/parser/src/errors.ts</code>.</p>
+<table><caption>Parser codes</caption><thead><tr><th>Code</th><th>Cause</th><th>Fix</th></tr>
+</thead>
+<tbody><tr><td>E_UNCLOSED_NODE</td><td>a block opener with no matching close</td><td>add the close or use a self-closing form</td></tr>
+<tr><td>E_UNCLOSED_COMMENT</td><td>a block comment never terminated</td><td>close the comment</td></tr>
+<tr><td>E_UNCLOSED_DEFINITION</td><td>a def with no close or double-bang</td><td>add the close or the double-bang</td></tr>
+<tr><td>E_UNCLOSED_PAREN</td><td>a parens call never closed</td><td>add the closing paren</td></tr>
+<tr><td>E_MISMATCHED_CLOSE</td><td>close name differs from open name</td><td>make the close name match the open</td></tr>
+<tr><td>E_MALFORMED_RECORD</td><td>a bad record literal</td><td>use the hyphen delimiter in data-defs</td></tr>
+<tr><td>E_UNCLOSED_COLLECTION</td><td>a collection never closed</td><td>add the closing bracket</td></tr>
+<tr><td>E_UNCLOSED_SCRIPT</td><td>a script with no percent-close</td><td>close the script</td></tr>
+<tr><td>E_UNCLOSED_RAW_NODE</td><td>a raw node with no double-at close</td><td>add the matching close</td></tr>
+<tr><td>E_MIXED_PARAM_SOURCE</td><td>opened one param form then added another</td><td>the form you open with is the form that closes</td></tr>
+<tr><td>E_MALFORMED_FORM_FIELD</td><td>a malformed form-fill field line</td><td>fix the key colon value shape</td></tr>
+<tr><td>E_UNTERMINATED_STRING</td><td>a quoted string not closed</td><td>add the closing quote</td></tr>
+</tbody>
+</table>
+<h2>Runtime codes — 14</h2>
+<p>Raised during resolve and expand. Source: <code>packages/runtime/src/errors.ts</code>.</p>
+<table><caption>Runtime codes</caption><thead><tr><th>Code</th><th>Cause</th><th>Fix</th></tr>
+</thead>
+<tbody><tr><td>E_UNRESOLVED_REFERENCE</td><td>a name binds to no definition</td><td>define it or fix the spelling</td></tr>
+<tr><td>E_CIRCULAR_REFERENCE</td><td>a reference or def cycle</td><td>break the cycle</td></tr>
+<tr><td>E_MISSING_REFERENCE_FILE</td><td>a reference path does not exist</td><td>correct the path</td></tr>
+<tr><td>E_MISSING_FIELD</td><td>dotted access to an absent field</td><td>check the field name — access is fuzzy</td></tr>
+<tr><td>E_PARTIAL_SHAPE_MISMATCH</td><td>an additive partial conflicts with the base</td><td>match the base shape</td></tr>
+<tr><td>E_TYPE_MISMATCH</td><td>a value-type mismatch in a comparison or use</td><td>compare like with like</td></tr>
+<tr><td>E_DUPLICATE_DEFINITION</td><td>two non-additive defs share a name</td><td>rename or make it additive</td></tr>
+<tr><td>E_EXPANSION_DEPTH_LIMIT</td><td>expansion recursion cap hit</td><td>remove the runaway self-reference</td></tr>
+<tr><td>E_NOT_ITERABLE</td><td>each over a non-collection</td><td>iterate a collection def</td></tr>
+<tr><td>E_AMBIGUOUS_RECORD_KEY</td><td>a fuzzy key match tie</td><td>disambiguate the key</td></tr>
+<tr><td>E_SCRIPT_ERROR</td><td>a script threw</td><td>fix the script body</td></tr>
+<tr><td>E_MISSING_RECORD_FIELD</td><td>a record-arg omits a required capture</td><td>supply the missing field</td></tr>
+<tr><td>E_EXTRA_RECORD_FIELD</td><td>a record-arg supplies an unexpected field</td><td>drop the extra field</td></tr>
+<tr><td>E_LOAD_FAILED</td><td>load has no alias or exec is disabled or the program errored</td><td>configure the source and pass --allow-exec</td></tr>
+</tbody>
+</table>
+<h2>Non-coded message</h2>
+<code>E_UNKNOWN_OUTPUT_FORMAT</code><p> — a <code>wit build</code> message (not a <code>WitError</code>) when the <code>-o</code> extension is unrecognised and no <code>--format</code> is given. Exit 1.</p>
+<h2>Verified repros</h2>
+<p>Each snippet below produced exactly the diagnostic shown.</p>
+<pre>@blockquote
+hi
+                 → E_UNCLOSED_NODE: unclosed @blockquote
+
+@blockquote
+hi
+quote@           → E_MISMATCHED_CLOSE: expected blockquote@ but got quote@
+
+@@pre
+hi
+                 → E_UNCLOSED_RAW_NODE: unclosed @@pre (expected pre@@)
+
+&lt;% a = 1         → E_UNCLOSED_SCRIPT: unclosed &lt;% script block
+
+@undefined       → E_UNRESOLVED_REFERENCE: Unresolved reference @undefined
+
+#x: 1
+#x: 2
+@x               → E_DUPLICATE_DEFINITION: Duplicate definition #x</pre>
+<p>The greedy-bind trap (a pipes form before a later block use of the same node)
+surfaces as <code>E_UNCLOSED_NODE</code> — see <a href="/docs/guides/gotchas/">gotchas</a>.</p>
+<h2>See also</h2>
+<a href="/docs/reference/syntax/">Syntax</a><p> · <a href="/docs/guides/gotchas/">Gotchas</a> · <a href="/docs/reference/cli/">CLI</a> · <a href="/docs/reference/config/">Config</a>.</p>
+</article>
+
+=== md (exit 0) ===
+# Error codes
+
+Every stable diagnostic Wit can raise: 12 parser codes plus 14 runtime codes, and the one non-coded `wit build` message. Paste a code here to find its cause and fix.
+
+> **Format everywhere:**
+>
+> `file:line:col: E_CODE: message`. **Exit codes:** `0` ok · `1` stage or IO error · `2` usage error. **Class hierarchy:** `WitError`(parser); `RuntimeError` → `ResolverError` / `ExpanderError` (runtime).
+
+## Parser codes — 12
+
+Raised during lex and parse, before any name is resolved. Source: `packages/parser/src/errors.ts`.
+
+**Parser codes**
+
+| Code | Cause | Fix |
+| --- | --- | --- |
+| E_UNCLOSED_NODE | a block opener with no matching close | add the close or use a self-closing form |
+| E_UNCLOSED_COMMENT | a block comment never terminated | close the comment |
+| E_UNCLOSED_DEFINITION | a def with no close or double-bang | add the close or the double-bang |
+| E_UNCLOSED_PAREN | a parens call never closed | add the closing paren |
+| E_MISMATCHED_CLOSE | close name differs from open name | make the close name match the open |
+| E_MALFORMED_RECORD | a bad record literal | use the hyphen delimiter in data-defs |
+| E_UNCLOSED_COLLECTION | a collection never closed | add the closing bracket |
+| E_UNCLOSED_SCRIPT | a script with no percent-close | close the script |
+| E_UNCLOSED_RAW_NODE | a raw node with no double-at close | add the matching close |
+| E_MIXED_PARAM_SOURCE | opened one param form then added another | the form you open with is the form that closes |
+| E_MALFORMED_FORM_FIELD | a malformed form-fill field line | fix the key colon value shape |
+| E_UNTERMINATED_STRING | a quoted string not closed | add the closing quote |
+
+## Runtime codes — 14
+
+Raised during resolve and expand. Source: `packages/runtime/src/errors.ts`.
+
+**Runtime codes**
+
+| Code | Cause | Fix |
+| --- | --- | --- |
+| E_UNRESOLVED_REFERENCE | a name binds to no definition | define it or fix the spelling |
+| E_CIRCULAR_REFERENCE | a reference or def cycle | break the cycle |
+| E_MISSING_REFERENCE_FILE | a reference path does not exist | correct the path |
+| E_MISSING_FIELD | dotted access to an absent field | check the field name — access is fuzzy |
+| E_PARTIAL_SHAPE_MISMATCH | an additive partial conflicts with the base | match the base shape |
+| E_TYPE_MISMATCH | a value-type mismatch in a comparison or use | compare like with like |
+| E_DUPLICATE_DEFINITION | two non-additive defs share a name | rename or make it additive |
+| E_EXPANSION_DEPTH_LIMIT | expansion recursion cap hit | remove the runaway self-reference |
+| E_NOT_ITERABLE | each over a non-collection | iterate a collection def |
+| E_AMBIGUOUS_RECORD_KEY | a fuzzy key match tie | disambiguate the key |
+| E_SCRIPT_ERROR | a script threw | fix the script body |
+| E_MISSING_RECORD_FIELD | a record-arg omits a required capture | supply the missing field |
+| E_EXTRA_RECORD_FIELD | a record-arg supplies an unexpected field | drop the extra field |
+| E_LOAD_FAILED | load has no alias or exec is disabled or the program errored | configure the source and pass --allow-exec |
+
+## Non-coded message
+
+`E_UNKNOWN_OUTPUT_FORMAT`
+
+— a `wit build` message (not a `WitError`) when the `-o` extension is unrecognised and no `--format` is given. Exit 1.
+
+## Verified repros
+
+Each snippet below produced exactly the diagnostic shown.
+
+```
+@blockquote
+hi
+                 → E_UNCLOSED_NODE: unclosed @blockquote
+
+@blockquote
+hi
+quote@           → E_MISMATCHED_CLOSE: expected blockquote@ but got quote@
+
+@@pre
+hi
+                 → E_UNCLOSED_RAW_NODE: unclosed @@pre (expected pre@@)
+
+<% a = 1         → E_UNCLOSED_SCRIPT: unclosed <% script block
+
+@undefined       → E_UNRESOLVED_REFERENCE: Unresolved reference @undefined
+
+#x: 1
+#x: 2
+@x               → E_DUPLICATE_DEFINITION: Duplicate definition #x
+```
+
+The greedy-bind trap (a pipes form before a later block use of the same node) surfaces as `E_UNCLOSED_NODE` — see [gotchas](/docs/guides/gotchas/).
+
+## See also
+
+[Syntax](/docs/reference/syntax/)
+
+· [Gotchas](/docs/guides/gotchas/) · [CLI](/docs/reference/cli/) · [Config](/docs/reference/config/).

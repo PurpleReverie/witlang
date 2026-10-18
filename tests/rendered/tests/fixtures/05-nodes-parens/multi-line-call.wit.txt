@@ -1,0 +1,5 @@
+=== html (exit 1) ===
+tests/fixtures/05-nodes-parens/multi-line-call.wit:1:1: E_UNRESOLVED_REFERENCE: Unresolved reference @x
+
+=== md (exit 1) ===
+tests/fixtures/05-nodes-parens/multi-line-call.wit:1:1: E_UNRESOLVED_REFERENCE: Unresolved reference @x

@@ -1,0 +1,5 @@
+=== html (exit 1) ===
+tests/fixtures/08-additive-partials/simple-additive-prefix.wit:1:17: E_UNRESOLVED_REFERENCE: Unresolved reference @weil
+
+=== md (exit 1) ===
+tests/fixtures/08-additive-partials/simple-additive-prefix.wit:1:17: E_UNRESOLVED_REFERENCE: Unresolved reference @weil

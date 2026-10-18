@@ -1,0 +1,181 @@
+=== html (exit 0) ===
+<article class="wit-doc"><h1>An interactive script</h1>
+<p>Author a branching game or gamebook page where character stats, a wounded-check,
+and an inventory are <strong>data and logic in the document</strong> — not
+hand-edited for every state. This whole file builds green.</p>
+<h2>Step 1 — Character state as data</h2>
+<p>A comma-free single-line record holds the scalars; a separate collection holds
+the inventory, because list items can&#39;t live inside a record field (the commas
+would split them).</p>
+<pre>#hero: { name - Vera, gold - 12, status - wounded } !!
+#pack: [torch, rope, a letter you should have burned] !!</pre>
+<h2>Step 2 — Scene vocabulary as definitions</h2>
+<p>Block-form definitions with captures. Pass display text as a <strong>capture</strong>,
+not as a body splice — a splice wraps inline content in stray paragraphs inside
+your list items.</p>
+<pre>#scene ||title||
+@h2 ::title:: h2@
+scene#
+
+#warn ||text||
+@aside ⚔ ::text:: aside@
+warn#
+
+#choice ||goto, text||
+@li → ::text:: (to ::goto::) li@
+choice#</pre>
+<h2>Step 3 — Scene heading and prose</h2>
+<p>Splice a stat into a sentence with dotted access.</p>
+<pre>@scene |title The Crossroads|
+
+@hero.name, the road forks beneath a broken signpost. You are carrying @hero.gold gold.</pre>
+<h2>Step 4 — A conditional beat</h2>
+<p>Compare a <strong>string</strong> field to a literal with <code>is</code>.</p>
+<pre>(if @hero.status is wounded)
+@warn |text You are wounded — the dark path may kill you.|
+(end)</pre>
+<h2>Step 5 — Choices and inventory</h2>
+<p>Build the choices from the <code>choice</code> definition, then iterate the pack.</p>
+<pre>@strong Choose: strong@
+@ul
+  @choice |goto village| |text Take the lit path|
+  @choice |goto tower| |text Take the dark path|
+ul@
+
+@strong Pack: strong@
+@ul
+(each @pack as item)
+@li @item li@
+(end)
+ul@</pre>
+<h2>Build</h2>
+<pre>wit build scene.wit --fragment</pre>
+<strong>Result.</strong><p> The heading and prose splice <code>Vera</code> and <code>12</code> into place; the wounded-check fires and prints the warning aside;
+the two choices render as list items; and the pack iterates to three items — all
+verified.</p>
+<h2>Pitfalls</h2>
+<ul><li><strong>Conditionals compare strings only.</strong> The operators are <code>is</code> and <code>equals</code> (synonyms) — there is no less-than,
+greater-than, <code>not</code>, <code>and</code>, <code>or</code>, or <code>contains</code>.</li>
+<li><strong>Model status as a string, not a number.</strong> A check for <code>low</code> compares against the literal text <code>low</code>; it will not
+match the number <code>8</code>. Use a status string like <code>wounded</code>, or
+an existence flag that fires when a field is present.</li>
+<li><strong>Prose interpolation is a mirage.</strong> A capture hole written in
+ordinary prose renders literally. Use dotted access
+(<code>@hero.name</code>) in prose; a capture hole is live only inside a
+definition body.</li>
+<li><strong>Pass display text as a capture.</strong> Feeding it through a body
+splice fragments it into paragraphs inside your list items — a <code>|text …|</code> capture stays clean.</li>
+</ul>
+<h2>Variations</h2>
+<p>Use an existence-flag conditional; emit several scenes from a master file, as in <a href="/docs/recipes/manuscript-chapters/">A manuscript in chapters</a>; group
+the choices in a wrapper definition.</p>
+<aside class="note"><p> 💡 The shipped conditional and iteration examples are the
+intended canonical grounding but currently fail to build, so treat them as
+concept illustrations until repaired. Everything on this page was built from
+first principles and is green. </p>
+</aside>
+<h2>See also</h2>
+<a href="/docs/recipes/creative-writing/">Creative writing</a><p> covers flat scenes
+without logic; <a href="/docs/reference/core-vocabulary/">Core vocabulary</a> lists the nodes
+used here.</p>
+</article>
+
+=== md (exit 0) ===
+# An interactive script
+
+Author a branching game or gamebook page where character stats, a wounded-check, and an inventory are **data and logic in the document** — not hand-edited for every state. This whole file builds green.
+
+## Step 1 — Character state as data
+
+A comma-free single-line record holds the scalars; a separate collection holds the inventory, because list items can't live inside a record field (the commas would split them).
+
+```
+#hero: { name - Vera, gold - 12, status - wounded } !!
+#pack: [torch, rope, a letter you should have burned] !!
+```
+
+## Step 2 — Scene vocabulary as definitions
+
+Block-form definitions with captures. Pass display text as a **capture**, not as a body splice — a splice wraps inline content in stray paragraphs inside your list items.
+
+```
+#scene ||title||
+@h2 ::title:: h2@
+scene#
+
+#warn ||text||
+@aside ⚔ ::text:: aside@
+warn#
+
+#choice ||goto, text||
+@li → ::text:: (to ::goto::) li@
+choice#
+```
+
+## Step 3 — Scene heading and prose
+
+Splice a stat into a sentence with dotted access.
+
+```
+@scene |title The Crossroads|
+
+@hero.name, the road forks beneath a broken signpost. You are carrying @hero.gold gold.
+```
+
+## Step 4 — A conditional beat
+
+Compare a **string** field to a literal with `is`.
+
+```
+(if @hero.status is wounded)
+@warn |text You are wounded — the dark path may kill you.|
+(end)
+```
+
+## Step 5 — Choices and inventory
+
+Build the choices from the `choice` definition, then iterate the pack.
+
+```
+@strong Choose: strong@
+@ul
+  @choice |goto village| |text Take the lit path|
+  @choice |goto tower| |text Take the dark path|
+ul@
+
+@strong Pack: strong@
+@ul
+(each @pack as item)
+@li @item li@
+(end)
+ul@
+```
+
+## Build
+
+```
+wit build scene.wit --fragment
+```
+
+**Result.**
+
+The heading and prose splice `Vera` and `12` into place; the wounded-check fires and prints the warning aside; the two choices render as list items; and the pack iterates to three items — all verified.
+
+## Pitfalls
+
+- **Conditionals compare strings only.** The operators are `is` and `equals` (synonyms) — there is no less-than, greater-than, `not`, `and`, `or`, or `contains`.
+- **Model status as a string, not a number.** A check for `low` compares against the literal text `low`; it will not match the number `8`. Use a status string like `wounded`, or an existence flag that fires when a field is present.
+- **Prose interpolation is a mirage.** A capture hole written in ordinary prose renders literally. Use dotted access (`@hero.name`) in prose; a capture hole is live only inside a definition body.
+- **Pass display text as a capture.** Feeding it through a body splice fragments it into paragraphs inside your list items — a `|text …|` capture stays clean.
+
+## Variations
+
+Use an existence-flag conditional; emit several scenes from a master file, as in [A manuscript in chapters](/docs/recipes/manuscript-chapters/); group the choices in a wrapper definition.
+
+> 💡 The shipped conditional and iteration examples are the intended canonical grounding but currently fail to build, so treat them as concept illustrations until repaired. Everything on this page was built from first principles and is green.
+
+## See also
+
+[Creative writing](/docs/recipes/creative-writing/)
+
+covers flat scenes without logic; [Core vocabulary](/docs/reference/core-vocabulary/) lists the nodes used here.

@@ -1,0 +1,5 @@
+=== html (exit 1) ===
+tests/fixtures/15-scripting/lh-set-value.wit:8:16: E_SCRIPT_ERROR: Script error in scriptBlock: Cannot read properties of undefined (reading 'word count')
+
+=== md (exit 1) ===
+tests/fixtures/15-scripting/lh-set-value.wit:8:16: E_SCRIPT_ERROR: Script error in scriptBlock: Cannot read properties of undefined (reading 'word count')

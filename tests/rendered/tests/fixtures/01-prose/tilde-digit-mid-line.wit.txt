@@ -1,0 +1,6 @@
+=== html (exit 0) ===
+<article class="wit-doc"><p>He approximated the storm&#39;s duration as ~6 hours, give or take, and resumed his watch at the kettle.</p>
+</article>
+
+=== md (exit 0) ===
+He approximated the storm's duration as ~6 hours, give or take, and resumed his watch at the kettle.

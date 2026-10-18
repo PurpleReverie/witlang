@@ -1,0 +1,15 @@
+=== html (exit 0) ===
+<article class="wit-doc"><p>Before </p>
+<p>Lead paragraph with <em>italic</em> phrasing.</p>
+<p>Trailing paragraph after a break.</p>
+<p> after.</p>
+</article>
+
+=== md (exit 0) ===
+Before
+
+Lead paragraph with *italic* phrasing.
+
+Trailing paragraph after a break.
+
+after.

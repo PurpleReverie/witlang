@@ -1,0 +1,5 @@
+=== html (exit 1) ===
+tests/fixtures/14-composition/self-reference/x.wit:1:1: E_CIRCULAR_REFERENCE: Circular reference to <repo>/tests/fixtures/14-composition/self-reference/x.wit
+
+=== md (exit 1) ===
+tests/fixtures/14-composition/self-reference/x.wit:1:1: E_CIRCULAR_REFERENCE: Circular reference to <repo>/tests/fixtures/14-composition/self-reference/x.wit

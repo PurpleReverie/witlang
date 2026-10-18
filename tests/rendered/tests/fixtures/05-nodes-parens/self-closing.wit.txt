@@ -1,0 +1,5 @@
+=== html (exit 1) ===
+tests/fixtures/05-nodes-parens/self-closing.wit:1:1: E_UNRESOLVED_REFERENCE: Unresolved reference @badge
+
+=== md (exit 1) ===
+tests/fixtures/05-nodes-parens/self-closing.wit:1:1: E_UNRESOLVED_REFERENCE: Unresolved reference @badge

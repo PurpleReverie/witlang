@@ -1,0 +1,5 @@
+=== html (exit 1) ===
+tests/integration/film-script.wit:5:1: E_UNRESOLVED_REFERENCE: Unresolved reference @slugline
+
+=== md (exit 1) ===
+tests/integration/film-script.wit:5:1: E_UNRESOLVED_REFERENCE: Unresolved reference @slugline

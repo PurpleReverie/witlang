@@ -1,0 +1,9 @@
+=== html (exit 0) ===
+<article class="wit-doc"><p> Marlow kept the bridge. </p>
+<p> Singleton kept the foredeck. </p>
+</article>
+
+=== md (exit 0) ===
+Marlow kept the bridge.
+
+Singleton kept the foredeck.

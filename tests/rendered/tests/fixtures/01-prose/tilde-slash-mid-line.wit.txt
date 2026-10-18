@@ -1,0 +1,6 @@
+=== html (exit 0) ===
+<article class="wit-doc"><p>The keeper kept his notes in ~/Documents, indifferent to whichever shell first invented the shorthand.</p>
+</article>
+
+=== md (exit 0) ===
+The keeper kept his notes in ~/Documents, indifferent to whichever shell first invented the shorthand.

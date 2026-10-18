@@ -1,0 +1,8 @@
+=== html (exit 0) ===
+<article class="wit-doc"><p>A paragraph with <em>emphasis</em> marks.
+A line with <strong>strong text</strong> marks.
+A line with <code>lh.foo()</code> inline.</p>
+</article>
+
+=== md (exit 0) ===
+A paragraph with *emphasis* marks. A line with **strong text** marks. A line with `lh.foo()` inline.

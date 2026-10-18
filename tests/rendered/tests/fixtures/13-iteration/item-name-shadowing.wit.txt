@@ -1,0 +1,15 @@
+=== html (exit 0) ===
+<article class="wit-doc"><p>The standing reference is solitary.</p>
+<p> The loop names first. </p>
+<p> The loop names second. </p>
+<p> The loop names third. </p>
+</article>
+
+=== md (exit 0) ===
+The standing reference is solitary.
+
+The loop names first.
+
+The loop names second.
+
+The loop names third.

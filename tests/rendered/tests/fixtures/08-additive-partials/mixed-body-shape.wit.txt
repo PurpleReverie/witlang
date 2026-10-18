@@ -1,0 +1,5 @@
+=== html (exit 1) ===
+tests/fixtures/08-additive-partials/mixed-body-shape.wit:5:2: E_PARTIAL_SHAPE_MISMATCH: Partial #bibliography shape single-line does not match block (prior declaration at tests/fixtures/08-additive-partials/mixed-body-shape.wit:1)
+
+=== md (exit 1) ===
+tests/fixtures/08-additive-partials/mixed-body-shape.wit:5:2: E_PARTIAL_SHAPE_MISMATCH: Partial #bibliography shape single-line does not match block (prior declaration at tests/fixtures/08-additive-partials/mixed-body-shape.wit:1)

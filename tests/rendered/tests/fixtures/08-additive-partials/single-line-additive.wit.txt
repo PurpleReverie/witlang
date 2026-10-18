@@ -1,0 +1,5 @@
+=== html (exit 1) ===
+tests/fixtures/08-additive-partials/single-line-additive.wit:1:17: E_UNRESOLVED_REFERENCE: Unresolved reference @arendt
+
+=== md (exit 1) ===
+tests/fixtures/08-additive-partials/single-line-additive.wit:1:17: E_UNRESOLVED_REFERENCE: Unresolved reference @arendt

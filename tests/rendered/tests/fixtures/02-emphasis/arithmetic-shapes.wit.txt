@@ -1,0 +1,6 @@
+=== html (exit 0) ===
+<article class="wit-doc"><p>He multiplied 5*6*7 in his head and the 6 stayed plain.</p>
+</article>
+
+=== md (exit 0) ===
+He multiplied 5*6*7 in his head and the 6 stayed plain.

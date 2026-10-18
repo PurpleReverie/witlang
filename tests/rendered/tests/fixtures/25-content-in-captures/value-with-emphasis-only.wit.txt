@@ -1,0 +1,6 @@
+=== html (exit 0) ===
+<article class="wit-doc"><p>The body says: Some <em>italic</em> and <strong>bold</strong> text only.</p>
+</article>
+
+=== md (exit 0) ===
+The body says: Some *italic* and **bold** text only.

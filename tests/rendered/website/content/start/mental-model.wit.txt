@@ -1,0 +1,161 @@
+=== html (exit 0) ===
+<article class="wit-doc"><h1>Nodes &amp; the mental model</h1>
+<p>Every structure in Wit is built from one move — a node — and every feature sits on
+one of five layers stacked on plain prose. Learn the move and the stack, and the
+rest of the language is predictable.</p>
+<h2>The node: one shape for everything</h2>
+<p>A <strong>node</strong> wraps content in a named structure: an opener <code>@name</code>, the body, and a matching closer <code>name@</code> — the
+same word with the <code>@</code> on the other side.</p>
+<pre>@h1 The Lamp Keeper h1@
+
+@blockquote A line worth setting apart. blockquote@</pre>
+<p><code>@h1 … h1@</code> becomes an <code>&lt;h1&gt;</code>; <code>@blockquote … blockquote@</code> becomes a <code>&lt;blockquote&gt;</code>.
+The renderer decides whether a node is block or inline, so you don&#39;t. Nodes that
+hold nothing — a rule, an image — close themselves:</p>
+<pre>@hr
+
+@img |src ./lamp.png| |alt The keeper&#39;s lamp|</pre>
+<h2>Nesting comes from pairs, not indentation</h2>
+<p>Nodes nest inside nodes, and scope is set entirely by the open/close pairs —
+indentation is for your eyes:</p>
+<pre>@ul
+  @li First li@
+  @li Second li@
+ul@</pre>
+<p>Written flush-left it would mean exactly the same thing; <code>wit fmt</code> re-indents to match the nesting without changing a single relationship. Forget a
+closer and the build stops with <code>E_UNCLOSED_NODE</code> pointing at the opener.</p>
+<h2>Body carries content; parameters carry metadata</h2>
+<p>You&#39;ve seen <code>@a |href …| text a@</code>: the address rides in a parameter,
+the link text is the body. That split is the governing rule of the language — if
+it&#39;s what the reader reads, it&#39;s the body; if it only describes the node, it&#39;s a
+parameter. A parameter never carries a node&#39;s content.</p>
+<h2>The built-in vocabulary</h2>
+<p>You define none of these — they ship with Wit, each mapping to one semantic HTML
+element:</p>
+<ul><li><strong>Headings</strong> — <code>@h1</code> … <code>@h6</code>.</li>
+<li><strong>Inline marks</strong> — <code>@code</code>, <code>@u</code>, <code>@s</code>, <code>@sub</code>, <code>@sup</code>, <code>@mark</code>, <code>@small</code>, <code>@br</code>, plus the <code><strong>bold</strong></code> and <code><em>italic</em></code> shortcuts.</li>
+<li><strong>Lists</strong> — <code>@ul</code>, <code>@ol</code>, <code>@li</code>; definition lists <code>@dl</code> / <code>@dt</code> / <code>@dd</code>.</li>
+<li><strong>Blocks</strong> — <code>@p</code>, <code>@blockquote</code>, <code>@pre</code>, <code>@hr</code>.</li>
+<li><strong>Media</strong> — <code>@a</code>, <code>@img</code>, <code>@figure</code>, <code>@figcaption</code>, <code>@audio</code>, <code>@video</code>.</li>
+<li><strong>Sectioning</strong> — <code>@section</code>, <code>@article</code>, <code>@aside</code>, <code>@header</code>, <code>@footer</code>, <code>@nav</code>, <code>@main</code>.</li>
+<li><strong>Tables</strong> — <code>@table</code> and its parts.</li>
+<li><strong>Layout</strong> — <code>@row</code>, <code>@col</code>, <code>@div</code>, <code>@span</code>.</li>
+</ul>
+<p>The <a href="/docs/reference/syntax/">syntax &amp; core-vocabulary reference</a> lists
+all 52 with their exact output. When the core doesn&#39;t have what you need, you <a href="/docs/write/components/">define your own node</a> and use it the same way.</p>
+<h2>The five layers</h2>
+<p>Every feature lives on one layer of a stack built on prose. Most documents never
+leave the bottom two, and nothing above a layer costs you anything until you reach
+for it.</p>
+<ol><li><strong>Prose</strong> — ordinary paragraphs; a blank line starts a new one. A document of nothing but prose is already valid.</li>
+<li><strong>Nodes</strong> — the named structures above.</li>
+<li><strong>Definitions</strong> — name a chunk of content once with <code>#</code>, reuse it anywhere with a bare <code>@name</code>.</li>
+<li><strong>Data</strong> — records <code>{ key - value }</code> and collections <code>[ … ]</code>, pulled into prose with <code>@name.field</code>.</li>
+<li><strong>Logic</strong> — <code>(if …)</code> and <code>(each … as …)</code> shape a document from its data; a <code>&lt;% … %&gt;</code> script is the one escape hatch for anything more.</li>
+</ol>
+<p>Here is one document climbing all five:</p>
+<pre>@h1 The Lamp Keeper h1@
+
+#station: { name - Ledbury Point, years - 11 }
+
+@station.name has kept the light for @station.years years.
+
+(if @station.years is 11)
+@aside(class note) A milestone year. aside@
+(end)</pre>
+<p>The heading is a <strong>node</strong> (layer 1) around <strong>prose</strong> (layer 0); <code>#station</code> is a <strong>definition holding data</strong> (layers 2–3); <code>@station.name</code> pulls <strong>data into prose</strong> (layer 3); the <code>(if …)</code> is <strong>logic</strong> (layer 4). Wit is
+deliberately not Turing-complete — the logic layer shapes a document from its
+data; it is not a programming language in disguise.</p>
+<h2>See also</h2>
+<ul><li><a href="/docs/write/prose/">Writing prose</a> — layer 0 in depth.</li>
+<li><a href="/docs/write/components/">Components &amp; reuse</a> — definitions and parameters (layers 1–2).</li>
+<li><a href="/docs/guides/data/">Data</a> and <a href="/docs/guides/logic/">Logic &amp; assembly</a> — layers 3–4.</li>
+</ul>
+</article>
+
+=== md (exit 0) ===
+# Nodes & the mental model
+
+Every structure in Wit is built from one move — a node — and every feature sits on one of five layers stacked on plain prose. Learn the move and the stack, and the rest of the language is predictable.
+
+## The node: one shape for everything
+
+A **node** wraps content in a named structure: an opener `@name`, the body, and a matching closer `name@` — the same word with the `@` on the other side.
+
+```
+@h1 The Lamp Keeper h1@
+
+@blockquote A line worth setting apart. blockquote@
+```
+
+`@h1 … h1@` becomes an `<h1>`; `@blockquote … blockquote@` becomes a `<blockquote>`. The renderer decides whether a node is block or inline, so you don't. Nodes that hold nothing — a rule, an image — close themselves:
+
+```
+@hr
+
+@img |src ./lamp.png| |alt The keeper's lamp|
+```
+
+## Nesting comes from pairs, not indentation
+
+Nodes nest inside nodes, and scope is set entirely by the open/close pairs — indentation is for your eyes:
+
+```
+@ul
+  @li First li@
+  @li Second li@
+ul@
+```
+
+Written flush-left it would mean exactly the same thing; `wit fmt` re-indents to match the nesting without changing a single relationship. Forget a closer and the build stops with `E_UNCLOSED_NODE` pointing at the opener.
+
+## Body carries content; parameters carry metadata
+
+You've seen `@a |href …| text a@`: the address rides in a parameter, the link text is the body. That split is the governing rule of the language — if it's what the reader reads, it's the body; if it only describes the node, it's a parameter. A parameter never carries a node's content.
+
+## The built-in vocabulary
+
+You define none of these — they ship with Wit, each mapping to one semantic HTML element:
+
+- **Headings** — `@h1` … `@h6`.
+- **Inline marks** — `@code`, `@u`, `@s`, `@sub`, `@sup`, `@mark`, `@small`, `@br`, plus the `**bold**` and `*italic*` shortcuts.
+- **Lists** — `@ul`, `@ol`, `@li`; definition lists `@dl` / `@dt` / `@dd`.
+- **Blocks** — `@p`, `@blockquote`, `@pre`, `@hr`.
+- **Media** — `@a`, `@img`, `@figure`, `@figcaption`, `@audio`, `@video`.
+- **Sectioning** — `@section`, `@article`, `@aside`, `@header`, `@footer`, `@nav`, `@main`.
+- **Tables** — `@table` and its parts.
+- **Layout** — `@row`, `@col`, `@div`, `@span`.
+
+The [syntax & core-vocabulary reference](/docs/reference/syntax/) lists all 52 with their exact output. When the core doesn't have what you need, you [define your own node](/docs/write/components/) and use it the same way.
+
+## The five layers
+
+Every feature lives on one layer of a stack built on prose. Most documents never leave the bottom two, and nothing above a layer costs you anything until you reach for it.
+
+1. **Prose** — ordinary paragraphs; a blank line starts a new one. A document of nothing but prose is already valid.
+2. **Nodes** — the named structures above.
+3. **Definitions** — name a chunk of content once with `#`, reuse it anywhere with a bare `@name`.
+4. **Data** — records `{ key - value }` and collections `[ … ]`, pulled into prose with `@name.field`.
+5. **Logic** — `(if …)` and `(each … as …)` shape a document from its data; a `<% … %>` script is the one escape hatch for anything more.
+
+Here is one document climbing all five:
+
+```
+@h1 The Lamp Keeper h1@
+
+#station: { name - Ledbury Point, years - 11 }
+
+@station.name has kept the light for @station.years years.
+
+(if @station.years is 11)
+@aside(class note) A milestone year. aside@
+(end)
+```
+
+The heading is a **node** (layer 1) around **prose** (layer 0); `#station` is a **definition holding data** (layers 2–3); `@station.name` pulls **data into prose** (layer 3); the `(if …)` is **logic** (layer 4). Wit is deliberately not Turing-complete — the logic layer shapes a document from its data; it is not a programming language in disguise.
+
+## See also
+
+- [Writing prose](/docs/write/prose/) — layer 0 in depth.
+- [Components & reuse](/docs/write/components/) — definitions and parameters (layers 1–2).
+- [Data](/docs/guides/data/) and [Logic & assembly](/docs/guides/logic/) — layers 3–4.

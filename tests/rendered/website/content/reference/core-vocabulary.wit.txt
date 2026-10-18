@@ -1,0 +1,668 @@
+=== html (exit 0) ===
+<article class="wit-doc"><h1>Core vocabulary</h1>
+<p>The 52 reserved node names that need no definition — the resolver skips binding
+lookup for them and every renderer ships a handler. Grouped below by category,
+one entry per node, each with the HTML it emits, the parameters it honours, and
+its context. Also here: the <code>node</code> opaque container and the two
+special-cased renderers (<code>table</code>, <code>bibliography</code>).</p>
+<aside class="note"><strong>Two rules cover every generic node.</strong><p> (1) <strong>Attribute
+allowlist:</strong> generic core elements accept only <code>id</code> and <code>class</code>; other params are ignored. The typed renderers below
+(<code>a</code>, <code>img</code>, <code>figure</code>, <code>audio</code>, <code>video</code>, <code>row</code>, <code>col</code>, <code>table</code>) accept
+their own params instead. (2) <strong>Inline-context unwrap:</strong> certain
+tags strip a single leading paragraph from their body so <code>@h1 Title h1@</code> emits <code>&lt;h1&gt;Title&lt;/h1&gt;</code>, not <code>&lt;h1&gt;&lt;p&gt;Title&lt;/p&gt;&lt;/h1&gt;</code>.</p>
+</aside>
+<h2>Unresolved fallbacks</h2>
+<p>When a name binds to nothing, the renderer emits a marker span rather than
+failing silently.</p>
+<table><caption>Unresolved and placeholder output</caption><thead><tr><th>Input</th><th>Emits</th></tr>
+</thead>
+<tbody><tr><td>@name binds nothing</td><td>&lt;span class=&quot;wit-unresolved&quot;&gt;@name&lt;/span&gt;</td></tr>
+<tr><td>dotted @a.b unresolved</td><td>&lt;span class=&quot;wit-unresolved&quot;&gt;@a.b&lt;/span&gt;</td></tr>
+<tr><td>stray capture</td><td>&lt;span class=&quot;wit-unresolved&quot;&gt;::name::&lt;/span&gt;</td></tr>
+<tr><td>bare data-def reference</td><td>&lt;span class=&quot;wit-node&quot; data-wit-name=&quot;name&quot;&gt;&lt;/span&gt;</td></tr>
+</tbody>
+</table>
+<aside class="note"><p>A data def is for <strong>access</strong> (<code>@author.name</code>) or <strong>iteration</strong>, not bare rendering: writing <code>@author</code> where <code>author</code> is a record emits an empty <code>&lt;span class=&quot;wit-node&quot;&gt;</code> placeholder, not a table.</p>
+</aside>
+<h2>Headings — 6</h2>
+<table><caption>Headings</caption><thead><tr><th>Node</th><th>Emits</th><th>Context</th><th>Params</th></tr>
+</thead>
+<tbody><tr><td>h1</td><td>&lt;h1&gt;…&lt;/h1&gt;</td><td>inline-context</td><td>id / class</td></tr>
+<tr><td>h2</td><td>&lt;h2&gt;…&lt;/h2&gt;</td><td>inline-context</td><td>id / class</td></tr>
+<tr><td>h3</td><td>&lt;h3&gt;…&lt;/h3&gt;</td><td>inline-context</td><td>id / class</td></tr>
+<tr><td>h4</td><td>&lt;h4&gt;…&lt;/h4&gt;</td><td>inline-context</td><td>id / class</td></tr>
+<tr><td>h5</td><td>&lt;h5&gt;…&lt;/h5&gt;</td><td>inline-context</td><td>id / class</td></tr>
+<tr><td>h6</td><td>&lt;h6&gt;…&lt;/h6&gt;</td><td>inline-context</td><td>id / class</td></tr>
+</tbody>
+</table>
+<pre>@h1 Title h1@            → &lt;h1&gt;Title&lt;/h1&gt;
+@h2(id sec) A h2@        → &lt;h2 id=&quot;sec&quot;&gt;A&lt;/h2&gt;</pre>
+<p>Any level is legal at any nesting depth; the theme styles h1 through h6. <strong>Fixture:</strong> <code>18-core-vocab/headings.wit</code>.</p>
+<h2>Inline marks — 10</h2>
+<p>Each wraps its body in the same-named tag. All are inline-context and take <code>id</code> / <code>class</code> only — except <code>br</code>, which is void
+(no body, no params).</p>
+<table><caption>Inline marks</caption><thead><tr><th>Node</th><th>Emits</th><th>Context</th></tr>
+</thead>
+<tbody><tr><td>em</td><td>&lt;em&gt;…&lt;/em&gt;</td><td>inline-context</td></tr>
+<tr><td>strong</td><td>&lt;strong&gt;…&lt;/strong&gt;</td><td>inline-context</td></tr>
+<tr><td>code</td><td>&lt;code&gt;…&lt;/code&gt;</td><td>inline-context</td></tr>
+<tr><td>u</td><td>&lt;u&gt;…&lt;/u&gt;</td><td>inline-context</td></tr>
+<tr><td>s</td><td>&lt;s&gt;…&lt;/s&gt;</td><td>inline-context</td></tr>
+<tr><td>sub</td><td>&lt;sub&gt;…&lt;/sub&gt;</td><td>inline-context</td></tr>
+<tr><td>sup</td><td>&lt;sup&gt;…&lt;/sup&gt;</td><td>inline-context</td></tr>
+<tr><td>mark</td><td>&lt;mark&gt;…&lt;/mark&gt;</td><td>inline-context</td></tr>
+<tr><td>small</td><td>&lt;small&gt;…&lt;/small&gt;</td><td>inline-context</td></tr>
+<tr><td>br</td><td>&lt;br&gt;</td><td>void</td></tr>
+</tbody>
+</table>
+<pre>@strong Bold strong@       → &lt;strong&gt;Bold&lt;/strong&gt;
+@code x &lt; y code@          → &lt;code&gt;x &amp;lt; y&lt;/code&gt;
+Line one@br break          → Line one&lt;br&gt;break</pre>
+<code>em</code><p> and <code>strong</code> are the explicit form of <code>_italic_</code> and <code>*bold*</code> — identical HTML, useful when
+the token-wrap rule of the marks gets in the way. <code>code</code><strong>escapes</strong> its body; it is <strong>not</strong> a raw node — for
+verbatim text use <code>@@code … code@@</code>. <strong>Fixture:</strong><code>18-core-vocab/inline-marks.wit</code>.</p>
+<h2>Lists — 6</h2>
+<table><caption>Lists</caption><thead><tr><th>Node</th><th>Emits</th><th>Context</th></tr>
+</thead>
+<tbody><tr><td>ul</td><td>&lt;ul&gt;…&lt;/ul&gt;</td><td>block</td></tr>
+<tr><td>ol</td><td>&lt;ol&gt;…&lt;/ol&gt;</td><td>block</td></tr>
+<tr><td>li</td><td>&lt;li&gt;…&lt;/li&gt;</td><td>inline-context</td></tr>
+<tr><td>dl</td><td>&lt;dl&gt;…&lt;/dl&gt;</td><td>block</td></tr>
+<tr><td>dt</td><td>&lt;dt&gt;…&lt;/dt&gt;</td><td>inline-context</td></tr>
+<tr><td>dd</td><td>&lt;dd&gt;…&lt;/dd&gt;</td><td>inline-context</td></tr>
+</tbody>
+</table>
+<pre>@ul
+@li First li@
+@li Second li@
+ul@
+
+@dl
+@dt Term dt@
+@dd Definition dd@
+dl@</pre>
+<p>These are hand-authored lists. For data-driven lists prefer a collection def
+plus <code>(each)</code> — see <a href="/docs/reference/data-model/">data
+model</a>. <strong>Fixture:</strong> <code>18-core-vocab/lists.wit</code>.</p>
+<h2>Links and media — 6</h2>
+<p>Typed renderers: each has its own param set, <strong>not</strong> the id/class
+allowlist.</p>
+<h3>a</h3>
+<pre>@a |href /x| Go a@              → &lt;a href=&quot;/x&quot;&gt;Go&lt;/a&gt;
+@a |href /x| |target _blank| Go a@ → &lt;a href=&quot;/x&quot; target=&quot;_blank&quot;&gt;Go&lt;/a&gt;</pre>
+<table><caption>a params</caption><thead><tr><th>Param</th><th>Meaning</th><th>Default</th></tr>
+</thead>
+<tbody><tr><td>href</td><td>link address</td><td>#</td></tr>
+<tr><td>target</td><td>browsing context</td><td>none</td></tr>
+</tbody>
+</table>
+<p>Only <code>href</code> and <code>target</code> survive; <code>id</code> / <code>class</code> are <strong>not</strong> emitted for anchors. Inline-context.</p>
+<h3>img</h3>
+<p>Void. <code>src</code> / <code>alt</code> / <code>width</code> / <code>height</code> are raw attributes; <code>size</code> and <code>align</code>compile to an inline <code>style</code>.</p>
+<table><caption>img params</caption><thead><tr><th>Param</th><th>Effect</th></tr>
+</thead>
+<tbody><tr><td>src</td><td>image URL — escaped</td></tr>
+<tr><td>alt</td><td>alt text — escaped</td></tr>
+<tr><td>width</td><td>width attribute</td></tr>
+<tr><td>height</td><td>height attribute</td></tr>
+<tr><td>size</td><td>sizing style — see below</td></tr>
+<tr><td>align</td><td>block alignment — center / left / right</td></tr>
+</tbody>
+</table>
+<table><caption>img size (caps — never upscales)</caption><thead><tr><th>size value</th><th>Compiles to</th></tr>
+</thead>
+<tbody><tr><td>full</td><td>width:100%</td></tr>
+<tr><td>a percent</td><td>width:N%</td></tr>
+<tr><td>small</td><td>max-width:220px</td></tr>
+<tr><td>medium</td><td>max-width:380px</td></tr>
+<tr><td>large</td><td>max-width:600px</td></tr>
+<tr><td>a bare number</td><td>max-width:Npx</td></tr>
+<tr><td>Npx</td><td>max-width:Npx</td></tr>
+</tbody>
+</table>
+<pre>@img |src p.jpg| |alt A| |size medium| |align center|</pre>
+<p>Emits:</p>
+<pre>&lt;img src=&quot;p.jpg&quot; alt=&quot;A&quot; style=&quot;max-width:380px;height:auto;display:block;margin-left:auto;margin-right:auto&quot;&gt;</pre>
+<code>align center</code><p> → block-centred; <code>right</code> / <code>left</code>→ block with the opposite auto-margin. Presets and pixel values <strong>cap</strong> (max-width); <code>full</code> and percents <strong>fill</strong> (width). <strong>Fixture:</strong><code>18-core-vocab/links-and-media.wit</code>.</p>
+<h3>figure</h3>
+<p>Block. <code>align</code> sets <code>text-align</code> on the figure&#39;s <strong>contents</strong> (image and caption together); a capped <code>size</code> centres the figure <strong>box</strong>.</p>
+<pre>@figure |align center|
+@img |src p.jpg| |alt A|
+@figcaption Cap figcaption@
+figure@</pre>
+<p>Emits:</p>
+<pre>&lt;figure style=&quot;text-align:center&quot;&gt;&lt;img src=&quot;p.jpg&quot; alt=&quot;A&quot;&gt;&lt;figcaption&gt;Cap&lt;/figcaption&gt;&lt;/figure&gt;</pre>
+<h3>figcaption / audio / video</h3>
+<table><caption>Caption and media</caption><thead><tr><th>Node</th><th>Emits</th><th>Context</th><th>Params</th></tr>
+</thead>
+<tbody><tr><td>figcaption</td><td>&lt;figcaption&gt;…&lt;/figcaption&gt;</td><td>inline-context</td><td>id / class</td></tr>
+<tr><td>audio</td><td>&lt;audio&gt;…&lt;/audio&gt;</td><td>block</td><td>src / controls flag</td></tr>
+<tr><td>video</td><td>&lt;video&gt;…&lt;/video&gt;</td><td>block</td><td>src / controls flag</td></tr>
+</tbody>
+</table>
+<pre>@audio |src clip.mp3| |controls!| audio@
+→ &lt;audio src=&quot;clip.mp3&quot; controls&gt;&lt;/audio&gt;</pre>
+<p>The body of <code>audio</code> / <code>video</code> renders inside for fallback
+text or source elements. <strong>Fixture:</strong><code>18-core-vocab/links-and-media.wit</code>.</p>
+<h2>Tables — 8</h2>
+<code>table</code><p> is dispatched to the complex renderer (see the <a href="/docs/write/tables/">tables reference</a>); the core-vocab branch is
+only a fallback. The other seven are hand-authored table parts.</p>
+<table><caption>Table parts</caption><thead><tr><th>Node</th><th>Emits</th><th>Context</th></tr>
+</thead>
+<tbody><tr><td>table</td><td>&lt;table&gt;…&lt;/table&gt;</td><td>block — special renderer</td></tr>
+<tr><td>thead</td><td>&lt;thead&gt;…&lt;/thead&gt;</td><td>block</td></tr>
+<tr><td>tbody</td><td>&lt;tbody&gt;…&lt;/tbody&gt;</td><td>block</td></tr>
+<tr><td>tfoot</td><td>&lt;tfoot&gt;…&lt;/tfoot&gt;</td><td>block</td></tr>
+<tr><td>tr</td><td>&lt;tr&gt;…&lt;/tr&gt;</td><td>block</td></tr>
+<tr><td>th</td><td>&lt;th&gt;…&lt;/th&gt;</td><td>inline-context</td></tr>
+<tr><td>td</td><td>&lt;td&gt;…&lt;/td&gt;</td><td>inline-context</td></tr>
+<tr><td>caption</td><td>&lt;caption&gt;…&lt;/caption&gt;</td><td>inline-context</td></tr>
+</tbody>
+</table>
+<p>Most authors use <code>@table |rows …|</code> rather than assembling parts by
+hand. <strong>Fixture:</strong> <code>19-tables/*</code>.</p>
+<h2>Blocks — 4</h2>
+<table><caption>Blocks</caption><thead><tr><th>Node</th><th>Emits</th><th>Context</th><th>Params</th></tr>
+</thead>
+<tbody><tr><td>p</td><td>&lt;p&gt;…&lt;/p&gt;</td><td>block</td><td>id / class</td></tr>
+<tr><td>blockquote</td><td>&lt;blockquote&gt;…&lt;/blockquote&gt;</td><td>block</td><td>id / class</td></tr>
+<tr><td>pre</td><td>&lt;pre&gt;…&lt;/pre&gt;</td><td>block</td><td>id / class</td></tr>
+<tr><td>hr</td><td>&lt;hr&gt;</td><td>void</td><td>none</td></tr>
+</tbody>
+</table>
+<pre>@blockquote A quote blockquote@ → &lt;blockquote&gt;&lt;p&gt;A quote&lt;/p&gt;&lt;/blockquote&gt;
+@hr                             → &lt;hr&gt;</pre>
+<code>pre</code><p> <strong>escapes</strong> its body (whitespace preserved by the
+theme); for unescaped raw text use <code>@@pre … pre@@</code>. <strong>Fixture:</strong> <code>18-core-vocab/blocks.wit</code>.</p>
+<h2>Sectioning — 7</h2>
+<p>Each emits its same-named HTML element (block; <code>id</code> / <code>class</code>).
+Pure semantic containers — the theme adds no styling beyond block flow. Good
+targets for <code>@@style</code>.</p>
+<table><caption>Sectioning</caption><thead><tr><th>Node</th><th>Emits</th></tr>
+</thead>
+<tbody><tr><td>section</td><td>&lt;section&gt;…&lt;/section&gt;</td></tr>
+<tr><td>article</td><td>&lt;article&gt;…&lt;/article&gt;</td></tr>
+<tr><td>aside</td><td>&lt;aside&gt;…&lt;/aside&gt;</td></tr>
+<tr><td>header</td><td>&lt;header&gt;…&lt;/header&gt;</td></tr>
+<tr><td>footer</td><td>&lt;footer&gt;…&lt;/footer&gt;</td></tr>
+<tr><td>nav</td><td>&lt;nav&gt;…&lt;/nav&gt;</td></tr>
+<tr><td>main</td><td>&lt;main&gt;…&lt;/main&gt;</td></tr>
+</tbody>
+</table>
+<pre>@nav(class toc) … nav@ → &lt;nav class=&quot;toc&quot;&gt;…&lt;/nav&gt;</pre>
+<aside class="note"><p>Gotcha: a <code>~comment</code> as the <strong>first</strong> child of a container
+body collapses following blocks into one paragraph. Put a blank line after it.
+See <a href="/docs/guides/gotchas/">gotchas</a>. <strong>Fixture:</strong><code>18-core-vocab/sectioning.wit</code>.</p>
+</aside>
+<h2>Generic containers — 2</h2>
+<table><caption>Generic</caption><thead><tr><th>Node</th><th>Emits</th><th>Context</th><th>Params</th></tr>
+</thead>
+<tbody><tr><td>div</td><td>&lt;div&gt;…&lt;/div&gt;</td><td>block</td><td>id / class</td></tr>
+<tr><td>span</td><td>&lt;span&gt;…&lt;/span&gt;</td><td>inline</td><td>id / class</td></tr>
+</tbody>
+</table>
+<pre>@div(class card) Body div@ → &lt;div class=&quot;card&quot;&gt;&lt;p&gt;Body&lt;/p&gt;&lt;/div&gt;
+@span note span@           → &lt;span&gt;note&lt;/span&gt;</pre>
+<p>The building blocks for author-defined layout. <strong>Fixture:</strong> seeded
+from a built snippet (not in fixture 18).</p>
+<h2>Layout — 2</h2>
+<p>An invisible flex band and its columns — side-by-side content without floats.</p>
+<h3>row</h3>
+<p>Emits a fixed-style flex container; no params honoured beyond the body.</p>
+<pre>&lt;div style=&quot;display:flex;gap:1.5rem;align-items:flex-start;flex-wrap:wrap;margin:1.2em 0&quot;&gt;…&lt;/div&gt;</pre>
+<h3>col</h3>
+<p>A flex child. <code>size</code> sets its width; no <code>size</code> fills the
+remaining space.</p>
+<table><caption>col size</caption><thead><tr><th>size value</th><th>Basis</th></tr>
+</thead>
+<tbody><tr><td>small</td><td>flex:0 0 220px</td></tr>
+<tr><td>medium</td><td>flex:0 0 380px</td></tr>
+<tr><td>large</td><td>flex:0 0 600px</td></tr>
+<tr><td>a bare number</td><td>flex:0 0 Npx</td></tr>
+<tr><td>Npx</td><td>flex:0 0 Npx</td></tr>
+<tr><td>a percent</td><td>flex:0 0 N%</td></tr>
+<tr><td>no size</td><td>flex:1 1 0 — fills</td></tr>
+</tbody>
+</table>
+<pre>@row
+@col |size 220| Left col@
+@col Right col@
+row@</pre>
+<p>Emits:</p>
+<pre>&lt;div style=&quot;display:flex;…&quot;&gt;&lt;div style=&quot;flex:0 0 220px;min-width:0&quot;&gt;&lt;p&gt;Left&lt;/p&gt;&lt;/div&gt;&lt;div style=&quot;flex:1 1 0;min-width:0&quot;&gt;&lt;p&gt;Right&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;</pre>
+<p>Columns wrap (stack) when the row is too narrow. Put an image in one column and
+prose in another for a side-by-side. <strong>Fixture:</strong> built snippet.</p>
+<h2>Other — 1</h2>
+<table><caption>cite</caption><thead><tr><th>Node</th><th>Emits</th><th>Context</th><th>Params</th></tr>
+</thead>
+<tbody><tr><td>cite</td><td>&lt;cite&gt;…&lt;/cite&gt;</td><td>inline-context</td><td>id / class</td></tr>
+</tbody>
+</table>
+<pre>@cite The Book cite@ → &lt;cite&gt;The Book&lt;/cite&gt;</pre>
+<h2>Cross-cutting entries</h2>
+<h3>node — opaque dispatch</h3>
+<p>If <code>type</code> names a core-vocab node, render as that element; otherwise
+emit a <code>div</code> carrying <strong>every</strong> named param as a <code>data-*</code> attribute (the key is sanitised).</p>
+<pre>@node(type h2) T node@         → &lt;h2&gt;T&lt;/h2&gt;
+@node(type box, role note) Hi node@
+  → &lt;div data-type=&quot;box&quot; data-role=&quot;note&quot;&gt;&lt;p&gt;Hi&lt;/p&gt;&lt;/div&gt;</pre>
+<strong>Fixture:</strong><p> <code>20-opaque-node/*</code>.</p>
+<h3>bibliography — special renderer</h3>
+<p>Not core vocab and has no HTML element of its own. Entries are contributed with
+additive <code>+#bibliography:</code> value-blocks; a bare <code>@bibliography</code> then expands them, each contribution on its own
+line. The dedicated renderer wraps a literal <code>bibliography</code> body in <code>&lt;div class=&quot;wit-bibliography&quot;&gt;</code> and gives each entry its own
+paragraph (stripping one wrapping paragraph so APA runs do not collide).</p>
+<pre>#reference_entry ||author, year, title||
+::author:: (::year::). ::title::.
+reference_entry#
+
++#bibliography:
+@reference_entry
+author: Boud, D.
+year: 2001
+title: Using journal writing
+reference_entry@
+!!
+
+@bibliography</pre>
+<strong>Fixture:</strong><p> <code>23-form-fill/bibliography-style.wit</code>.</p>
+<h3>Raw-text elements</h3>
+<p><code>@@style … style@@</code> and <code>@@script … script@@</code> emit
+their body <strong>verbatim</strong> (unescaped; guarded against a nested closing
+tag). Every other <code>@@</code>@ raw node <strong>escapes</strong> its Text body.</p>
+<pre>@@style .lead { color: red } style@@ → &lt;style&gt;.lead { color: red }&lt;/style&gt;</pre>
+<h3>Standalone record / collection</h3>
+<p>A node use whose body is <strong>exactly</strong> one record or collection
+literal renders as <code>&lt;table class=&quot;wit-record&quot;&gt;</code> / <code>&lt;ul class=&quot;wit-collection&quot;&gt;</code>. Ordinary record-arg syntax attaches
+records as <strong>params</strong>, so normal authoring rarely reaches this
+legacy path.</p>
+<h2>See also</h2>
+<a href="/docs/reference/syntax/">Syntax</a><p> · <a href="/docs/write/tables/">Tables</a> · <a href="/docs/reference/data-model/">Data model</a> · <a href="/docs/reference/errors/">Errors</a> · <a href="/docs/reference/limitations/">Limitations</a>.</p>
+</article>
+
+=== md (exit 0) ===
+# Core vocabulary
+
+The 52 reserved node names that need no definition — the resolver skips binding lookup for them and every renderer ships a handler. Grouped below by category, one entry per node, each with the HTML it emits, the parameters it honours, and its context. Also here: the `node` opaque container and the two special-cased renderers (`table`, `bibliography`).
+
+> **Two rules cover every generic node.**
+>
+> (1) **Attribute allowlist:** generic core elements accept only `id` and `class`; other params are ignored. The typed renderers below (`a`, `img`, `figure`, `audio`, `video`, `row`, `col`, `table`) accept their own params instead. (2) **Inline-context unwrap:** certain tags strip a single leading paragraph from their body so `@h1 Title h1@` emits `<h1>Title</h1>`, not `<h1><p>Title</p></h1>`.
+
+## Unresolved fallbacks
+
+When a name binds to nothing, the renderer emits a marker span rather than failing silently.
+
+**Unresolved and placeholder output**
+
+| Input | Emits |
+| --- | --- |
+| @name binds nothing | <span class="wit-unresolved">@name</span> |
+| dotted @a.b unresolved | <span class="wit-unresolved">@a.b</span> |
+| stray capture | <span class="wit-unresolved">::name::</span> |
+| bare data-def reference | <span class="wit-node" data-wit-name="name"></span> |
+
+> A data def is for **access** (`@author.name`) or **iteration**, not bare rendering: writing `@author` where `author` is a record emits an empty `<span class="wit-node">` placeholder, not a table.
+
+## Headings — 6
+
+**Headings**
+
+| Node | Emits | Context | Params |
+| --- | --- | --- | --- |
+| h1 | <h1>…</h1> | inline-context | id / class |
+| h2 | <h2>…</h2> | inline-context | id / class |
+| h3 | <h3>…</h3> | inline-context | id / class |
+| h4 | <h4>…</h4> | inline-context | id / class |
+| h5 | <h5>…</h5> | inline-context | id / class |
+| h6 | <h6>…</h6> | inline-context | id / class |
+
+```
+@h1 Title h1@            → <h1>Title</h1>
+@h2(id sec) A h2@        → <h2 id="sec">A</h2>
+```
+
+Any level is legal at any nesting depth; the theme styles h1 through h6. **Fixture:** `18-core-vocab/headings.wit`.
+
+## Inline marks — 10
+
+Each wraps its body in the same-named tag. All are inline-context and take `id` / `class` only — except `br`, which is void (no body, no params).
+
+**Inline marks**
+
+| Node | Emits | Context |
+| --- | --- | --- |
+| em | <em>…</em> | inline-context |
+| strong | <strong>…</strong> | inline-context |
+| code | <code>…</code> | inline-context |
+| u | <u>…</u> | inline-context |
+| s | <s>…</s> | inline-context |
+| sub | <sub>…</sub> | inline-context |
+| sup | <sup>…</sup> | inline-context |
+| mark | <mark>…</mark> | inline-context |
+| small | <small>…</small> | inline-context |
+| br | <br> | void |
+
+```
+@strong Bold strong@       → <strong>Bold</strong>
+@code x < y code@          → <code>x &lt; y</code>
+Line one@br break          → Line one<br>break
+```
+
+`em`
+
+and `strong` are the explicit form of `_italic_` and `*bold*` — identical HTML, useful when the token-wrap rule of the marks gets in the way. `code`**escapes** its body; it is **not** a raw node — for verbatim text use `@@code … code@@`. **Fixture:**`18-core-vocab/inline-marks.wit`.
+
+## Lists — 6
+
+**Lists**
+
+| Node | Emits | Context |
+| --- | --- | --- |
+| ul | <ul>…</ul> | block |
+| ol | <ol>…</ol> | block |
+| li | <li>…</li> | inline-context |
+| dl | <dl>…</dl> | block |
+| dt | <dt>…</dt> | inline-context |
+| dd | <dd>…</dd> | inline-context |
+
+```
+@ul
+@li First li@
+@li Second li@
+ul@
+
+@dl
+@dt Term dt@
+@dd Definition dd@
+dl@
+```
+
+These are hand-authored lists. For data-driven lists prefer a collection def plus `(each)` — see [data model](/docs/reference/data-model/). **Fixture:** `18-core-vocab/lists.wit`.
+
+## Links and media — 6
+
+Typed renderers: each has its own param set, **not** the id/class allowlist.
+
+### a
+
+```
+@a |href /x| Go a@              → <a href="/x">Go</a>
+@a |href /x| |target _blank| Go a@ → <a href="/x" target="_blank">Go</a>
+```
+
+**a params**
+
+| Param | Meaning | Default |
+| --- | --- | --- |
+| href | link address | # |
+| target | browsing context | none |
+
+Only `href` and `target` survive; `id` / `class` are **not** emitted for anchors. Inline-context.
+
+### img
+
+Void. `src` / `alt` / `width` / `height` are raw attributes; `size` and `align`compile to an inline `style`.
+
+**img params**
+
+| Param | Effect |
+| --- | --- |
+| src | image URL — escaped |
+| alt | alt text — escaped |
+| width | width attribute |
+| height | height attribute |
+| size | sizing style — see below |
+| align | block alignment — center / left / right |
+
+**img size (caps — never upscales)**
+
+| size value | Compiles to |
+| --- | --- |
+| full | width:100% |
+| a percent | width:N% |
+| small | max-width:220px |
+| medium | max-width:380px |
+| large | max-width:600px |
+| a bare number | max-width:Npx |
+| Npx | max-width:Npx |
+
+```
+@img |src p.jpg| |alt A| |size medium| |align center|
+```
+
+Emits:
+
+```
+<img src="p.jpg" alt="A" style="max-width:380px;height:auto;display:block;margin-left:auto;margin-right:auto">
+```
+
+`align center`
+
+→ block-centred; `right` / `left`→ block with the opposite auto-margin. Presets and pixel values **cap** (max-width); `full` and percents **fill** (width). **Fixture:**`18-core-vocab/links-and-media.wit`.
+
+### figure
+
+Block. `align` sets `text-align` on the figure's **contents** (image and caption together); a capped `size` centres the figure **box**.
+
+```
+@figure |align center|
+@img |src p.jpg| |alt A|
+@figcaption Cap figcaption@
+figure@
+```
+
+Emits:
+
+```
+<figure style="text-align:center"><img src="p.jpg" alt="A"><figcaption>Cap</figcaption></figure>
+```
+
+### figcaption / audio / video
+
+**Caption and media**
+
+| Node | Emits | Context | Params |
+| --- | --- | --- | --- |
+| figcaption | <figcaption>…</figcaption> | inline-context | id / class |
+| audio | <audio>…</audio> | block | src / controls flag |
+| video | <video>…</video> | block | src / controls flag |
+
+```
+@audio |src clip.mp3| |controls!| audio@
+→ <audio src="clip.mp3" controls></audio>
+```
+
+The body of `audio` / `video` renders inside for fallback text or source elements. **Fixture:**`18-core-vocab/links-and-media.wit`.
+
+## Tables — 8
+
+`table`
+
+is dispatched to the complex renderer (see the [tables reference](/docs/write/tables/)); the core-vocab branch is only a fallback. The other seven are hand-authored table parts.
+
+**Table parts**
+
+| Node | Emits | Context |
+| --- | --- | --- |
+| table | <table>…</table> | block — special renderer |
+| thead | <thead>…</thead> | block |
+| tbody | <tbody>…</tbody> | block |
+| tfoot | <tfoot>…</tfoot> | block |
+| tr | <tr>…</tr> | block |
+| th | <th>…</th> | inline-context |
+| td | <td>…</td> | inline-context |
+| caption | <caption>…</caption> | inline-context |
+
+Most authors use `@table |rows …|` rather than assembling parts by hand. **Fixture:** `19-tables/*`.
+
+## Blocks — 4
+
+**Blocks**
+
+| Node | Emits | Context | Params |
+| --- | --- | --- | --- |
+| p | <p>…</p> | block | id / class |
+| blockquote | <blockquote>…</blockquote> | block | id / class |
+| pre | <pre>…</pre> | block | id / class |
+| hr | <hr> | void | none |
+
+```
+@blockquote A quote blockquote@ → <blockquote><p>A quote</p></blockquote>
+@hr                             → <hr>
+```
+
+`pre`
+
+**escapes** its body (whitespace preserved by the theme); for unescaped raw text use `@@pre … pre@@`. **Fixture:** `18-core-vocab/blocks.wit`.
+
+## Sectioning — 7
+
+Each emits its same-named HTML element (block; `id` / `class`). Pure semantic containers — the theme adds no styling beyond block flow. Good targets for `@@style`.
+
+**Sectioning**
+
+| Node | Emits |
+| --- | --- |
+| section | <section>…</section> |
+| article | <article>…</article> |
+| aside | <aside>…</aside> |
+| header | <header>…</header> |
+| footer | <footer>…</footer> |
+| nav | <nav>…</nav> |
+| main | <main>…</main> |
+
+```
+@nav(class toc) … nav@ → <nav class="toc">…</nav>
+```
+
+> Gotcha: a `~comment` as the **first** child of a container body collapses following blocks into one paragraph. Put a blank line after it. See [gotchas](/docs/guides/gotchas/). **Fixture:**`18-core-vocab/sectioning.wit`.
+
+## Generic containers — 2
+
+**Generic**
+
+| Node | Emits | Context | Params |
+| --- | --- | --- | --- |
+| div | <div>…</div> | block | id / class |
+| span | <span>…</span> | inline | id / class |
+
+```
+@div(class card) Body div@ → <div class="card"><p>Body</p></div>
+@span note span@           → <span>note</span>
+```
+
+The building blocks for author-defined layout. **Fixture:** seeded from a built snippet (not in fixture 18).
+
+## Layout — 2
+
+An invisible flex band and its columns — side-by-side content without floats.
+
+### row
+
+Emits a fixed-style flex container; no params honoured beyond the body.
+
+```
+<div style="display:flex;gap:1.5rem;align-items:flex-start;flex-wrap:wrap;margin:1.2em 0">…</div>
+```
+
+### col
+
+A flex child. `size` sets its width; no `size` fills the remaining space.
+
+**col size**
+
+| size value | Basis |
+| --- | --- |
+| small | flex:0 0 220px |
+| medium | flex:0 0 380px |
+| large | flex:0 0 600px |
+| a bare number | flex:0 0 Npx |
+| Npx | flex:0 0 Npx |
+| a percent | flex:0 0 N% |
+| no size | flex:1 1 0 — fills |
+
+```
+@row
+@col |size 220| Left col@
+@col Right col@
+row@
+```
+
+Emits:
+
+```
+<div style="display:flex;…"><div style="flex:0 0 220px;min-width:0"><p>Left</p></div><div style="flex:1 1 0;min-width:0"><p>Right</p></div></div>
+```
+
+Columns wrap (stack) when the row is too narrow. Put an image in one column and prose in another for a side-by-side. **Fixture:** built snippet.
+
+## Other — 1
+
+**cite**
+
+| Node | Emits | Context | Params |
+| --- | --- | --- | --- |
+| cite | <cite>…</cite> | inline-context | id / class |
+
+```
+@cite The Book cite@ → <cite>The Book</cite>
+```
+
+## Cross-cutting entries
+
+### node — opaque dispatch
+
+If `type` names a core-vocab node, render as that element; otherwise emit a `div` carrying **every** named param as a `data-*` attribute (the key is sanitised).
+
+```
+@node(type h2) T node@         → <h2>T</h2>
+@node(type box, role note) Hi node@
+  → <div data-type="box" data-role="note"><p>Hi</p></div>
+```
+
+**Fixture:**
+
+`20-opaque-node/*`.
+
+### bibliography — special renderer
+
+Not core vocab and has no HTML element of its own. Entries are contributed with additive `+#bibliography:` value-blocks; a bare `@bibliography` then expands them, each contribution on its own line. The dedicated renderer wraps a literal `bibliography` body in `<div class="wit-bibliography">` and gives each entry its own paragraph (stripping one wrapping paragraph so APA runs do not collide).
+
+```
+#reference_entry ||author, year, title||
+::author:: (::year::). ::title::.
+reference_entry#
+
++#bibliography:
+@reference_entry
+author: Boud, D.
+year: 2001
+title: Using journal writing
+reference_entry@
+!!
+
+@bibliography
+```
+
+**Fixture:**
+
+`23-form-fill/bibliography-style.wit`.
+
+### Raw-text elements
+
+`@@style … style@@` and `@@script … script@@` emit their body **verbatim** (unescaped; guarded against a nested closing tag). Every other `@@`@ raw node **escapes** its Text body.
+
+```
+@@style .lead { color: red } style@@ → <style>.lead { color: red }</style>
+```
+
+### Standalone record / collection
+
+A node use whose body is **exactly** one record or collection literal renders as `<table class="wit-record">` / `<ul class="wit-collection">`. Ordinary record-arg syntax attaches records as **params**, so normal authoring rarely reaches this legacy path.
+
+## See also
+
+[Syntax](/docs/reference/syntax/)
+
+· [Tables](/docs/write/tables/) · [Data model](/docs/reference/data-model/) · [Errors](/docs/reference/errors/) · [Limitations](/docs/reference/limitations/).

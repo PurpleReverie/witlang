@@ -1,0 +1,17 @@
+=== html (exit 0) ===
+<article class="wit-doc"><h2>I — The Keeper</h2>
+<p><em>On the nature of attention</em></p>
+<p>For eleven days the lamp had burned untended.</p>
+<figure><figcaption>Uptime</figcaption>
+<strong>99.2%</strong><p> — target 99.5%</p>
+</figure>
+</article>
+
+=== md (exit 0) ===
+## I — The Keeper
+
+*On the nature of attention*
+
+For eleven days the lamp had burned untended.
+
+![— target 99.5%]()

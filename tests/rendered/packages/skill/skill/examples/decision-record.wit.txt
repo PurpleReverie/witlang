@@ -1,0 +1,60 @@
+=== html (exit 0) ===
+<article class="wit-doc"><h1>ADR 14 — Adopt Wit for project documentation</h1>
+<p><strong>Status</strong>: accepted · <strong>Date</strong>: 2026-03-14 · <strong>Authors</strong>: Mara Finch and Aldous Vane</p>
+<h2>Context</h2>
+<p>Our documentation has outgrown Markdown. Citations are increasingly
+informal, cross-references rot when sections move, and we now
+maintain three duplicate tables of contents across the handbook,
+the website, and the chapter PDFs.</p>
+<p>We need a markup language that lets us treat structure as data —
+so the same chapter list drives the TOC, the navigation, and the
+chapter bodies — and that supports an argument-map citation pattern
+without forcing every reference into a footnote.</p>
+<h2>Options considered</h2>
+<table></table>
+<h2>Decision</h2>
+<p>We adopt Wit. The argument-map citation pattern alone justifies the
+switch; the self-organising document layer (data drives content) is
+a substantial bonus for our multi-author manual.</p>
+<p>We commit to the v0.1.0 release and accept the smaller-community
+risk in exchange for the ergonomic gains.</p>
+<h2>Consequences</h2>
+<div data-type="callout" data-tone="info"><p>Authors will need a brief onboarding. The witlang/skill package
+ships a Claude Code skill that downstream agents and contributors
+can use to write idiomatic Wit.</p>
+</div>
+<div data-type="callout" data-tone="warn"><p>Editor support is currently limited to VS Code. Contributors using
+other editors will lack syntax highlighting and live errors until
+we ship plugins for them. Planned: 2026-Q3.</p>
+</div>
+<p>The legacy Markdown handbook stays where it is for now. New
+chapters will be authored in Wit; we&#39;ll migrate existing chapters
+opportunistically.</p>
+</article>
+
+=== md (exit 0) ===
+# ADR 14 — Adopt Wit for project documentation
+
+**Status**: accepted · **Date**: 2026-03-14 · **Authors**: Mara Finch and Aldous Vane
+
+## Context
+
+Our documentation has outgrown Markdown. Citations are increasingly informal, cross-references rot when sections move, and we now maintain three duplicate tables of contents across the handbook, the website, and the chapter PDFs.
+
+We need a markup language that lets us treat structure as data — so the same chapter list drives the TOC, the navigation, and the chapter bodies — and that supports an argument-map citation pattern without forcing every reference into a footnote.
+
+## Options considered
+
+## Decision
+
+We adopt Wit. The argument-map citation pattern alone justifies the switch; the self-organising document layer (data drives content) is a substantial bonus for our multi-author manual.
+
+We commit to the v0.1.0 release and accept the smaller-community risk in exchange for the ergonomic gains.
+
+## Consequences
+
+Authors will need a brief onboarding. The witlang/skill package ships a Claude Code skill that downstream agents and contributors can use to write idiomatic Wit.
+
+Editor support is currently limited to VS Code. Contributors using other editors will lack syntax highlighting and live errors until we ship plugins for them. Planned: 2026-Q3.
+
+The legacy Markdown handbook stays where it is for now. New chapters will be authored in Wit; we'll migrate existing chapters opportunistically.

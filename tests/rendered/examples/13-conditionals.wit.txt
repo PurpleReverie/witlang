@@ -1,0 +1,27 @@
+=== html (exit 0) ===
+<article class="wit-doc"><aside><p> Draft — do not distribute. </p>
+</aside>
+<p>Corresponding author: Aldous Vane, Dunmore Head Station.</p>
+<aside><p> Reviewed and approved for external circulation. </p>
+</aside>
+<table><caption>Operational stations</caption><thead><tr><th>Site</th><th>Status</th></tr>
+</thead>
+<tbody><tr><td>Dunmore Head</td><td>operational</td></tr>
+<tr><td>Ines Rock</td><td>operational</td></tr>
+</tbody>
+</table>
+</article>
+
+=== md (exit 0) ===
+> Draft — do not distribute.
+
+Corresponding author: Aldous Vane, Dunmore Head Station.
+
+> Reviewed and approved for external circulation.
+
+**Operational stations**
+
+| Site | Status |
+| --- | --- |
+| Dunmore Head | operational |
+| Ines Rock | operational |

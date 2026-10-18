@@ -1,0 +1,14 @@
+=== html (exit 0) ===
+<article class="wit-doc"><table><thead><tr><th>name</th><th>status</th></tr>
+</thead>
+<tbody><tr><td>Dunmore Head</td><td>operational</td></tr>
+<tr><td>Carrick Point</td><td>maintenance</td></tr>
+</tbody>
+</table>
+</article>
+
+=== md (exit 0) ===
+| name | status |
+| --- | --- |
+| Dunmore Head | operational |
+| Carrick Point | maintenance |

@@ -1,0 +1,8 @@
+=== html (exit 0) ===
+<article class="wit-doc"><p>
+The sea does not forgive forgetting.
+— coastal proverb</p>
+</article>
+
+=== md (exit 0) ===
+The sea does not forgive forgetting. — coastal proverb

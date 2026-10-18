@@ -1,0 +1,251 @@
+=== html (exit 0) ===
+<article class="wit-doc"><h1>CLI reference</h1>
+<p>The complete command-line contract: five subcommands, every flag, exit codes,
+diagnostics, and environment variables. Source: <code>packages/cli/src/*.ts</code>.</p>
+<h2>Synopsis</h2>
+<pre>wit parse &lt;file&gt;
+wit check &lt;file&gt;
+wit fmt &lt;file&gt; [-w|--write]
+wit build &lt;file&gt; [-o out.html|out.md|out.pdf] [--format html|md|pdf] [--raw | --fragment]
+                  [--sources wit.sources.json --allow-exec] [--env .env]
+wit tour &lt;file&gt;
+wit --version | --help</pre>
+<h2>Global</h2>
+<table><caption>Global flags</caption><thead><tr><th>Invocation</th><th>Result</th><th>Exit</th></tr>
+</thead>
+<tbody><tr><td>wit --help or -h</td><td>usage text</td><td>0</td></tr>
+<tr><td>wit --version or -v</td><td>prints 0.2.0</td><td>0</td></tr>
+<tr><td>unknown command</td><td>help on stderr</td><td>2</td></tr>
+</tbody>
+</table>
+<h2>wit parse</h2>
+<p>Parse a file and print its AST as pretty JSON. <strong>No flags.</strong></p>
+<table><caption>parse</caption><thead><tr><th>Outcome</th><th>Exit</th></tr>
+</thead>
+<tbody><tr><td>prints AST JSON</td><td>0</td></tr>
+<tr><td>parse error — diagnostic on stderr</td><td>1</td></tr>
+<tr><td>missing file argument</td><td>2</td></tr>
+</tbody>
+</table>
+<h2>wit check</h2>
+<p>Parse <strong>and</strong> resolve — a fast validity check. <strong>No flags.</strong> Does <strong>not</strong> expand or render; catches resolve-stage errors
+only.</p>
+<table><caption>check</caption><thead><tr><th>Outcome</th><th>Exit</th></tr>
+</thead>
+<tbody><tr><td>clean — prints ok and the path</td><td>0</td></tr>
+<tr><td>any stage error</td><td>1</td></tr>
+<tr><td>missing file argument</td><td>2</td></tr>
+</tbody>
+</table>
+<h2>wit fmt</h2>
+<p>Structural re-indent. Prints to stdout by default.</p>
+<table><caption>fmt</caption><thead><tr><th>Flag</th><th>Meaning</th><th>Default</th></tr>
+</thead>
+<tbody><tr><td>-w or --write</td><td>write in place; prints formatted or unchanged</td><td>stdout</td></tr>
+<tr><td>parse error</td><td>nothing written; exit 1</td><td>—</td></tr>
+</tbody>
+</table>
+<p>Preserves prose exactly and leaves raw double-at bodies, scripts, record and
+data values, and form-fill bodies verbatim. Missing file argument → exit 2.</p>
+<h2>wit build</h2>
+<p>The full pipeline: parse → load → resolve → expand → render.</p>
+<table><caption>build flags</caption><thead><tr><th>Flag</th><th>Argument</th><th>Meaning</th><th>Default</th></tr>
+</thead>
+<tbody><tr><td>-o or --out</td><td>a path</td><td>output file; format inferred from extension</td><td>stdout</td></tr>
+<tr><td>--format</td><td>html or md or pdf</td><td>explicit format overriding inference</td><td>html</td></tr>
+<tr><td>--fragment</td><td>none</td><td>bare wit-doc article only</td><td>off</td></tr>
+<tr><td>--raw</td><td>none</td><td>full document with reset-only CSS</td><td>off</td></tr>
+<tr><td>--sources</td><td>a json file</td><td>external-data source config</td><td>none</td></tr>
+<tr><td>--env</td><td>a dotenv file</td><td>merged into the env source and child env</td><td>none</td></tr>
+<tr><td>--allow-exec</td><td>none</td><td>permit running configured source programs</td><td>off</td></tr>
+</tbody>
+</table>
+<h3>Format inference</h3>
+<table><caption>Output format from extension</caption><thead><tr><th>Extension</th><th>Format</th></tr>
+</thead>
+<tbody><tr><td>.html or .htm</td><td>html</td></tr>
+<tr><td>.md or .markdown</td><td>md</td></tr>
+<tr><td>.pdf</td><td>pdf</td></tr>
+<tr><td>anything else</td><td>E_UNKNOWN_OUTPUT_FORMAT — exit 1</td></tr>
+</tbody>
+</table>
+<h3>--raw versus --fragment</h3>
+<p>If both are given, <code>--fragment</code> wins: the HTML options return early on <code>fragment</code> before checking <code>raw</code>. <code>--fragment</code>emits <code>&lt;article class=&quot;wit-doc&quot;&gt;</code> only; <code>--raw</code> emits a
+full document with a reset-only base for author-supplied styling; the default is
+a self-contained styled document (a Word-like house style).</p>
+<h3>PDF specifics</h3>
+<p>Requires <code>-o &lt;file.pdf&gt;</code> (else an error, exit 1). Drives a headless
+system Chrome or Chromium (candidate list in the source, or a <code>WIT_CHROME</code> override — the override wins with no fallback). Injects a <code>base href</code> (the document directory) so relative assets resolve; runs
+with a 60-second timeout; writes a temporary HTML then unlinks it. No Chrome →
+a helpful error, exit 1. Success → prints the written path.</p>
+<h2>wit tour</h2>
+<p>An indented AST tree plus an AST-coverage report.</p>
+<table><caption>tour</caption><thead><tr><th>Flag</th><th>Meaning</th></tr>
+</thead>
+<tbody><tr><td>--report</td><td>force report mode even on a non-TTY</td></tr>
+<tr><td>--no-report</td><td>tree only — for piping</td></tr>
+<tr><td>default</td><td>report on a TTY</td></tr>
+</tbody>
+</table>
+<p>The footer reports <code>AST kinds seen: X/Y</code> against the 24 known kinds,
+plus the <code>paramsSource</code> variants and <code>NodeDef</code> shapes seen.
+Overridable by <code>WIT_TOUR_REPORT=1</code> / <code>WIT_TOUR_NO_REPORT=1</code>.
+Unknown flag → exit 2. Checked output lives in <code>tests/integration/feature-tour.tour.txt</code>.</p>
+<h2>Cross-cutting</h2>
+<table><caption>Exit codes</caption><thead><tr><th>Exit code</th><th>Meaning</th></tr>
+</thead>
+<tbody><tr><td>0</td><td>success</td></tr>
+<tr><td>1</td><td>stage or IO error</td></tr>
+<tr><td>2</td><td>usage error</td></tr>
+</tbody>
+</table>
+<table><caption>Environment variables</caption><thead><tr><th>Env var</th><th>Effect</th></tr>
+</thead>
+<tbody><tr><td>WIT_CHROME</td><td>PDF browser override — no fallback</td></tr>
+<tr><td>WIT_DEBUG_COMMENTS=1</td><td>keep comments in the HTML render</td></tr>
+<tr><td>WIT_TOUR_REPORT / WIT_TOUR_NO_REPORT</td><td>force tour report mode</td></tr>
+</tbody>
+</table>
+<p>All diagnostics use <code>file:line:col: E_CODE: message</code>. See the <a href="/docs/reference/errors/">error catalogue</a>.</p>
+<h2>See also</h2>
+<a href="/docs/reference/config/">Config</a><p> · <a href="/docs/reference/errors/">Errors</a> · <a href="/docs/reference/api/">API</a> · <a href="/docs/build/cli/">CLI guide</a>.</p>
+</article>
+
+=== md (exit 0) ===
+# CLI reference
+
+The complete command-line contract: five subcommands, every flag, exit codes, diagnostics, and environment variables. Source: `packages/cli/src/*.ts`.
+
+## Synopsis
+
+```
+wit parse <file>
+wit check <file>
+wit fmt <file> [-w|--write]
+wit build <file> [-o out.html|out.md|out.pdf] [--format html|md|pdf] [--raw | --fragment]
+                  [--sources wit.sources.json --allow-exec] [--env .env]
+wit tour <file>
+wit --version | --help
+```
+
+## Global
+
+**Global flags**
+
+| Invocation | Result | Exit |
+| --- | --- | --- |
+| wit --help or -h | usage text | 0 |
+| wit --version or -v | prints 0.2.0 | 0 |
+| unknown command | help on stderr | 2 |
+
+## wit parse
+
+Parse a file and print its AST as pretty JSON. **No flags.**
+
+**parse**
+
+| Outcome | Exit |
+| --- | --- |
+| prints AST JSON | 0 |
+| parse error — diagnostic on stderr | 1 |
+| missing file argument | 2 |
+
+## wit check
+
+Parse **and** resolve — a fast validity check. **No flags.** Does **not** expand or render; catches resolve-stage errors only.
+
+**check**
+
+| Outcome | Exit |
+| --- | --- |
+| clean — prints ok and the path | 0 |
+| any stage error | 1 |
+| missing file argument | 2 |
+
+## wit fmt
+
+Structural re-indent. Prints to stdout by default.
+
+**fmt**
+
+| Flag | Meaning | Default |
+| --- | --- | --- |
+| -w or --write | write in place; prints formatted or unchanged | stdout |
+| parse error | nothing written; exit 1 | — |
+
+Preserves prose exactly and leaves raw double-at bodies, scripts, record and data values, and form-fill bodies verbatim. Missing file argument → exit 2.
+
+## wit build
+
+The full pipeline: parse → load → resolve → expand → render.
+
+**build flags**
+
+| Flag | Argument | Meaning | Default |
+| --- | --- | --- | --- |
+| -o or --out | a path | output file; format inferred from extension | stdout |
+| --format | html or md or pdf | explicit format overriding inference | html |
+| --fragment | none | bare wit-doc article only | off |
+| --raw | none | full document with reset-only CSS | off |
+| --sources | a json file | external-data source config | none |
+| --env | a dotenv file | merged into the env source and child env | none |
+| --allow-exec | none | permit running configured source programs | off |
+
+### Format inference
+
+**Output format from extension**
+
+| Extension | Format |
+| --- | --- |
+| .html or .htm | html |
+| .md or .markdown | md |
+| .pdf | pdf |
+| anything else | E_UNKNOWN_OUTPUT_FORMAT — exit 1 |
+
+### --raw versus --fragment
+
+If both are given, `--fragment` wins: the HTML options return early on `fragment` before checking `raw`. `--fragment`emits `<article class="wit-doc">` only; `--raw` emits a full document with a reset-only base for author-supplied styling; the default is a self-contained styled document (a Word-like house style).
+
+### PDF specifics
+
+Requires `-o <file.pdf>` (else an error, exit 1). Drives a headless system Chrome or Chromium (candidate list in the source, or a `WIT_CHROME` override — the override wins with no fallback). Injects a `base href` (the document directory) so relative assets resolve; runs with a 60-second timeout; writes a temporary HTML then unlinks it. No Chrome → a helpful error, exit 1. Success → prints the written path.
+
+## wit tour
+
+An indented AST tree plus an AST-coverage report.
+
+**tour**
+
+| Flag | Meaning |
+| --- | --- |
+| --report | force report mode even on a non-TTY |
+| --no-report | tree only — for piping |
+| default | report on a TTY |
+
+The footer reports `AST kinds seen: X/Y` against the 24 known kinds, plus the `paramsSource` variants and `NodeDef` shapes seen. Overridable by `WIT_TOUR_REPORT=1` / `WIT_TOUR_NO_REPORT=1`. Unknown flag → exit 2. Checked output lives in `tests/integration/feature-tour.tour.txt`.
+
+## Cross-cutting
+
+**Exit codes**
+
+| Exit code | Meaning |
+| --- | --- |
+| 0 | success |
+| 1 | stage or IO error |
+| 2 | usage error |
+
+**Environment variables**
+
+| Env var | Effect |
+| --- | --- |
+| WIT_CHROME | PDF browser override — no fallback |
+| WIT_DEBUG_COMMENTS=1 | keep comments in the HTML render |
+| WIT_TOUR_REPORT / WIT_TOUR_NO_REPORT | force tour report mode |
+
+All diagnostics use `file:line:col: E_CODE: message`. See the [error catalogue](/docs/reference/errors/).
+
+## See also
+
+[Config](/docs/reference/config/)
+
+· [Errors](/docs/reference/errors/) · [API](/docs/reference/api/) · [CLI guide](/docs/build/cli/).

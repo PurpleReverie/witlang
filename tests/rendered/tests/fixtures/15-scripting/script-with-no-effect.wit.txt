@@ -1,0 +1,5 @@
+=== html (exit 1) ===
+tests/fixtures/15-scripting/script-with-no-effect.wit:1:1: E_SCRIPT_ERROR: Script error in scriptBlock: paper missing
+
+=== md (exit 1) ===
+tests/fixtures/15-scripting/script-with-no-effect.wit:1:1: E_SCRIPT_ERROR: Script error in scriptBlock: paper missing

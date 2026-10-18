@@ -1,0 +1,5 @@
+=== html (exit 0) ===
+<article class="wit-doc"><img src="./lamp.png" alt="The keeper&#39;s lamp"></article>
+
+=== md (exit 0) ===
+![The keeper's lamp](./lamp.png)

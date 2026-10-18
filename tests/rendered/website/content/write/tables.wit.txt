@@ -1,0 +1,371 @@
+=== html (exit 0) ===
+<article class="wit-doc"><h1>Tables</h1>
+<p>A Wit table is one node. Hand it rows and it draws a full <code>&lt;table&gt;</code> — caption, header, body — with no grid of pipes to align.
+Rows can come as inline text, as a collection of records, or as <code><div style="display:flex;gap:1.5rem;align-items:flex-start;flex-wrap:wrap;margin:1.2em 0"></div>
+</code> / <code><div style="flex:1 1 0;min-width:0"></div>
+</code> child nodes when cells need links and emphasis. <code>table</code>is dispatched to a dedicated renderer, so it does not follow the generic id/class
+allowlist — the parameters below are the whole surface.</p>
+<h2>Which form?</h2>
+<table><caption>Pick a form</caption><thead><tr><th>You have</th><th>Use</th><th>Header comes from</th></tr>
+</thead>
+<tbody><tr><td>rows typed out as text</td><td>inline CSV</td><td>row 0 by default</td></tr>
+<tr><td>a collection + column order</td><td>schema-as-array</td><td>the schema keys</td></tr>
+<tr><td>a collection + custom labels</td><td>schema-as-record</td><td>the schema labels</td></tr>
+<tr><td>a collection and want auto columns</td><td>rows-by-ref</td><td>the first record&#39;s keys</td></tr>
+<tr><td>cells with links or emphasis</td><td>body form (row/col nodes)</td><td>first row unless header false</td></tr>
+</tbody>
+</table>
+<h2>Inline rows</h2>
+<p>Pass a list of rows in the <code>rows</code> parameter. Row 0 is the header; every
+later row is a body row. A <code>caption</code> rides above the table.</p>
+<pre>@table |rows [[Format, Extension], [Web page, .html], [Markdown, .md], [Print, .pdf]]| |caption Output formats|</pre>
+<p>Emits:</p>
+<pre>&lt;table&gt;&lt;caption&gt;Output formats&lt;/caption&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Format&lt;/th&gt;&lt;th&gt;Extension&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;Web page&lt;/td&gt;&lt;td&gt;.html&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Markdown&lt;/td&gt;&lt;td&gt;.md&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Print&lt;/td&gt;&lt;td&gt;.pdf&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;</pre>
+<p>Another, with the caption pipe closed before <code>table@</code>:</p>
+<pre>@table |rows [[Client, Hours], [One to One, 62.75], [Couple, 0.75]]| |caption Practicum| table@
+→ &lt;table&gt;&lt;caption&gt;Practicum&lt;/caption&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Client&lt;/th&gt;&lt;th&gt;Hours&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;One to One&lt;/td&gt;&lt;td&gt;62.75&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Couple&lt;/td&gt;&lt;td&gt;0.75&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;</pre>
+<strong>Fixture:</strong><p> <code>19-tables/inline-csv.wit</code>.</p>
+<p>Drop the header with <code>|header false|</code> — the first row becomes a
+plain body row:</p>
+<pre>@table |rows [[Web page, .html], [Markdown, .md]]| |header false|
+→ &lt;table&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;Web page&lt;/td&gt;&lt;td&gt;.html&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Markdown&lt;/td&gt;&lt;td&gt;.md&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;</pre>
+<strong>Fixture:</strong><p> <code>19-tables/no-header.wit</code>.</p>
+<aside class="note"><p> 💡 Inline cells split on commas, and a comma inside a cell
+can&#39;t be escaped — a stray comma makes an extra cell. Surrounding quotes render
+literally. Keep inline cell text comma-free, or use the body form below where each
+cell is its own node. </p>
+</aside>
+<h2>From a data collection</h2>
+<p>Point <code>rows</code> at a collection of records and each record becomes a row.
+With no schema, columns are auto-derived from the <strong>first record&#39;s keys</strong>.
+The renderer prefers the expander&#39;s typed collection over literal text.</p>
+<pre>#packages: [ { name - parser, role - reads source }, { name - runtime, role - resolves data } ]
+
+@table |rows @packages|</pre>
+<p>Emits headings <code>name</code> / <code>role</code> over the two records. A second
+example, with the full emit:</p>
+<pre>#sales: [ { region - West, total - 100 }, { region - East, total - 90 } ]
+
+@table |rows @sales| table@
+→ &lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;region&lt;/th&gt;&lt;th&gt;total&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;West&lt;/td&gt;&lt;td&gt;100&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;East&lt;/td&gt;&lt;td&gt;90&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;</pre>
+<aside class="note"><p>A <strong>raw</strong> <code>@@table</code> cannot resolve <code>|rows @sales|</code> — a raw body is a verbatim Text node, so
+resolve and expand never run on it and there is no typed collection to derive
+columns from. Use the ordinary <code>@table</code>. See <a href="/docs/reference/limitations/">limitations</a>.</p>
+</aside>
+<p>To choose and label the columns yourself, add a schema.</p>
+<h3>Schema-as-array (positional)</h3>
+<p>Schema keys pick record fields <strong>in order</strong> and become the headings;
+every row is data (no header consumed).</p>
+<pre>#sites: [{ name - Dunmore Head, status - operational }, { name - Carrick Point, status - maintenance }] !!
+
+@table |schema [name, status]| |rows @sites|</pre>
+<p>Emits headings <code>name</code> / <code>status</code> over the two records. <strong>Fixture:</strong> <code>19-tables/schema-array.wit</code>.</p>
+<h3>Schema-as-record (labelled)</h3>
+<p>The record <strong>key</strong> selects the field; the record <strong>value</strong> is the column heading.</p>
+<pre>@table |schema { name - Site, status - Status }| |rows [[Dunmore Head, operational], [Carrick Point, maintenance]]|</pre>
+<p>Emits headings <code>Site</code> / <code>Status</code> (not <code>name</code> / <code>status</code>). The same works pointing at a record collection — <code>|schema { name - Package, role - Role }|</code> over <code>@packages</code>. <strong>Fixture:</strong> <code>19-tables/schema-record.wit</code>.</p>
+<p>Loading the records from a file at build time works the same way; see <a href="/docs/guides/data/">Data</a>.</p>
+<h2>Rich cells: the body form</h2>
+<p>The only form whose cells hold <strong>rich content</strong> — links, emphasis,
+nested nodes — rather than plain strings. Leave off the <code>rows</code> parameter
+and the renderer reads the body: a <code>@row</code> per row, a <code>@col</code> per cell.</p>
+<pre>@table |caption Modules|
+  @row @col Module col@ @col Notes col@ row@
+  @row @col Parser col@ @col Reads *source*; see @a |href /docs/reference/syntax/| the syntax a@. col@ row@
+table@</pre>
+<p>Emits:</p>
+<pre>&lt;table&gt;&lt;caption&gt;Modules&lt;/caption&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Module&lt;/th&gt;&lt;th&gt;Notes&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;Parser&lt;/td&gt;&lt;td&gt;Reads &lt;strong&gt;source&lt;/strong&gt;; see &lt;a href=&quot;/docs/reference/syntax/&quot;&gt;the syntax&lt;/a&gt;.&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;</pre>
+<p>The first <code>@row</code> is the header — its cells render as <code>&lt;th&gt;</code> — unless you pass <code>header false</code>. A <code>@th</code> cell is always a header cell, even inside a body row. The
+HTML-style names <code>@tr</code> / <code>@td</code> / <code>@th</code> work as aliases for <code>@row</code> / <code>@col</code>, and the whole row
+can sit on one line: <code>@row @col a col@ @col b col@ row@</code>.</p>
+<p><code>@row</code> and <code>@col</code> are <strong>interchangeable</strong>:
+the outer node is the row, the inner one the cell, whichever keyword you use. So <code>@col @row a row@ @row b row@ col@</code> builds the same row as <code>@row @col a col@ @col b col@ row@</code>.</p>
+<h3>Data-driven rows with rich cells</h3>
+<p>This is the form the others can&#39;t reach: rows generated from data, with cells that
+still hold nodes. Wrap the <code>@row</code> line in <code>(each … as …)</code> and pull fields into each cell body.</p>
+<pre>#modules: [ { name - Parser, status - stable }, { name - Runtime, status - stable } ]
+
+@table |caption Modules|
+  @row @col Module col@ @col Status col@ row@
+  (each @modules as m)
+  @row @col @m.name col@ @col @em @m.status em@ col@ row@
+  (end)
+table@</pre>
+<p>Emits:</p>
+<pre>&lt;table&gt;&lt;caption&gt;Modules&lt;/caption&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Module&lt;/th&gt;&lt;th&gt;Status&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;Parser&lt;/td&gt;&lt;td&gt;&lt;em&gt;stable&lt;/em&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Runtime&lt;/td&gt;&lt;td&gt;&lt;em&gt;stable&lt;/em&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;</pre>
+<p>The header row stays fixed; the loop appends one body row per record. Put an <code>(if …)</code> inside the loop to filter which rows appear — here only the
+stable modules:</p>
+<pre>#modules: [ { name - Parser, status - stable }, { name - Sandbox, status - draft } ]
+
+@table |caption Stable modules|
+  @row @col Module col@ @col Status col@ row@
+  (each @modules as m)
+  (if @m.status is stable)
+  @row @col @m.name col@ @col @em @m.status em@ col@ row@
+  (end)
+  (end)
+table@</pre>
+<p>The draft row drops out; only Parser survives:</p>
+<pre>&lt;table&gt;&lt;caption&gt;Stable modules&lt;/caption&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Module&lt;/th&gt;&lt;th&gt;Status&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;Parser&lt;/td&gt;&lt;td&gt;&lt;em&gt;stable&lt;/em&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;</pre>
+<h2>One limitation: data resolves in the body, not in a parameter</h2>
+<p>A field reference resolves inside a cell <strong>body</strong> — <code>@col @m.name col@</code> works — but <strong>not inside a parameter</strong>. A link&#39;s <code>href</code> cannot yet be <code>@m.url</code>:</p>
+<pre>@col @a |href @m.url| @m.name a@ col@   ✗ the href is not resolved
+@col @a |href /modules/parser| @m.name a@ col@   ✓ literal href, data in the text</pre>
+<p>Keep every data-driven value in the cell body and write parameters as literals.</p>
+<h2>Header and caption controls</h2>
+<table><caption>Header controls</caption><thead><tr><th>Param</th><th>Effect</th></tr>
+</thead>
+<tbody><tr><td>caption text</td><td>prepends a caption element</td></tr>
+<tr><td>header false</td><td>no header row</td></tr>
+<tr><td>header N</td><td>use row index N as the header</td></tr>
+<tr><td>header [a b c</td></tr>
+<tr><td>explicit header cells — all rows become data</td></tr>
+</tbody>
+</table>
+<h2>Edge cases and value rules</h2>
+<table><caption>Edge cases</caption><thead><tr><th>Case</th><th>Behaviour</th><th>Fixture</th></tr>
+</thead>
+<tbody><tr><td>empty or missing rows</td><td>empty table element</td><td>19 empty</td></tr>
+<tr><td>multi-line cell content</td><td>preserved</td><td>19 multiline-cell</td></tr>
+<tr><td>number or boolean cell</td><td>String(value)</td><td>19 tables</td></tr>
+<tr><td>null cell</td><td>empty cell</td><td>19 tables</td></tr>
+<tr><td>comma inside a cell</td><td>splits the cell — avoid</td><td>verified</td></tr>
+<tr><td>quoting a cell</td><td>not supported inline — quotes stay literal</td><td>verified</td></tr>
+</tbody>
+</table>
+<pre>@table table@ → &lt;table&gt;&lt;/table&gt;</pre>
+<aside class="note"><p>Two boundaries worth knowing. <strong>Inline cells cannot be quoted or
+comma-escaped:</strong> a comma inside a cell splits it, and surrounding quotes
+render literally. <strong>CSV/TSV sources have no quoted-field handling</strong> (the delimited-source parser), so commas or tabs inside a field break
+rows there too; inline <code>|rows [...]|</code> uses the real collection
+parser and is unaffected by the source path.</p>
+</aside>
+<h2>Centering is theme, not renderer</h2>
+<p>The default HTML pathway centres tables via <code>.wit-doc table { border-collapse: collapse; margin: 1em auto }</code> in
+the theme. <code>--raw</code> ships a reset-only base, so it does not centre —
+add your own CSS. <strong>Fixture:</strong> <code>19-tables/*</code> and the theme.</p>
+<h2>See also</h2>
+<ul><li><a href="/docs/guides/logic/">Logic &amp; assembly</a> — <code>(each …)</code> and <code>(if …)</code> in full, the engine behind data-driven rows.</li>
+<li><a href="/docs/guides/data/">Data</a> — defining and loading the record collections a table reads.</li>
+<li><a href="/docs/reference/syntax/">Syntax reference</a> — every table parameter and the exact HTML it emits.</li>
+<li><a href="/docs/reference/data-model/">Data model</a> · <a href="/docs/reference/core-vocabulary/">Core vocabulary</a>.</li>
+</ul>
+</article>
+
+=== md (exit 0) ===
+# Tables
+
+A Wit table is one node. Hand it rows and it draws a full `<table>` — caption, header, body — with no grid of pipes to align. Rows can come as inline text, as a collection of records, or as `` / `` child nodes when cells need links and emphasis. `table`is dispatched to a dedicated renderer, so it does not follow the generic id/class allowlist — the parameters below are the whole surface.
+
+## Which form?
+
+**Pick a form**
+
+| You have | Use | Header comes from |
+| --- | --- | --- |
+| rows typed out as text | inline CSV | row 0 by default |
+| a collection + column order | schema-as-array | the schema keys |
+| a collection + custom labels | schema-as-record | the schema labels |
+| a collection and want auto columns | rows-by-ref | the first record's keys |
+| cells with links or emphasis | body form (row/col nodes) | first row unless header false |
+
+## Inline rows
+
+Pass a list of rows in the `rows` parameter. Row 0 is the header; every later row is a body row. A `caption` rides above the table.
+
+```
+@table |rows [[Format, Extension], [Web page, .html], [Markdown, .md], [Print, .pdf]]| |caption Output formats|
+```
+
+Emits:
+
+```
+<table><caption>Output formats</caption><thead><tr><th>Format</th><th>Extension</th></tr></thead><tbody><tr><td>Web page</td><td>.html</td></tr><tr><td>Markdown</td><td>.md</td></tr><tr><td>Print</td><td>.pdf</td></tr></tbody></table>
+```
+
+Another, with the caption pipe closed before `table@`:
+
+```
+@table |rows [[Client, Hours], [One to One, 62.75], [Couple, 0.75]]| |caption Practicum| table@
+→ <table><caption>Practicum</caption><thead><tr><th>Client</th><th>Hours</th></tr></thead><tbody><tr><td>One to One</td><td>62.75</td></tr><tr><td>Couple</td><td>0.75</td></tr></tbody></table>
+```
+
+**Fixture:**
+
+`19-tables/inline-csv.wit`.
+
+Drop the header with `|header false|` — the first row becomes a plain body row:
+
+```
+@table |rows [[Web page, .html], [Markdown, .md]]| |header false|
+→ <table><tbody><tr><td>Web page</td><td>.html</td></tr><tr><td>Markdown</td><td>.md</td></tr></tbody></table>
+```
+
+**Fixture:**
+
+`19-tables/no-header.wit`.
+
+> 💡 Inline cells split on commas, and a comma inside a cell can't be escaped — a stray comma makes an extra cell. Surrounding quotes render literally. Keep inline cell text comma-free, or use the body form below where each cell is its own node.
+
+## From a data collection
+
+Point `rows` at a collection of records and each record becomes a row. With no schema, columns are auto-derived from the **first record's keys**. The renderer prefers the expander's typed collection over literal text.
+
+```
+#packages: [ { name - parser, role - reads source }, { name - runtime, role - resolves data } ]
+
+@table |rows @packages|
+```
+
+Emits headings `name` / `role` over the two records. A second example, with the full emit:
+
+```
+#sales: [ { region - West, total - 100 }, { region - East, total - 90 } ]
+
+@table |rows @sales| table@
+→ <table><thead><tr><th>region</th><th>total</th></tr></thead><tbody><tr><td>West</td><td>100</td></tr><tr><td>East</td><td>90</td></tr></tbody></table>
+```
+
+> A **raw** `@@table` cannot resolve `|rows @sales|` — a raw body is a verbatim Text node, so resolve and expand never run on it and there is no typed collection to derive columns from. Use the ordinary `@table`. See [limitations](/docs/reference/limitations/).
+
+To choose and label the columns yourself, add a schema.
+
+### Schema-as-array (positional)
+
+Schema keys pick record fields **in order** and become the headings; every row is data (no header consumed).
+
+```
+#sites: [{ name - Dunmore Head, status - operational }, { name - Carrick Point, status - maintenance }] !!
+
+@table |schema [name, status]| |rows @sites|
+```
+
+Emits headings `name` / `status` over the two records. **Fixture:** `19-tables/schema-array.wit`.
+
+### Schema-as-record (labelled)
+
+The record **key** selects the field; the record **value** is the column heading.
+
+```
+@table |schema { name - Site, status - Status }| |rows [[Dunmore Head, operational], [Carrick Point, maintenance]]|
+```
+
+Emits headings `Site` / `Status` (not `name` / `status`). The same works pointing at a record collection — `|schema { name - Package, role - Role }|` over `@packages`. **Fixture:** `19-tables/schema-record.wit`.
+
+Loading the records from a file at build time works the same way; see [Data](/docs/guides/data/).
+
+## Rich cells: the body form
+
+The only form whose cells hold **rich content** — links, emphasis, nested nodes — rather than plain strings. Leave off the `rows` parameter and the renderer reads the body: a `@row` per row, a `@col` per cell.
+
+```
+@table |caption Modules|
+  @row @col Module col@ @col Notes col@ row@
+  @row @col Parser col@ @col Reads *source*; see @a |href /docs/reference/syntax/| the syntax a@. col@ row@
+table@
+```
+
+Emits:
+
+```
+<table><caption>Modules</caption><thead><tr><th>Module</th><th>Notes</th></tr></thead><tbody><tr><td>Parser</td><td>Reads <strong>source</strong>; see <a href="/docs/reference/syntax/">the syntax</a>.</td></tr></tbody></table>
+```
+
+The first `@row` is the header — its cells render as `<th>` — unless you pass `header false`. A `@th` cell is always a header cell, even inside a body row. The HTML-style names `@tr` / `@td` / `@th` work as aliases for `@row` / `@col`, and the whole row can sit on one line: `@row @col a col@ @col b col@ row@`.
+
+`@row` and `@col` are **interchangeable**: the outer node is the row, the inner one the cell, whichever keyword you use. So `@col @row a row@ @row b row@ col@` builds the same row as `@row @col a col@ @col b col@ row@`.
+
+### Data-driven rows with rich cells
+
+This is the form the others can't reach: rows generated from data, with cells that still hold nodes. Wrap the `@row` line in `(each … as …)` and pull fields into each cell body.
+
+```
+#modules: [ { name - Parser, status - stable }, { name - Runtime, status - stable } ]
+
+@table |caption Modules|
+  @row @col Module col@ @col Status col@ row@
+  (each @modules as m)
+  @row @col @m.name col@ @col @em @m.status em@ col@ row@
+  (end)
+table@
+```
+
+Emits:
+
+```
+<table><caption>Modules</caption><thead><tr><th>Module</th><th>Status</th></tr></thead><tbody><tr><td>Parser</td><td><em>stable</em></td></tr><tr><td>Runtime</td><td><em>stable</em></td></tr></tbody></table>
+```
+
+The header row stays fixed; the loop appends one body row per record. Put an `(if …)` inside the loop to filter which rows appear — here only the stable modules:
+
+```
+#modules: [ { name - Parser, status - stable }, { name - Sandbox, status - draft } ]
+
+@table |caption Stable modules|
+  @row @col Module col@ @col Status col@ row@
+  (each @modules as m)
+  (if @m.status is stable)
+  @row @col @m.name col@ @col @em @m.status em@ col@ row@
+  (end)
+  (end)
+table@
+```
+
+The draft row drops out; only Parser survives:
+
+```
+<table><caption>Stable modules</caption><thead><tr><th>Module</th><th>Status</th></tr></thead><tbody><tr><td>Parser</td><td><em>stable</em></td></tr></tbody></table>
+```
+
+## One limitation: data resolves in the body, not in a parameter
+
+A field reference resolves inside a cell **body** — `@col @m.name col@` works — but **not inside a parameter**. A link's `href` cannot yet be `@m.url`:
+
+```
+@col @a |href @m.url| @m.name a@ col@   ✗ the href is not resolved
+@col @a |href /modules/parser| @m.name a@ col@   ✓ literal href, data in the text
+```
+
+Keep every data-driven value in the cell body and write parameters as literals.
+
+## Header and caption controls
+
+**Header controls**
+
+| Param | Effect |
+| --- | --- |
+| caption text | prepends a caption element |
+| header false | no header row |
+| header N | use row index N as the header |
+| header [a b c |  |
+| explicit header cells — all rows become data |  |
+
+## Edge cases and value rules
+
+**Edge cases**
+
+| Case | Behaviour | Fixture |
+| --- | --- | --- |
+| empty or missing rows | empty table element | 19 empty |
+| multi-line cell content | preserved | 19 multiline-cell |
+| number or boolean cell | String(value) | 19 tables |
+| null cell | empty cell | 19 tables |
+| comma inside a cell | splits the cell — avoid | verified |
+| quoting a cell | not supported inline — quotes stay literal | verified |
+
+```
+@table table@ → <table></table>
+```
+
+> Two boundaries worth knowing. **Inline cells cannot be quoted or comma-escaped:** a comma inside a cell splits it, and surrounding quotes render literally. **CSV/TSV sources have no quoted-field handling** (the delimited-source parser), so commas or tabs inside a field break rows there too; inline `|rows [...]|` uses the real collection parser and is unaffected by the source path.
+
+## Centering is theme, not renderer
+
+The default HTML pathway centres tables via `.wit-doc table { border-collapse: collapse; margin: 1em auto }` in the theme. `--raw` ships a reset-only base, so it does not centre — add your own CSS. **Fixture:** `19-tables/*` and the theme.
+
+## See also
+
+- [Logic & assembly](/docs/guides/logic/) — `(each …)` and `(if …)` in full, the engine behind data-driven rows.
+- [Data](/docs/guides/data/) — defining and loading the record collections a table reads.
+- [Syntax reference](/docs/reference/syntax/) — every table parameter and the exact HTML it emits.
+- [Data model](/docs/reference/data-model/) · [Core vocabulary](/docs/reference/core-vocabulary/).

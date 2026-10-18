@@ -1,0 +1,5 @@
+=== html (exit 1) ===
+tests/fixtures/20-opaque-node/user-defined-wrapper.wit:2:24: E_UNRESOLVED_REFERENCE: Missing required capture "content" at @content
+
+=== md (exit 1) ===
+tests/fixtures/20-opaque-node/user-defined-wrapper.wit:2:24: E_UNRESOLVED_REFERENCE: Missing required capture "content" at @content

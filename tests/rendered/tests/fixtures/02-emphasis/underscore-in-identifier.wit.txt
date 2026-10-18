@@ -1,0 +1,6 @@
+=== html (exit 0) ===
+<article class="wit-doc"><p>The variable snake_case_word appeared three times in the listing.</p>
+</article>
+
+=== md (exit 0) ===
+The variable snake_case_word appeared three times in the listing.

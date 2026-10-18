@@ -11,5 +11,8 @@
     "tsBuildInfoFile": "./tsconfig.tsbuildinfo"
   },
   "include": ["./**/*.ts"],
-  "references": [{ "path": "../../packages/parser" }]
+  "references": [
+    { "path": "../../packages/parser" },
+    { "path": "../../packages/cli" }
+  ]
 }

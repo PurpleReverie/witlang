@@ -1,0 +1,9 @@
+=== html (exit 0) ===
+<article class="wit-doc"><h1>The Lamp</h1>
+<h2>The Keeper</h2>
+</article>
+
+=== md (exit 0) ===
+# The Lamp
+
+## The Keeper

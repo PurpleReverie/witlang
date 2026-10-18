@@ -1,0 +1,183 @@
+=== html (exit 0) ===
+<article class="wit-doc"><h1>Data model</h1>
+<p>The value system that data-defs, records, collections, captures, and <code>load</code> all share: six value kinds, their JSON mapping, access paths,
+conditions, and text coercion. Source: <code>packages/parser/src/ast.ts</code>.</p>
+<h2>The six DataValue kinds</h2>
+<table><caption>DataValue kinds</caption><thead><tr><th>Kind</th><th>Literal form</th><th>Standalone render</th></tr>
+</thead>
+<tbody><tr><td>stringValue</td><td>prose or a quoted string</td><td>escaped text</td></tr>
+<tr><td>numberValue</td><td>42 or 3.14</td><td>the number as text</td></tr>
+<tr><td>booleanValue</td><td>true or false</td><td>true or false as text</td></tr>
+<tr><td>nullValue</td><td></td><td>empty in a table cell</td></tr>
+<tr><td>record</td><td>a brace map</td><td>a wit-record table</td></tr>
+<tr><td>collection</td><td>a bracket list</td><td>a wit-collection list</td></tr>
+</tbody>
+</table>
+<pre>#title: Field notes          ~ stringValue
+#count: 42                    ~ numberValue
+#draft: true                  ~ booleanValue
+#note: null                   ~ nullValue
+#site: { name - Docs, year - 2026 }   ~ record
+#tags: [ ref, spec, wit ]     ~ collection</pre>
+<p>Records carry an ordered <code>fields</code> list of key/value pairs; collections
+carry an ordered <code>items</code> list. Data-def records need the <strong>hyphen</strong> delimiter; the colon form is call-site only.</p>
+<h2>Access paths</h2>
+<p>A dotted lookup selects a field. Access is <strong>fuzzy</strong>: camelCase,
+snake_case, and spaced keys all match.</p>
+<pre>#person: { firstName - Ada, role - Author }
+
+Name is @person.first_name → Name is Ada</pre>
+<aside class="note"><strong>Numeric index access renders unresolved.</strong><p> Verified: <code>@tags.0</code> and <code>@findings.0.claim</code> both emit <code>&lt;span class=&quot;wit-unresolved&quot;&gt;</code> in the current build. Reach into a
+collection with <code>(each)</code> (below) or feed it to <code>@table |rows @ref|</code> instead. See <a href="/docs/reference/limitations/">limitations</a>.</p>
+</aside>
+<h2>Iteration</h2>
+<p><code>(each @collection as item) … (end)</code> binds each element to <code>item</code>. Inside the loop, reference it with <code>@item</code> (a
+bare reference), or <code>@item.field</code> for a record field — <strong>not</strong> <code>::item::</code> (that is capture interpolation, a
+different mechanism).</p>
+<pre>#hands: [ { name - Marlow }, { name - Singleton } ]
+
+@ul
+(each @hands as item) @li @item.name li@ (end)
+ul@</pre>
+<p>Iterating a non-collection raises <code>E_NOT_ITERABLE</code>. <strong>Fixture:</strong> <code>13-iteration/*</code>.</p>
+<h2>Conditions</h2>
+<p>The test in an <code>(if …)</code> is either existence or a comparison.</p>
+<table><caption>Condition forms</caption><thead><tr><th>Form</th><th>True when</th></tr>
+</thead>
+<tbody><tr><td>if path</td><td>the path resolves to a value</td></tr>
+<tr><td>if path is X</td><td>the value equals X — identity</td></tr>
+<tr><td>if path equals X</td><td>the value equals X — comparison</td></tr>
+</tbody>
+</table>
+<pre>(if @author) By @author.name (end)
+(if @status is shipped) Live (else) Draft (end)</pre>
+<strong>Fixture:</strong><p> <code>12-conditionals/*</code>.</p>
+<h2>JSON to Wit mapping</h2>
+<p>The only shape that crosses the <code>load</code> seam.</p>
+<table><caption>JSON to Wit</caption><thead><tr><th>JSON</th><th>Wit value</th></tr>
+</thead>
+<tbody><tr><td>object</td><td>record</td></tr>
+<tr><td>array</td><td>collection</td></tr>
+<tr><td>string</td><td>stringValue</td></tr>
+<tr><td>number</td><td>numberValue</td></tr>
+<tr><td>boolean</td><td>booleanValue</td></tr>
+<tr><td>null or undefined</td><td>nullValue</td></tr>
+</tbody>
+</table>
+<h2>Text coercion</h2>
+<p>When a value is placed in text (a table cell or inline), it is coerced:
+number and boolean → their string form; <code>nullValue</code> → an empty string.</p>
+<h2>typedValue</h2>
+<p>A capture param carries a shape-probed <code>typedValue</code> when it <strong>looks like</strong> a collection, record, or scalar literal; pure prose
+keeps only its string value. This is what lets <code>|rows @ref|</code> and
+typed captures work — the table renderer reads <code>typedValue</code>.</p>
+<h2>See also</h2>
+<a href="/docs/reference/syntax/">Syntax</a><p> · <a href="/docs/write/tables/">Tables</a> · <a href="/docs/reference/config/">Config</a> · <a href="/docs/reference/limitations/">Limitations</a>.</p>
+</article>
+
+=== md (exit 0) ===
+# Data model
+
+The value system that data-defs, records, collections, captures, and `load` all share: six value kinds, their JSON mapping, access paths, conditions, and text coercion. Source: `packages/parser/src/ast.ts`.
+
+## The six DataValue kinds
+
+**DataValue kinds**
+
+| Kind | Literal form | Standalone render |
+| --- | --- | --- |
+| stringValue | prose or a quoted string | escaped text |
+| numberValue | 42 or 3.14 | the number as text |
+| booleanValue | true or false | true or false as text |
+| nullValue |  | empty in a table cell |
+| record | a brace map | a wit-record table |
+| collection | a bracket list | a wit-collection list |
+
+```
+#title: Field notes          ~ stringValue
+#count: 42                    ~ numberValue
+#draft: true                  ~ booleanValue
+#note: null                   ~ nullValue
+#site: { name - Docs, year - 2026 }   ~ record
+#tags: [ ref, spec, wit ]     ~ collection
+```
+
+Records carry an ordered `fields` list of key/value pairs; collections carry an ordered `items` list. Data-def records need the **hyphen** delimiter; the colon form is call-site only.
+
+## Access paths
+
+A dotted lookup selects a field. Access is **fuzzy**: camelCase, snake_case, and spaced keys all match.
+
+```
+#person: { firstName - Ada, role - Author }
+
+Name is @person.first_name → Name is Ada
+```
+
+> **Numeric index access renders unresolved.**
+>
+> Verified: `@tags.0` and `@findings.0.claim` both emit `<span class="wit-unresolved">` in the current build. Reach into a collection with `(each)` (below) or feed it to `@table |rows @ref|` instead. See [limitations](/docs/reference/limitations/).
+
+## Iteration
+
+`(each @collection as item) … (end)` binds each element to `item`. Inside the loop, reference it with `@item` (a bare reference), or `@item.field` for a record field — **not** `::item::` (that is capture interpolation, a different mechanism).
+
+```
+#hands: [ { name - Marlow }, { name - Singleton } ]
+
+@ul
+(each @hands as item) @li @item.name li@ (end)
+ul@
+```
+
+Iterating a non-collection raises `E_NOT_ITERABLE`. **Fixture:** `13-iteration/*`.
+
+## Conditions
+
+The test in an `(if …)` is either existence or a comparison.
+
+**Condition forms**
+
+| Form | True when |
+| --- | --- |
+| if path | the path resolves to a value |
+| if path is X | the value equals X — identity |
+| if path equals X | the value equals X — comparison |
+
+```
+(if @author) By @author.name (end)
+(if @status is shipped) Live (else) Draft (end)
+```
+
+**Fixture:**
+
+`12-conditionals/*`.
+
+## JSON to Wit mapping
+
+The only shape that crosses the `load` seam.
+
+**JSON to Wit**
+
+| JSON | Wit value |
+| --- | --- |
+| object | record |
+| array | collection |
+| string | stringValue |
+| number | numberValue |
+| boolean | booleanValue |
+| null or undefined | nullValue |
+
+## Text coercion
+
+When a value is placed in text (a table cell or inline), it is coerced: number and boolean → their string form; `nullValue` → an empty string.
+
+## typedValue
+
+A capture param carries a shape-probed `typedValue` when it **looks like** a collection, record, or scalar literal; pure prose keeps only its string value. This is what lets `|rows @ref|` and typed captures work — the table renderer reads `typedValue`.
+
+## See also
+
+[Syntax](/docs/reference/syntax/)
+
+· [Tables](/docs/write/tables/) · [Config](/docs/reference/config/) · [Limitations](/docs/reference/limitations/).

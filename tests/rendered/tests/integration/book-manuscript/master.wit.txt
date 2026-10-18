@@ -1,0 +1,5 @@
+=== html (exit 1) ===
+tests/integration/book-manuscript/master.wit:6:1: E_UNRESOLVED_REFERENCE: Unresolved reference @chapterheader
+
+=== md (exit 1) ===
+tests/integration/book-manuscript/master.wit:6:1: E_UNRESOLVED_REFERENCE: Unresolved reference @chapterheader

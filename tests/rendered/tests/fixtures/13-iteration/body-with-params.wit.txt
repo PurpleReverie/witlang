@@ -1,0 +1,5 @@
+=== html (exit 1) ===
+tests/fixtures/13-iteration/body-with-params.wit:3:23: E_UNRESOLVED_REFERENCE: Unresolved reference @watch
+
+=== md (exit 1) ===
+tests/fixtures/13-iteration/body-with-params.wit:3:23: E_UNRESOLVED_REFERENCE: Unresolved reference @watch

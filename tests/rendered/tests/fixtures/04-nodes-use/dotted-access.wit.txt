@@ -1,0 +1,5 @@
+=== html (exit 1) ===
+tests/fixtures/04-nodes-use/dotted-access.wit:1:14: E_UNRESOLVED_REFERENCE: Unresolved reference @book
+
+=== md (exit 1) ===
+tests/fixtures/04-nodes-use/dotted-access.wit:1:14: E_UNRESOLVED_REFERENCE: Unresolved reference @book

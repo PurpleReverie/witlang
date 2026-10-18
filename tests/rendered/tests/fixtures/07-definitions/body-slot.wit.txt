@@ -1,0 +1,5 @@
+=== html (exit 1) ===
+tests/fixtures/07-definitions/body-slot.wit:2:1: E_UNRESOLVED_REFERENCE: Unresolved reference @panel
+
+=== md (exit 1) ===
+tests/fixtures/07-definitions/body-slot.wit:2:1: E_UNRESOLVED_REFERENCE: Unresolved reference @panel

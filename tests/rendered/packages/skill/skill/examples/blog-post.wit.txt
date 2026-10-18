@@ -1,0 +1,44 @@
+=== html (exit 0) ===
+<article class="wit-doc"><h1>Why I Like Lighthouses</h1>
+<p>By Mara Finch · 2026-03-14 · 5 min</p>
+<p>Lighthouses signal <strong>safety</strong> across the <em>darkest</em> nights. The keepers
+who tended them performed a kind of attention I find moving:
+a slow, vigilant practice over conditions no one else could see.</p>
+<div data-type="callout" data-tone="info"><p>First-order Fresnel lenses were the most powerful; second-order —
+typical of harbour lights — were small enough for one keeper to
+maintain through a quiet watch.</p>
+</div>
+<p>The principle is simple. A single oil lamp at the centre of a Fresnel
+lens, focused through concentric prisms, throws a beam visible
+twenty miles to sea. As 
+Weil, <em>Gravity and Grace</em> (1952), p. 117. argued, attention is the
+rarest form of generosity, and the keeper&#39;s work was precisely that:
+a generous expenditure of attention over hours nobody would notice
+unless the lamp went out.</p>
+<div data-type="pull_quote"><p>Attention is the rarest form of generosity.</p>
+</div>
+<p>Berger complicates the picture 
+Berger, <em>Ways of Seeing</em> (1972), p. 9. by insisting that
+we never look at one thing alone — the act of looking is laden with
+the histories of prior looking, with what the looker expects to find.
+The keeper&#39;s attention is no exception: it carries the weight of
+every night before, and a duty to every night after.</p>
+<p>The lamps are mostly automated now. Something is lost.</p>
+</article>
+
+=== md (exit 0) ===
+# Why I Like Lighthouses
+
+By Mara Finch · 2026-03-14 · 5 min
+
+Lighthouses signal **safety** across the *darkest* nights. The keepers who tended them performed a kind of attention I find moving: a slow, vigilant practice over conditions no one else could see.
+
+First-order Fresnel lenses were the most powerful; second-order — typical of harbour lights — were small enough for one keeper to maintain through a quiet watch.
+
+The principle is simple. A single oil lamp at the centre of a Fresnel lens, focused through concentric prisms, throws a beam visible twenty miles to sea. As Weil, *Gravity and Grace* (1952), p. 117. argued, attention is the rarest form of generosity, and the keeper's work was precisely that: a generous expenditure of attention over hours nobody would notice unless the lamp went out.
+
+Attention is the rarest form of generosity.
+
+Berger complicates the picture Berger, *Ways of Seeing* (1972), p. 9. by insisting that we never look at one thing alone — the act of looking is laden with the histories of prior looking, with what the looker expects to find. The keeper's attention is no exception: it carries the weight of every night before, and a duty to every night after.
+
+The lamps are mostly automated now. Something is lost.

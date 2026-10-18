@@ -1,0 +1,9 @@
+=== html (exit 0) ===
+<article class="wit-doc"><p>Body intro paragraph.</p>
+<h1>inline heading</h1>
+</article>
+
+=== md (exit 0) ===
+Body intro paragraph.
+
+# inline heading

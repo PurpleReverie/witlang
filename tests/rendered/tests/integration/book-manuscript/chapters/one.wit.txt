@@ -1,0 +1,5 @@
+=== html (exit 1) ===
+tests/integration/book-manuscript/chapters/one.wit:4:8: E_UNRESOLVED_REFERENCE: Unresolved reference @tocrow
+
+=== md (exit 1) ===
+tests/integration/book-manuscript/chapters/one.wit:4:8: E_UNRESOLVED_REFERENCE: Unresolved reference @tocrow

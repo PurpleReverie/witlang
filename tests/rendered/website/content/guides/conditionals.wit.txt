@@ -1,0 +1,141 @@
+=== html (exit 0) ===
+<article class="wit-doc"><h1>Conditionals</h1>
+<p>A conditional shows content only when the data agrees. <code>(if @path is
+value) … (end)</code> compares; <code>(if @path) … (end)</code> tests
+truthiness. Use them for status banners, draft asides, and gated variants.</p>
+<aside class="note"><p> 💡 Statements are whitespace-delimited: <code>(if …)</code>, <code>(each …)</code>, and <code>(end)</code> are recognised only when the <code>(</code> follows whitespace or the start of a line. Keep a space or newline between adjacent statements — see the last section. </p>
+</aside>
+<h2>Comparison</h2>
+<pre>#book: { status - draft }
+
+(if @book.status is draft) DRAFT WATERMARK (end)</pre>
+<p>That renders the watermark. The comparison keyword is <strong>is</strong> or <strong>equals</strong> — they are <strong>exact synonyms</strong>. There is <strong>no</strong> other operator: no <code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&gt;</code>, and no <code>not</code>, <code>and</code>, <code>or</code>, or <code>contains</code>.</p>
+<h2>Equality coerces to strings</h2>
+<p>The right-hand side is a bareword or number, and equality stringifies both
+sides. So a number compares equal to its digits:</p>
+<pre>#meter: { value - 99 }
+
+(if @meter.value is 99) ON TARGET (end)</pre>
+<p>That is <strong>true</strong> — the number <code>99</code> stringifies to <code>99</code>. A record or collection
+stringifies to the empty string, so a container never equals a literal
+(compare-against-string).</p>
+<h2>Existence and truthiness</h2>
+<p>Drop the operator to test whether a value is present and truthy:</p>
+<pre>#book: { flag - true }
+
+(if @book.flag) TRUTHY (end)</pre>
+<p> The <strong>falsy set</strong> is: missing or
+unresolved, the empty string, the string <code>false</code>, the number <code>0</code>, boolean <code>false</code>, null, an empty record <code>{}</code>,
+and an empty collection <code>[]</code>. Everything else is truthy.</p>
+<h2>Else, empties, and nesting</h2>
+<p>An <code>(else)</code> branch is optional:</p>
+<pre>#book: { status - draft }
+
+(if @book.status equals final) FINAL (else) NOT FINAL (end)</pre>
+<p>That renders <code>NOT FINAL</code>. Empty then
+or else branches are legal no-ops (empty-then-body, empty-else-body), and ifs
+nest with their own <code>(end)</code>:</p>
+<pre>(if @lamp.lit)
+  (if @lamp.oil is full) BRIGHT (end)
+(end)</pre>
+<p>(nested-ifs; if-end-basic for the plain then-only form.)</p>
+<h2>The glued-statement gotcha</h2>
+<p>Because statements need whitespace before the <code>(</code>, a statement glued
+to a preceding <code>)</code> is <strong>not recognised</strong> and renders
+literally:</p>
+<pre>(each @xs as x)(if @x is a)Y(end)(end)   ~ inner (if …) prints as text
+(each @xs as x) (if @x is a) Y (end) (end)   ~ works</pre>
+<p> Always separate adjacent statements with a space or newline.</p>
+<h2>Common mistakes</h2>
+<ul><li>Reaching for <code>contains</code>, <code>&lt;</code>, <code>&gt;</code>, <code>and</code>, or <code>or</code> — none exist.</li>
+<li>Comparing a whole record to a literal — a container stringifies to empty and
+never matches.</li>
+<li>Gluing <code>(if</code> to a preceding <code>)</code> — keep a space.</li>
+</ul>
+<h2>See also</h2>
+<a href="/docs/guides/iteration/">Iteration</a><p> · <a href="/docs/guides/data/">Data access</a> · <a href="/docs/guides/data/">Type-classified scalars</a> · <a href="/docs/guides/faceted/">Faceted content</a> · <a href="/docs/guides/gotchas/">Gotchas</a></p>
+</article>
+
+=== md (exit 0) ===
+# Conditionals
+
+A conditional shows content only when the data agrees. `(if @path is value) … (end)` compares; `(if @path) … (end)` tests truthiness. Use them for status banners, draft asides, and gated variants.
+
+> 💡 Statements are whitespace-delimited: `(if …)`, `(each …)`, and `(end)` are recognised only when the `(` follows whitespace or the start of a line. Keep a space or newline between adjacent statements — see the last section.
+
+## Comparison
+
+```
+#book: { status - draft }
+
+(if @book.status is draft) DRAFT WATERMARK (end)
+```
+
+That renders the watermark. The comparison keyword is **is** or **equals** — they are **exact synonyms**. There is **no** other operator: no `==`, `!=`, `<`, `>`, and no `not`, `and`, `or`, or `contains`.
+
+## Equality coerces to strings
+
+The right-hand side is a bareword or number, and equality stringifies both sides. So a number compares equal to its digits:
+
+```
+#meter: { value - 99 }
+
+(if @meter.value is 99) ON TARGET (end)
+```
+
+That is **true** — the number `99` stringifies to `99`. A record or collection stringifies to the empty string, so a container never equals a literal (compare-against-string).
+
+## Existence and truthiness
+
+Drop the operator to test whether a value is present and truthy:
+
+```
+#book: { flag - true }
+
+(if @book.flag) TRUTHY (end)
+```
+
+The **falsy set** is: missing or unresolved, the empty string, the string `false`, the number `0`, boolean `false`, null, an empty record `{}`, and an empty collection `[]`. Everything else is truthy.
+
+## Else, empties, and nesting
+
+An `(else)` branch is optional:
+
+```
+#book: { status - draft }
+
+(if @book.status equals final) FINAL (else) NOT FINAL (end)
+```
+
+That renders `NOT FINAL`. Empty then or else branches are legal no-ops (empty-then-body, empty-else-body), and ifs nest with their own `(end)`:
+
+```
+(if @lamp.lit)
+  (if @lamp.oil is full) BRIGHT (end)
+(end)
+```
+
+(nested-ifs; if-end-basic for the plain then-only form.)
+
+## The glued-statement gotcha
+
+Because statements need whitespace before the `(`, a statement glued to a preceding `)` is **not recognised** and renders literally:
+
+```
+(each @xs as x)(if @x is a)Y(end)(end)   ~ inner (if …) prints as text
+(each @xs as x) (if @x is a) Y (end) (end)   ~ works
+```
+
+Always separate adjacent statements with a space or newline.
+
+## Common mistakes
+
+- Reaching for `contains`, `<`, `>`, `and`, or `or` — none exist.
+- Comparing a whole record to a literal — a container stringifies to empty and never matches.
+- Gluing `(if` to a preceding `)` — keep a space.
+
+## See also
+
+[Iteration](/docs/guides/iteration/)
+
+· [Data access](/docs/guides/data/) · [Type-classified scalars](/docs/guides/data/) · [Faceted content](/docs/guides/faceted/) · [Gotchas](/docs/guides/gotchas/)

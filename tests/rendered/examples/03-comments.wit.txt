@@ -1,0 +1,26 @@
+=== html (exit 0) ===
+<article class="wit-doc"><p>The lighthouse was commissioned in 1847.</p>
+<p>He served thirty-one years.</p>
+<p>The bell  rang on the hour.</p>
+<p>The keeper, Aldous Vane , was thirty-one years at post.</p>
+<p>For eleven days the lamp had burned untended.</p>
+<p>The crossing took ~5 minutes.
+He smiled ~half-heartedly~ at the lamp.
+The estimate, x ~ y, held within tolerance.</p>
+<p> and then prose resumes.</p>
+</article>
+
+=== md (exit 0) ===
+The lighthouse was commissioned in 1847.
+
+He served thirty-one years.
+
+The bell rang on the hour.
+
+The keeper, Aldous Vane , was thirty-one years at post.
+
+For eleven days the lamp had burned untended.
+
+The crossing took ~5 minutes. He smiled ~half-heartedly~ at the lamp. The estimate, x ~ y, held within tolerance.
+
+and then prose resumes.

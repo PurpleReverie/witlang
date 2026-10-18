@@ -1,0 +1,15 @@
+=== html (exit 0) ===
+<article class="wit-doc"><p>&gt; she said, and the word hung in the air like a held breath.</p>
+<p>* the asterisk leading this line is just a typographic flourish, not a bullet.</p>
+<p>- and the hyphen here is a dash the writer left in, not a list marker.</p>
+<p>1. The first time he wrote a number followed by a period, nothing happened.</p>
+</article>
+
+=== md (exit 0) ===
+> she said, and the word hung in the air like a held breath.
+
+* the asterisk leading this line is just a typographic flourish, not a bullet.
+
+- and the hyphen here is a dash the writer left in, not a list marker.
+
+1. The first time he wrote a number followed by a period, nothing happened.

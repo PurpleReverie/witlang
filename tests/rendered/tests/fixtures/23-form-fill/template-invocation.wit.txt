@@ -1,0 +1,6 @@
+=== html (exit 0) ===
+<article class="wit-doc"><p> Smith (2024) </p>
+</article>
+
+=== md (exit 0) ===
+Smith (2024)

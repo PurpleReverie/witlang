@@ -1,0 +1,5 @@
+=== html (exit 1) ===
+tests/fixtures/06-parameters-pipes/hyphen-multi-word-key.wit:1:1: E_UNRESOLVED_REFERENCE: Unresolved reference @panel
+
+=== md (exit 1) ===
+tests/fixtures/06-parameters-pipes/hyphen-multi-word-key.wit:1:1: E_UNRESOLVED_REFERENCE: Unresolved reference @panel

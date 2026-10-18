@@ -1,0 +1,5 @@
+=== html (exit 1) ===
+tests/fixtures/15-scripting/lh-inject-into-node.wit:6:1: E_UNRESOLVED_REFERENCE: Unresolved reference @paper-stats
+
+=== md (exit 1) ===
+tests/fixtures/15-scripting/lh-inject-into-node.wit:6:1: E_UNRESOLVED_REFERENCE: Unresolved reference @paper-stats

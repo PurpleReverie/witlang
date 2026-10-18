@@ -1,0 +1,133 @@
+=== html (exit 0) ===
+<article class="wit-doc"><h1>Interpolation &amp; captures</h1>
+<p>Wit has two substitution mechanisms, and keeping them straight is the single
+most common point of confusion. <strong>Captures</strong> — <code>::name::</code> and the body slot <code>...</code> — carry <strong>rich markup</strong>, whole blocks of content. <strong>Interpolation</strong> — <code>{{path}}</code> — drops a <strong>scalar string</strong> into one narrow
+context. This page shows what each becomes and, crucially, where each is live.</p>
+<h2>Captures carry rich content</h2>
+<p>A captured value is not just a string — it is <strong>re-parsed as a full
+document</strong> at substitution time. So a captured value that is a bulleted
+list becomes a real list:</p>
+<pre>#wrap ||body||
+::body::
+wrap#
+
+@wrap
+  body:
+    @ul
+    @li One li@
+    @li Two li@
+    ul@
+wrap@</pre>
+<p>That renders a genuine <code>&lt;ul&gt;</code> with two items. The same holds for a heading
+(value-contains-heading becomes a real heading) and multiple paragraphs
+(multi-paragraph-value). At an <strong>inline</strong> position a
+single-paragraph value splices its inline content, while a multi-block value
+lifts into blocks (value-at-inline-position); an inline-only value takes a fast
+path (value-with-emphasis-only).</p>
+<h2>Interpolation is a scalar hole</h2>
+<p><code>{{path}}</code> is a doubled-brace <strong>scalar</strong> hole. The path
+is <code>[A-Za-z0-9_.-]+</code> (inner spaces allowed), and it resolves against
+iteration variables, data definitions, or a bare scalar def. A number, boolean,
+or null coerces to a string; a record or collection is <code>E_UNRESOLVED_REFERENCE</code> — you can only interpolate a scalar.</p>
+<h2>Where interpolation is live: only inside raw nodes</h2>
+<p>This is the rule to memorise: <code>{{…}}</code> interpolates <strong>only
+inside @@ raw-node bodies</strong>. It is perfect for CSS holes:</p>
+<pre>#theme: { accent - green }
+
+@@style
+.badge { color: {{theme.accent}}; }
+style@@</pre>
+<p>That renders <code>.badge { color: green; }</code>. In ordinary prose, <code>{</code> is record-arg syntax, so a brace pair renders <strong>literally</strong>:</p>
+<pre>#book: { title - The Keeper }
+
+The book {{book.title}} versus @book.title here.</pre>
+<p>That outputs the literal text <code>{{book.title}}</code> next to the
+resolved <code>The Keeper</code>. A frozen <code>@@@</code> body
+makes <code>{{…}}</code> inert too — see <a href="/docs/guides/literal-raw-css/">Literal &amp; raw nodes</a>.</p>
+<h2>Two outputs, one lookup</h2>
+<p>The same lookup feeds both mechanisms, but they emit different things:</p>
+<ul><li><code>{{name}}</code> → a scalar string, for class names, colours, CSS
+holes — live only in @@ bodies.</li>
+<li><code>::name::</code> and <code>...</code> → rich content, live only in
+a definition body.</li>
+<li><strong>Data into prose</strong> is <code>@name.field</code> — never <code>{{…}}</code>.</li>
+</ul>
+<h2>Common mistakes</h2>
+<ul><li>Expecting <code>{{book.title}}</code> to interpolate in a paragraph — it
+renders literally; use <code>@book.title</code>.</li>
+<li>Writing <code>::loopvar.field::</code> in prose — that is drift from older
+notes; use data access <code>@loopvar.field</code>.</li>
+</ul>
+<h2>See also</h2>
+<a href="/docs/guides/defining-nodes/">Defining nodes</a><p> · <a href="/docs/guides/data/">Data access</a> · <a href="/docs/guides/literal-raw-css/">Literal &amp; raw nodes</a> · <a href="/docs/guides/parameters/">Form-fill (rich values)</a></p>
+</article>
+
+=== md (exit 0) ===
+# Interpolation & captures
+
+Wit has two substitution mechanisms, and keeping them straight is the single most common point of confusion. **Captures** — `::name::` and the body slot `...` — carry **rich markup**, whole blocks of content. **Interpolation** — `{{path}}` — drops a **scalar string** into one narrow context. This page shows what each becomes and, crucially, where each is live.
+
+## Captures carry rich content
+
+A captured value is not just a string — it is **re-parsed as a full document** at substitution time. So a captured value that is a bulleted list becomes a real list:
+
+```
+#wrap ||body||
+::body::
+wrap#
+
+@wrap
+  body:
+    @ul
+    @li One li@
+    @li Two li@
+    ul@
+wrap@
+```
+
+That renders a genuine `<ul>` with two items. The same holds for a heading (value-contains-heading becomes a real heading) and multiple paragraphs (multi-paragraph-value). At an **inline** position a single-paragraph value splices its inline content, while a multi-block value lifts into blocks (value-at-inline-position); an inline-only value takes a fast path (value-with-emphasis-only).
+
+## Interpolation is a scalar hole
+
+`{{path}}` is a doubled-brace **scalar** hole. The path is `[A-Za-z0-9_.-]+` (inner spaces allowed), and it resolves against iteration variables, data definitions, or a bare scalar def. A number, boolean, or null coerces to a string; a record or collection is `E_UNRESOLVED_REFERENCE` — you can only interpolate a scalar.
+
+## Where interpolation is live: only inside raw nodes
+
+This is the rule to memorise: `{{…}}` interpolates **only inside @@ raw-node bodies**. It is perfect for CSS holes:
+
+```
+#theme: { accent - green }
+
+@@style
+.badge { color: {{theme.accent}}; }
+style@@
+```
+
+That renders `.badge { color: green; }`. In ordinary prose, `{` is record-arg syntax, so a brace pair renders **literally**:
+
+```
+#book: { title - The Keeper }
+
+The book {{book.title}} versus @book.title here.
+```
+
+That outputs the literal text `{{book.title}}` next to the resolved `The Keeper`. A frozen `@@@` body makes `{{…}}` inert too — see [Literal & raw nodes](/docs/guides/literal-raw-css/).
+
+## Two outputs, one lookup
+
+The same lookup feeds both mechanisms, but they emit different things:
+
+- `{{name}}` → a scalar string, for class names, colours, CSS holes — live only in @@ bodies.
+- `::name::` and `...` → rich content, live only in a definition body.
+- **Data into prose** is `@name.field` — never `{{…}}`.
+
+## Common mistakes
+
+- Expecting `{{book.title}}` to interpolate in a paragraph — it renders literally; use `@book.title`.
+- Writing `::loopvar.field::` in prose — that is drift from older notes; use data access `@loopvar.field`.
+
+## See also
+
+[Defining nodes](/docs/guides/defining-nodes/)
+
+· [Data access](/docs/guides/data/) · [Literal & raw nodes](/docs/guides/literal-raw-css/) · [Form-fill (rich values)](/docs/guides/parameters/)

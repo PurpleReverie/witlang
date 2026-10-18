@@ -1,0 +1,288 @@
+=== html (exit 0) ===
+<article class="wit-doc"><h1>Data: records, collections &amp; access</h1>
+<p>Wit declares structured data inline with <code>#name: value</code>, where the
+value is a <strong>record</strong> <code>{ … }</code>, a <strong>collection</strong> <code>[ … ]</code>, or a <strong>scalar</strong>. Declare it once; a
+self-organising document reads from it and renders it many ways. Reach into it
+from prose with <code>@name.field</code>.</p>
+<pre>#world: { location - Bag End, time - night, storm - true }</pre>
+<p>For the underlying value system — the six DataValue kinds, JSON mapping,
+conditions, and coercion — see <a href="/docs/reference/data-model/">Data model</a>.</p>
+<h2>Records</h2>
+<p>A record is a set of <code>key/value</code> fields. The separator is a <strong>spaced hyphen</strong> <code>-</code> or a <strong>colon</strong> — both produce
+the same field:</p>
+<pre>#point: { x - 3, y - 7 }
+#point: { x: 3, y: 7 }</pre>
+<p> A nested value omits
+the separator entirely — the brace or bracket is the signal: <code>{ history { years - 31 } }</code> and <code>{ tags [ a, b ] }</code> (nested-record).</p>
+<p>Fields are separated by a <strong>comma or a newline</strong>, never by bare
+whitespace, so inline and block records are identical:</p>
+<pre>#report: {
+  title: Q3 Review
+  quarter: 2024
+  final: true
+}</pre>
+<p>A trailing comma is tolerated (trailing-comma) and an empty <code>{ }</code> is
+legal (empty-record). Multi-word keys are stored verbatim — <code>years at post</code> (multi-word-key) — and multi-word values are trimmed
+(multi-word-value).</p>
+<h2>The comma-in-value trap</h2>
+<p>An <strong>unquoted comma splits fields</strong>, because the parser reads it as
+a field boundary:</p>
+<pre>#cite: { author - Boud, D., year - 2024 }   ~ E_MALFORMED_RECORD</pre>
+<p>That is <code>E_MALFORMED_RECORD</code> — &quot;record field missing key&quot;. Quote the value:</p>
+<pre>#cite: { author: &quot;Boud, D.&quot;, year: 2024 }</pre>
+<p>A quoted string makes its bytes literal (commas, newlines become content) and
+forces a string type; only <code>&quot;</code> and <code>\</code> are recognised
+inside, and an unterminated quote is <code>E_UNTERMINATED_STRING</code>. A multi-line record value uses
+the <code>key:</code> / indented-block shape, terminated by a top-level comma or
+the closing brace (block-record-multi-line-value and its
+-with-close / -with-comma-terminator siblings).</p>
+<h2>Collections</h2>
+<p>A collection is an ordered list in <code>[ … ]</code>. Items are separated by a <strong>comma or newline — not whitespace</strong>. That distinction trips
+everyone once:</p>
+<pre>#a: [ x y z ]     ~ ONE item, the string &quot;x y z&quot;
+#b: [ x, y, z ]   ~ THREE items</pre>
+<p>Multi-word items are kept whole (multi-word-items); per-item typing is mixed
+(mixed-types); collections may hold records inline (inline-records) or in blocks
+(multi-line-records, multi-line-values) and may nest (nested-collection); a
+trailing comma is tolerated (trailing-comma) and an empty <code>[ ]</code> is
+legal (empty-collection).</p>
+<h2>Scalars are typed eagerly</h2>
+<p>Every bareword value is <strong>classified at parse time</strong> into one of four
+types, and quoting forces a string. The type is not cosmetic — it drives
+conditionals, truthiness, iteration, and how <code>{{…}}</code> coerces a
+value. The rules, in order:</p>
+<ul><li><code>true</code> or <code>false</code> → boolean.</li>
+<li><code>null</code> → null.</li>
+<li>Matches <code>-?(?:[0-9]+|[0-9]+.[0-9]+)</code> → number.</li>
+<li>Anything else → string.</li>
+</ul>
+<p>The number pattern is <strong>strict</strong>: an optional leading minus, then
+digits, optionally a single dot and more digits. There is <strong>no</strong> leading or trailing bare dot, <strong>no</strong> exponent, and <strong>no</strong> unary plus. So these all stay <em>strings</em>: <code>.5</code>, <code>5.</code>, <code>1e3</code>, <code>+1</code>, and <code>&quot;2024&quot;</code> (quoted).</p>
+<pre>#report: { title - Q3 Review, quarter - 2024, final - true }</pre>
+<code>title</code><p> is a string, <code>quarter</code> a number, <code>final</code> a
+boolean. The same happens per item in a
+collection:</p>
+<pre>#mixed: [ 1, two, true ]</pre>
+<p>Number, string, boolean respectively.</p>
+<p>Classification is not limited to data definitions. Every non-flag parameter
+value — through pipes, parens, record-arg, form-fill, or colon-scatter — is run
+through the same probe, so a value passed by <em>any</em> form can arrive as a
+typed number, record, or collection and be a valid <code>(each)</code> target, <code>@x.field</code> target, or <code>(if)</code> operand.</p>
+<p>Conditionals compare by stringifying both sides, so a quoted <code>&quot;2024&quot;</code> and a bare <code>2024</code> <strong>do</strong> compare equal — both stringify to <code>2024</code>. But <code>&quot;2024&quot;</code> is not a <em>number</em>: the distinction
+matters wherever a real numeric type is expected, not for equality. See <a href="/docs/guides/conditionals/">Conditionals</a> for the comparison model.</p>
+<h2>Access: fields and indices</h2>
+<p>Data access reaches into a record or collection from prose: <code>@name.field</code>, <code>@collection.0.field</code>, and deeper
+chains. It is the <strong>verified</strong> way to put data into a sentence — not <code>{{…}}</code>, which does not interpolate in prose. Follow the handle
+with a dot and a field name; the chain reads segments until it hits a byte that
+is not part of one — a sentence-final period ends it cleanly:</p>
+<pre>#keeper: { name - Ada }
+
+The keeper was @keeper.name.</pre>
+<p>Collections index by <strong>zero-based number</strong>:</p>
+<pre>#findings: [ { claim - A, strength - high }, { claim - B, strength - low } ]
+
+First: @findings.0.claim. Second strength: @findings.1.strength.</pre>
+<p> Chains go as deep as the data: <code>@keeper.history.years</code> (access-into-nested-record) and <code>@x.y.z.w</code> (deep-chain).</p>
+<h2>Fuzzy key matching</h2>
+<p>Keys match by <strong>canonical form</strong>: lowercase the key, then keep only <code>[a-z0-9]</code> — spaces, hyphens, and underscores drop out, and camelCase
+collapses. So a field stored as <code>years at post</code> is reachable by any
+space-free spelling:</p>
+<pre>#keeper: { years at post - 31 }
+
+camel @keeper.yearsAtPost, snake @keeper.years_at_post</pre>
+<p>Both resolve to <code>31</code>. If two different keys collapse to the same canonical form,
+the access is <code>E_AMBIGUOUS_RECORD_KEY</code>.</p>
+<h2>A space ends the segment</h2>
+<strong>A space terminates the access segment.</strong><p> So a multi-word key
+written with spaces does <em>not</em> resolve:</p>
+<pre>#keeper: { years at post - 31 }
+
+He served @keeper.years at post here.</pre>
+<p>Only <code>@keeper.years</code> is read — it is unresolved, and <code>at post</code> trails as prose. <strong>Multi-word
+keys are reachable only through the space-free camel or snake forms above.</strong></p>
+<h2>Missing keys degrade, not fail</h2>
+<p>A missing field is <strong>not a parse error</strong> — it is resolved at expand
+time and rendered as an unresolved marker
+(<code>&lt;span class=&quot;wit-unresolved&quot;&gt;</code>), so a typo shows up in the output
+rather than breaking the build.</p>
+<h2>The value-block form</h2>
+<p>A complex value that spans lines or contains nodes is wrapped as a value-block
+def: <code>#name:</code> … <code>!!</code>. This is why some data
+definitions end in <code>!!</code> — the block form lets the value hold markup
+a single line could not.</p>
+<h2>Common mistakes</h2>
+<ul><li>Leaving an unquoted comma in a value (it splits fields).</li>
+<li>Expecting <code>[ a b c ]</code> to be three items — it is one.</li>
+<li>Expecting <code>.5</code>, <code>1e3</code>, or <code>+1</code> to be numbers —
+the strict pattern leaves them strings.</li>
+<li>Assuming <code>&quot;2024&quot;</code> is a number — it is a string that happens to
+compare equal to <code>2024</code>.</li>
+<li>Typing spaces into an access, like <code>@keeper.years at post</code> —
+use the camel or snake form.</li>
+<li>Expecting a missing field to fail the build — it degrades gracefully at
+expand time.</li>
+<li>Reaching for <code>{{…}}</code> to read data in prose — use <code>@field</code>.</li>
+</ul>
+<h2>See also</h2>
+<a href="/docs/reference/data-model/">Data model</a><p> · <a href="/docs/guides/conditionals/">Conditionals</a> · <a href="/docs/guides/iteration/">Iteration</a> · <a href="/docs/guides/parameters/">Record-arg (same grammar)</a> · <a href="/docs/guides/interpolation-captures/">Interpolation &amp; captures</a> · <a href="/docs/guides/escapes/">Escapes &amp; quoting</a></p>
+</article>
+
+=== md (exit 0) ===
+# Data: records, collections & access
+
+Wit declares structured data inline with `#name: value`, where the value is a **record** `{ … }`, a **collection** `[ … ]`, or a **scalar**. Declare it once; a self-organising document reads from it and renders it many ways. Reach into it from prose with `@name.field`.
+
+```
+#world: { location - Bag End, time - night, storm - true }
+```
+
+For the underlying value system — the six DataValue kinds, JSON mapping, conditions, and coercion — see [Data model](/docs/reference/data-model/).
+
+## Records
+
+A record is a set of `key/value` fields. The separator is a **spaced hyphen** `-` or a **colon** — both produce the same field:
+
+```
+#point: { x - 3, y - 7 }
+#point: { x: 3, y: 7 }
+```
+
+A nested value omits the separator entirely — the brace or bracket is the signal: `{ history { years - 31 } }` and `{ tags [ a, b ] }` (nested-record).
+
+Fields are separated by a **comma or a newline**, never by bare whitespace, so inline and block records are identical:
+
+```
+#report: {
+  title: Q3 Review
+  quarter: 2024
+  final: true
+}
+```
+
+A trailing comma is tolerated (trailing-comma) and an empty `{ }` is legal (empty-record). Multi-word keys are stored verbatim — `years at post` (multi-word-key) — and multi-word values are trimmed (multi-word-value).
+
+## The comma-in-value trap
+
+An **unquoted comma splits fields**, because the parser reads it as a field boundary:
+
+```
+#cite: { author - Boud, D., year - 2024 }   ~ E_MALFORMED_RECORD
+```
+
+That is `E_MALFORMED_RECORD` — "record field missing key". Quote the value:
+
+```
+#cite: { author: "Boud, D.", year: 2024 }
+```
+
+A quoted string makes its bytes literal (commas, newlines become content) and forces a string type; only `"` and `\` are recognised inside, and an unterminated quote is `E_UNTERMINATED_STRING`. A multi-line record value uses the `key:` / indented-block shape, terminated by a top-level comma or the closing brace (block-record-multi-line-value and its -with-close / -with-comma-terminator siblings).
+
+## Collections
+
+A collection is an ordered list in `[ … ]`. Items are separated by a **comma or newline — not whitespace**. That distinction trips everyone once:
+
+```
+#a: [ x y z ]     ~ ONE item, the string "x y z"
+#b: [ x, y, z ]   ~ THREE items
+```
+
+Multi-word items are kept whole (multi-word-items); per-item typing is mixed (mixed-types); collections may hold records inline (inline-records) or in blocks (multi-line-records, multi-line-values) and may nest (nested-collection); a trailing comma is tolerated (trailing-comma) and an empty `[ ]` is legal (empty-collection).
+
+## Scalars are typed eagerly
+
+Every bareword value is **classified at parse time** into one of four types, and quoting forces a string. The type is not cosmetic — it drives conditionals, truthiness, iteration, and how `{{…}}` coerces a value. The rules, in order:
+
+- `true` or `false` → boolean.
+- `null` → null.
+- Matches `-?(?:[0-9]+|[0-9]+.[0-9]+)` → number.
+- Anything else → string.
+
+The number pattern is **strict**: an optional leading minus, then digits, optionally a single dot and more digits. There is **no** leading or trailing bare dot, **no** exponent, and **no** unary plus. So these all stay *strings*: `.5`, `5.`, `1e3`, `+1`, and `"2024"` (quoted).
+
+```
+#report: { title - Q3 Review, quarter - 2024, final - true }
+```
+
+`title`
+
+is a string, `quarter` a number, `final` a boolean. The same happens per item in a collection:
+
+```
+#mixed: [ 1, two, true ]
+```
+
+Number, string, boolean respectively.
+
+Classification is not limited to data definitions. Every non-flag parameter value — through pipes, parens, record-arg, form-fill, or colon-scatter — is run through the same probe, so a value passed by *any* form can arrive as a typed number, record, or collection and be a valid `(each)` target, `@x.field` target, or `(if)` operand.
+
+Conditionals compare by stringifying both sides, so a quoted `"2024"` and a bare `2024` **do** compare equal — both stringify to `2024`. But `"2024"` is not a *number*: the distinction matters wherever a real numeric type is expected, not for equality. See [Conditionals](/docs/guides/conditionals/) for the comparison model.
+
+## Access: fields and indices
+
+Data access reaches into a record or collection from prose: `@name.field`, `@collection.0.field`, and deeper chains. It is the **verified** way to put data into a sentence — not `{{…}}`, which does not interpolate in prose. Follow the handle with a dot and a field name; the chain reads segments until it hits a byte that is not part of one — a sentence-final period ends it cleanly:
+
+```
+#keeper: { name - Ada }
+
+The keeper was @keeper.name.
+```
+
+Collections index by **zero-based number**:
+
+```
+#findings: [ { claim - A, strength - high }, { claim - B, strength - low } ]
+
+First: @findings.0.claim. Second strength: @findings.1.strength.
+```
+
+Chains go as deep as the data: `@keeper.history.years` (access-into-nested-record) and `@x.y.z.w` (deep-chain).
+
+## Fuzzy key matching
+
+Keys match by **canonical form**: lowercase the key, then keep only `[a-z0-9]` — spaces, hyphens, and underscores drop out, and camelCase collapses. So a field stored as `years at post` is reachable by any space-free spelling:
+
+```
+#keeper: { years at post - 31 }
+
+camel @keeper.yearsAtPost, snake @keeper.years_at_post
+```
+
+Both resolve to `31`. If two different keys collapse to the same canonical form, the access is `E_AMBIGUOUS_RECORD_KEY`.
+
+## A space ends the segment
+
+**A space terminates the access segment.**
+
+So a multi-word key written with spaces does *not* resolve:
+
+```
+#keeper: { years at post - 31 }
+
+He served @keeper.years at post here.
+```
+
+Only `@keeper.years` is read — it is unresolved, and `at post` trails as prose. **Multi-word keys are reachable only through the space-free camel or snake forms above.**
+
+## Missing keys degrade, not fail
+
+A missing field is **not a parse error** — it is resolved at expand time and rendered as an unresolved marker (`<span class="wit-unresolved">`), so a typo shows up in the output rather than breaking the build.
+
+## The value-block form
+
+A complex value that spans lines or contains nodes is wrapped as a value-block def: `#name:` … `!!`. This is why some data definitions end in `!!` — the block form lets the value hold markup a single line could not.
+
+## Common mistakes
+
+- Leaving an unquoted comma in a value (it splits fields).
+- Expecting `[ a b c ]` to be three items — it is one.
+- Expecting `.5`, `1e3`, or `+1` to be numbers — the strict pattern leaves them strings.
+- Assuming `"2024"` is a number — it is a string that happens to compare equal to `2024`.
+- Typing spaces into an access, like `@keeper.years at post` — use the camel or snake form.
+- Expecting a missing field to fail the build — it degrades gracefully at expand time.
+- Reaching for `{{…}}` to read data in prose — use `@field`.
+
+## See also
+
+[Data model](/docs/reference/data-model/)
+
+· [Conditionals](/docs/guides/conditionals/) · [Iteration](/docs/guides/iteration/) · [Record-arg (same grammar)](/docs/guides/parameters/) · [Interpolation & captures](/docs/guides/interpolation-captures/) · [Escapes & quoting](/docs/guides/escapes/)

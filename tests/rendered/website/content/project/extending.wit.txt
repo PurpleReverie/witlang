@@ -1,0 +1,95 @@
+=== html (exit 0) ===
+<article class="wit-doc"><h1>How to add a node or renderer</h1>
+<p>A practical guide to extending Wit&#39;s vocabulary and emitting new output formats.
+For developers.</p>
+<h2>Three ways to get a new node</h2>
+<ul><li><strong>A user definition</strong> — no code. Write <code>#name … name#</code> and use it. This is the right answer for almost every &quot;new node.&quot;</li>
+<li><strong>A core-vocabulary addition</strong> — code in the runtime and every
+renderer. Reserve this for shapes that belong to the language itself.</li>
+<li><strong>The opaque pass-through</strong> — <code>@node(type …)</code> carries
+its parameters straight to the renderer, which dispatches on the <code>type</code> convention. This is the seam for renderer-specific widgets.</li>
+</ul>
+<h2>Adding to the core vocabulary</h2>
+<p>A core node is a commitment: every renderer must handle it. The cadence is
+test-first.</p>
+<ul><li>Register the name in <code>core-vocab.ts</code> so the resolver stops requiring
+a definition for it.</li>
+<li>Add a handler in each renderer — the HTML and Markdown renderers both need a
+branch.</li>
+<li>Add a fixture under the core-vocab fixtures, with its snapshot, <strong>before</strong> the change — the fixtures are the executable spec, and a core node without one
+breaks that contract.</li>
+</ul>
+<h2>Writing a custom renderer</h2>
+<p>Walk the expanded AST and dispatch on each node&#39;s <code>kind</code>. The kinds form
+a stable, serializable, exhaustive union — you can enumerate them with <code>wit tour</code>. A minimal skeleton switches on <code>kind</code>, recurses
+into children, and handles a node use by its name.</p>
+<aside class="note"><p> 💡 The full walkthrough, with a verified plain-text renderer,
+is <a href="/docs/recipes/custom-renderer/">Write a custom renderer</a>. This page
+is the map; that recipe is the territory. </p>
+</aside>
+<h2>The opaque escape valve</h2>
+<p>When you need a renderer-specific widget — a chart, a map, a game-state panel — <code>@node(type …)</code> passes its parameters through untouched. The
+resolver skips binding lookup and the expander emits the node intact, so your
+renderer sees every parameter and can build whatever it likes. User-defined
+wrappers compose over it cleanly, so authors get a friendly name and the renderer
+gets the raw payload.</p>
+<h2>Wiring it in</h2>
+<p>Whether you drive the CLI or your own program, the shape is the same: <code>parse</code>, <code>resolve</code>, <code>expand</code>, then your renderer. A
+document that loads external data adds <code>loadExternalData</code> before <code>resolve</code>.</p>
+<h2>Common mistakes</h2>
+<ul><li><strong>A core node without a fixture.</strong> It breaks the executable-spec
+contract — add the fixture and snapshot first.</li>
+<li><strong>Lifting stale prose.</strong> Older reference files predate recent
+features; verify any snippet against current renderer code and a real build
+before copying it.</li>
+</ul>
+<h2>See also</h2>
+<a href="/docs/build/architecture/">Architecture</a><p> maps the stages you hook
+into; <a href="/docs/recipes/custom-renderer/">Write a custom renderer</a> and <a href="/docs/recipes/embed-parser/">Embed the Wit parser</a> are the worked
+versions; <a href="/docs/project/principles/">Design principles</a> explains why the core
+stays small.</p>
+</article>
+
+=== md (exit 0) ===
+# How to add a node or renderer
+
+A practical guide to extending Wit's vocabulary and emitting new output formats. For developers.
+
+## Three ways to get a new node
+
+- **A user definition** — no code. Write `#name … name#` and use it. This is the right answer for almost every "new node."
+- **A core-vocabulary addition** — code in the runtime and every renderer. Reserve this for shapes that belong to the language itself.
+- **The opaque pass-through** — `@node(type …)` carries its parameters straight to the renderer, which dispatches on the `type` convention. This is the seam for renderer-specific widgets.
+
+## Adding to the core vocabulary
+
+A core node is a commitment: every renderer must handle it. The cadence is test-first.
+
+- Register the name in `core-vocab.ts` so the resolver stops requiring a definition for it.
+- Add a handler in each renderer — the HTML and Markdown renderers both need a branch.
+- Add a fixture under the core-vocab fixtures, with its snapshot, **before** the change — the fixtures are the executable spec, and a core node without one breaks that contract.
+
+## Writing a custom renderer
+
+Walk the expanded AST and dispatch on each node's `kind`. The kinds form a stable, serializable, exhaustive union — you can enumerate them with `wit tour`. A minimal skeleton switches on `kind`, recurses into children, and handles a node use by its name.
+
+> 💡 The full walkthrough, with a verified plain-text renderer, is [Write a custom renderer](/docs/recipes/custom-renderer/). This page is the map; that recipe is the territory.
+
+## The opaque escape valve
+
+When you need a renderer-specific widget — a chart, a map, a game-state panel — `@node(type …)` passes its parameters through untouched. The resolver skips binding lookup and the expander emits the node intact, so your renderer sees every parameter and can build whatever it likes. User-defined wrappers compose over it cleanly, so authors get a friendly name and the renderer gets the raw payload.
+
+## Wiring it in
+
+Whether you drive the CLI or your own program, the shape is the same: `parse`, `resolve`, `expand`, then your renderer. A document that loads external data adds `loadExternalData` before `resolve`.
+
+## Common mistakes
+
+- **A core node without a fixture.** It breaks the executable-spec contract — add the fixture and snapshot first.
+- **Lifting stale prose.** Older reference files predate recent features; verify any snippet against current renderer code and a real build before copying it.
+
+## See also
+
+[Architecture](/docs/build/architecture/)
+
+maps the stages you hook into; [Write a custom renderer](/docs/recipes/custom-renderer/) and [Embed the Wit parser](/docs/recipes/embed-parser/) are the worked versions; [Design principles](/docs/project/principles/) explains why the core stays small.

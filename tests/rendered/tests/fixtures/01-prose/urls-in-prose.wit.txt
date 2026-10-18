@@ -1,0 +1,6 @@
+=== html (exit 0) ===
+<article class="wit-doc"><p>He left a note pointing to https://example.com/x?y=1 and a second line reading mailto:keeper@example.org, neither of which the storm would let him send.</p>
+</article>
+
+=== md (exit 0) ===
+He left a note pointing to https://example.com/x?y=1 and a second line reading mailto:keeper@example.org, neither of which the storm would let him send.

@@ -1,0 +1,5 @@
+=== html (exit 1) ===
+packages/skill/skill/examples/all-permutations.wit:1057:1: E_UNCLOSED_NODE: unclosed @card_v2
+
+=== md (exit 1) ===
+packages/skill/skill/examples/all-permutations.wit:1057:1: E_UNCLOSED_NODE: unclosed @card_v2

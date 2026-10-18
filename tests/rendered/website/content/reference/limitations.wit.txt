@@ -1,0 +1,101 @@
+=== html (exit 0) ===
+<article class="wit-doc"><h1>Known limitations</h1>
+<p>What Wit does not do yet, or does with a documented rough edge. Every row is
+re-verified against the current build. Where a fixture pins the behaviour, it is
+cited.</p>
+<h2>Parsing and authoring</h2>
+<table><caption>Parsing</caption><thead><tr><th>Limitation</th><th>Impact</th><th>Workaround</th></tr>
+</thead>
+<tbody><tr><td>greedy pipes-bind ordering</td><td>a pipes call with no same-line close binds to the next close</td><td>close on the same line or place pipes calls last</td></tr>
+<tr><td>comment as first child of a container</td><td>following blocks collapse into one paragraph</td><td>blank line after the comment</td></tr>
+<tr><td>single-line def with captures</td><td>renders the literal capture list</td><td>use the block def form</td></tr>
+<tr><td>colon delimiter in data-def records</td><td>LSP rejects it though the CLI tolerates call sites</td><td>use the hyphen delimiter</td></tr>
+<tr><td>at-strings in record values</td><td>emails and paths break record parsing</td><td>keep at-strings out of record values</td></tr>
+<tr><td>inline table cells cannot be quoted</td><td>commas split a cell and quotes stay literal</td><td>avoid commas in cells or use a schema form</td></tr>
+<tr><td>a node name opened two ways</td><td>a self-closing @x(...) plus a block @x … x@ of the same name in one file reads as unclosed</td><td>open each node name only one way</td></tr>
+</tbody>
+</table>
+<h2>Data and access</h2>
+<table><caption>Data</caption><thead><tr><th>Limitation</th><th>Impact</th><th>Workaround</th></tr>
+</thead>
+<tbody><tr><td>numeric index access</td><td>@list.0 and @rec.0.field render unresolved</td><td>use each or feed the collection to a table</td></tr>
+<tr><td>bare data-def reference</td><td>@record emits an empty wit-node placeholder</td><td>access a field or iterate</td></tr>
+<tr><td>CSV/TSV sources have no quoted fields</td><td>a comma or tab inside a field breaks rows</td><td>emit JSON or pre-clean the data</td></tr>
+</tbody>
+</table>
+<h2>Rendering</h2>
+<table><caption>Rendering</caption><thead><tr><th>Limitation</th><th>Impact</th><th>Workaround</th></tr>
+</thead>
+<tbody><tr><td>raw table cannot resolve a ref</td><td>a raw double-at table leaves rows @ref literal</td><td>use the ordinary table node</td></tr>
+<tr><td>HTML renderer is configuration-free</td><td>one fixed HTML shape per AST kind; table and bibliography are hard-coded special cases</td><td>post-process the HTML or restyle with CSS</td></tr>
+<tr><td>table centering is theme-only</td><td>the reset-only raw pathway does not centre tables</td><td>add your own CSS under raw</td></tr>
+<tr><td>script output only renders in top-level prose</td><td>@scriptCall and inline percent-blocks render empty inside a node body</td><td>keep scripted output at the top level</td></tr>
+</tbody>
+</table>
+<h2>Tooling and platform</h2>
+<table><caption>Tooling</caption><thead><tr><th>Limitation</th><th>Impact</th><th>Workaround</th></tr>
+</thead>
+<tbody><tr><td>PDF needs a system Chrome</td><td>no bundled engine</td><td>install Chrome or Chromium or set WIT_CHROME</td></tr>
+<tr><td>config is JSON-only</td><td>no TOML yet</td><td>use wit.sources.json</td></tr>
+<tr><td>LSP is stricter than the CLI</td><td>a file can check clean yet show squiggles</td><td>prefer the portable forms</td></tr>
+</tbody>
+</table>
+<h2>See also</h2>
+<a href="/docs/guides/gotchas/">Gotchas</a><p> · <a href="/docs/reference/errors/">Errors</a> · <a href="/docs/reference/data-model/">Data model</a> · <a href="/docs/write/tables/">Tables</a>.</p>
+</article>
+
+=== md (exit 0) ===
+# Known limitations
+
+What Wit does not do yet, or does with a documented rough edge. Every row is re-verified against the current build. Where a fixture pins the behaviour, it is cited.
+
+## Parsing and authoring
+
+**Parsing**
+
+| Limitation | Impact | Workaround |
+| --- | --- | --- |
+| greedy pipes-bind ordering | a pipes call with no same-line close binds to the next close | close on the same line or place pipes calls last |
+| comment as first child of a container | following blocks collapse into one paragraph | blank line after the comment |
+| single-line def with captures | renders the literal capture list | use the block def form |
+| colon delimiter in data-def records | LSP rejects it though the CLI tolerates call sites | use the hyphen delimiter |
+| at-strings in record values | emails and paths break record parsing | keep at-strings out of record values |
+| inline table cells cannot be quoted | commas split a cell and quotes stay literal | avoid commas in cells or use a schema form |
+| a node name opened two ways | a self-closing @x(...) plus a block @x … x@ of the same name in one file reads as unclosed | open each node name only one way |
+
+## Data and access
+
+**Data**
+
+| Limitation | Impact | Workaround |
+| --- | --- | --- |
+| numeric index access | @list.0 and @rec.0.field render unresolved | use each or feed the collection to a table |
+| bare data-def reference | @record emits an empty wit-node placeholder | access a field or iterate |
+| CSV/TSV sources have no quoted fields | a comma or tab inside a field breaks rows | emit JSON or pre-clean the data |
+
+## Rendering
+
+**Rendering**
+
+| Limitation | Impact | Workaround |
+| --- | --- | --- |
+| raw table cannot resolve a ref | a raw double-at table leaves rows @ref literal | use the ordinary table node |
+| HTML renderer is configuration-free | one fixed HTML shape per AST kind; table and bibliography are hard-coded special cases | post-process the HTML or restyle with CSS |
+| table centering is theme-only | the reset-only raw pathway does not centre tables | add your own CSS under raw |
+| script output only renders in top-level prose | @scriptCall and inline percent-blocks render empty inside a node body | keep scripted output at the top level |
+
+## Tooling and platform
+
+**Tooling**
+
+| Limitation | Impact | Workaround |
+| --- | --- | --- |
+| PDF needs a system Chrome | no bundled engine | install Chrome or Chromium or set WIT_CHROME |
+| config is JSON-only | no TOML yet | use wit.sources.json |
+| LSP is stricter than the CLI | a file can check clean yet show squiggles | prefer the portable forms |
+
+## See also
+
+[Gotchas](/docs/guides/gotchas/)
+
+· [Errors](/docs/reference/errors/) · [Data model](/docs/reference/data-model/) · [Tables](/docs/write/tables/).

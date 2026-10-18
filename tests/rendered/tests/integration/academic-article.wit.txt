@@ -1,0 +1,5 @@
+=== html (exit 1) ===
+tests/integration/academic-article.wit:17:1: E_UNRESOLVED_REFERENCE: Unresolved reference @theoremheader
+
+=== md (exit 1) ===
+tests/integration/academic-article.wit:17:1: E_UNRESOLVED_REFERENCE: Unresolved reference @theoremheader

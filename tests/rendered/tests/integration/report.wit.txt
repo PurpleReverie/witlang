@@ -1,0 +1,5 @@
+=== html (exit 1) ===
+tests/integration/report.wit:27:1: E_UNCLOSED_NODE: unclosed @metriccard
+
+=== md (exit 1) ===
+tests/integration/report.wit:27:1: E_UNCLOSED_NODE: unclosed @metriccard

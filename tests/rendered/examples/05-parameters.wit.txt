@@ -1,0 +1,52 @@
+=== html (exit 0) ===
+<article class="wit-doc"><figure></figure>
+<figure><p>The harbour was still.</p>
+</figure>
+<figure><p>The lantern room was unlit.</p>
+</figure>
+<figure></figure>
+<img src="lamp.png" alt=""><img src="" alt=""><img src="" alt=""><figure><p>The harbour was still.mood tenseThen the bell began to ring.</p>
+</figure>
+<img src="lamp.png" alt=""><img src="" alt=""><img src="lamp.png" alt=""><img src="lamp.png" alt="A polished Fresnel lens reflecting an evening sky"><img src="lamp.png" alt=""><figure></figure>
+<figure></figure>
+<p>The lamp, <figure>   </figure>
+, still works.</p>
+</article>
+
+=== md (exit 0) ===
+![The second-order Fresnel lens]()
+
+![The harbour was still.]()
+
+![The lantern room was unlit.]()
+
+![The second-order Fresnel lens]()
+
+![](lamp.png)
+
+![]()
+
+![]()
+
+![The harbour was still.mood tenseThen the bell began to ring.]()
+
+![](lamp.png)
+
+![]()
+
+![](lamp.png)
+
+![A polished Fresnel lens reflecting an evening sky](lamp.png)
+
+![](lamp.png)
+
+![The second-order Fresnel lens](lamp.png)
+
+![The second-order Fresnel lens, installed at Dunmore Head
+in 1857 and never replaced.](lamp.png)
+
+The lamp,
+
+![Second-order Fresnel](lamp)
+
+, still works.

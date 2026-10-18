@@ -1,0 +1,5 @@
+=== html (exit 1) ===
+tests/integration/feature-tour.wit:6:1: E_MISSING_REFERENCE_FILE: Referenced file not found: <repo>/tests/integration/feature-tour-missing.wit
+
+=== md (exit 1) ===
+tests/integration/feature-tour.wit:6:1: E_MISSING_REFERENCE_FILE: Referenced file not found: <repo>/tests/integration/feature-tour-missing.wit

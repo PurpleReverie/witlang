@@ -1,0 +1,7 @@
+=== html (exit 0) ===
+<article class="wit-doc"><p> year: 1942 (the lamp went dim).
+keeper: A. Vane. </p>
+</article>
+
+=== md (exit 0) ===
+year: 1942 (the lamp went dim). keeper: A. Vane.

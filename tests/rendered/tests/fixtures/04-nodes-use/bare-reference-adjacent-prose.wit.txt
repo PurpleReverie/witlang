@@ -1,0 +1,5 @@
+=== html (exit 1) ===
+tests/fixtures/04-nodes-use/bare-reference-adjacent-prose.wit:1:1: E_UNRESOLVED_REFERENCE: Unresolved reference @weil
+
+=== md (exit 1) ===
+tests/fixtures/04-nodes-use/bare-reference-adjacent-prose.wit:1:1: E_UNRESOLVED_REFERENCE: Unresolved reference @weil

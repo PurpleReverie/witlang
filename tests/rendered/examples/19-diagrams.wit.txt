@@ -1,0 +1,38 @@
+=== html (exit 0) ===
+<article class="wit-doc"><h2>A flowchart</h2>
+<pre class="wit-diagram mermaid">graph TD
+  A[Write .wit] --&gt; B[wit build]
+  B --&gt; C{Output?}
+  C --&gt;|html| D[MathML + diagrams]
+  C --&gt;|pdf| E[Paginated print]</pre>
+<h2>A sequence diagram</h2>
+<pre class="wit-diagram mermaid">sequenceDiagram
+  Author-&gt;&gt;CLI: wit build report.wit
+  CLI-&gt;&gt;Renderer: expand + render
+  Renderer--&gt;&gt;Author: report.html</pre>
+<pre class="wit-diagram graphviz">digraph { rankdir=LR; parse -&gt; resolve -&gt; expand -&gt; render }</pre>
+</article>
+
+=== md (exit 0) ===
+## A flowchart
+
+```mermaid
+graph TD
+  A[Write .wit] --> B[wit build]
+  B --> C{Output?}
+  C -->|html| D[MathML + diagrams]
+  C -->|pdf| E[Paginated print]
+```
+
+## A sequence diagram
+
+```mermaid
+sequenceDiagram
+  Author->>CLI: wit build report.wit
+  CLI->>Renderer: expand + render
+  Renderer-->>Author: report.html
+```
+
+```graphviz
+digraph { rankdir=LR; parse -> resolve -> expand -> render }
+```

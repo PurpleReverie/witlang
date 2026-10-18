@@ -1,0 +1,5 @@
+=== html (exit 1) ===
+tests/fixtures/16-ambiguity/deep-nesting.wit:1:4: E_UNRESOLVED_REFERENCE: Unresolved reference @b
+
+=== md (exit 1) ===
+tests/fixtures/16-ambiguity/deep-nesting.wit:1:4: E_UNRESOLVED_REFERENCE: Unresolved reference @b

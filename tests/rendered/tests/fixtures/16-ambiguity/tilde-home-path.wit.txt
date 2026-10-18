@@ -1,0 +1,9 @@
+=== html (exit 0) ===
+<article class="wit-doc"><p>Save the file to ~/Documents/notes.txt for later.</p>
+<p>Configs live in ~/.config and caches in ~/.cache on most systems.</p>
+</article>
+
+=== md (exit 0) ===
+Save the file to ~/Documents/notes.txt for later.
+
+Configs live in ~/.config and caches in ~/.cache on most systems.

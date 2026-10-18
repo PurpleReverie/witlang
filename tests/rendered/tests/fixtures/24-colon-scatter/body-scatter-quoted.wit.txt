@@ -1,0 +1,5 @@
+=== html (exit 1) ===
+tests/fixtures/24-colon-scatter/body-scatter-quoted.wit:1:1: E_UNRESOLVED_REFERENCE: Unresolved reference @thing
+
+=== md (exit 1) ===
+tests/fixtures/24-colon-scatter/body-scatter-quoted.wit:1:1: E_UNRESOLVED_REFERENCE: Unresolved reference @thing

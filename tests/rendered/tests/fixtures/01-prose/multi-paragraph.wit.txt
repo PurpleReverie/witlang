@@ -1,0 +1,12 @@
+=== html (exit 0) ===
+<article class="wit-doc"><p>The keeper had not spoken aloud in eleven days.</p>
+<p>He had not noticed, until his own voice surprised him at the kettle.</p>
+<p>The lamp burned steady through the storm, indifferent to the man it lit.</p>
+</article>
+
+=== md (exit 0) ===
+The keeper had not spoken aloud in eleven days.
+
+He had not noticed, until his own voice surprised him at the kettle.
+
+The lamp burned steady through the storm, indifferent to the man it lit.

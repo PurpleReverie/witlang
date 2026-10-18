@@ -1,0 +1,5 @@
+=== html (exit 1) ===
+tests/fixtures/15-scripting/multiple-script-blocks.wit:13:1: E_UNRESOLVED_REFERENCE: Unresolved reference @marker
+
+=== md (exit 1) ===
+tests/fixtures/15-scripting/multiple-script-blocks.wit:13:1: E_UNRESOLVED_REFERENCE: Unresolved reference @marker

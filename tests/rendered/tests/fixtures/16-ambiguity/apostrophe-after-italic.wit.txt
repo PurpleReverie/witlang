@@ -1,0 +1,12 @@
+=== html (exit 0) ===
+<article class="wit-doc"><p>The <em>word</em>&#39;s meaning shifted over time.</p>
+<p>She borrowed the <em>book</em>&#39;s cover for the design, and the <em>author</em>&#39;s name too.</p>
+<p>Even <em>multi-word phrase</em>&#39;s endings should close cleanly.</p>
+</article>
+
+=== md (exit 0) ===
+The *word*'s meaning shifted over time.
+
+She borrowed the *book*'s cover for the design, and the *author*'s name too.
+
+Even *multi-word phrase*'s endings should close cleanly.

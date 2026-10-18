@@ -1,0 +1,8 @@
+=== html (exit 0) ===
+<article class="wit-doc"><p>The crossing took ~5 minutes.
+The keeper kept his notes in ~/Documents, indifferent to the shorthand.
+The estimate, x ~ y, held within tolerance.</p>
+</article>
+
+=== md (exit 0) ===
+The crossing took ~5 minutes. The keeper kept his notes in ~/Documents, indifferent to the shorthand. The estimate, x ~ y, held within tolerance.

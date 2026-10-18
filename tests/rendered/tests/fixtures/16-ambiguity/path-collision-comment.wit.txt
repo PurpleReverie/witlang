@@ -1,0 +1,5 @@
+=== html (exit 1) ===
+tests/fixtures/16-ambiguity/path-collision-comment.wit:1:1: E_UNCLOSED_COMMENT: Block comment opened with `~~` is not closed with `~~/` before end of input.
+
+=== md (exit 1) ===
+tests/fixtures/16-ambiguity/path-collision-comment.wit:1:1: E_UNCLOSED_COMMENT: Block comment opened with `~~` is not closed with `~~/` before end of input.

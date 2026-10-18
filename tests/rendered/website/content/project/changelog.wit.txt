@@ -1,0 +1,131 @@
+=== html (exit 0) ===
+<article class="wit-doc"><h1>Changelog</h1>
+<p>Release history for Wit. The format follows Keep a Changelog and is driven by
+Changesets; pre-1.0, the version stays in the 0.x range and breaking changes are
+allowed with notes.</p>
+<h2>0.2.1</h2>
+<p>A bug-fix release. <code>wit --version</code> reports <code>0.2.1</code>.</p>
+<h3>Fixed</h3>
+<ul><li><strong>Collection index access now resolves.</strong> Reaching into a
+collection by number — <code>@findings.0.claim</code>, <code>@list.1</code>,
+and nested <code>@r.items.1</code> — previously rendered as an unresolved
+marker. Numeric indexing now works in prose, conditionals, and iteration access;
+an out-of-range or non-numeric index degrades gracefully instead of throwing.</li>
+</ul>
+<h3>Changed</h3>
+<ul><li>Package <code>repository</code> / <code>homepage</code> / <code>bugs</code> URLs
+now point at <code>github.com/PurpleReverie/witlang</code> (repo renamed; the <code>@witlang/*</code> npm names are unchanged).</li>
+</ul>
+<h2>0.2.0</h2>
+<code>wit --version</code><p> reports <code>0.2.0</code>, matching the published
+packages.</p>
+<h3>Language features</h3>
+<ul><li>Literal and frozen raw nodes (<code>@@name … @@</code>, <code>@@@name … @@@</code>) with <code>{{path}}</code> interpolation inside
+raw-node bodies.</li>
+<li>A styled render target and a Word/Docs-style default theme.</li>
+<li>External data: the <code>@load</code> node pulls a
+JSON/CSV/TSV/lines/text result from a configured program
+(<code>wit.sources.json</code>) into a def.</li>
+<li><code>@table |rows @data|</code> — build a table from a referenced data
+collection.</li>
+<li>Image sizing and placement (<code></code>, <code></code>) plus
+invisible <code>@row</code> / <code>@col</code> layout containers.</li>
+<li>Core vocabulary grew to 52 names (adds <code>div</code>, <code>span</code>, <code>cite</code>, <code>row</code>, <code>col</code>).</li>
+<li>Typed parameters and iterable captures; emphasis and escape fixes — a
+backslash now escapes <code>@</code>, <code>#</code>, <code>|</code>, and
+the emphasis marks in prose.</li>
+</ul>
+<h3>Tooling</h3>
+<ul><li><code>wit fmt</code> — re-indents a document to match its nesting without
+changing structure.</li>
+<li>HTML-like indentation and PDF output (with a <code>&lt;base href&gt;</code> so
+relative assets resolve).</li>
+</ul>
+<h2>0.1.0 — initial public release</h2>
+<p>The first public release, which reported <code>0.1.0</code>.</p>
+<h3>Packages</h3>
+<ul><li><strong>parser</strong> — lexer and parser producing a typed AST.</li>
+<li><strong>runtime</strong> — resolver and expander.</li>
+<li><strong>render-html</strong> — the HTML renderer.</li>
+<li><strong>render-markdown</strong> — the Markdown renderer.</li>
+<li><strong>cli</strong> — the <code>wit</code> command: parse, check, fmt, build,
+and tour.</li>
+</ul>
+<h3>Language features</h3>
+<ul><li>Nodes, definitions, additive partials, records, and collections.</li>
+<li>Data access, conditionals, iteration, and the script bridge.</li>
+<li>The reserved core vocabulary — headings, inline marks, lists, links and media,
+tables, blocks, and sectioning; see the <a href="/docs/reference/core-vocabulary/">core vocabulary reference</a> for the
+full list.</li>
+<li>Tables in inline, schema-array, and schema-record forms.</li>
+<li>The opaque <code>@node</code> pass-through.</li>
+<li>The form-fill body shape and record-argument invocation.</li>
+</ul>
+<h2>See also</h2>
+<a href="/docs/project/roadmap/">Roadmap</a><p> covers what is planned next; <a href="/docs/start/install/">Install</a> includes the version smoke test.</p>
+</article>
+
+=== md (exit 0) ===
+# Changelog
+
+Release history for Wit. The format follows Keep a Changelog and is driven by Changesets; pre-1.0, the version stays in the 0.x range and breaking changes are allowed with notes.
+
+## 0.2.1
+
+A bug-fix release. `wit --version` reports `0.2.1`.
+
+### Fixed
+
+- **Collection index access now resolves.** Reaching into a collection by number — `@findings.0.claim`, `@list.1`, and nested `@r.items.1` — previously rendered as an unresolved marker. Numeric indexing now works in prose, conditionals, and iteration access; an out-of-range or non-numeric index degrades gracefully instead of throwing.
+
+### Changed
+
+- Package `repository` / `homepage` / `bugs` URLs now point at `github.com/PurpleReverie/witlang` (repo renamed; the `@witlang/*` npm names are unchanged).
+
+## 0.2.0
+
+`wit --version`
+
+reports `0.2.0`, matching the published packages.
+
+### Language features
+
+- Literal and frozen raw nodes (`@@name … @@`, `@@@name … @@@`) with `{{path}}` interpolation inside raw-node bodies.
+- A styled render target and a Word/Docs-style default theme.
+- External data: the `@load` node pulls a JSON/CSV/TSV/lines/text result from a configured program (`wit.sources.json`) into a def.
+- `@table |rows @data|` — build a table from a referenced data collection.
+- Image sizing and placement (``, ``) plus invisible `@row` / `@col` layout containers.
+- Core vocabulary grew to 52 names (adds `div`, `span`, `cite`, `row`, `col`).
+- Typed parameters and iterable captures; emphasis and escape fixes — a backslash now escapes `@`, `#`, `|`, and the emphasis marks in prose.
+
+### Tooling
+
+- `wit fmt` — re-indents a document to match its nesting without changing structure.
+- HTML-like indentation and PDF output (with a `<base href>` so relative assets resolve).
+
+## 0.1.0 — initial public release
+
+The first public release, which reported `0.1.0`.
+
+### Packages
+
+- **parser** — lexer and parser producing a typed AST.
+- **runtime** — resolver and expander.
+- **render-html** — the HTML renderer.
+- **render-markdown** — the Markdown renderer.
+- **cli** — the `wit` command: parse, check, fmt, build, and tour.
+
+### Language features
+
+- Nodes, definitions, additive partials, records, and collections.
+- Data access, conditionals, iteration, and the script bridge.
+- The reserved core vocabulary — headings, inline marks, lists, links and media, tables, blocks, and sectioning; see the [core vocabulary reference](/docs/reference/core-vocabulary/) for the full list.
+- Tables in inline, schema-array, and schema-record forms.
+- The opaque `@node` pass-through.
+- The form-fill body shape and record-argument invocation.
+
+## See also
+
+[Roadmap](/docs/project/roadmap/)
+
+covers what is planned next; [Install](/docs/start/install/) includes the version smoke test.

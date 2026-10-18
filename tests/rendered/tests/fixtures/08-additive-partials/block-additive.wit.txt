@@ -1,0 +1,5 @@
+=== html (exit 1) ===
+tests/fixtures/08-additive-partials/block-additive.wit:2:1: E_UNRESOLVED_REFERENCE: Unresolved reference @tocrow
+
+=== md (exit 1) ===
+tests/fixtures/08-additive-partials/block-additive.wit:2:1: E_UNRESOLVED_REFERENCE: Unresolved reference @tocrow

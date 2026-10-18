@@ -1,0 +1,6 @@
+=== html (exit 0) ===
+<article class="wit-doc"><p>The <em>keeper</em>&#39;s lamp had not gone out in eleven days.</p>
+</article>
+
+=== md (exit 0) ===
+The *keeper*'s lamp had not gone out in eleven days.

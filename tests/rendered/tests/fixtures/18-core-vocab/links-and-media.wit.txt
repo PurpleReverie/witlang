@@ -1,0 +1,12 @@
+=== html (exit 0) ===
+<article class="wit-doc"><p>Visit <a href="https://example.org">Example</a>.</p>
+<img src="./lamp.png" alt="The keeper&#39;s lamp"><figure><img src="./figure.png" alt="A figure"><figcaption>A descriptive caption.</figcaption>
+</figure>
+</article>
+
+=== md (exit 0) ===
+Visit [Example](https://example.org).
+
+![The keeper's lamp](./lamp.png)
+
+![A descriptive caption.]()

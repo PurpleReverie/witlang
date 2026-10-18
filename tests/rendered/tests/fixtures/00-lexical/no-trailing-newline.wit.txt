@@ -1,0 +1,6 @@
+=== html (exit 0) ===
+<article class="wit-doc"><p>He served thirty-one years.</p>
+</article>
+
+=== md (exit 0) ===
+He served thirty-one years.

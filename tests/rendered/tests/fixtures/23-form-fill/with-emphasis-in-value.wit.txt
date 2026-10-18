@@ -1,0 +1,6 @@
+=== html (exit 0) ===
+<article class="wit-doc"><p>Came, H., Cornes, R., &amp; McCreanor, T. (2021). Te Tiriti o Waitangi and public health equity. <em>New Zealand Medical Journal</em>, 134(1532), 96–103</p>
+</article>
+
+=== md (exit 0) ===
+Came, H., Cornes, R., & McCreanor, T. (2021). Te Tiriti o Waitangi and public health equity. *New Zealand Medical Journal*, 134(1532), 96–103

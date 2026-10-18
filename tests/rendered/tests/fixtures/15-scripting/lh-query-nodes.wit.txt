@@ -1,0 +1,5 @@
+=== html (exit 1) ===
+tests/fixtures/15-scripting/lh-query-nodes.wit:1:1: E_UNRESOLVED_REFERENCE: Unresolved reference @finding
+
+=== md (exit 1) ===
+tests/fixtures/15-scripting/lh-query-nodes.wit:1:1: E_UNRESOLVED_REFERENCE: Unresolved reference @finding

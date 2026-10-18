@@ -1,0 +1,6 @@
+=== html (exit 0) ===
+<article class="wit-doc"><p>&quot;Stay until morning,&quot; she said, and he answered &#39;as long as the lamp holds out&#39; — which was not, in the end, very long at all.</p>
+</article>
+
+=== md (exit 0) ===
+"Stay until morning," she said, and he answered 'as long as the lamp holds out' — which was not, in the end, very long at all.

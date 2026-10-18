@@ -1,0 +1,9 @@
+=== html (exit 0) ===
+<article class="wit-doc"><p>&gt; This line begins with a greater-than sign and stays prose.</p>
+<p>&gt; Another such line. Wit does not reserve &gt; as a blockquote leader.</p>
+</article>
+
+=== md (exit 0) ===
+> This line begins with a greater-than sign and stays prose.
+
+> Another such line. Wit does not reserve > as a blockquote leader.

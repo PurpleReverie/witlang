@@ -1,0 +1,109 @@
+=== html (exit 0) ===
+<article class="wit-doc"><h1>Creative writing without indentation</h1>
+<p>Write fiction where the source reads like the finished page — flat paragraphs, no
+indentation, scenes and emphasis in the lightest possible markup. The file below
+is complete and builds green.</p>
+<h2>The whole story</h2>
+<pre>@h2 One · The Harbour h2@
+
+The rain had not stopped for three days.
+
+Mara pressed her palm to the cold glass and counted the boats that were
+no longer there. _One. Two._ The third had been her father&#39;s.
+
+#scenebreak: ✦ ✦ ✦ !!
+
+@scenebreak
+
+&quot;You can&#39;t stay,&quot; the harbourmaster said.
+
+She said nothing. There was *nothing*, she had learned, that saying could fix.
+
+@hr hr@
+
+And then the tide turned.</pre>
+<h2>What each piece does</h2>
+<ul><li><strong>Paragraphs.</strong> Just type them, a blank line between. No leading
+spaces, no wrapping node — each block becomes its own paragraph.</li>
+<li><strong>Emphasis.</strong> <code><em>One. Two.</em></code> becomes italics; <code><strong>nothing</strong></code> becomes bold. The marks wrap a run of text and nothing
+else.</li>
+<li><strong>A scene heading.</strong> <strong>h2</strong> opens the chapter.</li>
+<li><strong>A scene break.</strong> Define an ornament once — <code>#scenebreak: ✦ ✦ ✦ !!</code> — and drop it in as a bare <code>@scenebreak</code>. For a plain rule, <code>@hr hr@</code> is core
+vocabulary.</li>
+</ul>
+<h2>Build</h2>
+<pre>wit build story.wit --fragment</pre>
+<p>Or <code>-o story.pdf</code> for print. Verified: each block is its own
+paragraph; <code><em>One. Two.</em></code> renders as italics and <code><strong>nothing</strong></code>as bold; <code>@scenebreak</code> prints the ornament; <code>@hr hr@</code> renders a horizontal rule. The apostrophe in <code>father&#39;s</code> passes through
+correctly.</p>
+<h2>Pitfalls</h2>
+<ul><li><strong>There is no <code>break</code> node.</strong> Use <code>@hr hr@</code> or a definition of your own for a divider — <code>break</code> is not core
+vocabulary.</li>
+<li><strong>Nest emphasis outer-italic.</strong> <code>_*x*_</code> leaves the
+inner <code>*</code> literal; write <code>*_x_*</code> to get bold italics.</li>
+</ul>
+<h2>Variations</h2>
+<p>Name an epigraph as a reusable value definition and recall it with a bare
+reference; give a scene heading a subtitle with an interpuncted <strong>h2</strong> title, as above.</p>
+<h2>See also</h2>
+<a href="/docs/write/emphasis/">Emphasis</a><p> covers the token-wrap rule in full; <a href="/docs/recipes/rpg-script/">An interactive script</a> adds data and logic
+to a scene.</p>
+</article>
+
+=== md (exit 0) ===
+# Creative writing without indentation
+
+Write fiction where the source reads like the finished page — flat paragraphs, no indentation, scenes and emphasis in the lightest possible markup. The file below is complete and builds green.
+
+## The whole story
+
+```
+@h2 One · The Harbour h2@
+
+The rain had not stopped for three days.
+
+Mara pressed her palm to the cold glass and counted the boats that were
+no longer there. _One. Two._ The third had been her father's.
+
+#scenebreak: ✦ ✦ ✦ !!
+
+@scenebreak
+
+"You can't stay," the harbourmaster said.
+
+She said nothing. There was *nothing*, she had learned, that saying could fix.
+
+@hr hr@
+
+And then the tide turned.
+```
+
+## What each piece does
+
+- **Paragraphs.** Just type them, a blank line between. No leading spaces, no wrapping node — each block becomes its own paragraph.
+- **Emphasis.** `*One. Two.*` becomes italics; `**nothing**` becomes bold. The marks wrap a run of text and nothing else.
+- **A scene heading.** **h2** opens the chapter.
+- **A scene break.** Define an ornament once — `#scenebreak: ✦ ✦ ✦ !!` — and drop it in as a bare `@scenebreak`. For a plain rule, `@hr hr@` is core vocabulary.
+
+## Build
+
+```
+wit build story.wit --fragment
+```
+
+Or `-o story.pdf` for print. Verified: each block is its own paragraph; `*One. Two.*` renders as italics and `**nothing**`as bold; `@scenebreak` prints the ornament; `@hr hr@` renders a horizontal rule. The apostrophe in `father's` passes through correctly.
+
+## Pitfalls
+
+- **There is no `break` node.** Use `@hr hr@` or a definition of your own for a divider — `break` is not core vocabulary.
+- **Nest emphasis outer-italic.** `_*x*_` leaves the inner `*` literal; write `*_x_*` to get bold italics.
+
+## Variations
+
+Name an epigraph as a reusable value definition and recall it with a bare reference; give a scene heading a subtitle with an interpuncted **h2** title, as above.
+
+## See also
+
+[Emphasis](/docs/write/emphasis/)
+
+covers the token-wrap rule in full; [An interactive script](/docs/recipes/rpg-script/) adds data and logic to a scene.

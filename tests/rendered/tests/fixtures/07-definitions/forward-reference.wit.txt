@@ -1,0 +1,6 @@
+=== html (exit 0) ===
+<article class="wit-doc"><p>The year was 1923 and the keeper was Aldous Vane.</p>
+</article>
+
+=== md (exit 0) ===
+The year was 1923 and the keeper was Aldous Vane.

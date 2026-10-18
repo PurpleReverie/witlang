@@ -1,0 +1,12 @@
+=== html (exit 0) ===
+<article class="wit-doc"><p> Marlow signed at 04:00. </p>
+<p> Singleton signed at 08:00. </p>
+<p> Vane signed at 12:00. </p>
+</article>
+
+=== md (exit 0) ===
+Marlow signed at 04:00.
+
+Singleton signed at 08:00.
+
+Vane signed at 12:00.

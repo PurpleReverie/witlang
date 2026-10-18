@@ -1,0 +1,10 @@
+=== html (exit 0) ===
+<article class="wit-doc"><table><tbody><tr><td>a</td><td>b</td></tr>
+<tr><td>c</td><td>d</td></tr>
+</tbody>
+</table>
+</article>
+
+=== md (exit 0) ===
+| a | b |
+| c | d |

@@ -1,0 +1,11 @@
+=== html (exit 0) ===
+<article class="wit-doc"><p>
+The sea does not forgive forgetting.
+— coastal proverb</p>
+<p>A lighthouse keeper trims a wick before the dusk turns absolute.</p>
+</article>
+
+=== md (exit 0) ===
+The sea does not forgive forgetting. — coastal proverb
+
+A lighthouse keeper trims a wick before the dusk turns absolute.

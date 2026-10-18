@@ -1,0 +1,5 @@
+=== html (exit 1) ===
+tests/fixtures/14-composition/missing-file/master.wit:1:1: E_MISSING_REFERENCE_FILE: Referenced file not found: <repo>/tests/fixtures/14-composition/missing-file/nonexistent.wit
+
+=== md (exit 1) ===
+tests/fixtures/14-composition/missing-file/master.wit:1:1: E_MISSING_REFERENCE_FILE: Referenced file not found: <repo>/tests/fixtures/14-composition/missing-file/nonexistent.wit

@@ -1,0 +1,11 @@
+=== html (exit 0) ===
+<article class="wit-doc"><ul><li>First item</li>
+<li>Second item</li>
+<li>Third item</li>
+</ul>
+</article>
+
+=== md (exit 0) ===
+- First item
+- Second item
+- Third item
