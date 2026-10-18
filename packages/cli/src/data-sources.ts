@@ -15,6 +15,7 @@
 // into the argv, and the full capture object as JSON on stdin.
 
 import * as fs from 'node:fs';
+import * as path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import type { DataLoader, DataLoadRequest } from '@witlang/runtime';
 
@@ -39,6 +40,9 @@ export interface DataSourceOptions {
 
 export function makeDataLoader(opts: DataSourceOptions): DataLoader {
   const config = opts.sourcesPath ? readConfig(opts.sourcesPath) : { sources: {} };
+  // A source's `run` is written relative to the sources file, wherever the
+  // document being built lives.
+  const cwd = opts.sourcesPath ? path.dirname(path.resolve(opts.sourcesPath)) : opts.cwd;
   const env = loadEnv(opts.envPath);
   return (req: DataLoadRequest): unknown => {
     if (req.alias === 'env') return env;
@@ -53,7 +57,7 @@ export function makeDataLoader(opts: DataSourceOptions): DataLoader {
         `running programs is disabled; pass --allow-exec to run "${req.alias}"`,
       );
     }
-    return runSource(spec, req.args, env, opts.cwd);
+    return runSource(spec, req.args, env, cwd);
   };
 }
 
