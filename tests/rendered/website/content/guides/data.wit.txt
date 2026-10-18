@@ -59,7 +59,7 @@ value. The rules, in order:</p>
 <p>The number pattern is <strong>strict</strong>: an optional leading minus, then
 digits, optionally a single dot and more digits. There is <strong>no</strong> leading or trailing bare dot, <strong>no</strong> exponent, and <strong>no</strong> unary plus. So these all stay <em>strings</em>: <code>.5</code>, <code>5.</code>, <code>1e3</code>, <code>+1</code>, and <code>&quot;2024&quot;</code> (quoted).</p>
 <pre>#report: { title - Q3 Review, quarter - 2024, final - true }</pre>
-<code>title</code><p> is a string, <code>quarter</code> a number, <code>final</code> a
+<p><code>title</code> is a string, <code>quarter</code> a number, <code>final</code> a
 boolean. The same happens per item in a
 collection:</p>
 <pre>#mixed: [ 1, two, true ]</pre>
@@ -93,7 +93,7 @@ camel @keeper.yearsAtPost, snake @keeper.years_at_post</pre>
 <p>Both resolve to <code>31</code>. If two different keys collapse to the same canonical form,
 the access is <code>E_AMBIGUOUS_RECORD_KEY</code>.</p>
 <h2>A space ends the segment</h2>
-<strong>A space terminates the access segment.</strong><p> So a multi-word key
+<p><strong>A space terminates the access segment.</strong> So a multi-word key
 written with spaces does <em>not</em> resolve:</p>
 <pre>#keeper: { years at post - 31 }
 
@@ -124,7 +124,7 @@ expand time.</li>
 <li>Reaching for <code>{{…}}</code> to read data in prose — use <code>@field</code>.</li>
 </ul>
 <h2>See also</h2>
-<a href="/docs/reference/data-model/">Data model</a><p> · <a href="/docs/guides/conditionals/">Conditionals</a> · <a href="/docs/guides/iteration/">Iteration</a> · <a href="/docs/guides/parameters/">Record-arg (same grammar)</a> · <a href="/docs/guides/interpolation-captures/">Interpolation &amp; captures</a> · <a href="/docs/guides/escapes/">Escapes &amp; quoting</a></p>
+<p><a href="/docs/reference/data-model/">Data model</a> · <a href="/docs/guides/conditionals/">Conditionals</a> · <a href="/docs/guides/iteration/">Iteration</a> · <a href="/docs/guides/parameters/">Record-arg (same grammar)</a> · <a href="/docs/guides/interpolation-captures/">Interpolation &amp; captures</a> · <a href="/docs/guides/escapes/">Escapes &amp; quoting</a></p>
 </article>
 
 === md (exit 0) ===
@@ -203,9 +203,7 @@ The number pattern is **strict**: an optional leading minus, then digits, option
 #report: { title - Q3 Review, quarter - 2024, final - true }
 ```
 
-`title`
-
-is a string, `quarter` a number, `final` a boolean. The same happens per item in a collection:
+`title` is a string, `quarter` a number, `final` a boolean. The same happens per item in a collection:
 
 ```
 #mixed: [ 1, two, true ]
@@ -251,9 +249,7 @@ Both resolve to `31`. If two different keys collapse to the same canonical form,
 
 ## A space ends the segment
 
-**A space terminates the access segment.**
-
-So a multi-word key written with spaces does *not* resolve:
+**A space terminates the access segment.** So a multi-word key written with spaces does *not* resolve:
 
 ```
 #keeper: { years at post - 31 }
@@ -283,6 +279,4 @@ A complex value that spans lines or contains nodes is wrapped as a value-block d
 
 ## See also
 
-[Data model](/docs/reference/data-model/)
-
-· [Conditionals](/docs/guides/conditionals/) · [Iteration](/docs/guides/iteration/) · [Record-arg (same grammar)](/docs/guides/parameters/) · [Interpolation & captures](/docs/guides/interpolation-captures/) · [Escapes & quoting](/docs/guides/escapes/)
+[Data model](/docs/reference/data-model/) · [Conditionals](/docs/guides/conditionals/) · [Iteration](/docs/guides/iteration/) · [Record-arg (same grammar)](/docs/guides/parameters/) · [Interpolation & captures](/docs/guides/interpolation-captures/) · [Escapes & quoting](/docs/guides/escapes/)

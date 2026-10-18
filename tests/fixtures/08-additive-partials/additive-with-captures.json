@@ -30,27 +30,22 @@
         "shape": "single-line"
       },
       {
-        "children": [
+        "body": null,
+        "closeStyle": "bare",
+        "inline": false,
+        "kind": "nodeUse",
+        "name": "bibliography",
+        "params": [
           {
-            "body": null,
-            "closeStyle": "parens",
-            "inline": false,
-            "kind": "nodeUse",
-            "name": "bibliography",
-            "params": [
-              {
-                "name": "author",
-                "value": "Simone Weil"
-              },
-              {
-                "name": "work",
-                "value": "Gravity and Grace"
-              }
-            ],
-            "paramsSource": "pipes"
+            "name": "author",
+            "value": "Simone Weil"
+          },
+          {
+            "name": "work",
+            "value": "Gravity and Grace"
           }
         ],
-        "kind": "paragraph"
+        "paramsSource": "pipes"
       }
     ],
     "kind": "document"

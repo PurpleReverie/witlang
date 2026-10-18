@@ -2,67 +2,62 @@
   "ast": {
     "children": [
       {
-        "children": [
+        "body": null,
+        "closeStyle": "parens",
+        "inline": false,
+        "kind": "nodeUse",
+        "name": "table",
+        "params": [
           {
-            "body": null,
-            "closeStyle": "parens",
-            "inline": false,
-            "kind": "nodeUse",
-            "name": "table",
-            "params": [
-              {
-                "name": "rows",
-                "typedValue": {
+            "name": "rows",
+            "typedValue": {
+              "items": [
+                {
                   "items": [
                     {
-                      "items": [
-                        {
-                          "kind": "stringValue",
-                          "value": "Article"
-                        },
-                        {
-                          "kind": "stringValue",
-                          "value": "Note"
-                        }
-                      ],
-                      "kind": "collection"
+                      "kind": "stringValue",
+                      "value": "Article"
                     },
                     {
-                      "items": [
-                        {
-                          "kind": "stringValue",
-                          "value": "Kāwanatanga"
-                        },
-                        {
-                          "kind": "stringValue",
-                          "value": "The practice of good governance, spanning multiple lines."
-                        }
-                      ],
-                      "kind": "collection"
-                    },
-                    {
-                      "items": [
-                        {
-                          "kind": "stringValue",
-                          "value": "Tino rangatiratanga"
-                        },
-                        {
-                          "kind": "stringValue",
-                          "value": "Self-determination."
-                        }
-                      ],
-                      "kind": "collection"
+                      "kind": "stringValue",
+                      "value": "Note"
                     }
                   ],
                   "kind": "collection"
                 },
-                "value": "[[Article, Note], [Kāwanatanga, ! The practice of good governance, spanning multiple lines. !], [Tino rangatiratanga, Self-determination.]]"
-              }
-            ],
-            "paramsSource": "pipes"
+                {
+                  "items": [
+                    {
+                      "kind": "stringValue",
+                      "value": "Kāwanatanga"
+                    },
+                    {
+                      "kind": "stringValue",
+                      "value": "The practice of good governance, spanning multiple lines."
+                    }
+                  ],
+                  "kind": "collection"
+                },
+                {
+                  "items": [
+                    {
+                      "kind": "stringValue",
+                      "value": "Tino rangatiratanga"
+                    },
+                    {
+                      "kind": "stringValue",
+                      "value": "Self-determination."
+                    }
+                  ],
+                  "kind": "collection"
+                }
+              ],
+              "kind": "collection"
+            },
+            "value": "[[Article, Note], [Kāwanatanga, ! The practice of good governance, spanning multiple lines. !], [Tino rangatiratanga, Self-determination.]]"
           }
         ],
-        "kind": "paragraph"
+        "paramsSource": "pipes"
       }
     ],
     "kind": "document"

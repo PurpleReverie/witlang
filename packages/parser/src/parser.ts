@@ -30,6 +30,7 @@ import type {
   Comment,
   Document,
   Inline,
+  NodeUse,
   Paragraph,
   ReferenceDirective,
 } from './ast.js';
@@ -143,30 +144,23 @@ function collectBlocksUntil(
   return out;
 }
 
+// A `@name` at the start of a block is a block-level use when it fills
+// its own lines: its paired close ends a line, or it stands alone on its
+// line with a body below (no close → parseNodeUse reports
+// E_UNCLOSED_NODE). Otherwise it starts a paragraph and stays inline —
+// `@em Crucially em@, the results hold.` A closeless name (void, or a
+// definition without a body slot) is always inline content.
 function isBlockBodiedOpen(cursor: TokenCursor): boolean {
-  // A NodeOpen at the start of a block is a block-level NodeUse if
-  // either a matching `name@` close exists later in the stream, or the
-  // open sits alone on its line (next is paragraphBreak/EOF or starts
-  // on a later line). The "alone-on-line" case still becomes a block
-  // NodeUse here — parseNodeUse then throws E_UNCLOSED_NODE when no
-  // close is found.
   const tok = cursor.current();
-  if (tok.kind !== 'nodeOpen') return false;
-  if (hasMatchingNodeClose(cursor, tok.name)) return true;
+  if (tok.kind !== 'nodeOpen' || tok.closeless) return false;
+  if (tok.paired) return endsLine(cursor.source(), tok.closeEnd ?? 0);
   const next = cursor.peek(1);
   if (next.kind === 'paragraphBreak' || next.kind === 'eof') return true;
-  if (next.loc.line > tok.loc.line) return true;
-  return false;
+  return next.loc.line > tok.loc.line;
 }
 
-function hasMatchingNodeClose(cursor: TokenCursor, name: string): boolean {
-  let i = 1;
-  while (true) {
-    const t = cursor.peek(i);
-    if (t.kind === 'eof') return false;
-    if (t.kind === 'nodeClose' && t.name === name) return true;
-    i += 1;
-  }
+function endsLine(source: string, offset: number): boolean {
+  return /^[ \t]*(\n|$)/.test(source.slice(offset));
 }
 
 function isDefStart(kind: TokenKind): boolean {
@@ -282,15 +276,25 @@ function parseStandaloneComment(cursor: TokenCursor): Comment {
   return { ...node, inline: false };
 }
 
-function parseParagraph(cursor: TokenCursor): Paragraph | null {
+// A paragraph — or, when a use fills it on its own (`@img(src: a.png)`,
+// `@chapter_one`), that use as a block in its own right.
+function parseParagraph(cursor: TokenCursor): Block | null {
   const startLoc = cursor.current().loc;
   const inlines: Inline[] = parseInline(cursor);
   if (inlines.length === 0) return null;
+  const lone = loneUse(inlines);
+  if (lone !== null) return { ...lone, inline: false };
   return {
     kind: 'paragraph',
     children: inlines,
     loc: spanLoc(startLoc, inlines[inlines.length - 1].loc),
   };
+}
+
+function loneUse(inlines: Inline[]): NodeUse | null {
+  const content = inlines.filter((n) => !(n.kind === 'text' && n.value.trim() === ''));
+  const only = content.length === 1 ? content[0] : undefined;
+  return only?.kind === 'nodeUse' ? only : null;
 }
 
 function spanLoc(start: Loc, end: Loc): Loc {

@@ -25,21 +25,16 @@
         }
       },
       {
-        "children": [
-          {
-            "access": [
-              "body"
-            ],
-            "body": null,
-            "closeStyle": "bare",
-            "inline": true,
-            "kind": "nodeUse",
-            "name": "card_h",
-            "params": [],
-            "paramsSource": "none"
-          }
+        "access": [
+          "body"
         ],
-        "kind": "paragraph"
+        "body": null,
+        "closeStyle": "bare",
+        "inline": false,
+        "kind": "nodeUse",
+        "name": "card_h",
+        "params": [],
+        "paramsSource": "none"
       }
     ],
     "kind": "document"

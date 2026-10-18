@@ -5,10 +5,10 @@ import { describe, expect, it } from 'vitest';
 import { parse } from './parser.js';
 import type { NodeUse, Paragraph } from './ast.js';
 
+// A lone use is a block in its own right; inside prose it sits in a paragraph.
 function nodeFromInline(src: string): NodeUse {
-  const doc = parse(src);
-  const p = doc.children[0] as Paragraph;
-  return p.children[0] as NodeUse;
+  const top = parse(src).children[0] as NodeUse | Paragraph;
+  return (top.kind === 'paragraph' ? top.children[0] : top) as NodeUse;
 }
 
 describe('params — paren form', () => {

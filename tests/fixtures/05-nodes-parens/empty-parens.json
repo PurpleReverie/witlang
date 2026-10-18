@@ -2,18 +2,13 @@
   "ast": {
     "children": [
       {
-        "children": [
-          {
-            "body": null,
-            "closeStyle": "parens",
-            "inline": false,
-            "kind": "nodeUse",
-            "name": "x",
-            "params": [],
-            "paramsSource": "parens"
-          }
-        ],
-        "kind": "paragraph"
+        "body": null,
+        "closeStyle": "parens",
+        "inline": false,
+        "kind": "nodeUse",
+        "name": "x",
+        "params": [],
+        "paramsSource": "parens"
       }
     ],
     "kind": "document"

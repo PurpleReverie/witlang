@@ -22,12 +22,12 @@ no theme:</p>
 It leaves a minimal reset instead, so you bring your own CSS:</p>
 <pre>wit build doc.wit --raw -o doc.html</pre>
 <h2>Styling, three levels</h2>
-<strong>Level 1 — the default theme, no work.</strong><p> Out of the box a built
+<p><strong>Level 1 — the default theme, no work.</strong> Out of the box a built
 document looks like a clean word-processor page: a sans-serif body, a comfortable
 reading measure, an inch of margin on a soft grey canvas. It follows dark-mode
 preference and carries print rules so PDFs paginate sensibly — headings, figures,
 and tables kept from breaking across pages. You write no CSS.</p>
-<strong>Level 2 — small overrides with a style block.</strong><p> To change one
+<p><strong>Level 2 — small overrides with a style block.</strong> To change one
 thing, drop a <code>@@style … style@@</code> literal into the document. Its CSS
 cascades <em>over</em> the theme, touching only what you name. The theme scopes its rules
 to the document&#39;s own <code>.wit-doc</code> class, so scope your overrides there
@@ -35,7 +35,7 @@ too:</p>
 <pre>@@style
 .wit-doc { --wit-accent: #2b6a4f; }
 style@@</pre>
-<strong>Level 3 — full control with --raw.</strong><p> Build with <code>--raw</code> for a blank canvas, then style everything with your own style blocks and wrapping
+<p><strong>Level 3 — full control with --raw.</strong> Build with <code>--raw</code> for a blank canvas, then style everything with your own style blocks and wrapping
 nodes. The same CSS drives HTML and PDF, so your print rules carry straight into
 the PDF.</p>
 <p>Inside a raw <code>@@</code>@ node body you can inject a value with <code>{{path}}</code> interpolation — useful when a colour or size lives in your
@@ -101,13 +101,9 @@ wit build doc.wit --raw -o doc.html
 
 ## Styling, three levels
 
-**Level 1 — the default theme, no work.**
+**Level 1 — the default theme, no work.** Out of the box a built document looks like a clean word-processor page: a sans-serif body, a comfortable reading measure, an inch of margin on a soft grey canvas. It follows dark-mode preference and carries print rules so PDFs paginate sensibly — headings, figures, and tables kept from breaking across pages. You write no CSS.
 
-Out of the box a built document looks like a clean word-processor page: a sans-serif body, a comfortable reading measure, an inch of margin on a soft grey canvas. It follows dark-mode preference and carries print rules so PDFs paginate sensibly — headings, figures, and tables kept from breaking across pages. You write no CSS.
-
-**Level 2 — small overrides with a style block.**
-
-To change one thing, drop a `@@style … style@@` literal into the document. Its CSS cascades *over* the theme, touching only what you name. The theme scopes its rules to the document's own `.wit-doc` class, so scope your overrides there too:
+**Level 2 — small overrides with a style block.** To change one thing, drop a `@@style … style@@` literal into the document. Its CSS cascades *over* the theme, touching only what you name. The theme scopes its rules to the document's own `.wit-doc` class, so scope your overrides there too:
 
 ```
 @@style
@@ -115,9 +111,7 @@ To change one thing, drop a `@@style … style@@` literal into the document. Its
 style@@
 ```
 
-**Level 3 — full control with --raw.**
-
-Build with `--raw` for a blank canvas, then style everything with your own style blocks and wrapping nodes. The same CSS drives HTML and PDF, so your print rules carry straight into the PDF.
+**Level 3 — full control with --raw.** Build with `--raw` for a blank canvas, then style everything with your own style blocks and wrapping nodes. The same CSS drives HTML and PDF, so your print rules carry straight into the PDF.
 
 Inside a raw `@@`@ node body you can inject a value with `{{path}}` interpolation — useful when a colour or size lives in your data:
 

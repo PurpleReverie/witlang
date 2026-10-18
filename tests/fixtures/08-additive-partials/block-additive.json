@@ -5,27 +5,22 @@
         "additive": true,
         "body": [
           {
-            "children": [
+            "body": null,
+            "closeStyle": "parens",
+            "inline": false,
+            "kind": "nodeUse",
+            "name": "tocrow",
+            "params": [
               {
-                "body": null,
-                "closeStyle": "parens",
-                "inline": false,
-                "kind": "nodeUse",
-                "name": "tocrow",
-                "params": [
-                  {
-                    "name": "number",
-                    "value": "I"
-                  },
-                  {
-                    "name": "title",
-                    "value": "The Lamp"
-                  }
-                ],
-                "paramsSource": "pipes"
+                "name": "number",
+                "value": "I"
+              },
+              {
+                "name": "title",
+                "value": "The Lamp"
               }
             ],
-            "kind": "paragraph"
+            "paramsSource": "pipes"
           }
         ],
         "captures": [],
@@ -36,7 +31,7 @@
       {
         "body": null,
         "closeStyle": "bare",
-        "inline": true,
+        "inline": false,
         "kind": "nodeUse",
         "name": "toc",
         "params": [],

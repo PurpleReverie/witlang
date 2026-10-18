@@ -45,7 +45,7 @@ as the <code>param</code> helper above does.</p>
 <p>A surviving definition, conditional, iteration, interpolation, or body slot in
 the tree you&#39;re walking signals a pre-expansion tree or an expansion failure —
 error on it or drop it, don&#39;t render it.</p>
-<strong>Result.</strong><p> The walk above turned an <strong>h1</strong>, a paragraph
+<p><strong>Result.</strong> The walk above turned an <strong>h1</strong>, a paragraph
 with italic and bold runs, and a small list into <code># A Tiny Report</code>, <code>Some <em>emphasised</em> and *<strong>strong</strong>* prose.</code>,
 and two <code>-</code> bullets — verified as plain text.</p>
 <h2>The AST surface</h2>
@@ -67,7 +67,7 @@ Markdown renderer, each with a green test suite. The Markdown renderer&#39;s dis
 sectioning wrappers, and unknown uses passed through unwrapped — is the model to
 copy.</p>
 <h2>See also</h2>
-<a href="/docs/recipes/embed-parser/">Embed the Wit parser</a><p> shares the front
+<p><a href="/docs/recipes/embed-parser/">Embed the Wit parser</a> shares the front
 half of the pipeline; <a href="/docs/project/extending/">How to add a node or renderer</a> covers the
 extension seams; <a href="/docs/build/architecture/">Architecture</a> maps the AST boundaries.</p>
 </article>
@@ -126,9 +126,7 @@ Each node use carries a list of parameters; find one by name and read its value,
 
 A surviving definition, conditional, iteration, interpolation, or body slot in the tree you're walking signals a pre-expansion tree or an expansion failure — error on it or drop it, don't render it.
 
-**Result.**
-
-The walk above turned an **h1**, a paragraph with italic and bold runs, and a small list into `# A Tiny Report`, `Some *emphasised* and ***strong*** prose.`, and two `-` bullets — verified as plain text.
+**Result.** The walk above turned an **h1**, a paragraph with italic and bold runs, and a small list into `# A Tiny Report`, `Some *emphasised* and ***strong*** prose.`, and two `-` bullets — verified as plain text.
 
 ## The AST surface
 
@@ -145,6 +143,4 @@ The two shipped renderers are the working reference — the HTML renderer and th
 
 ## See also
 
-[Embed the Wit parser](/docs/recipes/embed-parser/)
-
-shares the front half of the pipeline; [How to add a node or renderer](/docs/project/extending/) covers the extension seams; [Architecture](/docs/build/architecture/) maps the AST boundaries.
+[Embed the Wit parser](/docs/recipes/embed-parser/) shares the front half of the pipeline; [How to add a node or renderer](/docs/project/extending/) covers the extension seams; [Architecture](/docs/build/architecture/) maps the AST boundaries.

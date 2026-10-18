@@ -24,12 +24,12 @@ later row is a body row. A <code>caption</code> rides above the table.</p>
 <p>Another, with the caption pipe closed before <code>table@</code>:</p>
 <pre>@table |rows [[Client, Hours], [One to One, 62.75], [Couple, 0.75]]| |caption Practicum| table@
 → &lt;table&gt;&lt;caption&gt;Practicum&lt;/caption&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Client&lt;/th&gt;&lt;th&gt;Hours&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;One to One&lt;/td&gt;&lt;td&gt;62.75&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Couple&lt;/td&gt;&lt;td&gt;0.75&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;</pre>
-<strong>Fixture:</strong><p> <code>19-tables/inline-csv.wit</code>.</p>
+<p><strong>Fixture:</strong> <code>19-tables/inline-csv.wit</code>.</p>
 <p>Drop the header with <code>|header false|</code> — the first row becomes a
 plain body row:</p>
 <pre>@table |rows [[Web page, .html], [Markdown, .md]]| |header false|
 → &lt;table&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;Web page&lt;/td&gt;&lt;td&gt;.html&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Markdown&lt;/td&gt;&lt;td&gt;.md&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;</pre>
-<strong>Fixture:</strong><p> <code>19-tables/no-header.wit</code>.</p>
+<p><strong>Fixture:</strong> <code>19-tables/no-header.wit</code>.</p>
 <aside class="note"><p> 💡 Inline cells split on commas, and a comma inside a cell
 can&#39;t be escaped — a stray comma makes an extra cell. Surrounding quotes render
 literally. Keep inline cell text comma-free, or use the body form below where each
@@ -190,9 +190,7 @@ Another, with the caption pipe closed before `table@`:
 → <table><caption>Practicum</caption><thead><tr><th>Client</th><th>Hours</th></tr></thead><tbody><tr><td>One to One</td><td>62.75</td></tr><tr><td>Couple</td><td>0.75</td></tr></tbody></table>
 ```
 
-**Fixture:**
-
-`19-tables/inline-csv.wit`.
+**Fixture:** `19-tables/inline-csv.wit`.
 
 Drop the header with `|header false|` — the first row becomes a plain body row:
 
@@ -201,9 +199,7 @@ Drop the header with `|header false|` — the first row becomes a plain body row
 → <table><tbody><tr><td>Web page</td><td>.html</td></tr><tr><td>Markdown</td><td>.md</td></tr></tbody></table>
 ```
 
-**Fixture:**
-
-`19-tables/no-header.wit`.
+**Fixture:** `19-tables/no-header.wit`.
 
 > 💡 Inline cells split on commas, and a comma inside a cell can't be escaped — a stray comma makes an extra cell. Surrounding quotes render literally. Keep inline cell text comma-free, or use the body form below where each cell is its own node.
 

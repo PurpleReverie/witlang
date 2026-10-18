@@ -53,27 +53,22 @@
         "shape": "single-line"
       },
       {
-        "children": [
+        "body": null,
+        "closeStyle": "bare",
+        "inline": false,
+        "kind": "nodeUse",
+        "name": "cite",
+        "params": [
           {
-            "body": null,
-            "closeStyle": "parens",
-            "inline": false,
-            "kind": "nodeUse",
-            "name": "cite",
-            "params": [
-              {
-                "name": "author",
-                "value": "@weil.author"
-              },
-              {
-                "name": "work",
-                "value": "@weil.work"
-              }
-            ],
-            "paramsSource": "pipes"
+            "name": "author",
+            "value": "@weil.author"
+          },
+          {
+            "name": "work",
+            "value": "@weil.work"
           }
         ],
-        "kind": "paragraph"
+        "paramsSource": "pipes"
       }
     ],
     "kind": "document"

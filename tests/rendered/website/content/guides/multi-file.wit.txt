@@ -45,7 +45,7 @@ and hoisted.</li>
 <li>Relative-path confusion — mind <code>./</code>, <code>../</code>, and <code>./sub/</code>.</li>
 </ul>
 <h2>See also</h2>
-<a href="/docs/guides/additive-partials/">Additive partials</a><p> · <a href="/docs/guides/defining-nodes/">Defining nodes (hoisting)</a> · <a href="/docs/guides/self-organising/">Self-organising documents</a> · <a href="/docs/guides/faceted/">Faceted content (build roots)</a></p>
+<p><a href="/docs/guides/additive-partials/">Additive partials</a> · <a href="/docs/guides/defining-nodes/">Defining nodes (hoisting)</a> · <a href="/docs/guides/self-organising/">Self-organising documents</a> · <a href="/docs/guides/faceted/">Faceted content (build roots)</a></p>
 </article>
 
 === md (exit 0) ===
@@ -100,6 +100,4 @@ A self-reference is a no-op via the already-visited set; a circular pair is hand
 
 ## See also
 
-[Additive partials](/docs/guides/additive-partials/)
-
-· [Defining nodes (hoisting)](/docs/guides/defining-nodes/) · [Self-organising documents](/docs/guides/self-organising/) · [Faceted content (build roots)](/docs/guides/faceted/)
+[Additive partials](/docs/guides/additive-partials/) · [Defining nodes (hoisting)](/docs/guides/defining-nodes/) · [Self-organising documents](/docs/guides/self-organising/) · [Faceted content (build roots)](/docs/guides/faceted/)

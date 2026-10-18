@@ -44,7 +44,7 @@ features; verify any snippet against current renderer code and a real build
 before copying it.</li>
 </ul>
 <h2>See also</h2>
-<a href="/docs/build/architecture/">Architecture</a><p> maps the stages you hook
+<p><a href="/docs/build/architecture/">Architecture</a> maps the stages you hook
 into; <a href="/docs/recipes/custom-renderer/">Write a custom renderer</a> and <a href="/docs/recipes/embed-parser/">Embed the Wit parser</a> are the worked
 versions; <a href="/docs/project/principles/">Design principles</a> explains why the core
 stays small.</p>
@@ -90,6 +90,4 @@ Whether you drive the CLI or your own program, the shape is the same: `parse`, `
 
 ## See also
 
-[Architecture](/docs/build/architecture/)
-
-maps the stages you hook into; [Write a custom renderer](/docs/recipes/custom-renderer/) and [Embed the Wit parser](/docs/recipes/embed-parser/) are the worked versions; [Design principles](/docs/project/principles/) explains why the core stays small.
+[Architecture](/docs/build/architecture/) maps the stages you hook into; [Write a custom renderer](/docs/recipes/custom-renderer/) and [Embed the Wit parser](/docs/recipes/embed-parser/) are the worked versions; [Design principles](/docs/project/principles/) explains why the core stays small.

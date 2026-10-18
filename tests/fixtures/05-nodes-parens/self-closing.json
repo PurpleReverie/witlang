@@ -6,7 +6,7 @@
           {
             "body": null,
             "closeStyle": "parens",
-            "inline": false,
+            "inline": true,
             "kind": "nodeUse",
             "name": "badge",
             "params": [

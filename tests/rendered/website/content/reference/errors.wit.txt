@@ -3,7 +3,7 @@
 <p>Every stable diagnostic Wit can raise: 12 parser codes plus 14 runtime codes,
 and the one non-coded <code>wit build</code> message. Paste a code here to find
 its cause and fix.</p>
-<aside class="note"><strong>Format everywhere:</strong><p> <code>file:line:col: E_CODE: message</code>. <strong>Exit codes:</strong> <code>0</code> ok · <code>1</code> stage or IO error · <code>2</code> usage error. <strong>Class hierarchy:</strong> <code>WitError</code>(parser); <code>RuntimeError</code> → <code>ResolverError</code> / <code>ExpanderError</code> (runtime).</p>
+<aside class="note"><p><strong>Format everywhere:</strong> <code>file:line:col: E_CODE: message</code>. <strong>Exit codes:</strong> <code>0</code> ok · <code>1</code> stage or IO error · <code>2</code> usage error. <strong>Class hierarchy:</strong> <code>WitError</code>(parser); <code>RuntimeError</code> → <code>ResolverError</code> / <code>ExpanderError</code> (runtime).</p>
 </aside>
 <h2>Parser codes — 12</h2>
 <p>Raised during lex and parse, before any name is resolved. Source: <code>packages/parser/src/errors.ts</code>.</p>
@@ -46,7 +46,7 @@ its cause and fix.</p>
 </tbody>
 </table>
 <h2>Non-coded message</h2>
-<code>E_UNKNOWN_OUTPUT_FORMAT</code><p> — a <code>wit build</code> message (not a <code>WitError</code>) when the <code>-o</code> extension is unrecognised and no <code>--format</code> is given. Exit 1.</p>
+<p><code>E_UNKNOWN_OUTPUT_FORMAT</code> — a <code>wit build</code> message (not a <code>WitError</code>) when the <code>-o</code> extension is unrecognised and no <code>--format</code> is given. Exit 1.</p>
 <h2>Verified repros</h2>
 <p>Each snippet below produced exactly the diagnostic shown.</p>
 <pre>@blockquote
@@ -71,7 +71,7 @@ hi
 <p>The greedy-bind trap (a pipes form before a later block use of the same node)
 surfaces as <code>E_UNCLOSED_NODE</code> — see <a href="/docs/guides/gotchas/">gotchas</a>.</p>
 <h2>See also</h2>
-<a href="/docs/reference/syntax/">Syntax</a><p> · <a href="/docs/guides/gotchas/">Gotchas</a> · <a href="/docs/reference/cli/">CLI</a> · <a href="/docs/reference/config/">Config</a>.</p>
+<p><a href="/docs/reference/syntax/">Syntax</a> · <a href="/docs/guides/gotchas/">Gotchas</a> · <a href="/docs/reference/cli/">CLI</a> · <a href="/docs/reference/config/">Config</a>.</p>
 </article>
 
 === md (exit 0) ===
@@ -79,9 +79,7 @@ surfaces as <code>E_UNCLOSED_NODE</code> — see <a href="/docs/guides/gotchas/"
 
 Every stable diagnostic Wit can raise: 12 parser codes plus 14 runtime codes, and the one non-coded `wit build` message. Paste a code here to find its cause and fix.
 
-> **Format everywhere:**
->
-> `file:line:col: E_CODE: message`. **Exit codes:** `0` ok · `1` stage or IO error · `2` usage error. **Class hierarchy:** `WitError`(parser); `RuntimeError` → `ResolverError` / `ExpanderError` (runtime).
+> **Format everywhere:** `file:line:col: E_CODE: message`. **Exit codes:** `0` ok · `1` stage or IO error · `2` usage error. **Class hierarchy:** `WitError`(parser); `RuntimeError` → `ResolverError` / `ExpanderError` (runtime).
 
 ## Parser codes — 12
 
@@ -131,9 +129,7 @@ Raised during resolve and expand. Source: `packages/runtime/src/errors.ts`.
 
 ## Non-coded message
 
-`E_UNKNOWN_OUTPUT_FORMAT`
-
-— a `wit build` message (not a `WitError`) when the `-o` extension is unrecognised and no `--format` is given. Exit 1.
+`E_UNKNOWN_OUTPUT_FORMAT` — a `wit build` message (not a `WitError`) when the `-o` extension is unrecognised and no `--format` is given. Exit 1.
 
 ## Verified repros
 
@@ -165,6 +161,4 @@ The greedy-bind trap (a pipes form before a later block use of the same node) su
 
 ## See also
 
-[Syntax](/docs/reference/syntax/)
-
-· [Gotchas](/docs/guides/gotchas/) · [CLI](/docs/reference/cli/) · [Config](/docs/reference/config/).
+[Syntax](/docs/reference/syntax/) · [Gotchas](/docs/guides/gotchas/) · [CLI](/docs/reference/cli/) · [Config](/docs/reference/config/).

@@ -1,5 +1,5 @@
 === html (exit 1) ===
-tests/integration/blog-post.wit:17:1: E_UNCLOSED_NODE: unclosed @tag
+tests/integration/blog-post.wit:14:1: E_UNRESOLVED_REFERENCE: Unresolved reference @postmeta
 
 === md (exit 1) ===
-tests/integration/blog-post.wit:17:1: E_UNCLOSED_NODE: unclosed @tag
+tests/integration/blog-post.wit:14:1: E_UNRESOLVED_REFERENCE: Unresolved reference @postmeta

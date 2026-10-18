@@ -36,7 +36,7 @@ capture value (missing → empty string). Output cap: 16 MB.</p>
 <tr><td>html</td><td>the raw string</td></tr>
 </tbody>
 </table>
-<aside class="note"><strong>CSV/TSV have no quoted-field handling:</strong><p> a comma or tab inside a
+<aside class="note"><p><strong>CSV/TSV have no quoted-field handling:</strong> a comma or tab inside a
 field breaks the row. Pre-clean the data or emit JSON. See <a href="/docs/reference/limitations/">limitations</a>.</p>
 </aside>
 <h2>The built-in env source</h2>
@@ -78,7 +78,7 @@ non-env <code>@load</code> throws
 future swap.</p>
 </aside>
 <h2>See also</h2>
-<a href="/docs/reference/cli/">CLI</a><p> · <a href="/docs/reference/data-model/">Data model</a> · <a href="/docs/write/tables/">Tables</a> · <a href="/docs/reference/errors/">Errors</a>.</p>
+<p><a href="/docs/reference/cli/">CLI</a> · <a href="/docs/reference/data-model/">Data model</a> · <a href="/docs/write/tables/">Tables</a> · <a href="/docs/reference/errors/">Errors</a>.</p>
 </article>
 
 === md (exit 0) ===
@@ -127,9 +127,7 @@ The value that crosses the seam from a program's stdout.
 | svg | the raw string |
 | html | the raw string |
 
-> **CSV/TSV have no quoted-field handling:**
->
-> a comma or tab inside a field breaks the row. Pre-clean the data or emit JSON. See [limitations](/docs/reference/limitations/).
+> **CSV/TSV have no quoted-field handling:** a comma or tab inside a field breaks the row. Pre-clean the data or emit JSON. See [limitations](/docs/reference/limitations/).
 
 ## The built-in env source
 
@@ -179,6 +177,4 @@ A `@load` with no resolvable alias → `E_LOAD_FAILED` (`@load needs an alias`).
 
 ## See also
 
-[CLI](/docs/reference/cli/)
-
-· [Data model](/docs/reference/data-model/) · [Tables](/docs/write/tables/) · [Errors](/docs/reference/errors/).
+[CLI](/docs/reference/cli/) · [Data model](/docs/reference/data-model/) · [Tables](/docs/write/tables/) · [Errors](/docs/reference/errors/).

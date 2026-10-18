@@ -53,7 +53,7 @@ never matches.</li>
 <li>Gluing <code>(if</code> to a preceding <code>)</code> — keep a space.</li>
 </ul>
 <h2>See also</h2>
-<a href="/docs/guides/iteration/">Iteration</a><p> · <a href="/docs/guides/data/">Data access</a> · <a href="/docs/guides/data/">Type-classified scalars</a> · <a href="/docs/guides/faceted/">Faceted content</a> · <a href="/docs/guides/gotchas/">Gotchas</a></p>
+<p><a href="/docs/guides/iteration/">Iteration</a> · <a href="/docs/guides/data/">Data access</a> · <a href="/docs/guides/data/">Type-classified scalars</a> · <a href="/docs/guides/faceted/">Faceted content</a> · <a href="/docs/guides/gotchas/">Gotchas</a></p>
 </article>
 
 === md (exit 0) ===
@@ -136,6 +136,4 @@ Always separate adjacent statements with a space or newline.
 
 ## See also
 
-[Iteration](/docs/guides/iteration/)
-
-· [Data access](/docs/guides/data/) · [Type-classified scalars](/docs/guides/data/) · [Faceted content](/docs/guides/faceted/) · [Gotchas](/docs/guides/gotchas/)
+[Iteration](/docs/guides/iteration/) · [Data access](/docs/guides/data/) · [Type-classified scalars](/docs/guides/data/) · [Faceted content](/docs/guides/faceted/) · [Gotchas](/docs/guides/gotchas/)

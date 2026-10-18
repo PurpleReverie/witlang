@@ -61,7 +61,7 @@ it additive with <code>+#name</code> (see Additive partials).</li>
 template surfaces it through a capture.</li>
 </ul>
 <h2>See also</h2>
-<a href="/docs/guides/interpolation-captures/">Interpolation &amp; captures</a><p> · <a href="/docs/guides/parameters/">Parameters (how uses feed defs)</a> · <a href="/docs/guides/additive-partials/">Additive partials</a> · <a href="/docs/guides/escapes/">Escapes</a></p>
+<p><a href="/docs/guides/interpolation-captures/">Interpolation &amp; captures</a> · <a href="/docs/guides/parameters/">Parameters (how uses feed defs)</a> · <a href="/docs/guides/additive-partials/">Additive partials</a> · <a href="/docs/guides/escapes/">Escapes</a></p>
 </article>
 
 === md (exit 0) ===
@@ -140,6 +140,4 @@ Definitions are **hoisted**, so a use may precede its definition — `@x` before
 
 ## See also
 
-[Interpolation & captures](/docs/guides/interpolation-captures/)
-
-· [Parameters (how uses feed defs)](/docs/guides/parameters/) · [Additive partials](/docs/guides/additive-partials/) · [Escapes](/docs/guides/escapes/)
+[Interpolation & captures](/docs/guides/interpolation-captures/) · [Parameters (how uses feed defs)](/docs/guides/parameters/) · [Additive partials](/docs/guides/additive-partials/) · [Escapes](/docs/guides/escapes/)

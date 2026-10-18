@@ -32,7 +32,7 @@ becomes <code>th</code> cells; every later array is a <code>tr</code> of <code>t
 <p>Cells are comma-separated <em>within a row array</em> — that is safe. The comma
 restriction is on record fields inside <code>{ }</code>, not on table rows.</p>
 <h2>Step 5 — A captioned figure</h2>
-<strong>figure</strong><p> wraps an <strong>img</strong> and a <strong>figcaption</strong>.
+<p><strong>figure</strong> wraps an <strong>img</strong> and a <strong>figcaption</strong>.
 Figures centre by default; <code>size</code> is a preset — <code>small</code> (220px), <code>medium</code> (380px), <code>large</code> (600px), <code>full</code> (100%) — or a
 number or percentage.</p>
 <pre>@figure
@@ -50,7 +50,7 @@ figure@</pre>
 ol@</pre>
 <h2>Step 7 — Render to PDF</h2>
 <pre>wit build essay.wit -o essay.pdf</pre>
-<strong>Result.</strong><p> A three-page PDF with the title, byline, epigraph, five sections, the sleep
+<p><strong>Result.</strong> A three-page PDF with the title, byline, epigraph, five sections, the sleep
 table, the attendance figure, and the four-entry Works Cited list. PDF output
 paginates the default HTML theme through a headless system Chrome — swap <code>-o essay.html</code> for a styled web page, or add <code>--fragment</code> to
 inspect the raw markup.</p>
@@ -69,7 +69,7 @@ definitions once, then cite by idea in prose — see <a href="/docs/recipes/bibl
 styled document; <code>--raw</code> gives a reset-only page you style yourself.</li>
 </ul>
 <h2>See also</h2>
-<a href="/docs/recipes/annotated-essay/">The annotated essay</a><p> walks this exact
+<p><a href="/docs/recipes/annotated-essay/">The annotated essay</a> walks this exact
 file line by line; <a href="/docs/recipes/creative-writing/">Creative writing</a> covers flat prose;
 the <a href="/docs/reference/core-vocabulary/">core vocabulary reference</a> lists
 every built-in node used here.</p>
@@ -125,9 +125,7 @@ Cells are comma-separated *within a row array* — that is safe. The comma restr
 
 ## Step 5 — A captioned figure
 
-**figure**
-
-wraps an **img** and a **figcaption**. Figures centre by default; `size` is a preset — `small` (220px), `medium` (380px), `large` (600px), `full` (100%) — or a number or percentage.
+**figure** wraps an **img** and a **figcaption**. Figures centre by default; `size` is a preset — `small` (220px), `medium` (380px), `large` (600px), `full` (100%) — or a number or percentage.
 
 ```
 @figure
@@ -157,9 +155,7 @@ ol@
 wit build essay.wit -o essay.pdf
 ```
 
-**Result.**
-
-A three-page PDF with the title, byline, epigraph, five sections, the sleep table, the attendance figure, and the four-entry Works Cited list. PDF output paginates the default HTML theme through a headless system Chrome — swap `-o essay.html` for a styled web page, or add `--fragment` to inspect the raw markup.
+**Result.** A three-page PDF with the title, byline, epigraph, five sections, the sleep table, the attendance figure, and the four-entry Works Cited list. PDF output paginates the default HTML theme through a headless system Chrome — swap `-o essay.html` for a styled web page, or add `--fragment` to inspect the raw markup.
 
 ## Pitfalls
 
@@ -174,6 +170,4 @@ A three-page PDF with the title, byline, epigraph, five sections, the sleep tabl
 
 ## See also
 
-[The annotated essay](/docs/recipes/annotated-essay/)
-
-walks this exact file line by line; [Creative writing](/docs/recipes/creative-writing/) covers flat prose; the [core vocabulary reference](/docs/reference/core-vocabulary/) lists every built-in node used here.
+[The annotated essay](/docs/recipes/annotated-essay/) walks this exact file line by line; [Creative writing](/docs/recipes/creative-writing/) covers flat prose; the [core vocabulary reference](/docs/reference/core-vocabulary/) lists every built-in node used here.

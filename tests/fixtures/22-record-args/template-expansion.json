@@ -30,27 +30,22 @@
         "shape": "single-line"
       },
       {
-        "children": [
+        "body": null,
+        "closeStyle": "parens",
+        "inline": false,
+        "kind": "nodeUse",
+        "name": "tpl",
+        "params": [
           {
-            "body": null,
-            "closeStyle": "parens",
-            "inline": false,
-            "kind": "nodeUse",
-            "name": "tpl",
-            "params": [
-              {
-                "name": "a",
-                "value": "1"
-              },
-              {
-                "name": "b",
-                "value": "2"
-              }
-            ],
-            "paramsSource": "record"
+            "name": "a",
+            "value": "1"
+          },
+          {
+            "name": "b",
+            "value": "2"
           }
         ],
-        "kind": "paragraph"
+        "paramsSource": "record"
       }
     ],
     "kind": "document"

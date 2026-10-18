@@ -115,9 +115,10 @@ document
 │   ├── text "A bare reference inline: "
 │   ├── nodeUse @greeting [paramsSource: none, params: 0]
 │   └── text "."
-├── nodeUse @greeting [paramsSource: none, params: 0]
-│   └── paragraph
-│       └── text "body content for greeting."
+├── paragraph
+│   ├── comment (inline, "A body goes to a definition with a body …")
+│   └── nodeUse @aside [paramsSource: none, params: 0]
+│       └── text "body content for the aside."
 ├── paragraph
 │   ├── comment (inline, "Parens, space-separated — standalone sel…")
 │   └── nodeUse @cite [paramsSource: parens, params: 2]
@@ -151,8 +152,7 @@ document
 ├── nodeUse @cite [paramsSource: pipes, params: 2]
 │   ├── param name="author" value="Smith"
 │   ├── param name="year" value="2024"
-│   └── paragraph
-│       └── text "   "
+│   └── text "   "
 ├── paragraph
 │   ├── text "Quoted-string record arg "
 │   ├── nodeUse @cite [paramsSource: record, params: 2]
@@ -162,9 +162,8 @@ document
 ├── nodeUse @cite [paramsSource: pipes, params: 2]
 │   ├── param name="author" value="@strong Smith strong@"
 │   ├── param name="year" value="2024"
-│   └── paragraph
-│       ├── text " "
-│       └── text "  "
+│   ├── text " "
+│   └── text "  "
 ├── paragraph
 │   └── text "The variable name\\:Tauraj is bad — backs…"
 ├── comment (line, "----------------------------------------…")
@@ -235,8 +234,7 @@ document
 │   └── text "."
 ├── paragraph
 │   └── text "The card_b body (block use, multi-paragr…"
-├── paragraph
-│   └── nodeUse @card_b.body [paramsSource: none, params: 0]
+├── nodeUse @card_b.body [paramsSource: none, params: 0]
 ├── comment (line, "----------------------------------------…")
 ├── comment (line, "Bibliography pattern — additive contribu…")
 ├── comment (line, "----------------------------------------…")

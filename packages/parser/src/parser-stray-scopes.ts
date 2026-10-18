@@ -2,13 +2,21 @@
 // and `!!`. See parser-stray.ts.
 
 import {
-  demote, findScope, hasCloserAfter, keep,
+  demote, findScope, hasCloserAfter, keep, startsLine,
   type Scope, type StrayState,
 } from './parser-stray-state.js';
+import type { NodeOpen } from './tokens.js';
 
+// Every open is a candidate for the next `name@` close (nearest open wins).
+// Closeless names (void core names, definitions without a body slot) still
+// pair, so a close given to one is reported (E_BODY_WITHOUT_SLOT) instead
+// of becoming stray text; an empty `@hr hr@` is harmless.
 export function onNodeOpen(st: StrayState, i: number, name: string): number {
+  const tok = st.tokens[i] as NodeOpen;
+  if (st.closeless.has(name)) tok.closeless = true;
   st.scopes.push({
-    type: 'node', name, line: st.tokens[i].loc.line,
+    type: 'node', name, line: tok.loc.line, index: i,
+    inline: !startsLine(st, i),
     closable: hasCloserAfter(st, `node:${name}`, i), singleLine: false,
   });
   return keep(st, i);
@@ -57,6 +65,7 @@ export function insideDef(st: StrayState): boolean {
 export function onClose(st: StrayState, i: number, type: Scope['type'], name: string): number {
   const at = findScope(st, (s) => s.type === type && s.name === name);
   if (at >= 0) {
+    markPaired(st, st.scopes[at]!, i);
     st.scopes.length = at;
     return keep(st, i);
   }
@@ -99,6 +108,17 @@ function closeScope(st: StrayState, i: number, k: number): number {
   return keep(st, i);
 }
 
-export function endSingleLineDefs(st: StrayState): void {
-  st.scopes = st.scopes.filter((s) => !(s.type === 'def' && s.singleLine));
+function markPaired(st: StrayState, scope: Scope, closeAt: number): void {
+  if (scope.index === undefined) return;
+  const open = st.tokens[scope.index] as NodeOpen;
+  const close = st.tokens[closeAt]!.loc;
+  open.paired = true;
+  open.closeEnd = close.offset + close.length;
+}
+
+// A paragraph break ends one-line definitions and node uses opened
+// mid-line: their closers can't be in a later paragraph.
+export function endParagraphScopes(st: StrayState): void {
+  st.scopes = st.scopes.filter((s) =>
+    !(s.type === 'def' && s.singleLine) && !(s.type === 'node' && s.inline));
 }

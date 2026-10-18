@@ -50,7 +50,7 @@ ul@
 ul@</pre>
 <h2>Build</h2>
 <pre>wit build scene.wit --fragment</pre>
-<strong>Result.</strong><p> The heading and prose splice <code>Vera</code> and <code>12</code> into place; the wounded-check fires and prints the warning aside;
+<p><strong>Result.</strong> The heading and prose splice <code>Vera</code> and <code>12</code> into place; the wounded-check fires and prints the warning aside;
 the two choices render as list items; and the pack iterates to three items — all
 verified.</p>
 <h2>Pitfalls</h2>
@@ -75,7 +75,7 @@ concept illustrations until repaired. Everything on this page was built from
 first principles and is green. </p>
 </aside>
 <h2>See also</h2>
-<a href="/docs/recipes/creative-writing/">Creative writing</a><p> covers flat scenes
+<p><a href="/docs/recipes/creative-writing/">Creative writing</a> covers flat scenes
 without logic; <a href="/docs/reference/core-vocabulary/">Core vocabulary</a> lists the nodes
 used here.</p>
 </article>
@@ -157,9 +157,7 @@ ul@
 wit build scene.wit --fragment
 ```
 
-**Result.**
-
-The heading and prose splice `Vera` and `12` into place; the wounded-check fires and prints the warning aside; the two choices render as list items; and the pack iterates to three items — all verified.
+**Result.** The heading and prose splice `Vera` and `12` into place; the wounded-check fires and prints the warning aside; the two choices render as list items; and the pack iterates to three items — all verified.
 
 ## Pitfalls
 
@@ -176,6 +174,4 @@ Use an existence-flag conditional; emit several scenes from a master file, as in
 
 ## See also
 
-[Creative writing](/docs/recipes/creative-writing/)
-
-covers flat scenes without logic; [Core vocabulary](/docs/reference/core-vocabulary/) lists the nodes used here.
+[Creative writing](/docs/recipes/creative-writing/) covers flat scenes without logic; [Core vocabulary](/docs/reference/core-vocabulary/) lists the nodes used here.

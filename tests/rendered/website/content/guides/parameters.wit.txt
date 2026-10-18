@@ -76,7 +76,7 @@ Quote the value to protect the comma, which also forces a string type:</p>
 <p>In a <strong>single-line</strong> body, tokens shaped <code id="value"></code> with <strong>zero whitespace</strong> are lifted out as parameters; the rest of the
 line stays prose. It is the lightest way to tag a node mid-sentence:</p>
 <pre>@figure src:lamp caption:&quot;Second-order Fresnel&quot; figure@</pre>
-<code>src</code><p> and <code>caption</code> become params; anything else on the line
+<p><code>src</code> and <code>caption</code> become params; anything else on the line
 is the figure&#39;s body.</p>
 <h3>The strict contract</h3>
 <p>Scatter fires only under an exact contract, and that strictness keeps ordinary
@@ -252,7 +252,7 @@ space it.</li>
 flag needs the trailing <code>!</code>.</li>
 </ul>
 <h2>See also</h2>
-<a href="/docs/guides/node-use/">Node use &amp; the bare reference</a><p> · <a href="/docs/guides/data/">Type-classified scalars</a> · <a href="/docs/guides/data/">Data: records</a> · <a href="/docs/guides/escapes/">Escapes &amp; quoting</a> · <a href="/docs/guides/defining-nodes/">Defining nodes</a> · <a href="/docs/guides/gotchas/">Gotchas &amp; ambiguity</a></p>
+<p><a href="/docs/guides/node-use/">Node use &amp; the bare reference</a> · <a href="/docs/guides/data/">Type-classified scalars</a> · <a href="/docs/guides/data/">Data: records</a> · <a href="/docs/guides/escapes/">Escapes &amp; quoting</a> · <a href="/docs/guides/defining-nodes/">Defining nodes</a> · <a href="/docs/guides/gotchas/">Gotchas &amp; ambiguity</a></p>
 </article>
 
 === md (exit 0) ===
@@ -352,9 +352,7 @@ In a **single-line** body, tokens shaped `` with **zero whitespace** are lifted 
 @figure src:lamp caption:"Second-order Fresnel" figure@
 ```
 
-`src`
-
-and `caption` become params; anything else on the line is the figure's body.
+`src` and `caption` become params; anything else on the line is the figure's body.
 
 ### The strict contract
 
@@ -523,6 +521,4 @@ With the blank line, each renders on its own. This is why pipes is the noisiest 
 
 ## See also
 
-[Node use & the bare reference](/docs/guides/node-use/)
-
-· [Type-classified scalars](/docs/guides/data/) · [Data: records](/docs/guides/data/) · [Escapes & quoting](/docs/guides/escapes/) · [Defining nodes](/docs/guides/defining-nodes/) · [Gotchas & ambiguity](/docs/guides/gotchas/)
+[Node use & the bare reference](/docs/guides/node-use/) · [Type-classified scalars](/docs/guides/data/) · [Data: records](/docs/guides/data/) · [Escapes & quoting](/docs/guides/escapes/) · [Defining nodes](/docs/guides/defining-nodes/) · [Gotchas & ambiguity](/docs/guides/gotchas/)

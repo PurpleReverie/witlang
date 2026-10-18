@@ -18,23 +18,18 @@
         }
       },
       {
-        "children": [
+        "body": null,
+        "closeStyle": "parens",
+        "inline": false,
+        "kind": "nodeUse",
+        "name": "figure",
+        "params": [
           {
-            "body": null,
-            "closeStyle": "parens",
-            "inline": false,
-            "kind": "nodeUse",
-            "name": "figure",
-            "params": [
-              {
-                "name": "src",
-                "value": "@config.lamp_path"
-              }
-            ],
-            "paramsSource": "pipes"
+            "name": "src",
+            "value": "@config.lamp_path"
           }
         ],
-        "kind": "paragraph"
+        "paramsSource": "pipes"
       }
     ],
     "kind": "document"

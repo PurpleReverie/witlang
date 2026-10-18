@@ -1,22 +1,7 @@
 {
-  "ast": {
-    "children": [
-      {
-        "body": null,
-        "closeStyle": "bare",
-        "inline": true,
-        "kind": "nodeUse",
-        "name": "scene",
-        "params": [
-          {
-            "name": "key",
-            "value": "valuespanning lines|content"
-          }
-        ],
-        "paramsSource": "pipes"
-      }
-    ],
-    "kind": "document"
+  "error": {
+    "code": "E_UNCLOSED_NODE",
+    "message": "unclosed @scene"
   },
-  "ok": true
+  "ok": false
 }

@@ -1,5 +1,5 @@
 === html (exit 1) ===
-tests/fixtures/06-parameters-pipes/multi-line-value.wit:1:1: E_UNRESOLVED_REFERENCE: Unresolved reference @scene
+tests/fixtures/06-parameters-pipes/multi-line-value.wit:1:1: E_UNCLOSED_NODE: unclosed @scene
 
 === md (exit 1) ===
-tests/fixtures/06-parameters-pipes/multi-line-value.wit:1:1: E_UNRESOLVED_REFERENCE: Unresolved reference @scene
+tests/fixtures/06-parameters-pipes/multi-line-value.wit:1:1: E_UNCLOSED_NODE: unclosed @scene

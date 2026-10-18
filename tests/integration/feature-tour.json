@@ -470,8 +470,8 @@
         "body": [
           {
             "body": null,
-            "closeStyle": "parens",
-            "inline": false,
+            "closeStyle": "bare",
+            "inline": true,
             "kind": "nodeUse",
             "name": "cite",
             "params": [
@@ -565,23 +565,28 @@
         "kind": "paragraph"
       },
       {
-        "body": [
+        "children": [
           {
-            "children": [
+            "inline": true,
+            "kind": "comment",
+            "text": "A body goes to a definition with a body slot (#aside, above)."
+          },
+          {
+            "body": [
               {
                 "kind": "text",
-                "value": "body content for greeting."
+                "value": "body content for the aside."
               }
             ],
-            "kind": "paragraph"
+            "closeStyle": "named",
+            "inline": true,
+            "kind": "nodeUse",
+            "name": "aside",
+            "params": [],
+            "paramsSource": "none"
           }
         ],
-        "closeStyle": "named",
-        "inline": false,
-        "kind": "nodeUse",
-        "name": "greeting",
-        "params": [],
-        "paramsSource": "none"
+        "kind": "paragraph"
       },
       {
         "children": [
@@ -592,8 +597,8 @@
           },
           {
             "body": null,
-            "closeStyle": "parens",
-            "inline": false,
+            "closeStyle": "bare",
+            "inline": true,
             "kind": "nodeUse",
             "name": "cite",
             "params": [
@@ -624,8 +629,8 @@
           },
           {
             "body": null,
-            "closeStyle": "parens",
-            "inline": false,
+            "closeStyle": "bare",
+            "inline": true,
             "kind": "nodeUse",
             "name": "cite",
             "params": [
@@ -656,8 +661,8 @@
           },
           {
             "body": null,
-            "closeStyle": "parens",
-            "inline": false,
+            "closeStyle": "bare",
+            "inline": true,
             "kind": "nodeUse",
             "name": "cite",
             "params": [
@@ -766,13 +771,8 @@
       {
         "body": [
           {
-            "children": [
-              {
-                "kind": "text",
-                "value": "   "
-              }
-            ],
-            "kind": "paragraph"
+            "kind": "text",
+            "value": "   "
           }
         ],
         "closeStyle": "named",
@@ -825,17 +825,12 @@
       {
         "body": [
           {
-            "children": [
-              {
-                "kind": "text",
-                "value": " "
-              },
-              {
-                "kind": "text",
-                "value": "  "
-              }
-            ],
-            "kind": "paragraph"
+            "kind": "text",
+            "value": " "
+          },
+          {
+            "kind": "text",
+            "value": "  "
           }
         ],
         "closeStyle": "named",
@@ -1245,21 +1240,16 @@
         "kind": "paragraph"
       },
       {
-        "children": [
-          {
-            "access": [
-              "body"
-            ],
-            "body": null,
-            "closeStyle": "bare",
-            "inline": true,
-            "kind": "nodeUse",
-            "name": "card_b",
-            "params": [],
-            "paramsSource": "none"
-          }
+        "access": [
+          "body"
         ],
-        "kind": "paragraph"
+        "body": null,
+        "closeStyle": "bare",
+        "inline": false,
+        "kind": "nodeUse",
+        "name": "card_b",
+        "params": [],
+        "paramsSource": "none"
       },
       {
         "inline": false,
@@ -1279,7 +1269,7 @@
       {
         "body": null,
         "closeStyle": "bare",
-        "inline": true,
+        "inline": false,
         "kind": "nodeUse",
         "name": "bibliography",
         "params": [],

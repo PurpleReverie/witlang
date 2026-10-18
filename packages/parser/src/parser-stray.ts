@@ -8,24 +8,29 @@
 // dropped such tokens and split the paragraph around them.
 
 import type { TextRun, Token } from './tokens.js';
+import { closelessNames } from './parser-closeless.js';
 import { keep, demote, type StrayState } from './parser-stray-state.js';
 import {
-  endSingleLineDefs, insideDef, onAdditive, onBangBang, onClose, onHashOpen, onNodeOpen,
+  endParagraphScopes, insideDef, onAdditive, onBangBang, onClose, onHashOpen, onNodeOpen,
 } from './parser-stray-scopes.js';
 import {
   isCaptureList, isPipeParam, onDelimited, onParenClose, onStatementOpen,
 } from './parser-stray-delims.js';
 
-export function demoteStrayTokens(tokens: Token[], source: string): Token[] {
-  const st = initialState(tokens, source);
+export function demoteStrayTokens(
+  tokens: Token[], source: string, extraCloseless: Iterable<string> = [],
+): Token[] {
+  const st = initialState(tokens, source, closelessNames(tokens, extraCloseless));
   let i = 0;
   while (i < tokens.length) i = step(st, i);
   return mergeTextRuns(st.out);
 }
 
-function initialState(tokens: Token[], source: string): StrayState {
+function initialState(
+  tokens: Token[], source: string, closeless: ReadonlySet<string>,
+): StrayState {
   return {
-    tokens, source, out: [], scopes: [],
+    tokens, source, out: [], scopes: [], closeless,
     statements: 0, parens: 0, closers: indexClosers(tokens),
   };
 }
@@ -56,7 +61,7 @@ function step(st: StrayState, i: number): number {
     case 'hashClose': return onClose(st, i, 'def', tok.name);
     case 'bangBang': return onBangBang(st, i);
     case 'bodySlotMarker': return insideDef(st) ? keep(st, i) : demote(st, i, i);
-    case 'paragraphBreak': endSingleLineDefs(st); return keep(st, i);
+    case 'paragraphBreak': endParagraphScopes(st); return keep(st, i);
     case 'parenStatementOpen': return onStatementOpen(st, i);
     case 'parenOpen': st.parens += 1; return keep(st, i);
     case 'parenClose': return onParenClose(st, i);

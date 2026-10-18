@@ -42,13 +42,8 @@
       {
         "body": [
           {
-            "children": [
-              {
-                "kind": "text",
-                "value": " "
-              }
-            ],
-            "kind": "paragraph"
+            "kind": "text",
+            "value": " "
           }
         ],
         "closeStyle": "named",

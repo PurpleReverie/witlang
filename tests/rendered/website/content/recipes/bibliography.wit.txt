@@ -25,7 +25,7 @@ the final chapter.</p>
 @bibliography bibliography@</pre>
 <h2>Step 4 — Build the master</h2>
 <pre>wit build master.wit --fragment</pre>
-<strong>Result.</strong><p> Every additive declaration across the chapters merges,
+<p><strong>Result.</strong> Every additive declaration across the chapters merges,
 and the single emit in the conclusion renders the combined list. The worked <code>examples/thesis</code> does exactly this and builds green.</p>
 <h2>Pitfalls</h2>
 <ul><li><strong>Keep entry titles plain.</strong> Inline emphasis inside an
@@ -44,7 +44,7 @@ the repo is the aspirational shape but currently fails to build. Ground your wor
 on <code>examples/thesis</code>, which merges and renders green. </p>
 </aside>
 <h2>See also</h2>
-<a href="/docs/recipes/manuscript-chapters/">A manuscript in chapters</a><p> is the
+<p><a href="/docs/recipes/manuscript-chapters/">A manuscript in chapters</a> is the
 multi-file spine this builds on; <a href="/docs/recipes/thesis/">A thesis to a print-ready PDF</a> covers a
 single-file Works Cited list.</p>
 </article>
@@ -91,9 +91,7 @@ Place the assembled list wherever you want it — usually a References section i
 wit build master.wit --fragment
 ```
 
-**Result.**
-
-Every additive declaration across the chapters merges, and the single emit in the conclusion renders the combined list. The worked `examples/thesis` does exactly this and builds green.
+**Result.** Every additive declaration across the chapters merges, and the single emit in the conclusion renders the combined list. The worked `examples/thesis` does exactly this and builds green.
 
 ## Pitfalls
 
@@ -108,6 +106,4 @@ The **shared-anchor** pattern: define full citations once in `shared/sources.wit
 
 ## See also
 
-[A manuscript in chapters](/docs/recipes/manuscript-chapters/)
-
-is the multi-file spine this builds on; [A thesis to a print-ready PDF](/docs/recipes/thesis/) covers a single-file Works Cited list.
+[A manuscript in chapters](/docs/recipes/manuscript-chapters/) is the multi-file spine this builds on; [A thesis to a print-ready PDF](/docs/recipes/thesis/) covers a single-file Works Cited list.

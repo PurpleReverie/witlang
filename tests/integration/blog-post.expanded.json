@@ -1,8 +1,8 @@
 {
   "error": {
-    "code": "E_UNCLOSED_NODE",
-    "message": "unclosed @tag"
+    "code": "E_UNRESOLVED_REFERENCE",
+    "message": "Unresolved reference @postmeta"
   },
   "ok": false,
-  "stage": "parse"
+  "stage": "resolve"
 }

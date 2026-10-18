@@ -2,23 +2,18 @@
   "ast": {
     "children": [
       {
-        "children": [
+        "body": null,
+        "closeStyle": "parens",
+        "inline": false,
+        "kind": "nodeUse",
+        "name": "panel",
+        "params": [
           {
-            "body": null,
-            "closeStyle": "parens",
-            "inline": false,
-            "kind": "nodeUse",
-            "name": "panel",
-            "params": [
-              {
-                "name": "background colour",
-                "value": "dark slate"
-              }
-            ],
-            "paramsSource": "parens"
+            "name": "background colour",
+            "value": "dark slate"
           }
         ],
-        "kind": "paragraph"
+        "paramsSource": "parens"
       }
     ],
     "kind": "document"

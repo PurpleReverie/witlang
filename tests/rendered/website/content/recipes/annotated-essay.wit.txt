@@ -48,7 +48,7 @@ rows.</p>
   @img |src assets/attendance.svg| |alt Bar chart showing attendance rising from 82 to 94 percent| |size medium|
   @figcaption Figure 1. On-time attendance before and after a later start. figcaption@
 figure@</pre>
-<strong>figure</strong><p> centres its contents by default. <code>size medium</code> maps to a 380-pixel maximum width (the presets are <code>small</code>, <code>medium</code>, <code>large</code>, and <code>full</code>, or a number or
+<p><strong>figure</strong> centres its contents by default. <code>size medium</code> maps to a 380-pixel maximum width (the presets are <code>small</code>, <code>medium</code>, <code>large</code>, and <code>full</code>, or a number or
 percentage). The <code>alt</code> text is required, and the <code>src</code> path is
 relative to the essay file.</p>
 <h2>The conclusion</h2>
@@ -71,7 +71,7 @@ instead, use <code>-o essay.html</code>; to inspect the raw markup, add <code>--
 each <strong>one node</strong>. Nothing needs a definition because every construct
 is core vocabulary — and that is the whole point.</p>
 <h2>See also</h2>
-<a href="/docs/recipes/thesis/">A thesis to a print-ready PDF</a><p> is the how-to
+<p><a href="/docs/recipes/thesis/">A thesis to a print-ready PDF</a> is the how-to
 version of this walk; <a href="/docs/recipes/csv-table/">Load a CSV into a table</a> deepens the table; <a href="/docs/recipes/creative-writing/">Creative writing</a> deepens the flat
 prose.</p>
 </article>
@@ -146,9 +146,7 @@ The **first** inner array is the header row and becomes `th` cells; each later a
 figure@
 ```
 
-**figure**
-
-centres its contents by default. `size medium` maps to a 380-pixel maximum width (the presets are `small`, `medium`, `large`, and `full`, or a number or percentage). The `alt` text is required, and the `src` path is relative to the essay file.
+**figure** centres its contents by default. `size medium` maps to a 380-pixel maximum width (the presets are `small`, `medium`, `large`, and `full`, or a number or percentage). The `alt` text is required, and the `src` path is relative to the essay file.
 
 ## The conclusion
 
@@ -179,6 +177,4 @@ Flat prose is the default. Headings, emphasis, a table, a figure, and a list are
 
 ## See also
 
-[A thesis to a print-ready PDF](/docs/recipes/thesis/)
-
-is the how-to version of this walk; [Load a CSV into a table](/docs/recipes/csv-table/) deepens the table; [Creative writing](/docs/recipes/creative-writing/) deepens the flat prose.
+[A thesis to a print-ready PDF](/docs/recipes/thesis/) is the how-to version of this walk; [Load a CSV into a table](/docs/recipes/csv-table/) deepens the table; [Creative writing](/docs/recipes/creative-writing/) deepens the flat prose.

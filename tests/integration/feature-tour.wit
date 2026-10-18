@@ -87,9 +87,10 @@ farewell#
 
 A bare reference inline: @greeting.
 
-@greeting
-body content for greeting.
-greeting@
+~ A body goes to a definition with a body slot (#aside, above).
+@aside
+body content for the aside.
+aside@
 
 ~ Parens, space-separated — standalone self-closing.
 @cite(author Smith, year 2024)

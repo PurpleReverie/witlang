@@ -2,31 +2,26 @@
   "ast": {
     "children": [
       {
-        "children": [
+        "body": null,
+        "closeStyle": "parens",
+        "inline": false,
+        "kind": "nodeUse",
+        "name": "node",
+        "params": [
           {
-            "body": null,
-            "closeStyle": "parens",
-            "inline": false,
-            "kind": "nodeUse",
-            "name": "node",
-            "params": [
-              {
-                "name": "type",
-                "value": "img"
-              },
-              {
-                "name": "src",
-                "value": "./lamp.png"
-              },
-              {
-                "name": "alt",
-                "value": "The keeper's lamp"
-              }
-            ],
-            "paramsSource": "pipes"
+            "name": "type",
+            "value": "img"
+          },
+          {
+            "name": "src",
+            "value": "./lamp.png"
+          },
+          {
+            "name": "alt",
+            "value": "The keeper's lamp"
           }
         ],
-        "kind": "paragraph"
+        "paramsSource": "pipes"
       }
     ],
     "kind": "document"

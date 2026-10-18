@@ -38,7 +38,7 @@ Choose the build root instead.</p>
 root per edition.</li>
 </ul>
 <h2>See also</h2>
-<a href="/docs/guides/conditionals/">Conditionals</a><p> · <a href="/docs/guides/multi-file/">Multi-file references</a> · <a href="/docs/guides/derived-content/">Derived content</a> · <a href="/docs/guides/self-organising/">Self-organising documents</a></p>
+<p><a href="/docs/guides/conditionals/">Conditionals</a> · <a href="/docs/guides/multi-file/">Multi-file references</a> · <a href="/docs/guides/derived-content/">Derived content</a> · <a href="/docs/guides/self-organising/">Self-organising documents</a></p>
 </article>
 
 === md (exit 0) ===
@@ -89,6 +89,4 @@ To ship genuinely different **subsets of files**, use **multiple build roots** �
 
 ## See also
 
-[Conditionals](/docs/guides/conditionals/)
-
-· [Multi-file references](/docs/guides/multi-file/) · [Derived content](/docs/guides/derived-content/) · [Self-organising documents](/docs/guides/self-organising/)
+[Conditionals](/docs/guides/conditionals/) · [Multi-file references](/docs/guides/multi-file/) · [Derived content](/docs/guides/derived-content/) · [Self-organising documents](/docs/guides/self-organising/)

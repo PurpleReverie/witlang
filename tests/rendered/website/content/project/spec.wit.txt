@@ -30,7 +30,7 @@ faster than reading prose that may have drifted.</p>
 Markdown spec, it is pending regeneration and carries the same caveat — verify
 against the fixtures.</p>
 <h2>See also</h2>
-<a href="/docs/build/architecture/">Architecture</a><p> describes the pipeline the
+<p><a href="/docs/build/architecture/">Architecture</a> describes the pipeline the
 fixtures test; <a href="/docs/project/changelog/">Changelog</a> tracks released behaviour.</p>
 </article>
 
@@ -66,6 +66,4 @@ A spec PDF also lives in the repository under its own version tag. Like the Mark
 
 ## See also
 
-[Architecture](/docs/build/architecture/)
-
-describes the pipeline the fixtures test; [Changelog](/docs/project/changelog/) tracks released behaviour.
+[Architecture](/docs/build/architecture/) describes the pipeline the fixtures test; [Changelog](/docs/project/changelog/) tracks released behaviour.

@@ -58,7 +58,7 @@ By @thesis.author
 <pre>wit build master.wit --fragment</pre>
 <p>Or <code>-o thesis.pdf</code>, or <code>-o thesis.md</code> — the CLI infers the
 format from the extension.</p>
-<strong>Result.</strong><p> One document assembled from several files: the metadata
+<p><strong>Result.</strong> One document assembled from several files: the metadata
 header, a draft watermark (because <code>status</code> is <code>draft</code>), the
 frontmatter, and every chapter in order. The worked <code>examples/thesis</code> builds green and is the reference spine.</p>
 <h2>Pitfalls</h2>
@@ -74,7 +74,7 @@ header with <code>@h2 ::title:: h2@</code> for a genuine heading.</li>
 <p>Gate a draft with a conditional on <code>status</code>; share citations across
 every chapter by referencing <code>shared/sources.wit</code> — see <a href="/docs/recipes/bibliography/">A bibliography across files</a>.</p>
 <h2>See also</h2>
-<a href="/docs/recipes/bibliography/">A bibliography across files</a><p> builds a
+<p><a href="/docs/recipes/bibliography/">A bibliography across files</a> builds a
 self-gathering reference list across these same chapters; <a href="/docs/recipes/thesis/">A thesis to a print-ready PDF</a> covers the
 single-file case.</p>
 </article>
@@ -151,9 +151,7 @@ wit build master.wit --fragment
 
 Or `-o thesis.pdf`, or `-o thesis.md` — the CLI infers the format from the extension.
 
-**Result.**
-
-One document assembled from several files: the metadata header, a draft watermark (because `status` is `draft`), the frontmatter, and every chapter in order. The worked `examples/thesis` builds green and is the reference spine.
+**Result.** One document assembled from several files: the metadata header, a draft watermark (because `status` is `draft`), the frontmatter, and every chapter in order. The worked `examples/thesis` builds green and is the reference spine.
 
 ## Pitfalls
 
@@ -167,6 +165,4 @@ Gate a draft with a conditional on `status`; share citations across every chapte
 
 ## See also
 
-[A bibliography across files](/docs/recipes/bibliography/)
-
-builds a self-gathering reference list across these same chapters; [A thesis to a print-ready PDF](/docs/recipes/thesis/) covers the single-file case.
+[A bibliography across files](/docs/recipes/bibliography/) builds a self-gathering reference list across these same chapters; [A thesis to a print-ready PDF](/docs/recipes/thesis/) covers the single-file case.

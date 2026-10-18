@@ -46,7 +46,7 @@ inner <code>*</code> literal; write <code>*_x_*</code> to get bold italics.</li>
 <p>Name an epigraph as a reusable value definition and recall it with a bare
 reference; give a scene heading a subtitle with an interpuncted <strong>h2</strong> title, as above.</p>
 <h2>See also</h2>
-<a href="/docs/write/emphasis/">Emphasis</a><p> covers the token-wrap rule in full; <a href="/docs/recipes/rpg-script/">An interactive script</a> adds data and logic
+<p><a href="/docs/write/emphasis/">Emphasis</a> covers the token-wrap rule in full; <a href="/docs/recipes/rpg-script/">An interactive script</a> adds data and logic
 to a scene.</p>
 </article>
 
@@ -104,6 +104,4 @@ Name an epigraph as a reusable value definition and recall it with a bare refere
 
 ## See also
 
-[Emphasis](/docs/write/emphasis/)
-
-covers the token-wrap rule in full; [An interactive script](/docs/recipes/rpg-script/) adds data and logic to a scene.
+[Emphasis](/docs/write/emphasis/) covers the token-wrap rule in full; [An interactive script](/docs/recipes/rpg-script/) adds data and logic to a scene.

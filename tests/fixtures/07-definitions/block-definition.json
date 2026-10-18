@@ -22,7 +22,7 @@
       {
         "body": null,
         "closeStyle": "bare",
-        "inline": true,
+        "inline": false,
         "kind": "nodeUse",
         "name": "sidebar",
         "params": [],

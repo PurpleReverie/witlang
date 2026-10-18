@@ -78,8 +78,8 @@ function finalizeNodeUse(
   // even when a `name@` close exists later, that close belongs to a
   // different (bodied) use of the same name, not to this data-access.
   if (access !== undefined) return makeBare(open, access, params, paramsSource);
-  const shape = detectShape(cursor, open.name, paramsSource, opts.inline);
-  if (shape === 'self') return makeSelfClosing(open, access, params, paramsSource);
+  const shape = detectShape(cursor, open, paramsSource, opts.inline);
+  if (shape === 'self') return makeSelfClosing(open, access, params, paramsSource, opts.inline);
   if (shape === 'bare') return makeBare(open, access, params, paramsSource);
   return parseBodied(cursor, open, access, params, paramsSource, opts);
 }
@@ -158,6 +158,7 @@ function parseBodied(
   const post = applyBodyForms(
     body, params, paramsSource, open.loc, cursor.source(),
   );
+  if (open.closeless && hasContent(post.body)) throwBodyWithoutSlot(open);
   return makeBodied(
     open, access, post.params, post.paramsSource,
     post.body, opts.inline, closeLoc,
@@ -267,6 +268,22 @@ function consumeMatchingClose(cursor: TokenCursor, open: NodeOpen): Loc {
   if (tok.name !== open.name) throwMismatched(open, tok);
   cursor.advance();
   return tok.loc;
+}
+
+// A void core name or a definition without a body slot was given a body:
+// the content would be dropped, so it is an error instead.
+function throwBodyWithoutSlot(open: NodeOpen): never {
+  throw new ParseError(
+    ErrorCode.E_BODY_WITHOUT_SLOT,
+    `@${open.name} takes no body — its definition has no ::body:: slot`,
+    open.loc,
+  );
+}
+
+function hasContent(body: readonly (Block | Inline)[]): boolean {
+  return body.some((n) => n.kind !== 'comment' &&
+    !(n.kind === 'text' && n.value.trim() === '') &&
+    !(n.kind === 'paragraph' && !hasContent(n.children)));
 }
 
 function throwUnclosed(open: NodeOpen): never {

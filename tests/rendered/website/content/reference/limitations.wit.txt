@@ -41,7 +41,7 @@ cited.</p>
 </tbody>
 </table>
 <h2>See also</h2>
-<a href="/docs/guides/gotchas/">Gotchas</a><p> · <a href="/docs/reference/errors/">Errors</a> · <a href="/docs/reference/data-model/">Data model</a> · <a href="/docs/write/tables/">Tables</a>.</p>
+<p><a href="/docs/guides/gotchas/">Gotchas</a> · <a href="/docs/reference/errors/">Errors</a> · <a href="/docs/reference/data-model/">Data model</a> · <a href="/docs/write/tables/">Tables</a>.</p>
 </article>
 
 === md (exit 0) ===
@@ -96,6 +96,4 @@ What Wit does not do yet, or does with a documented rough edge. Every row is re-
 
 ## See also
 
-[Gotchas](/docs/guides/gotchas/)
-
-· [Errors](/docs/reference/errors/) · [Data model](/docs/reference/data-model/) · [Tables](/docs/write/tables/).
+[Gotchas](/docs/guides/gotchas/) · [Errors](/docs/reference/errors/) · [Data model](/docs/reference/data-model/) · [Tables](/docs/write/tables/).

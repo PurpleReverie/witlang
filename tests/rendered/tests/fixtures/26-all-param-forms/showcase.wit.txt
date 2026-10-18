@@ -1,5 +1,5 @@
 === html (exit 1) ===
-tests/fixtures/26-all-param-forms/showcase.wit:15:1: E_UNCLOSED_NODE: unclosed @card
+tests/fixtures/26-all-param-forms/showcase.wit:7:1: E_BODY_WITHOUT_SLOT: @card takes no body — its definition has no ::body:: slot
 
 === md (exit 1) ===
-tests/fixtures/26-all-param-forms/showcase.wit:15:1: E_UNCLOSED_NODE: unclosed @card
+tests/fixtures/26-all-param-forms/showcase.wit:7:1: E_BODY_WITHOUT_SLOT: @card takes no body — its definition has no ::body:: slot

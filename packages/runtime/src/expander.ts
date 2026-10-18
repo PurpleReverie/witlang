@@ -31,7 +31,7 @@ import type {
 import type { ResolvedDocument } from './resolved-ast.js';
 import type { ExpandedDocument } from './expanded-ast.js';
 import { ExpanderError, RuntimeErrorCode } from './errors.js';
-import { isReservedNodeName } from './core-vocab.js';
+import { isCoreBlockName, isReservedNodeName } from './core-vocab.js';
 import {
   expandNodeDef,
   expandDataValue,
@@ -127,7 +127,7 @@ function expandParagraphToBlocks(p: Paragraph, ctx: ExpandCtx): Block[] {
   const loc = p.loc;
   const flush = (): void => {
     if (run.length === 0) return;
-    out.push({ kind: 'paragraph', children: run, loc: structuredClone(loc) });
+    out.push(paragraphOrLoneUse(run, loc));
     run = [];
   };
   const emitSplice = (splice: Splice): void => {
@@ -135,7 +135,7 @@ function expandParagraphToBlocks(p: Paragraph, ctx: ExpandCtx): Block[] {
       if (isBlockKind(node.kind) && node.kind !== 'nodeUse') {
         flush();
         out.push(node as Block);
-      } else if (node.kind === 'nodeUse' && !(node as NodeUse).inline) {
+      } else if (isLiftedUse(node)) {
         flush();
         out.push(node as Block);
       } else {
@@ -175,11 +175,7 @@ function spliceAsBlocks(splice: Splice): Block[] {
   let runLoc: Loc | null = null;
   const flush = (): void => {
     if (run.length === 0) return;
-    out.push({
-      kind: 'paragraph',
-      children: run,
-      loc: structuredClone(runLoc ?? run[0]!.loc),
-    });
+    out.push(paragraphOrLoneUse(run, runLoc ?? run[0]!.loc));
     run = [];
     runLoc = null;
   };
@@ -189,7 +185,7 @@ function spliceAsBlocks(splice: Splice): Block[] {
       out.push(node as Block);
       continue;
     }
-    if (node.kind === 'nodeUse' && !(node as NodeUse).inline) {
+    if (isLiftedUse(node)) {
       flush();
       out.push(node as Block);
       continue;
@@ -513,6 +509,25 @@ const BLOCK_KINDS = new Set<string>([
   'eachStatement',
   'scriptBlock',
 ]);
+
+// A run of inlines left between lifted blocks becomes a paragraph — or,
+// when it is one use on its own (an `@img` beside a lifted `@figcaption`),
+// that use as a block, as the parser does for a lone use.
+function paragraphOrLoneUse(run: Inline[], loc: Loc): Block {
+  const content = run.filter((n) => !(n.kind === 'text' && n.value.trim() === ''));
+  const only = content.length === 1 ? content[0] : undefined;
+  if (only?.kind === 'nodeUse') return { ...(only as NodeUse), inline: false };
+  return { kind: 'paragraph', children: run, loc: structuredClone(loc) };
+}
+
+// A use that leaves its paragraph: marked block by the parser, or a
+// block-level core name (B9 — `Above.\n@hr\nBelow.` is three blocks).
+function isLiftedUse(node: Block | Inline): boolean {
+  if (node.kind !== 'nodeUse') return false;
+  const use = node as NodeUse;
+  return !use.inline || (use.raw !== true && isCoreBlockName(use.name)) ||
+    (use.raw === true && (use.name === 'mathblock' || use.name === 'diagram'));
+}
 
 function isBlockKind(kind: string): boolean {
   return BLOCK_KINDS.has(kind);

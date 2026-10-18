@@ -108,7 +108,7 @@ Unknown flag → exit 2. Checked output lives in <code>tests/integration/feature
 </table>
 <p>All diagnostics use <code>file:line:col: E_CODE: message</code>. See the <a href="/docs/reference/errors/">error catalogue</a>.</p>
 <h2>See also</h2>
-<a href="/docs/reference/config/">Config</a><p> · <a href="/docs/reference/errors/">Errors</a> · <a href="/docs/reference/api/">API</a> · <a href="/docs/build/cli/">CLI guide</a>.</p>
+<p><a href="/docs/reference/config/">Config</a> · <a href="/docs/reference/errors/">Errors</a> · <a href="/docs/reference/api/">API</a> · <a href="/docs/build/cli/">CLI guide</a>.</p>
 </article>
 
 === md (exit 0) ===
@@ -246,6 +246,4 @@ All diagnostics use `file:line:col: E_CODE: message`. See the [error catalogue](
 
 ## See also
 
-[Config](/docs/reference/config/)
-
-· [Errors](/docs/reference/errors/) · [API](/docs/reference/api/) · [CLI guide](/docs/build/cli/).
+[Config](/docs/reference/config/) · [Errors](/docs/reference/errors/) · [API](/docs/reference/api/) · [CLI guide](/docs/build/cli/).

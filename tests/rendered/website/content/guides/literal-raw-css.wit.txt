@@ -47,7 +47,7 @@ a raw node body.</li>
 <li>Documenting <code>##</code> component defs as if they shipped.</li>
 </ul>
 <h2>See also</h2>
-<a href="/docs/guides/interpolation-captures/">Interpolation &amp; captures</a><p> · <a href="/docs/guides/derived-content/">Derived content</a> · <a href="/docs/guides/escapes/">Escapes</a></p>
+<p><a href="/docs/guides/interpolation-captures/">Interpolation &amp; captures</a> · <a href="/docs/guides/derived-content/">Derived content</a> · <a href="/docs/guides/escapes/">Escapes</a></p>
 </article>
 
 === md (exit 0) ===
@@ -115,6 +115,4 @@ You may see `##name … name##` raw-component definitions in older notes. They a
 
 ## See also
 
-[Interpolation & captures](/docs/guides/interpolation-captures/)
-
-· [Derived content](/docs/guides/derived-content/) · [Escapes](/docs/guides/escapes/)
+[Interpolation & captures](/docs/guides/interpolation-captures/) · [Derived content](/docs/guides/derived-content/) · [Escapes](/docs/guides/escapes/)

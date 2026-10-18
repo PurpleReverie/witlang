@@ -59,7 +59,7 @@ renders literally; use <code>@book.title</code>.</li>
 notes; use data access <code>@loopvar.field</code>.</li>
 </ul>
 <h2>See also</h2>
-<a href="/docs/guides/defining-nodes/">Defining nodes</a><p> · <a href="/docs/guides/data/">Data access</a> · <a href="/docs/guides/literal-raw-css/">Literal &amp; raw nodes</a> · <a href="/docs/guides/parameters/">Form-fill (rich values)</a></p>
+<p><a href="/docs/guides/defining-nodes/">Defining nodes</a> · <a href="/docs/guides/data/">Data access</a> · <a href="/docs/guides/literal-raw-css/">Literal &amp; raw nodes</a> · <a href="/docs/guides/parameters/">Form-fill (rich values)</a></p>
 </article>
 
 === md (exit 0) ===
@@ -128,6 +128,4 @@ The same lookup feeds both mechanisms, but they emit different things:
 
 ## See also
 
-[Defining nodes](/docs/guides/defining-nodes/)
-
-· [Data access](/docs/guides/data/) · [Literal & raw nodes](/docs/guides/literal-raw-css/) · [Form-fill (rich values)](/docs/guides/parameters/)
+[Defining nodes](/docs/guides/defining-nodes/) · [Data access](/docs/guides/data/) · [Literal & raw nodes](/docs/guides/literal-raw-css/) · [Form-fill (rich values)](/docs/guides/parameters/)

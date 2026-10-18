@@ -15,10 +15,10 @@ tryParseCollectionFromText(...): Collection | null
 format(source: string, opts?: FormatOptions): string
 FormatOptions { indent: string }          // default &#39;  &#39;
 class WitError { code; loc; message }</pre>
-<code>parseInlineFromText</code><p> re-parses captured raw values at substitution
+<p><code>parseInlineFromText</code> re-parses captured raw values at substitution
 time; the two <code>tryParse…</code> scanners parse late-bound record and
 collection text.</p>
-<strong>Types re-exported:</strong><p> <code>Document · Block · Inline · AstNode ·
+<p><strong>Types re-exported:</strong> <code>Document · Block · Inline · AstNode ·
 Paragraph · Comment · NodeUse · NodeDef · DataDef · Record · Collection ·
 IfStatement · EachStatement · ScriptBlock · ScriptCall · ReferenceDirective ·
 Text · Italic · Bold · Interpolation · BodySlot · DataValue · StringValue ·
@@ -36,8 +36,8 @@ class RuntimeError / ResolverError / ExpanderError
 RuntimeErrorCode                          // the code constants
 CORE_VOCAB_NAMES / RESERVED_OPAQUE
 isCoreVocabName(name) / isReservedNodeName(name)</pre>
-<code>loadExternalData</code><p> is the <code>load</code> pass; a plain <code>{ alias: value }</code> dictionary is the simplest embedded <code>DataSource</code>. <code>resolve</code> throws <code>ResolverError</code>; <code>expand</code> throws <code>ExpanderError</code>.</p>
-<strong>Types re-exported:</strong><p> <code>DataLoader · DataLoadRequest ·
+<p><code>loadExternalData</code> is the <code>load</code> pass; a plain <code>{ alias: value }</code> dictionary is the simplest embedded <code>DataSource</code>. <code>resolve</code> throws <code>ResolverError</code>; <code>expand</code> throws <code>ExpanderError</code>.</p>
+<p><strong>Types re-exported:</strong> <code>DataLoader · DataLoadRequest ·
 DataSource · ResolvedDocument · ExpandedDocument · ResolveOptions · FileReader ·
 RuntimeErrorCodeName</code>.</p>
 <h2>witlang/render-html</h2>
@@ -51,7 +51,7 @@ RenderHtmlOptions {
 }
 escapeHtml(s: string): string
 defaultThemeCss / rawThemeCss      // string constants</pre>
-<code>renderHtml</code><p> defaults to <strong>fragment</strong> mode — the CLI&#39;s <code>--raw</code> / <code>--fragment</code> pathways select mode and CSS on top of
+<p><code>renderHtml</code> defaults to <strong>fragment</strong> mode — the CLI&#39;s <code>--raw</code> / <code>--fragment</code> pathways select mode and CSS on top of
 this.</p>
 <h2>witlang/render-markdown</h2>
 <p>Package <code>@witlang/render-markdown</code>. One export:</p>
@@ -65,7 +65,7 @@ const doc = parse(source, &#39;doc.wit&#39;);
 const loaded = loadExternalData(doc, { sales: [{ region: &#39;West&#39;, total: 100 }] });
 const html = renderHtml(expand(resolve(loaded)), { mode: &#39;document&#39; });</pre>
 <h2>See also</h2>
-<a href="/docs/reference/cli/">CLI</a><p> · <a href="/docs/reference/data-model/">Data model</a> · <a href="/docs/reference/errors/">Errors</a> · <a href="/docs/build/embedding/">Embedding guide</a>.</p>
+<p><a href="/docs/reference/cli/">CLI</a> · <a href="/docs/reference/data-model/">Data model</a> · <a href="/docs/reference/errors/">Errors</a> · <a href="/docs/build/embedding/">Embedding guide</a>.</p>
 </article>
 
 === md (exit 0) ===
@@ -89,13 +89,9 @@ FormatOptions { indent: string }          // default '  '
 class WitError { code; loc; message }
 ```
 
-`parseInlineFromText`
+`parseInlineFromText` re-parses captured raw values at substitution time; the two `tryParse…` scanners parse late-bound record and collection text.
 
-re-parses captured raw values at substitution time; the two `tryParse…` scanners parse late-bound record and collection text.
-
-**Types re-exported:**
-
-`Document · Block · Inline · AstNode · Paragraph · Comment · NodeUse · NodeDef · DataDef · Record · Collection · IfStatement · EachStatement · ScriptBlock · ScriptCall · ReferenceDirective · Text · Italic · Bold · Interpolation · BodySlot · DataValue · StringValue · NumberValue · BooleanValue · NullValue · Condition · ExistenceCondition · ComparisonCondition · Param · AccessPath · Loc · HasLoc`.
+**Types re-exported:** `Document · Block · Inline · AstNode · Paragraph · Comment · NodeUse · NodeDef · DataDef · Record · Collection · IfStatement · EachStatement · ScriptBlock · ScriptCall · ReferenceDirective · Text · Italic · Bold · Interpolation · BodySlot · DataValue · StringValue · NumberValue · BooleanValue · NullValue · Condition · ExistenceCondition · ComparisonCondition · Param · AccessPath · Loc · HasLoc`.
 
 ## witlang/runtime
 
@@ -114,13 +110,9 @@ CORE_VOCAB_NAMES / RESERVED_OPAQUE
 isCoreVocabName(name) / isReservedNodeName(name)
 ```
 
-`loadExternalData`
+`loadExternalData` is the `load` pass; a plain `{ alias: value }` dictionary is the simplest embedded `DataSource`. `resolve` throws `ResolverError`; `expand` throws `ExpanderError`.
 
-is the `load` pass; a plain `{ alias: value }` dictionary is the simplest embedded `DataSource`. `resolve` throws `ResolverError`; `expand` throws `ExpanderError`.
-
-**Types re-exported:**
-
-`DataLoader · DataLoadRequest · DataSource · ResolvedDocument · ExpandedDocument · ResolveOptions · FileReader · RuntimeErrorCodeName`.
+**Types re-exported:** `DataLoader · DataLoadRequest · DataSource · ResolvedDocument · ExpandedDocument · ResolveOptions · FileReader · RuntimeErrorCodeName`.
 
 ## witlang/render-html
 
@@ -138,9 +130,7 @@ escapeHtml(s: string): string
 defaultThemeCss / rawThemeCss      // string constants
 ```
 
-`renderHtml`
-
-defaults to **fragment** mode — the CLI's `--raw` / `--fragment` pathways select mode and CSS on top of this.
+`renderHtml` defaults to **fragment** mode — the CLI's `--raw` / `--fragment` pathways select mode and CSS on top of this.
 
 ## witlang/render-markdown
 
@@ -164,6 +154,4 @@ const html = renderHtml(expand(resolve(loaded)), { mode: 'document' });
 
 ## See also
 
-[CLI](/docs/reference/cli/)
-
-· [Data model](/docs/reference/data-model/) · [Errors](/docs/reference/errors/) · [Embedding guide](/docs/build/embedding/).
+[CLI](/docs/reference/cli/) · [Data model](/docs/reference/data-model/) · [Errors](/docs/reference/errors/) · [Embedding guide](/docs/build/embedding/).

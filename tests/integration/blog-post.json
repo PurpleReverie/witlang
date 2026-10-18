@@ -1,7 +1,399 @@
 {
-  "error": {
-    "code": "E_UNCLOSED_NODE",
-    "message": "unclosed @tag"
+  "ast": {
+    "children": [
+      {
+        "inline": false,
+        "kind": "comment",
+        "text": "blog post draft — casual essay with a callout, code block, pullquote, and a figure."
+      },
+      {
+        "kind": "dataDef",
+        "name": "post",
+        "value": {
+          "fields": [
+            {
+              "key": "title",
+              "value": {
+                "kind": "stringValue",
+                "value": "Why I stopped using a citation manager"
+              }
+            },
+            {
+              "key": "author",
+              "value": {
+                "kind": "stringValue",
+                "value": "Aldous Vane"
+              }
+            },
+            {
+              "key": "date",
+              "value": {
+                "kind": "stringValue",
+                "value": "2024-09-18"
+              }
+            },
+            {
+              "key": "status",
+              "value": {
+                "kind": "stringValue",
+                "value": "draft"
+              }
+            }
+          ],
+          "kind": "record"
+        }
+      },
+      {
+        "kind": "dataDef",
+        "name": "tags",
+        "value": {
+          "items": [
+            {
+              "kind": "stringValue",
+              "value": "writing"
+            },
+            {
+              "kind": "stringValue",
+              "value": "tools"
+            },
+            {
+              "kind": "stringValue",
+              "value": "academia"
+            }
+          ],
+          "kind": "collection"
+        }
+      },
+      {
+        "body": [
+          {
+            "body": [
+              {
+                "children": [
+                  {
+                    "access": [
+                      "author"
+                    ],
+                    "body": null,
+                    "closeStyle": "bare",
+                    "inline": true,
+                    "kind": "nodeUse",
+                    "name": "post",
+                    "params": [],
+                    "paramsSource": "none"
+                  },
+                  {
+                    "kind": "text",
+                    "value": " · "
+                  },
+                  {
+                    "access": [
+                      "date"
+                    ],
+                    "body": null,
+                    "closeStyle": "bare",
+                    "inline": true,
+                    "kind": "nodeUse",
+                    "name": "post",
+                    "params": [],
+                    "paramsSource": "none"
+                  }
+                ],
+                "kind": "paragraph"
+              },
+              {
+                "body": [
+                  {
+                    "children": [
+                      {
+                        "body": null,
+                        "closeStyle": "bare",
+                        "inline": true,
+                        "kind": "nodeUse",
+                        "name": "tag",
+                        "params": [],
+                        "paramsSource": "none"
+                      },
+                      {
+                        "kind": "text",
+                        "value": " "
+                      },
+                      {
+                        "body": [
+                          {
+                            "kind": "text",
+                            "value": " "
+                          }
+                        ],
+                        "closeStyle": "named",
+                        "inline": true,
+                        "kind": "nodeUse",
+                        "name": "tag",
+                        "params": [],
+                        "paramsSource": "none"
+                      }
+                    ],
+                    "kind": "paragraph"
+                  }
+                ],
+                "collection": {
+                  "segments": [
+                    "tags"
+                  ]
+                },
+                "itemName": "tag",
+                "kind": "eachStatement"
+              }
+            ],
+            "closeStyle": "named",
+            "inline": false,
+            "kind": "nodeUse",
+            "name": "postmeta",
+            "params": [],
+            "paramsSource": "none"
+          },
+          {
+            "body": [
+              {
+                "access": [
+                  "title"
+                ],
+                "body": null,
+                "closeStyle": "bare",
+                "inline": false,
+                "kind": "nodeUse",
+                "name": "post",
+                "params": [],
+                "paramsSource": "none"
+              }
+            ],
+            "closeStyle": "named",
+            "inline": false,
+            "kind": "nodeUse",
+            "name": "h1",
+            "params": [],
+            "paramsSource": "none"
+          },
+          {
+            "children": [
+              {
+                "kind": "text",
+                "value": "For three years I kept my references in a database. Every paper I\nread, I logged — author, title, year, the lot. And every time I sat\ndown to actually "
+              },
+              {
+                "children": [
+                  {
+                    "kind": "text",
+                    "value": "write"
+                  }
+                ],
+                "kind": "italic"
+              },
+              {
+                "kind": "text",
+                "value": ", I broke flow to hunt down a citation key,\npaste it in, and lose my thread entirely."
+              }
+            ],
+            "kind": "paragraph"
+          },
+          {
+            "body": [
+              {
+                "children": [
+                  {
+                    "kind": "text",
+                    "value": "The tool meant to help me write was the thing stopping me from\nwriting."
+                  }
+                ],
+                "kind": "paragraph"
+              }
+            ],
+            "closeStyle": "named",
+            "inline": false,
+            "kind": "nodeUse",
+            "name": "callout",
+            "params": [
+              {
+                "name": "tone",
+                "value": "aside"
+              }
+            ],
+            "paramsSource": "pipes"
+          },
+          {
+            "children": [
+              {
+                "kind": "text",
+                "value": "Then I tried defining my sources once, in plain text, and citing\nthem by what they "
+              },
+              {
+                "children": [
+                  {
+                    "kind": "text",
+                    "value": "mean"
+                  }
+                ],
+                "kind": "italic"
+              },
+              {
+                "kind": "text",
+                "value": " rather than by some opaque key:"
+              }
+            ],
+            "kind": "paragraph"
+          },
+          {
+            "body": [
+              {
+                "additive": false,
+                "body": [
+                  {
+                    "body": null,
+                    "closeStyle": "bare",
+                    "inline": true,
+                    "kind": "nodeUse",
+                    "name": "cite",
+                    "params": [],
+                    "paramsSource": "none"
+                  },
+                  {
+                    "kind": "text",
+                    "value": "! Simone Weil, Gravity and Grace, 1952, p. 42"
+                  }
+                ],
+                "captures": [],
+                "kind": "nodeDef",
+                "name": "weil_attention",
+                "shape": "single-line"
+              },
+              {
+                "children": [
+                  {
+                    "kind": "text",
+                    "value": "Attention, as "
+                  },
+                  {
+                    "body": null,
+                    "closeStyle": "bare",
+                    "inline": true,
+                    "kind": "nodeUse",
+                    "name": "weil_attention",
+                    "params": [],
+                    "paramsSource": "none"
+                  },
+                  {
+                    "kind": "text",
+                    "value": " argued, is the rarest generosity."
+                  }
+                ],
+                "kind": "paragraph"
+              }
+            ],
+            "closeStyle": "named",
+            "inline": false,
+            "kind": "nodeUse",
+            "name": "code",
+            "params": [
+              {
+                "name": "language",
+                "value": "wit"
+              }
+            ],
+            "paramsSource": "pipes"
+          },
+          {
+            "body": [
+              {
+                "children": [
+                  {
+                    "kind": "text",
+                    "value": "I wasn't citing a page anymore. I was naming the idea I was\nstanding on."
+                  }
+                ],
+                "kind": "paragraph"
+              }
+            ],
+            "closeStyle": "named",
+            "inline": false,
+            "kind": "nodeUse",
+            "name": "pullquote",
+            "params": [],
+            "paramsSource": "none"
+          },
+          {
+            "body": [],
+            "closeStyle": "named",
+            "inline": false,
+            "kind": "nodeUse",
+            "name": "figure",
+            "params": [
+              {
+                "name": "src",
+                "value": "desk.jpg"
+              },
+              {
+                "name": "caption",
+                "value": "My actual desk, mid-draft."
+              }
+            ],
+            "paramsSource": "pipes"
+          },
+          {
+            "body": [
+              {
+                "children": [
+                  {
+                    "kind": "text",
+                    "value": " The point "
+                  }
+                ],
+                "kind": "paragraph"
+              }
+            ],
+            "closeStyle": "named",
+            "inline": false,
+            "kind": "nodeUse",
+            "name": "h2",
+            "params": [],
+            "paramsSource": "none"
+          },
+          {
+            "children": [
+              {
+                "kind": "text",
+                "value": "The friction was never the references. It was the context-switch —\nleaving the writing to manage the writing. Delete that, and you\nwrite faster "
+              },
+              {
+                "children": [
+                  {
+                    "kind": "text",
+                    "value": "and"
+                  }
+                ],
+                "kind": "bold"
+              },
+              {
+                "kind": "text",
+                "value": " cite better."
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ],
+        "closeStyle": "named",
+        "inline": false,
+        "kind": "nodeUse",
+        "name": "article",
+        "params": [
+          {
+            "name": "title",
+            "value": "@post.title"
+          }
+        ],
+        "paramsSource": "pipes"
+      }
+    ],
+    "kind": "document"
   },
-  "ok": false
+  "ok": true
 }

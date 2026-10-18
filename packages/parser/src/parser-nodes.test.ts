@@ -9,6 +9,14 @@ import type { NodeUse, Paragraph } from './ast.js';
 // (paragraph cast helper not yet needed; left for future.)
 
 
+
+// A lone use is a block in its own right; inside prose it sits in a
+// paragraph. Either way, return the first nodeUse.
+function firstUse(doc: { children: unknown[] }): NodeUse {
+  const top = doc.children[0] as NodeUse | Paragraph;
+  return (top.kind === 'paragraph' ? top.children[0] : top) as NodeUse;
+}
+
 describe('parseNodeUse — block-form', () => {
   it('parses `@aside body aside@` as a block-level NodeUse', () => {
     const doc = parse('@aside\nbody text\naside@');
@@ -101,8 +109,7 @@ describe('parseNodeUse — bare / inline-body', () => {
 describe('parseNodeUse — parens / self-closing', () => {
   it('parses `@x()` empty parens as self-closing', () => {
     const doc = parse('@x()');
-    const p = doc.children[0] as Paragraph;
-    const node = p.children[0] as NodeUse;
+    const node = firstUse(doc);
     expect(node.kind).toBe('nodeUse');
     expect(node.paramsSource).toBe('parens');
     expect(node.closeStyle).toBe('parens');
@@ -111,8 +118,7 @@ describe('parseNodeUse — parens / self-closing', () => {
 
   it('parses `@badge(a, b, c)` positional params', () => {
     const doc = parse('@badge(a, b, c)');
-    const p = doc.children[0] as Paragraph;
-    const node = p.children[0] as NodeUse;
+    const node = firstUse(doc);
     expect(node.params).toHaveLength(3);
     expect(node.params[0].name).toBeNull();
     expect(node.params[0].value).toBe('a');
@@ -120,24 +126,21 @@ describe('parseNodeUse — parens / self-closing', () => {
 
   it('parses `@badge(tone good)` as named param', () => {
     const doc = parse('@badge(tone good)');
-    const p = doc.children[0] as Paragraph;
-    const node = p.children[0] as NodeUse;
+    const node = firstUse(doc);
     expect(node.params[0].name).toBe('tone');
     expect(node.params[0].value).toBe('good');
   });
 
   it('parses `@panel(background colour - dark slate)` hyphen-multi-word', () => {
     const doc = parse('@panel(background colour - dark slate)');
-    const p = doc.children[0] as Paragraph;
-    const node = p.children[0] as NodeUse;
+    const node = firstUse(doc);
     expect(node.params[0].name).toBe('background colour');
     expect(node.params[0].value).toBe('dark slate');
   });
 
   it('parses `@badge(verified!)` flag', () => {
     const doc = parse('@badge(verified!)');
-    const p = doc.children[0] as Paragraph;
-    const node = p.children[0] as NodeUse;
+    const node = firstUse(doc);
     expect(node.params[0].name).toBe('verified');
     expect(node.params[0].value).toBe('');
   });

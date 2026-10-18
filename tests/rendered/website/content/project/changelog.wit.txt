@@ -17,7 +17,7 @@ an out-of-range or non-numeric index degrades gracefully instead of throwing.</l
 now point at <code>github.com/PurpleReverie/witlang</code> (repo renamed; the <code>@witlang/*</code> npm names are unchanged).</li>
 </ul>
 <h2>0.2.0</h2>
-<code>wit --version</code><p> reports <code>0.2.0</code>, matching the published
+<p><code>wit --version</code> reports <code>0.2.0</code>, matching the published
 packages.</p>
 <h3>Language features</h3>
 <ul><li>Literal and frozen raw nodes (<code>@@name … @@</code>, <code>@@@name … @@@</code>) with <code>{{path}}</code> interpolation inside
@@ -62,7 +62,7 @@ full list.</li>
 <li>The form-fill body shape and record-argument invocation.</li>
 </ul>
 <h2>See also</h2>
-<a href="/docs/project/roadmap/">Roadmap</a><p> covers what is planned next; <a href="/docs/start/install/">Install</a> includes the version smoke test.</p>
+<p><a href="/docs/project/roadmap/">Roadmap</a> covers what is planned next; <a href="/docs/start/install/">Install</a> includes the version smoke test.</p>
 </article>
 
 === md (exit 0) ===
@@ -84,9 +84,7 @@ A bug-fix release. `wit --version` reports `0.2.1`.
 
 ## 0.2.0
 
-`wit --version`
-
-reports `0.2.0`, matching the published packages.
+`wit --version` reports `0.2.0`, matching the published packages.
 
 ### Language features
 
@@ -126,6 +124,4 @@ The first public release, which reported `0.1.0`.
 
 ## See also
 
-[Roadmap](/docs/project/roadmap/)
-
-covers what is planned next; [Install](/docs/start/install/) includes the version smoke test.
+[Roadmap](/docs/project/roadmap/) covers what is planned next; [Install](/docs/start/install/) includes the version smoke test.

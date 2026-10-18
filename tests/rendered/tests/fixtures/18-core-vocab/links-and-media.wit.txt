@@ -9,4 +9,4 @@ Visit [Example](https://example.org).
 
 ![The keeper's lamp](./lamp.png)
 
-![A descriptive caption.]()
+![]()

@@ -1,7 +1,7 @@
 {
   "error": {
-    "code": "E_UNCLOSED_NODE",
-    "message": "unclosed @card"
+    "code": "E_BODY_WITHOUT_SLOT",
+    "message": "@card takes no body — its definition has no ::body:: slot"
   },
   "ok": false
 }

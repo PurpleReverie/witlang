@@ -2,31 +2,26 @@
   "ast": {
     "children": [
       {
-        "children": [
+        "body": null,
+        "closeStyle": "parens",
+        "inline": false,
+        "kind": "nodeUse",
+        "name": "figure",
+        "params": [
           {
-            "body": null,
-            "closeStyle": "parens",
-            "inline": false,
-            "kind": "nodeUse",
-            "name": "figure",
-            "params": [
-              {
-                "name": "src",
-                "value": "lamp.png"
-              },
-              {
-                "name": "full width",
-                "value": ""
-              },
-              {
-                "name": "caption",
-                "value": "The lens"
-              }
-            ],
-            "paramsSource": "parens"
+            "name": "src",
+            "value": "lamp.png"
+          },
+          {
+            "name": "full width",
+            "value": ""
+          },
+          {
+            "name": "caption",
+            "value": "The lens"
           }
         ],
-        "kind": "paragraph"
+        "paramsSource": "parens"
       }
     ],
     "kind": "document"

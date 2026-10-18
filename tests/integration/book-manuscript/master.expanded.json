@@ -1,8 +1,8 @@
 {
   "error": {
-    "code": "E_UNRESOLVED_REFERENCE",
-    "message": "Unresolved reference @chapterheader"
+    "code": "E_UNCLOSED_NODE",
+    "message": "unclosed @book"
   },
   "ok": false,
-  "stage": "resolve"
+  "stage": "parse"
 }

@@ -2,77 +2,72 @@
   "ast": {
     "children": [
       {
-        "children": [
+        "body": null,
+        "closeStyle": "parens",
+        "inline": false,
+        "kind": "nodeUse",
+        "name": "table",
+        "params": [
           {
-            "body": null,
-            "closeStyle": "parens",
-            "inline": false,
-            "kind": "nodeUse",
-            "name": "table",
-            "params": [
-              {
-                "name": "schema",
-                "typedValue": {
-                  "fields": [
-                    {
-                      "key": "name",
-                      "value": {
-                        "kind": "stringValue",
-                        "value": "Site"
-                      }
-                    },
-                    {
-                      "key": "status",
-                      "value": {
-                        "kind": "stringValue",
-                        "value": "Status"
-                      }
-                    }
-                  ],
-                  "kind": "record"
+            "name": "schema",
+            "typedValue": {
+              "fields": [
+                {
+                  "key": "name",
+                  "value": {
+                    "kind": "stringValue",
+                    "value": "Site"
+                  }
                 },
-                "value": "{ name - Site, status - Status }"
-              },
-              {
-                "name": "rows",
-                "typedValue": {
+                {
+                  "key": "status",
+                  "value": {
+                    "kind": "stringValue",
+                    "value": "Status"
+                  }
+                }
+              ],
+              "kind": "record"
+            },
+            "value": "{ name - Site, status - Status }"
+          },
+          {
+            "name": "rows",
+            "typedValue": {
+              "items": [
+                {
                   "items": [
                     {
-                      "items": [
-                        {
-                          "kind": "stringValue",
-                          "value": "Dunmore Head"
-                        },
-                        {
-                          "kind": "stringValue",
-                          "value": "operational"
-                        }
-                      ],
-                      "kind": "collection"
+                      "kind": "stringValue",
+                      "value": "Dunmore Head"
                     },
                     {
-                      "items": [
-                        {
-                          "kind": "stringValue",
-                          "value": "Carrick Point"
-                        },
-                        {
-                          "kind": "stringValue",
-                          "value": "maintenance"
-                        }
-                      ],
-                      "kind": "collection"
+                      "kind": "stringValue",
+                      "value": "operational"
                     }
                   ],
                   "kind": "collection"
                 },
-                "value": "[[Dunmore Head, operational], [Carrick Point, maintenance]]"
-              }
-            ],
-            "paramsSource": "pipes"
+                {
+                  "items": [
+                    {
+                      "kind": "stringValue",
+                      "value": "Carrick Point"
+                    },
+                    {
+                      "kind": "stringValue",
+                      "value": "maintenance"
+                    }
+                  ],
+                  "kind": "collection"
+                }
+              ],
+              "kind": "collection"
+            },
+            "value": "[[Dunmore Head, operational], [Carrick Point, maintenance]]"
           }
         ],
-        "kind": "paragraph"
+        "paramsSource": "pipes"
       }
     ],
     "kind": "document"

@@ -232,23 +232,18 @@
                     "paramsSource": "pipes"
                   },
                   {
-                    "children": [
+                    "body": null,
+                    "closeStyle": "parens",
+                    "inline": false,
+                    "kind": "nodeUse",
+                    "name": "goto",
+                    "params": [
                       {
-                        "body": null,
-                        "closeStyle": "parens",
-                        "inline": false,
-                        "kind": "nodeUse",
-                        "name": "goto",
-                        "params": [
-                          {
-                            "name": "scene",
-                            "value": "what-must-be-done"
-                          }
-                        ],
-                        "paramsSource": "pipes"
+                        "name": "scene",
+                        "value": "what-must-be-done"
                       }
                     ],
-                    "kind": "paragraph"
+                    "paramsSource": "pipes"
                   }
                 ],
                 "closeStyle": "named",
@@ -354,23 +349,18 @@
                             "paramsSource": "pipes"
                           },
                           {
-                            "children": [
+                            "body": null,
+                            "closeStyle": "parens",
+                            "inline": false,
+                            "kind": "nodeUse",
+                            "name": "goto",
+                            "params": [
                               {
-                                "body": null,
-                                "closeStyle": "parens",
-                                "inline": false,
-                                "kind": "nodeUse",
-                                "name": "goto",
-                                "params": [
-                                  {
-                                    "name": "scene",
-                                    "value": "the-road-begins"
-                                  }
-                                ],
-                                "paramsSource": "pipes"
+                                "name": "scene",
+                                "value": "the-road-begins"
                               }
                             ],
-                            "kind": "paragraph"
+                            "paramsSource": "pipes"
                           }
                         ],
                         "closeStyle": "named",
@@ -567,23 +557,18 @@
                         "paramsSource": "pipes"
                       },
                       {
-                        "children": [
+                        "body": null,
+                        "closeStyle": "parens",
+                        "inline": false,
+                        "kind": "nodeUse",
+                        "name": "goto",
+                        "params": [
                           {
-                            "body": null,
-                            "closeStyle": "parens",
-                            "inline": false,
-                            "kind": "nodeUse",
-                            "name": "goto",
-                            "params": [
-                              {
-                                "name": "scene",
-                                "value": "flee-the-shire"
-                              }
-                            ],
-                            "paramsSource": "pipes"
+                            "name": "scene",
+                            "value": "flee-the-shire"
                           }
                         ],
-                        "kind": "paragraph"
+                        "paramsSource": "pipes"
                       }
                     ],
                     "closeStyle": "named",

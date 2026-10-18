@@ -31,7 +31,7 @@ const doc = loadExternalData(parse(src, &#39;report.wit&#39;), {
 });
 
 const html = renderHtml(expand(resolve(doc)), { mode: &#39;document&#39;, title: &#39;Release&#39; });</pre>
-<strong>Result.</strong><p> <code>html</code> is a full page whose body contains <code>&lt;h1&gt;Release 0.4.0&lt;/h1&gt;&lt;p&gt;Cut 2026-07-05.&lt;/p&gt;</code> and a table with the
+<p><strong>Result.</strong> <code>html</code> is a full page whose body contains <code>&lt;h1&gt;Release 0.4.0&lt;/h1&gt;&lt;p&gt;Cut 2026-07-05.&lt;/p&gt;</code> and a table with the
 two sales rows — verified. Pass <code>mode: &#39;fragment&#39;</code> for embedding, or
 supply <code>css</code> to override the inlined theme.</p>
 <h2>The data seam</h2>
@@ -53,7 +53,7 @@ Use the current one. </p>
 <li><strong>References need a root.</strong> Calling <code>resolve</code> on a document that uses <code>reference</code> without a <code>rootPath</code> throws — the resolver refuses to silently drop references.</li>
 </ul>
 <h2>See also</h2>
-<a href="/docs/recipes/custom-renderer/">Write a custom renderer</a><p> shares this
+<p><a href="/docs/recipes/custom-renderer/">Write a custom renderer</a> shares this
 front half of the pipeline; <a href="/docs/recipes/report-live-data/">A report with live data</a> crosses the
 same seam through the CLI; <a href="/docs/build/architecture/">Architecture</a> diagrams every stage.</p>
 </article>
@@ -99,9 +99,7 @@ const doc = loadExternalData(parse(src, 'report.wit'), {
 const html = renderHtml(expand(resolve(doc)), { mode: 'document', title: 'Release' });
 ```
 
-**Result.**
-
-`html` is a full page whose body contains `<h1>Release 0.4.0</h1><p>Cut 2026-07-05.</p>` and a table with the two sales rows — verified. Pass `mode: 'fragment'` for embedding, or supply `css` to override the inlined theme.
+**Result.** `html` is a full page whose body contains `<h1>Release 0.4.0</h1><p>Cut 2026-07-05.</p>` and a table with the two sales rows — verified. Pass `mode: 'fragment'` for embedding, or supply `css` to override the inlined theme.
 
 ## The data seam
 
@@ -122,6 +120,4 @@ If the source uses `reference`, pass resolve options with a `rootPath` and a **s
 
 ## See also
 
-[Write a custom renderer](/docs/recipes/custom-renderer/)
-
-shares this front half of the pipeline; [A report with live data](/docs/recipes/report-live-data/) crosses the same seam through the CLI; [Architecture](/docs/build/architecture/) diagrams every stage.
+[Write a custom renderer](/docs/recipes/custom-renderer/) shares this front half of the pipeline; [A report with live data](/docs/recipes/report-live-data/) crosses the same seam through the CLI; [Architecture](/docs/build/architecture/) diagrams every stage.

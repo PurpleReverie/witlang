@@ -54,7 +54,7 @@ already use <code>+#bibliography</code> — unless you mean it as the base.</li>
 write <code>+#name</code>.</li>
 </ul>
 <h2>See also</h2>
-<a href="/docs/guides/defining-nodes/">Defining nodes</a><p> · <a href="/docs/guides/multi-file/">Multi-file references</a> · <a href="/docs/guides/self-organising/">Self-organising documents</a> · <a href="/docs/reference/glossary/">Glossary &amp; cross-references</a></p>
+<p><a href="/docs/guides/defining-nodes/">Defining nodes</a> · <a href="/docs/guides/multi-file/">Multi-file references</a> · <a href="/docs/guides/self-organising/">Self-organising documents</a> · <a href="/docs/reference/glossary/">Glossary &amp; cross-references</a></p>
 </article>
 
 === md (exit 0) ===
@@ -121,6 +121,4 @@ Every referenced file's contributions merge into the one node, in reference orde
 
 ## See also
 
-[Defining nodes](/docs/guides/defining-nodes/)
-
-· [Multi-file references](/docs/guides/multi-file/) · [Self-organising documents](/docs/guides/self-organising/) · [Glossary & cross-references](/docs/reference/glossary/)
+[Defining nodes](/docs/guides/defining-nodes/) · [Multi-file references](/docs/guides/multi-file/) · [Self-organising documents](/docs/guides/self-organising/) · [Glossary & cross-references](/docs/reference/glossary/)

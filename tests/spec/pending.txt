@@ -13,9 +13,6 @@ spec.md › Positional parameters #1                       # def header + positi
 spec.md › Positional parameters #2                       # E_TOO_MANY_ARGUMENTS
 spec.md › Positional parameters #3                       # E_POSITIONAL_WITHOUT_HEADER
 spec.md › Closing tags #1                                # closeless no-slot def; P0-2 glue
-spec.md › Closing tags #2                                # E_BODY_WITHOUT_SLOT
-spec.md › Closing tags #3                                # nearest-open pairing (B10/M1)
-spec.md › Closing tags #4                                # void hr + block ends paragraph (P0-3, B9)
 spec.md › Attaching a node to a word #1                  # A14 glue to a word
 spec.md › Value-block use #1                             # @x(...): ... !! use form
 spec.md › Block definition #1                            # def header
@@ -41,7 +38,6 @@ spec.md › Worked example #1                              # header, positional,
 
 # 0.3 counterparts of the frozen old-syntax fixtures
 tests/spec/body/form-fill-use-is-prose                   # ::body:: slot; form-fill uses removed
-tests/spec/body/form-fill-use-without-slot               # E_BODY_WITHOUT_SLOT
 tests/spec/body/params-then-multi-paragraph-body         # def header; ::body::
 tests/spec/body/scatter-is-prose                         # ::body::; colon-scatter removed
 tests/spec/defs/body-is-reserved                         # E_RESERVED_PARAM
@@ -78,3 +74,4 @@ examples/15-references/master                            # def header; ::body::;
 examples/16-additive-partials/master                     # + entries as an iterable list (B15); closeless uses
 examples/18-math                                         # display limits munderover (B21); raw-node key: value params (P0-6)
 examples/thesis/master                                   # headers, closeless uses, + lists, scripts in node bodies (B14)
+tests/spec/body/form-fill-use-without-slot               # E_BODY_WITHOUT_SLOT once form-fill uses are removed

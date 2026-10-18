@@ -51,36 +51,23 @@
       {
         "body": [
           {
-            "children": [
+            "body": [
               {
                 "kind": "text",
-                "value": " "
-              },
-              {
-                "body": [
-                  {
-                    "kind": "text",
-                    "value": " The bell struck twice. "
-                  }
-                ],
-                "closeStyle": "named",
-                "inline": true,
-                "kind": "nodeUse",
-                "name": "watch",
-                "params": [
-                  {
-                    "name": "keeper",
-                    "value": "@item.name, station @item.post"
-                  }
-                ],
-                "paramsSource": "pipes"
-              },
-              {
-                "kind": "text",
-                "value": " "
+                "value": " The bell struck twice. "
               }
             ],
-            "kind": "paragraph"
+            "closeStyle": "named",
+            "inline": false,
+            "kind": "nodeUse",
+            "name": "watch",
+            "params": [
+              {
+                "name": "keeper",
+                "value": "@item.name, station @item.post"
+              }
+            ],
+            "paramsSource": "pipes"
           }
         ],
         "collection": {

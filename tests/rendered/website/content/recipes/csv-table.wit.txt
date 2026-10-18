@@ -17,7 +17,7 @@ simplest. Wire it in <code>wit.sources.json</code>.</p>
 @table |rows @downloads|</pre>
 <h2>Step 3 — Build</h2>
 <pre>wit build report.wit --sources wit.sources.json --allow-exec --fragment</pre>
-<strong>Result.</strong><p> The header row — say <code>platform,downloads,change</code> — becomes three <code>th</code> columns, and each remaining line becomes one <code>tr</code>. The verified output starts: <code>&lt;thead&gt;&lt;tr&gt;&lt;th&gt;platform&lt;/th&gt;…</code>.</p>
+<p><strong>Result.</strong> The header row — say <code>platform,downloads,change</code> — becomes three <code>th</code> columns, and each remaining line becomes one <code>tr</code>. The verified output starts: <code>&lt;thead&gt;&lt;tr&gt;&lt;th&gt;platform&lt;/th&gt;…</code>.</p>
 <h2>When you don&#39;t have a file</h2>
 <p>Two forms cover the tables you type by hand, and both build green.</p>
 <h3>Inline rows</h3>
@@ -44,7 +44,7 @@ fine, but <code>Attention, Perception</code> inside a <code>{ }</code> record
 reads as two fields.</li>
 </ul>
 <h2>See also</h2>
-<a href="/docs/recipes/report-live-data/">A report with live data</a><p> shows the
+<p><a href="/docs/recipes/report-live-data/">A report with live data</a> shows the
 full data flow; <a href="/docs/reference/core-vocabulary/">Core vocabulary</a> lists the table
 nodes.</p>
 </article>
@@ -80,9 +80,7 @@ Any program that emits CSV to standard output works; `cat` is the simplest. Wire
 wit build report.wit --sources wit.sources.json --allow-exec --fragment
 ```
 
-**Result.**
-
-The header row — say `platform,downloads,change` — becomes three `th` columns, and each remaining line becomes one `tr`. The verified output starts: `<thead><tr><th>platform</th>…`.
+**Result.** The header row — say `platform,downloads,change` — becomes three `th` columns, and each remaining line becomes one `tr`. The verified output starts: `<thead><tr><th>platform</th>…`.
 
 ## When you don't have a file
 
@@ -121,6 +119,4 @@ This renders a header of `split`, `docs`, `tokens` and one row per record.
 
 ## See also
 
-[A report with live data](/docs/recipes/report-live-data/)
-
-shows the full data flow; [Core vocabulary](/docs/reference/core-vocabulary/) lists the table nodes.
+[A report with live data](/docs/recipes/report-live-data/) shows the full data flow; [Core vocabulary](/docs/reference/core-vocabulary/) lists the table nodes.

@@ -42,7 +42,7 @@ the surrounding body&#39;s close and raises <code>E_MISMATCHED_CLOSE</code>.</p>
 <li>Injecting a half-open node (balance the open and close).</li>
 </ul>
 <h2>See also</h2>
-<a href="/docs/guides/composing/">Composing constructs</a><p> · <a href="/docs/guides/literal-raw-css/">Literal &amp; raw nodes</a> · <a href="/docs/guides/self-organising/">Self-organising documents</a> · <a href="/docs/guides/faceted/">Faceted content</a></p>
+<p><a href="/docs/guides/composing/">Composing constructs</a> · <a href="/docs/guides/literal-raw-css/">Literal &amp; raw nodes</a> · <a href="/docs/guides/self-organising/">Self-organising documents</a> · <a href="/docs/guides/faceted/">Faceted content</a></p>
 </article>
 
 === md (exit 0) ===
@@ -102,6 +102,4 @@ A script that injects **rendered content** must supply balanced nodes. A half-op
 
 ## See also
 
-[Composing constructs](/docs/guides/composing/)
-
-· [Literal & raw nodes](/docs/guides/literal-raw-css/) · [Self-organising documents](/docs/guides/self-organising/) · [Faceted content](/docs/guides/faceted/)
+[Composing constructs](/docs/guides/composing/) · [Literal & raw nodes](/docs/guides/literal-raw-css/) · [Self-organising documents](/docs/guides/self-organising/) · [Faceted content](/docs/guides/faceted/)

@@ -29,10 +29,10 @@ body:</p>
 <pre>@aside She _crossed_ the *threshold* at dusk. aside@</pre>
 <p>(emphasis-inside-node-body.)</p>
 <h2>The seams that do not compose</h2>
-<strong>Seam 1 — <code>!!</code> is not a use-side closer.</strong><p> The <code>!!</code> token closes a value-block <em>definition</em>; it does not
+<p><strong>Seam 1 — <code>!!</code> is not a use-side closer.</strong> The <code>!!</code> token closes a value-block <em>definition</em>; it does not
 short-close a node <em>use</em>. So an inner node left open inside a body is never
 closed by <code>!!</code> and you get <code>E_UNCLOSED_NODE</code>. Close inner nodes with their own <code>name@</code>.</p>
-<strong>Seam 2 — an injected node still needs its closer.</strong><p> A bare <code>@inset</code> on its own line opens a block that expects <code>inset@</code>; if the surrounding body closes first, it hits the wrong
+<p><strong>Seam 2 — an injected node still needs its closer.</strong> A bare <code>@inset</code> on its own line opens a block that expects <code>inset@</code>; if the surrounding body closes first, it hits the wrong
 closer — <code>E_MISMATCHED_CLOSE</code>. A script that injects rendered content must
 supply balanced open/close, not a half-open node.</p>
 <h2>Common mistakes</h2>
@@ -41,7 +41,7 @@ definition only.</li>
 <li>Expecting a script-injected node to auto-close — supply its <code>name@</code>.</li>
 </ul>
 <h2>See also</h2>
-<a href="/docs/guides/iteration/">Iteration</a><p> · <a href="/docs/guides/conditionals/">Conditionals</a> · <a href="/docs/guides/interpolation-captures/">Interpolation &amp; captures</a> · <a href="/docs/guides/multi-file/">Multi-file references</a> · <a href="/docs/guides/derived-content/">Derived content</a> · <a href="/docs/guides/gotchas/">Gotchas</a></p>
+<p><a href="/docs/guides/iteration/">Iteration</a> · <a href="/docs/guides/conditionals/">Conditionals</a> · <a href="/docs/guides/interpolation-captures/">Interpolation &amp; captures</a> · <a href="/docs/guides/multi-file/">Multi-file references</a> · <a href="/docs/guides/derived-content/">Derived content</a> · <a href="/docs/guides/gotchas/">Gotchas</a></p>
 </article>
 
 === md (exit 0) ===
@@ -85,13 +85,9 @@ A definition body may reference another definition (def-of-def), and inline emph
 
 ## The seams that do not compose
 
-**Seam 1 — `!!` is not a use-side closer.**
+**Seam 1 — `!!` is not a use-side closer.** The `!!` token closes a value-block *definition*; it does not short-close a node *use*. So an inner node left open inside a body is never closed by `!!` and you get `E_UNCLOSED_NODE`. Close inner nodes with their own `name@`.
 
-The `!!` token closes a value-block *definition*; it does not short-close a node *use*. So an inner node left open inside a body is never closed by `!!` and you get `E_UNCLOSED_NODE`. Close inner nodes with their own `name@`.
-
-**Seam 2 — an injected node still needs its closer.**
-
-A bare `@inset` on its own line opens a block that expects `inset@`; if the surrounding body closes first, it hits the wrong closer — `E_MISMATCHED_CLOSE`. A script that injects rendered content must supply balanced open/close, not a half-open node.
+**Seam 2 — an injected node still needs its closer.** A bare `@inset` on its own line opens a block that expects `inset@`; if the surrounding body closes first, it hits the wrong closer — `E_MISMATCHED_CLOSE`. A script that injects rendered content must supply balanced open/close, not a half-open node.
 
 ## Common mistakes
 
@@ -100,6 +96,4 @@ A bare `@inset` on its own line opens a block that expects `inset@`; if the surr
 
 ## See also
 
-[Iteration](/docs/guides/iteration/)
-
-· [Conditionals](/docs/guides/conditionals/) · [Interpolation & captures](/docs/guides/interpolation-captures/) · [Multi-file references](/docs/guides/multi-file/) · [Derived content](/docs/guides/derived-content/) · [Gotchas](/docs/guides/gotchas/)
+[Iteration](/docs/guides/iteration/) · [Conditionals](/docs/guides/conditionals/) · [Interpolation & captures](/docs/guides/interpolation-captures/) · [Multi-file references](/docs/guides/multi-file/) · [Derived content](/docs/guides/derived-content/) · [Gotchas](/docs/guides/gotchas/)

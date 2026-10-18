@@ -53,7 +53,7 @@ comma escaping inside record values.</p>
 scope — not present in the current release. </p>
 </aside>
 <h2>See also</h2>
-<a href="/docs/project/changelog/">Changelog</a><p> records what has actually
+<p><a href="/docs/project/changelog/">Changelog</a> records what has actually
 shipped; <a href="/docs/start/install/">Install</a> covers the VS Code extension&#39;s current
 dev-install path.</p>
 </article>
@@ -101,6 +101,4 @@ Non-ASCII handles, incremental reparse hooks, and a separate theme package are e
 
 ## See also
 
-[Changelog](/docs/project/changelog/)
-
-records what has actually shipped; [Install](/docs/start/install/) covers the VS Code extension's current dev-install path.
+[Changelog](/docs/project/changelog/) records what has actually shipped; [Install](/docs/start/install/) covers the VS Code extension's current dev-install path.

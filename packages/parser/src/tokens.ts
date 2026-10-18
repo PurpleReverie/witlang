@@ -63,6 +63,14 @@ export interface NodeOpen extends HasLoc {
   // `@name` — start of a node-use.
   kind: 'nodeOpen';
   name: string;
+  // Set by the stray pass (parser-stray.ts): a `name@` close pairs with
+  // this open (the nearest open of that name), so the use has a body.
+  paired?: boolean;
+  // Source offset just past the paired close, when `paired`.
+  closeEnd?: number;
+  // The use can never take a body: a void core name (`br`, `hr`, `img`) or
+  // a definition without a body slot.
+  closeless?: boolean;
 }
 
 export interface NodeClose extends HasLoc {

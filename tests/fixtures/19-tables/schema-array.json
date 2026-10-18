@@ -49,40 +49,35 @@
         }
       },
       {
-        "children": [
+        "body": null,
+        "closeStyle": "parens",
+        "inline": false,
+        "kind": "nodeUse",
+        "name": "table",
+        "params": [
           {
-            "body": null,
-            "closeStyle": "parens",
-            "inline": false,
-            "kind": "nodeUse",
-            "name": "table",
-            "params": [
-              {
-                "name": "schema",
-                "typedValue": {
-                  "items": [
-                    {
-                      "kind": "stringValue",
-                      "value": "name"
-                    },
-                    {
-                      "kind": "stringValue",
-                      "value": "status"
-                    }
-                  ],
-                  "kind": "collection"
+            "name": "schema",
+            "typedValue": {
+              "items": [
+                {
+                  "kind": "stringValue",
+                  "value": "name"
                 },
-                "value": "[name, status]"
-              },
-              {
-                "name": "rows",
-                "value": "@sites"
-              }
-            ],
-            "paramsSource": "pipes"
+                {
+                  "kind": "stringValue",
+                  "value": "status"
+                }
+              ],
+              "kind": "collection"
+            },
+            "value": "[name, status]"
+          },
+          {
+            "name": "rows",
+            "value": "@sites"
           }
         ],
-        "kind": "paragraph"
+        "paramsSource": "pipes"
       }
     ],
     "kind": "document"

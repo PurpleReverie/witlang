@@ -35,6 +35,7 @@ import type {
 } from '@witlang/parser';
 import { parse } from '@witlang/parser';
 import { walkAccess } from './canonical-key.js';
+import { isCoreBlockName } from './core-vocab.js';
 import { ExpanderError, RuntimeErrorCode } from './errors.js';
 
 export type Splice = (Block | Inline)[];
@@ -222,8 +223,15 @@ function expandInterpolationValue(value: string, loc: Loc): (Block | Inline)[] {
   if (value.length === 0) return [];
   const doc = parse(value, loc.file);
   if (doc.children.length === 0) return [textNode(value, loc)];
-  if (doc.children.length === 1 && doc.children[0]!.kind === 'paragraph') {
-    return (doc.children[0] as Paragraph).children as (Block | Inline)[];
+  const only = doc.children.length === 1 ? doc.children[0]! : null;
+  if (only?.kind === 'paragraph') {
+    return (only as Paragraph).children as (Block | Inline)[];
+  }
+  // A value that is one use on its own (`@weil.author`, `@weil`) parses as
+  // a lone block use; as a substituted value it is inline content, unless
+  // it names a block-level core element (`@h1 … h1@`).
+  if (only?.kind === 'nodeUse' && !isCoreBlockName((only as NodeUse).name)) {
+    return [{ ...(only as NodeUse), inline: true }];
   }
   return doc.children as (Block | Inline)[];
 }

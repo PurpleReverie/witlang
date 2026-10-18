@@ -44,7 +44,7 @@ ul@</pre>
 <p>A loaded CSV collection renders as a table with no hand-typed rows.</p>
 <pre>@table |rows @downloads|</pre>
 <h2>Step 6 — Place an image beside prose</h2>
-<strong>row</strong><p> is an invisible flex band; each <strong>col</strong> with a
+<p><strong>row</strong> is an invisible flex band; each <strong>col</strong> with a
 fixed <code>size</code> sits beside flowing text — no float, no clear.</p>
 <pre>@row
   @col |size 260|
@@ -58,7 +58,7 @@ row@</pre>
 <p>Point the build at the config, hand it the environment file, and grant it
 permission to run the programs with <code>--allow-exec</code>.</p>
 <pre>wit build report.wit --sources wit.sources.json --env .env --allow-exec --fragment</pre>
-<strong>Result.</strong><p> A document that opens with <code>&lt;h1&gt;Release 0.4.0&lt;/h1&gt;</code> and <code>&lt;p&gt;Cut 2026-07-05 on branch main.&lt;/p&gt;</code>, a contributor list
+<p><strong>Result.</strong> A document that opens with <code>&lt;h1&gt;Release 0.4.0&lt;/h1&gt;</code> and <code>&lt;p&gt;Cut 2026-07-05 on branch main.&lt;/p&gt;</code>, a contributor list
 (<code>TauraJ — 42 commits</code>, <code>Ada Lovelace — 17 commits</code>), a
 downloads table with header-derived columns, and the image-beside-prose band —
 all verified from the worked example. Swap <code>--fragment</code> for <code>-o report.pdf</code> to get a styled PDF.</p>
@@ -82,7 +82,7 @@ script, a SQL client, a compiled binary. Only the value model (records,
 collections, scalars) crosses the seam. To embed this same data flow in your own
 app without the CLI, see <a href="/docs/recipes/embed-parser/">Embed the Wit parser</a>.</p>
 <h2>See also</h2>
-<a href="/docs/recipes/csv-table/">Load a CSV into a table</a><p> is a focused
+<p><a href="/docs/recipes/csv-table/">Load a CSV into a table</a> is a focused
 excerpt of this recipe; <a href="/docs/recipes/embed-parser/">Embed the Wit parser</a> crosses the same
 data seam in-process.</p>
 </article>
@@ -156,9 +156,7 @@ A loaded CSV collection renders as a table with no hand-typed rows.
 
 ## Step 6 — Place an image beside prose
 
-**row**
-
-is an invisible flex band; each **col** with a fixed `size` sits beside flowing text — no float, no clear.
+**row** is an invisible flex band; each **col** with a fixed `size` sits beside flowing text — no float, no clear.
 
 ```
 @row
@@ -179,9 +177,7 @@ Point the build at the config, hand it the environment file, and grant it permis
 wit build report.wit --sources wit.sources.json --env .env --allow-exec --fragment
 ```
 
-**Result.**
-
-A document that opens with `<h1>Release 0.4.0</h1>` and `<p>Cut 2026-07-05 on branch main.</p>`, a contributor list (`TauraJ — 42 commits`, `Ada Lovelace — 17 commits`), a downloads table with header-derived columns, and the image-beside-prose band — all verified from the worked example. Swap `--fragment` for `-o report.pdf` to get a styled PDF.
+**Result.** A document that opens with `<h1>Release 0.4.0</h1>` and `<p>Cut 2026-07-05 on branch main.</p>`, a contributor list (`TauraJ — 42 commits`, `Ada Lovelace — 17 commits`), a downloads table with header-derived columns, and the image-beside-prose band — all verified from the worked example. Swap `--fragment` for `-o report.pdf` to get a styled PDF.
 
 ## The trust boundary
 
@@ -199,6 +195,4 @@ Any program in any language that emits JSON, CSV, or lines works — a Python sc
 
 ## See also
 
-[Load a CSV into a table](/docs/recipes/csv-table/)
-
-is a focused excerpt of this recipe; [Embed the Wit parser](/docs/recipes/embed-parser/) crosses the same data seam in-process.
+[Load a CSV into a table](/docs/recipes/csv-table/) is a focused excerpt of this recipe; [Embed the Wit parser](/docs/recipes/embed-parser/) crosses the same data seam in-process.

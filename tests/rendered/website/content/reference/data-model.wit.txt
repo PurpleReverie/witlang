@@ -27,7 +27,7 @@ snake_case, and spaced keys all match.</p>
 <pre>#person: { firstName - Ada, role - Author }
 
 Name is @person.first_name → Name is Ada</pre>
-<aside class="note"><strong>Numeric index access renders unresolved.</strong><p> Verified: <code>@tags.0</code> and <code>@findings.0.claim</code> both emit <code>&lt;span class=&quot;wit-unresolved&quot;&gt;</code> in the current build. Reach into a
+<aside class="note"><p><strong>Numeric index access renders unresolved.</strong> Verified: <code>@tags.0</code> and <code>@findings.0.claim</code> both emit <code>&lt;span class=&quot;wit-unresolved&quot;&gt;</code> in the current build. Reach into a
 collection with <code>(each)</code> (below) or feed it to <code>@table |rows @ref|</code> instead. See <a href="/docs/reference/limitations/">limitations</a>.</p>
 </aside>
 <h2>Iteration</h2>
@@ -51,7 +51,7 @@ ul@</pre>
 </table>
 <pre>(if @author) By @author.name (end)
 (if @status is shipped) Live (else) Draft (end)</pre>
-<strong>Fixture:</strong><p> <code>12-conditionals/*</code>.</p>
+<p><strong>Fixture:</strong> <code>12-conditionals/*</code>.</p>
 <h2>JSON to Wit mapping</h2>
 <p>The only shape that crosses the <code>load</code> seam.</p>
 <table><caption>JSON to Wit</caption><thead><tr><th>JSON</th><th>Wit value</th></tr>
@@ -72,7 +72,7 @@ number and boolean → their string form; <code>nullValue</code> → an empty st
 keeps only its string value. This is what lets <code>|rows @ref|</code> and
 typed captures work — the table renderer reads <code>typedValue</code>.</p>
 <h2>See also</h2>
-<a href="/docs/reference/syntax/">Syntax</a><p> · <a href="/docs/write/tables/">Tables</a> · <a href="/docs/reference/config/">Config</a> · <a href="/docs/reference/limitations/">Limitations</a>.</p>
+<p><a href="/docs/reference/syntax/">Syntax</a> · <a href="/docs/write/tables/">Tables</a> · <a href="/docs/reference/config/">Config</a> · <a href="/docs/reference/limitations/">Limitations</a>.</p>
 </article>
 
 === md (exit 0) ===
@@ -114,9 +114,7 @@ A dotted lookup selects a field. Access is **fuzzy**: camelCase, snake_case, and
 Name is @person.first_name → Name is Ada
 ```
 
-> **Numeric index access renders unresolved.**
->
-> Verified: `@tags.0` and `@findings.0.claim` both emit `<span class="wit-unresolved">` in the current build. Reach into a collection with `(each)` (below) or feed it to `@table |rows @ref|` instead. See [limitations](/docs/reference/limitations/).
+> **Numeric index access renders unresolved.** Verified: `@tags.0` and `@findings.0.claim` both emit `<span class="wit-unresolved">` in the current build. Reach into a collection with `(each)` (below) or feed it to `@table |rows @ref|` instead. See [limitations](/docs/reference/limitations/).
 
 ## Iteration
 
@@ -149,9 +147,7 @@ The test in an `(if …)` is either existence or a comparison.
 (if @status is shipped) Live (else) Draft (end)
 ```
 
-**Fixture:**
-
-`12-conditionals/*`.
+**Fixture:** `12-conditionals/*`.
 
 ## JSON to Wit mapping
 
@@ -178,6 +174,4 @@ A capture param carries a shape-probed `typedValue` when it **looks like** a col
 
 ## See also
 
-[Syntax](/docs/reference/syntax/)
-
-· [Tables](/docs/write/tables/) · [Config](/docs/reference/config/) · [Limitations](/docs/reference/limitations/).
+[Syntax](/docs/reference/syntax/) · [Tables](/docs/write/tables/) · [Config](/docs/reference/config/) · [Limitations](/docs/reference/limitations/).

@@ -3,7 +3,7 @@
 <p>Build a full, self-styled, multi-section landing page as one Wit project — you
 own every byte of CSS and JS, with no framework. The whole site is <code>.wit</code> files and one build command.</p>
 <h2>Step 1 — The root file</h2>
-<code>site.wit</code><p> references the theme, the script, and each section, then
+<p><code>site.wit</code> references the theme, the script, and each section, then
 emits them in order — the script last so the DOM exists when it runs.</p>
 <pre>reference ./theme.wit
 reference ./script.wit
@@ -15,7 +15,7 @@ reference ./parts/hero.wit
 @page_hero page_hero@
 @scripts scripts@</pre>
 <h2>Step 2 — The design system</h2>
-<code>theme.wit</code><p> holds one definition whose body is a literal <code>style</code> node — the whole stylesheet, custom properties, dark-mode
+<p><code>theme.wit</code> holds one definition whose body is a literal <code>style</code> node — the whole stylesheet, custom properties, dark-mode
 overrides, and media queries.</p>
 <pre>#stylesheet
 @@style
@@ -27,7 +27,7 @@ stylesheet#</pre>
 <p>A double-fence literal node (<code>@@</code>) is emitted verbatim inside a <code>style</code> element: resolve and expand never re-parse or interpolate its
 body, so raw CSS passes straight through.</p>
 <h2>Step 3 — Behaviour</h2>
-<code>script.wit</code><p> puts the JavaScript in a <strong>frozen</strong> literal so
+<p><code>script.wit</code> puts the JavaScript in a <strong>frozen</strong> literal so
 the braces and template syntax pass through untouched.</p>
 <pre>#scripts
 @@@script
@@ -48,7 +48,7 @@ parameters. Verbatim code samples go in a frozen <code>pre</code> node so
 Wit-looking source renders as text, not markup.</p>
 <h2>Step 5 — Build with your own CSS in charge</h2>
 <pre>wit build site.wit -o site.html --raw</pre>
-<strong>Result.</strong><p> A self-contained page: your styles from <code>theme.wit</code>, the assembled sections, and
+<p><strong>Result.</strong> A self-contained page: your styles from <code>theme.wit</code>, the assembled sections, and
 your script from <code>script.wit</code>. The theme toggle switches dark and
 light. Open the file straight from disk — there is no server and no build step
 beyond this command.</p>
@@ -66,7 +66,7 @@ blocks into one paragraph.</li>
 by writing one file, one <code>reference</code> line, and one emit line — the same
 additive shape as <a href="/docs/recipes/manuscript-chapters/">a multi-file manuscript</a>.</p>
 <h2>See also</h2>
-<a href="/docs/build/architecture/">Architecture</a><p> explains the pipeline the
+<p><a href="/docs/build/architecture/">Architecture</a> explains the pipeline the
 literal nodes ride through; <a href="/docs/recipes/custom-renderer/">Write a custom renderer</a> goes further
 down the stack.</p>
 </article>
@@ -78,9 +78,7 @@ Build a full, self-styled, multi-section landing page as one Wit project — you
 
 ## Step 1 — The root file
 
-`site.wit`
-
-references the theme, the script, and each section, then emits them in order — the script last so the DOM exists when it runs.
+`site.wit` references the theme, the script, and each section, then emits them in order — the script last so the DOM exists when it runs.
 
 ```
 reference ./theme.wit
@@ -96,9 +94,7 @@ reference ./parts/hero.wit
 
 ## Step 2 — The design system
 
-`theme.wit`
-
-holds one definition whose body is a literal `style` node — the whole stylesheet, custom properties, dark-mode overrides, and media queries.
+`theme.wit` holds one definition whose body is a literal `style` node — the whole stylesheet, custom properties, dark-mode overrides, and media queries.
 
 ```
 #stylesheet
@@ -114,9 +110,7 @@ A double-fence literal node (`@@`) is emitted verbatim inside a `style` element:
 
 ## Step 3 — Behaviour
 
-`script.wit`
-
-puts the JavaScript in a **frozen** literal so the braces and template syntax pass through untouched.
+`script.wit` puts the JavaScript in a **frozen** literal so the braces and template syntax pass through untouched.
 
 ```
 #scripts
@@ -143,9 +137,7 @@ Each file in `parts/` exposes one definition — `page_hero`, `page_features` �
 wit build site.wit -o site.html --raw
 ```
 
-**Result.**
-
-A self-contained page: your styles from `theme.wit`, the assembled sections, and your script from `script.wit`. The theme toggle switches dark and light. Open the file straight from disk — there is no server and no build step beyond this command.
+**Result.** A self-contained page: your styles from `theme.wit`, the assembled sections, and your script from `script.wit`. The theme toggle switches dark and light. Open the file straight from disk — there is no server and no build step beyond this command.
 
 ## Pitfalls
 
@@ -159,6 +151,4 @@ Split the CSS across several literal `style` definitions; add a section by writi
 
 ## See also
 
-[Architecture](/docs/build/architecture/)
-
-explains the pipeline the literal nodes ride through; [Write a custom renderer](/docs/recipes/custom-renderer/) goes further down the stack.
+[Architecture](/docs/build/architecture/) explains the pipeline the literal nodes ride through; [Write a custom renderer](/docs/recipes/custom-renderer/) goes further down the stack.

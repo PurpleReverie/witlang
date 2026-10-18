@@ -34,27 +34,22 @@
         "kind": "paragraph"
       },
       {
-        "children": [
+        "body": null,
+        "closeStyle": "bare",
+        "inline": false,
+        "kind": "nodeUse",
+        "name": "img",
+        "params": [
           {
-            "body": null,
-            "closeStyle": "parens",
-            "inline": false,
-            "kind": "nodeUse",
-            "name": "img",
-            "params": [
-              {
-                "name": "src",
-                "value": "./lamp.png"
-              },
-              {
-                "name": "alt",
-                "value": "The keeper's lamp"
-              }
-            ],
-            "paramsSource": "pipes"
+            "name": "src",
+            "value": "./lamp.png"
+          },
+          {
+            "name": "alt",
+            "value": "The keeper's lamp"
           }
         ],
-        "kind": "paragraph"
+        "paramsSource": "pipes"
       },
       {
         "body": [
@@ -62,8 +57,8 @@
             "children": [
               {
                 "body": null,
-                "closeStyle": "parens",
-                "inline": false,
+                "closeStyle": "bare",
+                "inline": true,
                 "kind": "nodeUse",
                 "name": "img",
                 "params": [

@@ -125,7 +125,7 @@ way. For a bibliography that assembles across chapter files, combine data with <
 contributes with <code>+#bibliography</code> and the master renders the merged
 node.</p>
 <h2>What is not built in</h2>
-<strong>Automatic numbering</strong><p> (&quot;Figure 3&quot;) and <strong>back-links</strong>(&quot;see above&quot;) are <em>not</em> core features. Either carry the numbers in your
+<p><strong>Automatic numbering</strong> (&quot;Figure 3&quot;) and <strong>back-links</strong>(&quot;see above&quot;) are <em>not</em> core features. Either carry the numbers in your
 data, or compute them in a <code>&lt;% %&gt;</code> script (see <a href="/docs/guides/derived-content/">Derived content</a>). The core language
 gives the single source of truth and the views; numbering is a renderer or
 script concern.</p>
@@ -135,7 +135,7 @@ script concern.</p>
 <li>Assuming numbering and back-links are automatic — they are not.</li>
 </ul>
 <h2>See also</h2>
-<a href="/docs/reference/syntax/">Syntax</a><p> · <a href="/docs/reference/core-vocabulary/">Core vocabulary</a> · <a href="/docs/reference/data-model/">Data model</a> · <a href="/docs/reference/cheatsheet/">Cheatsheet</a> · <a href="/docs/guides/self-organising/">Self-organising documents</a> · <a href="/docs/guides/iteration/">Iteration</a>.</p>
+<p><a href="/docs/reference/syntax/">Syntax</a> · <a href="/docs/reference/core-vocabulary/">Core vocabulary</a> · <a href="/docs/reference/data-model/">Data model</a> · <a href="/docs/reference/cheatsheet/">Cheatsheet</a> · <a href="/docs/guides/self-organising/">Self-organising documents</a> · <a href="/docs/guides/iteration/">Iteration</a>.</p>
 </article>
 
 === md (exit 0) ===
@@ -248,9 +248,7 @@ Give each referenced thing a unique `id` field and read it wherever you cite it.
 
 ## What is not built in
 
-**Automatic numbering**
-
-("Figure 3") and **back-links**("see above") are *not* core features. Either carry the numbers in your data, or compute them in a `<% %>` script (see [Derived content](/docs/guides/derived-content/)). The core language gives the single source of truth and the views; numbering is a renderer or script concern.
+**Automatic numbering** ("Figure 3") and **back-links**("see above") are *not* core features. Either carry the numbers in your data, or compute them in a `<% %>` script (see [Derived content](/docs/guides/derived-content/)). The core language gives the single source of truth and the views; numbering is a renderer or script concern.
 
 ## Common mistakes
 
@@ -259,6 +257,4 @@ Give each referenced thing a unique `id` field and read it wherever you cite it.
 
 ## See also
 
-[Syntax](/docs/reference/syntax/)
-
-· [Core vocabulary](/docs/reference/core-vocabulary/) · [Data model](/docs/reference/data-model/) · [Cheatsheet](/docs/reference/cheatsheet/) · [Self-organising documents](/docs/guides/self-organising/) · [Iteration](/docs/guides/iteration/).
+[Syntax](/docs/reference/syntax/) · [Core vocabulary](/docs/reference/core-vocabulary/) · [Data model](/docs/reference/data-model/) · [Cheatsheet](/docs/reference/cheatsheet/) · [Self-organising documents](/docs/guides/self-organising/) · [Iteration](/docs/guides/iteration/).

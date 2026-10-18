@@ -11,6 +11,8 @@ export interface Scope {
   closable: boolean;
   singleLine: boolean; // `#name: text …` — also ends at a paragraph break
   valueBlock?: boolean; // `@name(…):` use, closed by `!!`
+  index?: number; // node scopes: token index of the `@name` open
+  inline?: boolean; // node scopes opened mid-line — end at a paragraph break
 }
 
 export interface StrayState {
@@ -21,6 +23,7 @@ export interface StrayState {
   statements: number;
   parens: number;
   closers: Map<string, number[]>; // `node:name` / `def:name` → token indices
+  closeless: ReadonlySet<string>; // names whose uses never take a body
 }
 
 export function keep(st: StrayState, i: number): number {

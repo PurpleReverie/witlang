@@ -6,7 +6,7 @@
           {
             "body": null,
             "closeStyle": "parens",
-            "inline": false,
+            "inline": true,
             "kind": "nodeUse",
             "name": "finding",
             "params": [
@@ -28,7 +28,7 @@
           {
             "body": null,
             "closeStyle": "parens",
-            "inline": false,
+            "inline": true,
             "kind": "nodeUse",
             "name": "finding",
             "params": [
@@ -50,7 +50,7 @@
           {
             "body": null,
             "closeStyle": "parens",
-            "inline": false,
+            "inline": true,
             "kind": "nodeUse",
             "name": "finding",
             "params": [

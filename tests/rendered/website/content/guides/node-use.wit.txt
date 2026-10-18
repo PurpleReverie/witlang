@@ -66,7 +66,7 @@ followed by <code>@</code> — as in <code>keeper@host</code> — reads as a <em
 frozen code. See the Gotchas guide.</li>
 </ul>
 <h2>See also</h2>
-<a href="/docs/guides/parameters/">Parameters: choosing a form</a><p> · <a href="/docs/guides/defining-nodes/">Defining nodes</a> · <a href="/docs/guides/data/">Data access</a> · <a href="/docs/guides/gotchas/">Gotchas &amp; ambiguity</a> · <a href="/docs/reference/core-vocabulary/">Core vocabulary</a></p>
+<p><a href="/docs/guides/parameters/">Parameters: choosing a form</a> · <a href="/docs/guides/defining-nodes/">Defining nodes</a> · <a href="/docs/guides/data/">Data access</a> · <a href="/docs/guides/gotchas/">Gotchas &amp; ambiguity</a> · <a href="/docs/reference/core-vocabulary/">Core vocabulary</a></p>
 </article>
 
 === md (exit 0) ===
@@ -153,6 +153,4 @@ An empty pair `@x x@` is a real node with an **empty children array** — not nu
 
 ## See also
 
-[Parameters: choosing a form](/docs/guides/parameters/)
-
-· [Defining nodes](/docs/guides/defining-nodes/) · [Data access](/docs/guides/data/) · [Gotchas & ambiguity](/docs/guides/gotchas/) · [Core vocabulary](/docs/reference/core-vocabulary/)
+[Parameters: choosing a form](/docs/guides/parameters/) · [Defining nodes](/docs/guides/defining-nodes/) · [Data access](/docs/guides/data/) · [Gotchas & ambiguity](/docs/guides/gotchas/) · [Core vocabulary](/docs/reference/core-vocabulary/)

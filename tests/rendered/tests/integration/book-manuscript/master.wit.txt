@@ -1,5 +1,5 @@
 === html (exit 1) ===
-tests/integration/book-manuscript/shared/schema.wit:6:1: E_UNRESOLVED_REFERENCE: Unresolved reference @chapterheader
+tests/integration/book-manuscript/master.wit:16:1: E_UNCLOSED_NODE: unclosed @book
 
 === md (exit 1) ===
-tests/integration/book-manuscript/shared/schema.wit:6:1: E_UNRESOLVED_REFERENCE: Unresolved reference @chapterheader
+tests/integration/book-manuscript/master.wit:16:1: E_UNCLOSED_NODE: unclosed @book

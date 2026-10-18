@@ -5,7 +5,7 @@ lookup for them and every renderer ships a handler. Grouped below by category,
 one entry per node, each with the HTML it emits, the parameters it honours, and
 its context. Also here: the <code>node</code> opaque container and the two
 special-cased renderers (<code>table</code>, <code>bibliography</code>).</p>
-<aside class="note"><strong>Two rules cover every generic node.</strong><p> (1) <strong>Attribute
+<aside class="note"><p><strong>Two rules cover every generic node.</strong> (1) <strong>Attribute
 allowlist:</strong> generic core elements accept only <code>id</code> and <code>class</code>; other params are ignored. The typed renderers below
 (<code>a</code>, <code>img</code>, <code>figure</code>, <code>audio</code>, <code>video</code>, <code>row</code>, <code>col</code>, <code>table</code>) accept
 their own params instead. (2) <strong>Inline-context unwrap:</strong> certain
@@ -58,7 +58,7 @@ failing silently.</p>
 <pre>@strong Bold strong@       → &lt;strong&gt;Bold&lt;/strong&gt;
 @code x &lt; y code@          → &lt;code&gt;x &amp;lt; y&lt;/code&gt;
 Line one@br break          → Line one&lt;br&gt;break</pre>
-<code>em</code><p> and <code>strong</code> are the explicit form of <code>_italic_</code> and <code>*bold*</code> — identical HTML, useful when
+<p><code>em</code> and <code>strong</code> are the explicit form of <code>_italic_</code> and <code>*bold*</code> — identical HTML, useful when
 the token-wrap rule of the marks gets in the way. <code>code</code><strong>escapes</strong> its body; it is <strong>not</strong> a raw node — for
 verbatim text use <code>@@code … code@@</code>. <strong>Fixture:</strong><code>18-core-vocab/inline-marks.wit</code>.</p>
 <h2>Lists — 6</h2>
@@ -123,7 +123,7 @@ allowlist.</p>
 <pre>@img |src p.jpg| |alt A| |size medium| |align center|</pre>
 <p>Emits:</p>
 <pre>&lt;img src=&quot;p.jpg&quot; alt=&quot;A&quot; style=&quot;max-width:380px;height:auto;display:block;margin-left:auto;margin-right:auto&quot;&gt;</pre>
-<code>align center</code><p> → block-centred; <code>right</code> / <code>left</code>→ block with the opposite auto-margin. Presets and pixel values <strong>cap</strong> (max-width); <code>full</code> and percents <strong>fill</strong> (width). <strong>Fixture:</strong><code>18-core-vocab/links-and-media.wit</code>.</p>
+<p><code>align center</code> → block-centred; <code>right</code> / <code>left</code>→ block with the opposite auto-margin. Presets and pixel values <strong>cap</strong> (max-width); <code>full</code> and percents <strong>fill</strong> (width). <strong>Fixture:</strong><code>18-core-vocab/links-and-media.wit</code>.</p>
 <h3>figure</h3>
 <p>Block. <code>align</code> sets <code>text-align</code> on the figure&#39;s <strong>contents</strong> (image and caption together); a capped <code>size</code> centres the figure <strong>box</strong>.</p>
 <pre>@figure |align center|
@@ -145,7 +145,7 @@ figure@</pre>
 <p>The body of <code>audio</code> / <code>video</code> renders inside for fallback
 text or source elements. <strong>Fixture:</strong><code>18-core-vocab/links-and-media.wit</code>.</p>
 <h2>Tables — 8</h2>
-<code>table</code><p> is dispatched to the complex renderer (see the <a href="/docs/write/tables/">tables reference</a>); the core-vocab branch is
+<p><code>table</code> is dispatched to the complex renderer (see the <a href="/docs/write/tables/">tables reference</a>); the core-vocab branch is
 only a fallback. The other seven are hand-authored table parts.</p>
 <table><caption>Table parts</caption><thead><tr><th>Node</th><th>Emits</th><th>Context</th></tr>
 </thead>
@@ -172,7 +172,7 @@ hand. <strong>Fixture:</strong> <code>19-tables/*</code>.</p>
 </table>
 <pre>@blockquote A quote blockquote@ → &lt;blockquote&gt;&lt;p&gt;A quote&lt;/p&gt;&lt;/blockquote&gt;
 @hr                             → &lt;hr&gt;</pre>
-<code>pre</code><p> <strong>escapes</strong> its body (whitespace preserved by the
+<p><code>pre</code> <strong>escapes</strong> its body (whitespace preserved by the
 theme); for unescaped raw text use <code>@@pre … pre@@</code>. <strong>Fixture:</strong> <code>18-core-vocab/blocks.wit</code>.</p>
 <h2>Sectioning — 7</h2>
 <p>Each emits its same-named HTML element (block; <code>id</code> / <code>class</code>).
@@ -246,7 +246,7 @@ emit a <code>div</code> carrying <strong>every</strong> named param as a <code>d
 <pre>@node(type h2) T node@         → &lt;h2&gt;T&lt;/h2&gt;
 @node(type box, role note) Hi node@
   → &lt;div data-type=&quot;box&quot; data-role=&quot;note&quot;&gt;&lt;p&gt;Hi&lt;/p&gt;&lt;/div&gt;</pre>
-<strong>Fixture:</strong><p> <code>20-opaque-node/*</code>.</p>
+<p><strong>Fixture:</strong> <code>20-opaque-node/*</code>.</p>
 <h3>bibliography — special renderer</h3>
 <p>Not core vocab and has no HTML element of its own. Entries are contributed with
 additive <code>+#bibliography:</code> value-blocks; a bare <code>@bibliography</code> then expands them, each contribution on its own
@@ -265,7 +265,7 @@ reference_entry@
 !!
 
 @bibliography</pre>
-<strong>Fixture:</strong><p> <code>23-form-fill/bibliography-style.wit</code>.</p>
+<p><strong>Fixture:</strong> <code>23-form-fill/bibliography-style.wit</code>.</p>
 <h3>Raw-text elements</h3>
 <p><code>@@style … style@@</code> and <code>@@script … script@@</code> emit
 their body <strong>verbatim</strong> (unescaped; guarded against a nested closing
@@ -277,7 +277,7 @@ literal renders as <code>&lt;table class=&quot;wit-record&quot;&gt;</code> / <co
 records as <strong>params</strong>, so normal authoring rarely reaches this
 legacy path.</p>
 <h2>See also</h2>
-<a href="/docs/reference/syntax/">Syntax</a><p> · <a href="/docs/write/tables/">Tables</a> · <a href="/docs/reference/data-model/">Data model</a> · <a href="/docs/reference/errors/">Errors</a> · <a href="/docs/reference/limitations/">Limitations</a>.</p>
+<p><a href="/docs/reference/syntax/">Syntax</a> · <a href="/docs/write/tables/">Tables</a> · <a href="/docs/reference/data-model/">Data model</a> · <a href="/docs/reference/errors/">Errors</a> · <a href="/docs/reference/limitations/">Limitations</a>.</p>
 </article>
 
 === md (exit 0) ===
@@ -285,9 +285,7 @@ legacy path.</p>
 
 The 52 reserved node names that need no definition — the resolver skips binding lookup for them and every renderer ships a handler. Grouped below by category, one entry per node, each with the HTML it emits, the parameters it honours, and its context. Also here: the `node` opaque container and the two special-cased renderers (`table`, `bibliography`).
 
-> **Two rules cover every generic node.**
->
-> (1) **Attribute allowlist:** generic core elements accept only `id` and `class`; other params are ignored. The typed renderers below (`a`, `img`, `figure`, `audio`, `video`, `row`, `col`, `table`) accept their own params instead. (2) **Inline-context unwrap:** certain tags strip a single leading paragraph from their body so `@h1 Title h1@` emits `<h1>Title</h1>`, not `<h1><p>Title</p></h1>`.
+> **Two rules cover every generic node.** (1) **Attribute allowlist:** generic core elements accept only `id` and `class`; other params are ignored. The typed renderers below (`a`, `img`, `figure`, `audio`, `video`, `row`, `col`, `table`) accept their own params instead. (2) **Inline-context unwrap:** certain tags strip a single leading paragraph from their body so `@h1 Title h1@` emits `<h1>Title</h1>`, not `<h1><p>Title</p></h1>`.
 
 ## Unresolved fallbacks
 
@@ -349,9 +347,7 @@ Each wraps its body in the same-named tag. All are inline-context and take `id` 
 Line one@br break          → Line one<br>break
 ```
 
-`em`
-
-and `strong` are the explicit form of `_italic_` and `*bold*` — identical HTML, useful when the token-wrap rule of the marks gets in the way. `code`**escapes** its body; it is **not** a raw node — for verbatim text use `@@code … code@@`. **Fixture:**`18-core-vocab/inline-marks.wit`.
+`em` and `strong` are the explicit form of `_italic_` and `*bold*` — identical HTML, useful when the token-wrap rule of the marks gets in the way. `code`**escapes** its body; it is **not** a raw node — for verbatim text use `@@code … code@@`. **Fixture:**`18-core-vocab/inline-marks.wit`.
 
 ## Lists — 6
 
@@ -437,9 +433,7 @@ Emits:
 <img src="p.jpg" alt="A" style="max-width:380px;height:auto;display:block;margin-left:auto;margin-right:auto">
 ```
 
-`align center`
-
-→ block-centred; `right` / `left`→ block with the opposite auto-margin. Presets and pixel values **cap** (max-width); `full` and percents **fill** (width). **Fixture:**`18-core-vocab/links-and-media.wit`.
+`align center` → block-centred; `right` / `left`→ block with the opposite auto-margin. Presets and pixel values **cap** (max-width); `full` and percents **fill** (width). **Fixture:**`18-core-vocab/links-and-media.wit`.
 
 ### figure
 
@@ -477,9 +471,7 @@ The body of `audio` / `video` renders inside for fallback text or source element
 
 ## Tables — 8
 
-`table`
-
-is dispatched to the complex renderer (see the [tables reference](/docs/write/tables/)); the core-vocab branch is only a fallback. The other seven are hand-authored table parts.
+`table` is dispatched to the complex renderer (see the [tables reference](/docs/write/tables/)); the core-vocab branch is only a fallback. The other seven are hand-authored table parts.
 
 **Table parts**
 
@@ -512,9 +504,7 @@ Most authors use `@table |rows …|` rather than assembling parts by hand. **Fix
 @hr                             → <hr>
 ```
 
-`pre`
-
-**escapes** its body (whitespace preserved by the theme); for unescaped raw text use `@@pre … pre@@`. **Fixture:** `18-core-vocab/blocks.wit`.
+`pre` **escapes** its body (whitespace preserved by the theme); for unescaped raw text use `@@pre … pre@@`. **Fixture:** `18-core-vocab/blocks.wit`.
 
 ## Sectioning — 7
 
@@ -621,9 +611,7 @@ If `type` names a core-vocab node, render as that element; otherwise emit a `div
   → <div data-type="box" data-role="note"><p>Hi</p></div>
 ```
 
-**Fixture:**
-
-`20-opaque-node/*`.
+**Fixture:** `20-opaque-node/*`.
 
 ### bibliography — special renderer
 
@@ -645,9 +633,7 @@ reference_entry@
 @bibliography
 ```
 
-**Fixture:**
-
-`23-form-fill/bibliography-style.wit`.
+**Fixture:** `23-form-fill/bibliography-style.wit`.
 
 ### Raw-text elements
 
@@ -663,6 +649,4 @@ A node use whose body is **exactly** one record or collection literal renders as
 
 ## See also
 
-[Syntax](/docs/reference/syntax/)
-
-· [Tables](/docs/write/tables/) · [Data model](/docs/reference/data-model/) · [Errors](/docs/reference/errors/) · [Limitations](/docs/reference/limitations/).
+[Syntax](/docs/reference/syntax/) · [Tables](/docs/write/tables/) · [Data model](/docs/reference/data-model/) · [Errors](/docs/reference/errors/) · [Limitations](/docs/reference/limitations/).

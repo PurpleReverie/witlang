@@ -4,7 +4,7 @@
       {
         "body": [
           {
-            "children": [
+            "body": [
               {
                 "kind": "text",
                 "value": " "
@@ -37,31 +37,13 @@
                                 "body": [
                                   {
                                     "kind": "text",
-                                    "value": " "
-                                  },
-                                  {
-                                    "body": [
-                                      {
-                                        "kind": "text",
-                                        "value": " word "
-                                      }
-                                    ],
-                                    "closeStyle": "named",
-                                    "inline": true,
-                                    "kind": "nodeUse",
-                                    "name": "g",
-                                    "params": [],
-                                    "paramsSource": "none"
-                                  },
-                                  {
-                                    "kind": "text",
-                                    "value": " "
+                                    "value": " word "
                                   }
                                 ],
                                 "closeStyle": "named",
                                 "inline": true,
                                 "kind": "nodeUse",
-                                "name": "f",
+                                "name": "g",
                                 "params": [],
                                 "paramsSource": "none"
                               },
@@ -73,7 +55,7 @@
                             "closeStyle": "named",
                             "inline": true,
                             "kind": "nodeUse",
-                            "name": "e",
+                            "name": "f",
                             "params": [],
                             "paramsSource": "none"
                           },
@@ -85,7 +67,7 @@
                         "closeStyle": "named",
                         "inline": true,
                         "kind": "nodeUse",
-                        "name": "d",
+                        "name": "e",
                         "params": [],
                         "paramsSource": "none"
                       },
@@ -97,7 +79,7 @@
                     "closeStyle": "named",
                     "inline": true,
                     "kind": "nodeUse",
-                    "name": "c",
+                    "name": "d",
                     "params": [],
                     "paramsSource": "none"
                   },
@@ -109,7 +91,7 @@
                 "closeStyle": "named",
                 "inline": true,
                 "kind": "nodeUse",
-                "name": "b",
+                "name": "c",
                 "params": [],
                 "paramsSource": "none"
               },
@@ -118,7 +100,12 @@
                 "value": " "
               }
             ],
-            "kind": "paragraph"
+            "closeStyle": "named",
+            "inline": false,
+            "kind": "nodeUse",
+            "name": "b",
+            "params": [],
+            "paramsSource": "none"
           }
         ],
         "closeStyle": "named",
@@ -131,7 +118,7 @@
       {
         "body": [
           {
-            "children": [
+            "body": [
               {
                 "kind": "text",
                 "value": " "
@@ -152,31 +139,13 @@
                         "body": [
                           {
                             "kind": "text",
-                            "value": " "
-                          },
-                          {
-                            "body": [
-                              {
-                                "kind": "text",
-                                "value": " core "
-                              }
-                            ],
-                            "closeStyle": "named",
-                            "inline": true,
-                            "kind": "nodeUse",
-                            "name": "inner",
-                            "params": [],
-                            "paramsSource": "none"
-                          },
-                          {
-                            "kind": "text",
-                            "value": " "
+                            "value": " core "
                           }
                         ],
                         "closeStyle": "named",
                         "inline": true,
                         "kind": "nodeUse",
-                        "name": "mid3",
+                        "name": "inner",
                         "params": [],
                         "paramsSource": "none"
                       },
@@ -188,7 +157,7 @@
                     "closeStyle": "named",
                     "inline": true,
                     "kind": "nodeUse",
-                    "name": "mid2",
+                    "name": "mid3",
                     "params": [],
                     "paramsSource": "none"
                   },
@@ -200,7 +169,7 @@
                 "closeStyle": "named",
                 "inline": true,
                 "kind": "nodeUse",
-                "name": "mid1",
+                "name": "mid2",
                 "params": [],
                 "paramsSource": "none"
               },
@@ -209,7 +178,12 @@
                 "value": " "
               }
             ],
-            "kind": "paragraph"
+            "closeStyle": "named",
+            "inline": false,
+            "kind": "nodeUse",
+            "name": "mid1",
+            "params": [],
+            "paramsSource": "none"
           }
         ],
         "closeStyle": "named",

@@ -21,23 +21,18 @@
         "shape": "single-line"
       },
       {
-        "children": [
+        "body": null,
+        "closeStyle": "parens",
+        "inline": false,
+        "kind": "nodeUse",
+        "name": "tpl",
+        "params": [
           {
-            "body": null,
-            "closeStyle": "parens",
-            "inline": false,
-            "kind": "nodeUse",
-            "name": "tpl",
-            "params": [
-              {
-                "name": "name",
-                "value": "world"
-              }
-            ],
-            "paramsSource": "record"
+            "name": "name",
+            "value": "world"
           }
         ],
-        "kind": "paragraph"
+        "paramsSource": "record"
       }
     ],
     "kind": "document"

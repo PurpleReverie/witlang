@@ -2,31 +2,26 @@
   "ast": {
     "children": [
       {
-        "children": [
+        "body": null,
+        "closeStyle": "parens",
+        "inline": false,
+        "kind": "nodeUse",
+        "name": "badge",
+        "params": [
           {
-            "body": null,
-            "closeStyle": "parens",
-            "inline": false,
-            "kind": "nodeUse",
-            "name": "badge",
-            "params": [
-              {
-                "name": null,
-                "value": "a"
-              },
-              {
-                "name": null,
-                "value": "b"
-              },
-              {
-                "name": null,
-                "value": "c"
-              }
-            ],
-            "paramsSource": "parens"
+            "name": null,
+            "value": "a"
+          },
+          {
+            "name": null,
+            "value": "b"
+          },
+          {
+            "name": null,
+            "value": "c"
           }
         ],
-        "kind": "paragraph"
+        "paramsSource": "parens"
       }
     ],
     "kind": "document"

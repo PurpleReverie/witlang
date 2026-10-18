@@ -1,5 +1,5 @@
 === html (exit 1) ===
-tests/fixtures/20-opaque-node/user-defined-wrapper.wit:2:24: E_UNRESOLVED_REFERENCE: Missing required capture "content" at @content
+tests/fixtures/20-opaque-node/user-defined-wrapper.wit:5:1: E_BODY_WITHOUT_SLOT: @highlight takes no body — its definition has no ::body:: slot
 
 === md (exit 1) ===
-tests/fixtures/20-opaque-node/user-defined-wrapper.wit:2:24: E_UNRESOLVED_REFERENCE: Missing required capture "content" at @content
+tests/fixtures/20-opaque-node/user-defined-wrapper.wit:5:1: E_BODY_WITHOUT_SLOT: @highlight takes no body — its definition has no ::body:: slot

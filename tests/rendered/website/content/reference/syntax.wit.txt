@@ -161,11 +161,11 @@ reference &quot;shared/defs.wit&quot;
 bodies.</p>
 </aside>
 <h2>The equivalence proof</h2>
-<a href="/docs/write/parameters/">One template, every call form</a><p>: fixture <code>26-all-param-forms/showcase.wit</code> invokes the same node thirteen ways
+<p><a href="/docs/write/parameters/">One template, every call form</a>: fixture <code>26-all-param-forms/showcase.wit</code> invokes the same node thirteen ways
 and asserts identical output. Form 13 (self-closing pipes) is placed <strong>last</strong> on purpose — pipes with no same-line close greedily bind to
 the next close, so ordering is a real constraint, not a parser quirk.</p>
 <h2>See also</h2>
-<a href="/docs/reference/core-vocabulary/">Core vocabulary</a><p> · <a href="/docs/reference/data-model/">Data model</a> · <a href="/docs/write/tables/">Tables</a> · <a href="/docs/guides/gotchas/">Gotchas</a> · <a href="/docs/reference/glossary/">Glossary</a> · <a href="/docs/reference/cheatsheet/">Cheatsheet</a>.</p>
+<p><a href="/docs/reference/core-vocabulary/">Core vocabulary</a> · <a href="/docs/reference/data-model/">Data model</a> · <a href="/docs/write/tables/">Tables</a> · <a href="/docs/guides/gotchas/">Gotchas</a> · <a href="/docs/reference/glossary/">Glossary</a> · <a href="/docs/reference/cheatsheet/">Cheatsheet</a>.</p>
 </article>
 
 === md (exit 0) ===
@@ -385,12 +385,8 @@ reference "shared/defs.wit"
 
 ## The equivalence proof
 
-[One template, every call form](/docs/write/parameters/)
-
-: fixture `26-all-param-forms/showcase.wit` invokes the same node thirteen ways and asserts identical output. Form 13 (self-closing pipes) is placed **last** on purpose — pipes with no same-line close greedily bind to the next close, so ordering is a real constraint, not a parser quirk.
+[One template, every call form](/docs/write/parameters/): fixture `26-all-param-forms/showcase.wit` invokes the same node thirteen ways and asserts identical output. Form 13 (self-closing pipes) is placed **last** on purpose — pipes with no same-line close greedily bind to the next close, so ordering is a real constraint, not a parser quirk.
 
 ## See also
 
-[Core vocabulary](/docs/reference/core-vocabulary/)
-
-· [Data model](/docs/reference/data-model/) · [Tables](/docs/write/tables/) · [Gotchas](/docs/guides/gotchas/) · [Glossary](/docs/reference/glossary/) · [Cheatsheet](/docs/reference/cheatsheet/).
+[Core vocabulary](/docs/reference/core-vocabulary/) · [Data model](/docs/reference/data-model/) · [Tables](/docs/write/tables/) · [Gotchas](/docs/guides/gotchas/) · [Glossary](/docs/reference/glossary/) · [Cheatsheet](/docs/reference/cheatsheet/).

@@ -10,50 +10,40 @@
         "path": "./chapters/two.wit"
       },
       {
-        "children": [
+        "body": null,
+        "closeStyle": "parens",
+        "inline": false,
+        "kind": "nodeUse",
+        "name": "chapterhead",
+        "params": [
           {
-            "body": null,
-            "closeStyle": "parens",
-            "inline": false,
-            "kind": "nodeUse",
-            "name": "chapterhead",
-            "params": [
-              {
-                "name": "number",
-                "value": "I"
-              },
-              {
-                "name": "title",
-                "value": "The Keeper"
-              }
-            ],
-            "paramsSource": "pipes"
+            "name": "number",
+            "value": "I"
+          },
+          {
+            "name": "title",
+            "value": "The Keeper"
           }
         ],
-        "kind": "paragraph"
+        "paramsSource": "pipes"
       },
       {
-        "children": [
+        "body": null,
+        "closeStyle": "parens",
+        "inline": false,
+        "kind": "nodeUse",
+        "name": "chapterhead",
+        "params": [
           {
-            "body": null,
-            "closeStyle": "parens",
-            "inline": false,
-            "kind": "nodeUse",
-            "name": "chapterhead",
-            "params": [
-              {
-                "name": "number",
-                "value": "II"
-              },
-              {
-                "name": "title",
-                "value": "The Lamp"
-              }
-            ],
-            "paramsSource": "pipes"
+            "name": "number",
+            "value": "II"
+          },
+          {
+            "name": "title",
+            "value": "The Lamp"
           }
         ],
-        "kind": "paragraph"
+        "paramsSource": "pipes"
       }
     ],
     "kind": "document"
