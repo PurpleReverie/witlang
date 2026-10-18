@@ -41,7 +41,7 @@ function passThroughAttrs(params: readonly Param[]): string {
   let out = '';
   for (const p of params) {
     if (p.name === null) continue;
-    out += ` data-${attrName(p.name)}="${escapeHtml(p.value)}"`;
+    out += ` data-${attrName(p.name)}="${escapeHtml(scalarOf(p) ?? p.value)}"`;
   }
   return out;
 }

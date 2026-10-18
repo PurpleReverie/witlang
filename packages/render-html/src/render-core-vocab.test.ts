@@ -73,6 +73,11 @@ describe('renderHtml — core vocab', () => {
     expect(render('(span(class: x) note span)\n')).toContain('<p><span class="x">note</span></p>');
   });
 
+  it('resolves a data reference in an @node attribute', () => {
+    expect(render('#s: { key: weil } !!\n\n@node(type: backrefs, source: @s.key)\n'))
+      .toContain('data-source="weil"');
+  });
+
   it('keeps a class and id on hr and br', () => {
     expect(render('@hr(class: wit-scenebreak, id: s1)')).toContain('<hr id="s1" class="wit-scenebreak">');
     expect(render('a@br(class: soft)b')).toContain('<br class="soft">');
