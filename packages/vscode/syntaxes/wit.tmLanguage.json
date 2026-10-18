@@ -52,6 +52,12 @@
       "include": "#def-header"
     },
     {
+      "include": "#paren-node-open"
+    },
+    {
+      "include": "#paren-node-close"
+    },
+    {
       "include": "#node-args"
     },
     {
@@ -451,6 +457,15 @@
           "include": "#paren-group"
         }
       ]
+    },
+    "paren-node-open": {
+      "comment": "(name … name) — the parenthesis form, for core names (your own definitions are coloured by the language server)",
+      "match": "(?<![\\w@)\\]])\\((?:figcaption|blockquote|section|caption|article|footer|figure|strong|header|tfoot|small|table|audio|thead|tbody|video|aside|mark|code|cite|main|node|span|sup|img|row|pre|sub|div|col|nav|td|ul|br|h2|dt|th|h1|h3|h4|em|h5|tr|dl|hr|h6|li|ol|dd|a|u|p|s)(?=[\\s(]|$)",
+      "name": "entity.name.tag.wit"
+    },
+    "paren-node-close": {
+      "match": "(?<![A-Za-z0-9_-])(?:figcaption|blockquote|section|caption|article|footer|figure|strong|header|tfoot|small|table|audio|thead|tbody|video|aside|mark|code|cite|main|node|span|sup|img|row|pre|sub|div|col|nav|td|ul|br|h2|dt|th|h1|h3|h4|em|h5|tr|dl|hr|h6|li|ol|dd|a|u|p|s)\\)",
+      "name": "entity.name.tag.wit"
     }
   }
 }
