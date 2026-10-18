@@ -24,13 +24,12 @@ Also prose: a line starting with the word "reference" and no path,
 @@@code @weil(1952) code@@@ passes a parameter. For a use to take parameters,
 the @@@code ( code@@@ must be glued to the name.
 
-(h2 A glued statement after a letter is prose h2)
+(h2 A statement glued to a word h2)
 
-@@@code Done(end) code@@@ reads like a function call, so the
-@@@code (end) code@@@ never closes its statement and you get
-(code E_UNCLOSED_STATEMENT code). Put punctuation or a space before it —
-@@@code Done.(end) code@@@, @@@code Done (end) code@@@. After a reference or
-another statement, gluing is fine: @@@code @a(if @a.last)(else), (end) code@@@.
+Once a statement is open in the paragraph, @@@code (else) code@@@ and
+@@@code (end) code@@@ may touch the word before them:
+@@@code (if @draft)draft(else)final(end) code@@@. An @@@code (if code@@@ glued to a
+word is prose.
 
 (h2 A close pairs with the nearest open h2)
 
@@ -77,26 +76,6 @@ works only in raw bodies, and @@@code ::title:: code@@@ only inside
 definitions. li)
 ul@
 
-(h2 Known issues h2)
-
-These misbehave in the current build; use the workaround.
-
-@ul
-(li (strong A forgotten @@@code !! code@@@ loses text. strong) A
-@@@code #name: code@@@ value block with no @@@code !! code@@@ silently swallows
-everything up to the next blank line. Check that every value block closes. li)
-(li (strong Inline statement holding a node. strong) In a paragraph,
-@@@code (if @x) (em hi em) (end) code@@@ splits the paragraph in three. Move
-the condition into a definition that tests a parameter. li)
-(li (strong Parenthesis form glued after @@@code ) code@@@. strong)
-@@@code (em hot em)(em sweet em) code@@@ leaves the second as text. Put a space
-between them, or use @@@code @em … em@ code@@@. li)
-(li (strong @@@code span code@@@ on its own line. strong) It wraps a paragraph
-inside the span. Keep @@@code span code@@@ inside a sentence, or use another
-inline node. li)
-(li (strong Quotes in collections. strong) @@@code [ "Came, H.", Weil ] code@@@
-splits at the comma and keeps the quotes. Use a list of records. li)
-ul@
 
 (h2 Do and avoid h2)
 

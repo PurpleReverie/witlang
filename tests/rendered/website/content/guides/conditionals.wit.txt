@@ -47,9 +47,7 @@ inside a conditional — <code>E_CONDITIONAL_DEFINITION</code> — so put the
 condition inside the definition, as here.</p>
 <h2>Inline statements</h2>
 <p>Written inside a sentence, a statement stays inline. It may follow a space,
-punctuation, a reference or another statement&#39;s <code>)</code>. Glued to a
-letter it is prose: in <code>(if @x)Done(end)</code> the <code>Done(end)</code> reads like a function call, so the statement never
-closes. Write <code>Done.(end)</code> or <code>Done (end)</code>.</p>
+punctuation, a reference or another statement&#39;s <code>)</code>, and its <code>(else)</code> and <code>(end)</code> may touch a word: <code>(if @x)Done(end)</code>.</p>
 <h2>Errors</h2>
 <ul><li><code>E_UNCLOSED_STATEMENT</code> — no <code>(end)</code>.</li>
 <li><code>E_MALFORMED_STATEMENT</code> — an operator other than <code>is</code>, or a subject that is not <code>@path</code>.</li>
@@ -129,7 +127,7 @@ That renders `Soup £12 (on sale), bread £9.` A definition cannot sit inside a 
 
 ## Inline statements
 
-Written inside a sentence, a statement stays inline. It may follow a space, punctuation, a reference or another statement's `)`. Glued to a letter it is prose: in `(if @x)Done(end)` the `Done(end)` reads like a function call, so the statement never closes. Write `Done.(end)` or `Done (end)`.
+Written inside a sentence, a statement stays inline. It may follow a space, punctuation, a reference or another statement's `)`, and its `(else)` and `(end)` may touch a word: `(if @x)Done(end)`.
 
 ## Errors
 

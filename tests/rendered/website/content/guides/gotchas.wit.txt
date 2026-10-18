@@ -12,9 +12,9 @@ It took ~5 minutes to reach ~/data. I multiplied 5*6*7 in snake_case_names.</pre
 <h2>Parentheses must touch the name</h2>
 <p><code>@weil (1952)</code> is a reference followed by a year in parentheses; <code>@weil(1952)</code> passes a parameter. For a use to take parameters,
 the <code>(</code> must be glued to the name.</p>
-<h2>A glued statement after a letter is prose</h2>
-<p><code>Done(end)</code> reads like a function call, so the <code>(end)</code> never closes its statement and you get <code>E_UNCLOSED_STATEMENT</code>. Put punctuation or a space before it — <code>Done.(end)</code>, <code>Done (end)</code>. After a reference or
-another statement, gluing is fine: <code>@a(if @a.last)(else), (end)</code>.</p>
+<h2>A statement glued to a word</h2>
+<p>Once a statement is open in the paragraph, <code>(else)</code> and <code>(end)</code> may touch the word before them: <code>(if @draft)draft(else)final(end)</code>. An <code>(if</code> glued to a
+word is prose.</p>
 <h2>A close pairs with the nearest open</h2>
 <pre>See @a(href: a.org) here, and @a(href: b.org) the second site a@.</pre>
 <pre>&lt;p&gt;See &lt;a href=&quot;a.org&quot;&gt;&lt;/a&gt; here, and &lt;a href=&quot;b.org&quot;&gt;the second site&lt;/a&gt;.&lt;/p&gt;</pre>
@@ -33,19 +33,6 @@ newlines.</li>
 field names — <code>E_RESERVED_FIELD</code>.</li>
 <li>In prose use <code>@book.title</code>. <code>{{book.title}}</code> works only in raw bodies, and <code>::title::</code> only inside
 definitions.</li>
-</ul>
-<h2>Known issues</h2>
-<p>These misbehave in the current build; use the workaround.</p>
-<ul><li><strong>A forgotten <code>!!</code> loses text.</strong> A <code>#name:</code> value block with no <code>!!</code> silently swallows
-everything up to the next blank line. Check that every value block closes.</li>
-<li><strong>Inline statement holding a node.</strong> In a paragraph, <code>(if @x) (em hi em) (end)</code> splits the paragraph in three. Move
-the condition into a definition that tests a parameter.</li>
-<li><strong>Parenthesis form glued after <code>)</code>.</strong> <code>(em hot em)(em sweet em)</code> leaves the second as text. Put a space
-between them, or use <code>@em … em@</code>.</li>
-<li><strong><code>span</code> on its own line.</strong> It wraps a paragraph
-inside the span. Keep <code>span</code> inside a sentence, or use another
-inline node.</li>
-<li><strong>Quotes in collections.</strong> <code>[ &quot;Came, H.&quot;, Weil ]</code> splits at the comma and keeps the quotes. Use a list of records.</li>
 </ul>
 <h2>Do and avoid</h2>
 <table><caption>Do / avoid</caption><thead><tr><th>Do</th><th>Avoid</th></tr>
@@ -83,9 +70,9 @@ Also prose: a line starting with the word "reference" and no path, `doi:10.1/abc
 
 `@weil (1952)` is a reference followed by a year in parentheses; `@weil(1952)` passes a parameter. For a use to take parameters, the `(` must be glued to the name.
 
-## A glued statement after a letter is prose
+## A statement glued to a word
 
-`Done(end)` reads like a function call, so the `(end)` never closes its statement and you get `E_UNCLOSED_STATEMENT`. Put punctuation or a space before it — `Done.(end)`, `Done (end)`. After a reference or another statement, gluing is fine: `@a(if @a.last)(else), (end)`.
+Once a statement is open in the paragraph, `(else)` and `(end)` may touch the word before them: `(if @draft)draft(else)final(end)`. An `(if` glued to a word is prose.
 
 ## A close pairs with the nearest open
 
@@ -113,16 +100,6 @@ An undefined name — `@weill`, `@boook.title` — is `E_UNRESOLVED_REFERENCE`. 
 - A space ends a data path: `@keeper.years at post` reads only `@keeper.years`. Use `@keeper.yearsAtPost` or `@keeper.years_at_post`.
 - `index`, `count` and `last` are reserved field names — `E_RESERVED_FIELD`.
 - In prose use `@book.title`. `{{book.title}}` works only in raw bodies, and `::title::` only inside definitions.
-
-## Known issues
-
-These misbehave in the current build; use the workaround.
-
-- **A forgotten `!!` loses text.** A `#name:` value block with no `!!` silently swallows everything up to the next blank line. Check that every value block closes.
-- **Inline statement holding a node.** In a paragraph, `(if @x) (em hi em) (end)` splits the paragraph in three. Move the condition into a definition that tests a parameter.
-- **Parenthesis form glued after `)`.** `(em hot em)(em sweet em)` leaves the second as text. Put a space between them, or use `@em … em@`.
-- **`span` on its own line.** It wraps a paragraph inside the span. Keep `span` inside a sentence, or use another inline node.
-- **Quotes in collections.** `[ "Came, H.", Weil ]` splits at the comma and keeps the quotes. Use a list of records.
 
 ## Do and avoid
 

@@ -79,10 +79,9 @@ condition inside the definition, as here.
 (h2 Inline statements h2)
 
 Written inside a sentence, a statement stays inline. It may follow a space,
-punctuation, a reference or another statement's @@@code ) code@@@. Glued to a
-letter it is prose: in @@@code (if @x)Done(end) code@@@ the
-@@@code Done(end) code@@@ reads like a function call, so the statement never
-closes. Write @@@code Done.(end) code@@@ or @@@code Done (end) code@@@.
+punctuation, a reference or another statement's @@@code ) code@@@, and its
+@@@code (else) code@@@ and @@@code (end) code@@@ may touch a word:
+@@@code (if @x)Done(end) code@@@.
 
 (h2 Errors h2)
 

@@ -75,6 +75,17 @@ cite#
 
 @cite(Weil, S., 1952)</pre>
 <pre>doc.wit:5:1: E_TOO_MANY_ARGUMENTS: @cite takes 2 positional values, got 3 — a value with a comma must be passed by name</pre>
+<h2>Warnings</h2>
+<p><code>wit check</code> and <code>wit build</code> print warnings to stderr and still
+succeed.</p>
+<table><thead><tr><th>Warning</th><th>Meaning</th></tr>
+</thead>
+<tbody><tr><td><code>W_UNRESOLVED_FIELD</code></td><td><code>@r.autor</code> names no value; it renders as a marker</td></tr>
+<tr><td><code>W_UNUSED_DEFINITION</code></td><td>a definition in a file with content of its own that nothing uses</td></tr>
+<tr><td><code>W_SUSPECT_PARAM</code></td><td>a <code>, key:</code> the node doesn&#39;t declare, read into the value before it</td></tr>
+</tbody>
+</table>
+<pre>doc.wit:1:1: warning: W_UNUSED_DEFINITION: #note is defined but never used, so its text never appears</pre>
 <h2>See also</h2>
 <p><a href="/docs/reference/syntax/">Syntax</a> · <a href="/docs/guides/gotchas/">Gotchas</a> · <a href="/docs/reference/cli/">CLI</a> · <a href="/docs/reference/limitations/">Limitations</a>.</p>
 </article>
@@ -161,6 +172,20 @@ cite#
 
 ```
 doc.wit:5:1: E_TOO_MANY_ARGUMENTS: @cite takes 2 positional values, got 3 — a value with a comma must be passed by name
+```
+
+## Warnings
+
+`wit check` and `wit build` print warnings to stderr and still succeed.
+
+| Warning | Meaning |
+| --- | --- |
+| `W_UNRESOLVED_FIELD` | `@r.autor` names no value; it renders as a marker |
+| `W_UNUSED_DEFINITION` | a definition in a file with content of its own that nothing uses |
+| `W_SUSPECT_PARAM` | a `, key:` the node doesn't declare, read into the value before it |
+
+```
+doc.wit:1:1: warning: W_UNUSED_DEFINITION: #note is defined but never used, so its text never appears
 ```
 
 ## See also
