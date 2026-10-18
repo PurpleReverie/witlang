@@ -57,12 +57,17 @@ export function evalEachStatement(
   if (collection === null || collection.kind !== 'collection') {
     throw new ExpanderError(
       RuntimeErrorCode.E_NOT_ITERABLE,
-      `Iteration target is not a collection: @${each.collection.segments.join('.')}`,
+      `Iteration target is not a collection: @${each.collection.segments.join('.')} ${describe(collection)}`,
       each.collection.loc,
     );
   }
   if (collection.items.length === 0) return [];
   return expandPerItem(each, collection.items, ctx);
+}
+
+function describe(value: DataValue | null): string {
+  if (value === null) return '(not found)';
+  return value.kind === 'record' ? '(it is a record)' : `(it is a single value: ${String((value as { value?: unknown }).value)})`;
 }
 
 function expandPerItem(

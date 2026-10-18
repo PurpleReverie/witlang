@@ -20,10 +20,13 @@
 import type { DataValue, Record as RecordNode } from '@witlang/parser';
 import { ResolverError, RuntimeErrorCode } from './errors.js';
 
+// Letters and digits of any script count (`名前`, `café`); only spaces,
+// `_`, `-` and other punctuation are ignored. Dropping non-ASCII letters
+// made `名前` and `姓` both canonicalise to '' — a spurious ambiguity.
 export function canonicalizeKey(segment: string): string {
   let out = '';
   for (const ch of segment.toLowerCase()) {
-    if ((ch >= 'a' && ch <= 'z') || (ch >= '0' && ch <= '9')) out += ch;
+    if (/[\p{L}\p{N}]/u.test(ch)) out += ch;
   }
   return out;
 }

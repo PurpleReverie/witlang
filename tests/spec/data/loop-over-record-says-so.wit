@@ -1,0 +1,3 @@
+#x: { a: 1 }
+
+(each @x as i) @i (end)

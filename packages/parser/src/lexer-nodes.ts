@@ -113,9 +113,9 @@ function emitNodeOpen(state: LexState): void {
 
 // A handle; inside an open `_…_` its trailing `_` is the italic's close,
 // not part of the name — `_@r.title_` (C7).
-function advanceHandle(state: LexState): void {
+function advanceHandle(state: LexState, isChar: (c: string) => boolean = isHandleChar): void {
   let end = state.cur.offset;
-  while (isHandleChar(state.src.charAt(end))) end += 1;
+  while (isChar(state.src.charAt(end))) end += 1;
   const closesItalic = end - 1 > state.cur.offset && state.src.charAt(end - 1) === '_' &&
     !(state.src.charAt(end) === '.' && isHandleChar(state.src.charAt(end + 1))) &&
     hasUnclosedEmphasisInParagraph(state, '_');
@@ -127,10 +127,16 @@ function consumeAccessPath(state: LexState): void {
   while (peekDotSegment(state)) emitDotThenSegment(state);
 }
 
+// A field name may use any script's letters (`@r.名前`, `@p.café`); node
+// names stay ASCII handles.
+function isSegmentChar(c: string): boolean {
+  return c !== '' && (isHandleChar(c) || /[\p{L}\p{N}]/u.test(c));
+}
+
 function peekDotSegment(state: LexState): boolean {
   const { src, cur } = state;
   if (src.charAt(cur.offset) !== '.') return false;
-  return isHandleChar(src.charAt(cur.offset + 1));
+  return isSegmentChar(src.charAt(cur.offset + 1));
 }
 
 function emitDotThenSegment(state: LexState): void {
@@ -147,7 +153,7 @@ function emitDotThenSegment(state: LexState): void {
 function emitSegment(state: LexState): void {
   const start = snapshot(state.cur);
   const nameStart = state.cur.offset;
-  advanceHandle(state);
+  advanceHandle(state, isSegmentChar);
   const tok: AccessSegment = {
     kind: 'accessSegment',
     name: state.src.slice(nameStart, state.cur.offset),
