@@ -91,6 +91,17 @@ describe('runBuild', () => {
     }
   });
 
+  it('--paper sets the page size after the theme; an unknown size is refused', () => {
+    const file = path.join(tmpDir, 'a.wit');
+    const out = path.join(tmpDir, 'a.html');
+    fs.writeFileSync(file, '(h1 Hi h1)\n');
+    const { io, cap } = mkIo();
+    expect(runBuild([file, '-o', out, '--paper', 'a4'], io)).toBe(0);
+    expect(fs.readFileSync(out, 'utf8')).toContain('@page { size: A4; }');
+    expect(runBuild([file, '-o', out, '--paper', 'tabloid'], io)).toBe(2);
+    expect(cap.err).toMatch(/--paper takes one of/);
+  });
+
   it('--raw emits a full document with a reset only, no default theme', () => {
     const file = path.join(tmpDir, 'a.wit');
     const out = path.join(tmpDir, 'a.html');

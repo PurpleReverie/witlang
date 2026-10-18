@@ -16,6 +16,7 @@ import type { ExpandedDocument } from '@witlang/runtime';
 import { renderHtml, rawThemeCss, type RenderHtmlOptions } from '@witlang/render-html';
 import { renderMarkdown } from '@witlang/render-markdown';
 import { compile, formatStageError } from './pipeline.js';
+import { PAPER_NAMES, paperSize, withPaper } from './paper.js';
 import type { CliIo } from './bin.js';
 
 export type OutputFormat = 'html' | 'md' | 'pdf';
@@ -29,6 +30,7 @@ export interface BuildArgs {
   sourcesPath: string | undefined;
   envPath: string | undefined;
   allowExec: boolean;
+  paper?: string; // a CSS page size (`A4`), from --paper
 }
 
 export function runBuild(args: readonly string[], io: CliIo): number {
@@ -49,6 +51,7 @@ export function runBuild(args: readonly string[], io: CliIo): number {
     sourcesPath: raw.sourcesPath,
     envPath: raw.envPath,
     allowExec: raw.allowExec,
+    paper: raw.paper,
   };
   const source = readSource(parsed.file, io);
   if (source === null) return 1;
@@ -64,6 +67,7 @@ interface RawArgs {
   sourcesPath: string | undefined;
   envPath: string | undefined;
   allowExec: boolean;
+  paper?: string;
 }
 
 function collectRawArgs(args: readonly string[], io: CliIo): RawArgs | null {
@@ -111,6 +115,12 @@ function applyArg(args: readonly string[], i: number, raw: RawArgs, io: CliIo): 
     return i + 1;
   }
   if (a === '--allow-exec') { raw.allowExec = true; return i; }
+  if (a === '--paper') {
+    const size = paperSize(args[i + 1]);
+    if (size === null) { io.stderr(`wit build: --paper takes one of ${PAPER_NAMES}\n`); return null; }
+    raw.paper = size;
+    return i + 1;
+  }
   if (raw.file === undefined) { raw.file = a; return i; }
   io.stderr(`wit build: unexpected arg "${a}"\n`);
   return null;
@@ -165,7 +175,7 @@ function performBuild(args: BuildArgs, source: string, io: CliIo): number {
   if (args.format === 'pdf') return emitPdf(expanded, args, io);
   const rendered = args.format === 'md'
     ? renderMarkdown(expanded)
-    : renderHtml(expanded, htmlOptions(args));
+    : withPaper(renderHtml(expanded, htmlOptions(args)), args.fragment ? undefined : args.paper);
   return emit(rendered, args.outPath, io);
 }
 
@@ -212,7 +222,7 @@ function emitPdf(
   // paths (images, etc.) in the document would resolve there and 404.
   // Anchor them to the document's own directory with a <base href>.
   const baseHref = pathToFileURL(path.dirname(path.resolve(args.file))).href + '/';
-  const withBase = html.replace('<head>', `<head>\n<base href="${baseHref}">`);
+  const withBase = withPaper(html, args.paper).replace('<head>', `<head>\n<base href="${baseHref}">`);
   return runChromePdf(chrome, withBase, path.resolve(args.outPath), args.outPath, io);
 }
 

@@ -43,6 +43,7 @@ export const HELP_TEXT = [
   '  wit check <file>… [--sources wit.sources.json --allow-exec] [--env .env]',
   '  wit fmt <file> [-w|--write | --check]',
   '  wit build <file> [-o out.html|out.md|out.pdf] [--format html|md|pdf] [--raw | --fragment]',
+  '                    [--paper a4|a5|letter|legal]',
   '                    [--sources wit.sources.json --allow-exec] [--env .env]',
   '  wit tour <file>',
   '  wit tokens [--parser] <file> | -e <source>',
