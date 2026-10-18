@@ -7,4 +7,3 @@
 # 0.3 counterparts of the frozen old-syntax fixtures
 
 # examples rewritten to 0.3 syntax
-examples/18-math                                         # display limits munderover (B21); raw-node key: value params (P0-6)

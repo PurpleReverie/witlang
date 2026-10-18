@@ -9,8 +9,12 @@
 //   I ::= S_S | S^S | S_S^S | S
 //   E ::= I E | I / I
 //
+// The symbol table and tokenizer are in render-math-symbols.ts.
+//
 // `renderMath` dispatches on an engine name so more engines (e.g. LaTeX) can
 // be added later without changing call sites. AsciiMath is the default.
+
+import { tokenize, UNDEROVER, type Tok } from './render-math-symbols.js';
 
 type EngineName = string;
 type Engine = (src: string, display: boolean) => string;
@@ -31,127 +35,20 @@ export function renderMath(
 }
 
 // ---------------------------------------------------------------------------
-// Symbol table. Each entry: [kind, output]. Numbers, single letters, quoted
-// text, and the operators `_ ^ /` are handled by the tokenizer, not here.
-// ---------------------------------------------------------------------------
-
-type Kind = 'mo' | 'mi' | 'fn' | 'unary' | 'binary' | 'left' | 'right';
-
-const SYMBOLS: Record<string, [Kind, string]> = {
-  // Binary operators / arithmetic.
-  '+': ['mo', '+'], '-': ['mo', '−'], '*': ['mo', '⋅'],
-  '**': ['mo', '⋆'], '//': ['mo', '/'], 'xx': ['mo', '×'],
-  '-:': ['mo', '÷'], 'o+': ['mo', '⊕'], 'ox': ['mo', '⊗'],
-  '+-': ['mo', '±'], 'cdot': ['mo', '⋅'],
-  // Big operators.
-  'sum': ['mo', '∑'], 'prod': ['mo', '∏'], 'int': ['mo', '∫'],
-  'oint': ['mo', '∮'], 'del': ['mo', '∂'], 'partial': ['mo', '∂'],
-  'nabla': ['mo', '∇'], 'grad': ['mo', '∇'],
-  // Relations.
-  '=': ['mo', '='], '!=': ['mo', '≠'], 'ne': ['mo', '≠'],
-  '<': ['mo', '<'], '>': ['mo', '>'], '<=': ['mo', '≤'], 'le': ['mo', '≤'],
-  '>=': ['mo', '≥'], 'ge': ['mo', '≥'], '-=': ['mo', '≡'],
-  'equiv': ['mo', '≡'], '~=': ['mo', '≅'], '~~': ['mo', '≈'],
-  'approx': ['mo', '≈'], 'prop': ['mo', '∝'], 'in': ['mo', '∈'],
-  '!in': ['mo', '∉'], 'sub': ['mo', '⊂'], 'sup': ['mo', '⊃'],
-  'sube': ['mo', '⊆'], 'supe': ['mo', '⊇'],
-  // Logic / sets.
-  'and': ['mo', '∧'], 'or': ['mo', '∨'], 'not': ['mo', '¬'],
-  'nn': ['mo', '∩'], 'uu': ['mo', '∪'], 'oo': ['mo', '∞'],
-  // Arrows.
-  '->': ['mo', '→'], 'to': ['mo', '→'], '|->': ['mo', '↦'],
-  'mapsto': ['mo', '↦'], '<-': ['mo', '←'], '=>': ['mo', '⇒'],
-  'implies': ['mo', '⇒'], '<=>': ['mo', '⇔'], 'iff': ['mo', '⇔'],
-  // Dots.
-  '...': ['mo', '…'], 'ldots': ['mo', '…'], 'cdots': ['mo', '⋯'],
-  // Greek (lower).
-  'alpha': ['mi', 'α'], 'beta': ['mi', 'β'], 'gamma': ['mi', 'γ'],
-  'delta': ['mi', 'δ'], 'epsilon': ['mi', 'ε'], 'zeta': ['mi', 'ζ'],
-  'eta': ['mi', 'η'], 'theta': ['mi', 'θ'], 'iota': ['mi', 'ι'],
-  'kappa': ['mi', 'κ'], 'lambda': ['mi', 'λ'], 'mu': ['mi', 'μ'],
-  'nu': ['mi', 'ν'], 'xi': ['mi', 'ξ'], 'pi': ['mi', 'π'],
-  'rho': ['mi', 'ρ'], 'sigma': ['mi', 'σ'], 'tau': ['mi', 'τ'],
-  'phi': ['mi', 'φ'], 'chi': ['mi', 'χ'], 'psi': ['mi', 'ψ'],
-  'omega': ['mi', 'ω'],
-  // Greek (upper).
-  'Gamma': ['mi', 'Γ'], 'Delta': ['mi', 'Δ'], 'Theta': ['mi', 'Θ'],
-  'Lambda': ['mi', 'Λ'], 'Xi': ['mi', 'Ξ'], 'Pi': ['mi', 'Π'],
-  'Sigma': ['mi', 'Σ'], 'Phi': ['mi', 'Φ'], 'Psi': ['mi', 'Ψ'],
-  'Omega': ['mi', 'Ω'],
-  // Named functions (upright identifiers).
-  'sin': ['fn', 'sin'], 'cos': ['fn', 'cos'], 'tan': ['fn', 'tan'],
-  'sec': ['fn', 'sec'], 'csc': ['fn', 'csc'], 'cot': ['fn', 'cot'],
-  'log': ['fn', 'log'], 'ln': ['fn', 'ln'], 'exp': ['fn', 'exp'],
-  'det': ['fn', 'det'], 'dim': ['fn', 'dim'], 'lim': ['fn', 'lim'],
-  'max': ['fn', 'max'], 'min': ['fn', 'min'], 'gcd': ['fn', 'gcd'],
-  // Unary constructors.
-  'sqrt': ['unary', 'sqrt'], 'abs': ['unary', 'abs'], 'hat': ['unary', 'hat'],
-  'bar': ['unary', 'bar'], 'vec': ['unary', 'vec'], 'ul': ['unary', 'ul'],
-  'dot': ['unary', 'dot'],
-  // Binary constructors.
-  'frac': ['binary', 'frac'], 'root': ['binary', 'root'],
-  // Brackets.
-  '(': ['left', '('], '[': ['left', '['], '{': ['left', '{'], '(:': ['left', '⟨'],
-  ')': ['right', ')'], ']': ['right', ']'], '}': ['right', '}'], ':)': ['right', '⟩'],
-};
-
-const KEYS = Object.keys(SYMBOLS).sort((a, b) => b.length - a.length);
-
-// ---------------------------------------------------------------------------
-// Tokenizer.
-// ---------------------------------------------------------------------------
-
-interface Tok { type: string; out: string }
-
-function tokenize(src: string): Tok[] {
-  const toks: Tok[] = [];
-  let i = 0;
-  while (i < src.length) {
-    const c = src.charAt(i);
-    if (c === ' ' || c === '\t' || c === '\n' || c === '\r') { i += 1; continue; }
-    if (c === '"') {
-      const end = src.indexOf('"', i + 1);
-      const stop = end === -1 ? src.length : end;
-      toks.push({ type: 'text', out: src.slice(i + 1, stop) });
-      i = stop + 1;
-      continue;
-    }
-    const key = KEYS.find((k) => src.startsWith(k, i));
-    if (key !== undefined) {
-      const [kind, out] = SYMBOLS[key]!;
-      toks.push({ type: kind, out });
-      i += key.length;
-      continue;
-    }
-    if (c === '_') { toks.push({ type: 'sub', out: '_' }); i += 1; continue; }
-    if (c === '^') { toks.push({ type: 'sup', out: '^' }); i += 1; continue; }
-    if (c === '/') { toks.push({ type: 'frac', out: '/' }); i += 1; continue; }
-    if (c >= '0' && c <= '9') {
-      let j = i + 1;
-      while (j < src.length && /[0-9.]/.test(src.charAt(j))) j += 1;
-      toks.push({ type: 'num', out: src.slice(i, j) });
-      i = j;
-      continue;
-    }
-    if (/[A-Za-z]/.test(c)) { toks.push({ type: 'mi', out: c }); i += 1; continue; }
-    toks.push({ type: 'mo', out: c });
-    i += 1;
-  }
-  return toks;
-}
-
-// ---------------------------------------------------------------------------
 // Recursive-descent parser → MathML.
 // ---------------------------------------------------------------------------
 
 function asciiMathToMathML(src: string, display: boolean): string {
   const p = new Parser(tokenize(src));
-  const body = p.expr();
   const attr = display ? ' display="block"' : '';
-  return `<math${attr}>${body}</math>`;
+  return `<math${attr}>${p.document()}</math>`;
 }
 
-interface Node { mml: string; bare: string }
+// `fn`: a function name (or a scripted one) — applied to what follows.
+// `under`: a big operator whose limits go under and over it.
+interface Node { mml: string; bare: string; fn?: boolean; under?: boolean }
+
+const APPLY = '<mo>&#x2061;</mo>';
 
 class Parser {
   private toks: Tok[];
@@ -160,75 +57,161 @@ class Parser {
 
   private peek(): Tok | undefined { return this.toks[this.pos]; }
 
+  // The whole input. A closing bracket with no opener is kept as a plain
+  // operator, and everything after it still renders.
+  document(): string {
+    const parts: string[] = [];
+    while (this.pos < this.toks.length) {
+      const e = this.expr();
+      if (e !== '') parts.push(e);
+      const stray = this.peek();
+      if (stray?.type === 'right' || stray?.type === 'comma') {
+        this.pos += 1;
+        if (stray.out !== '') parts.push(`<mo>${esc(stray.out)}</mo>`);
+      }
+    }
+    return parts.length === 1 ? parts[0]! : `<mrow>${parts.join('')}</mrow>`;
+  }
+
   // S — a simple expression.
   simple(): Node {
     const t = this.peek();
-    if (t === undefined || t.type === 'right') return { mml: '', bare: '' };
+    if (t === undefined || t.type === 'right' || t.type === 'comma') return { mml: '', bare: '' };
     if (t.type === 'left') return this.group(t);
     this.pos += 1;
     if (t.type === 'unary') return same(unary(t.out, this.simple().bare));
     if (t.type === 'binary') {
       return same(binary(t.out, this.simple().bare, this.simple().bare));
     }
-    if (t.type === 'text') return same(`<mtext>${esc(t.out)}</mtext>`);
-    if (t.type === 'num') return same(`<mn>${esc(t.out)}</mn>`);
-    if (t.type === 'mi' || t.type === 'fn') return same(`<mi>${esc(t.out)}</mi>`);
-    return same(`<mo>${esc(t.out)}</mo>`);
+    return leaf(t);
   }
 
   private group(open: Tok): Node {
     this.pos += 1;
-    const inner = this.expr();
+    const matrix = this.matrix();
+    const inner = matrix ?? this.expr();
     let close = '';
     if (this.peek()?.type === 'right') close = esc(this.toks[this.pos++]!.out);
-    const fences =
-      `<mrow><mo>${esc(open.out)}</mo>${inner}${close ? `<mo>${close}</mo>` : ''}</mrow>`;
+    const fences = `<mrow>${fence(open.out)}${inner}${fence(close)}</mrow>`;
     return { mml: fences, bare: inner === '' ? '<mrow></mrow>' : inner };
   }
 
-  // I — a simple expression with optional sub/superscript.
+  // `[[a,b],[c,d]]`, `{(1, x > 0),(0, x <= 0):}` — two or more bracketed
+  // rows of the same width, separated by commas, form a table. Otherwise
+  // the position is restored and the brackets read as an ordinary group.
+  private matrix(): string | null {
+    const start = this.pos;
+    const rows: string[][] = [];
+    while (this.peek()?.type === 'left') {
+      const row = this.row();
+      if (row === null) break;
+      rows.push(row);
+      if (this.peek()?.type !== 'comma') break;
+      this.pos += 1;
+    }
+    const square = rows.length >= 2 && rows.every((r) => r.length === rows[0]!.length);
+    if (square && this.peek()?.type === 'right') return table(rows);
+    this.pos = start;
+    return null;
+  }
+
+  private row(): string[] | null {
+    this.pos += 1; // the row's opening bracket
+    const cells = [this.expr(true)];
+    while (this.peek()?.type === 'comma') {
+      this.pos += 1;
+      cells.push(this.expr(true));
+    }
+    if (this.peek()?.type !== 'right') return null;
+    this.pos += 1;
+    return cells;
+  }
+
+  // I — a simple expression with optional sub/superscript. Limits of a
+  // big operator (`sum`, `lim`) go under and over it.
   inter(): Node {
     const s = this.simple();
+    const under = s.under === true;
     if (this.peek()?.type === 'sub') {
       this.pos += 1;
       const sub = this.simple().bare;
       if (this.peek()?.type === 'sup') {
         this.pos += 1;
-        return same(`<msubsup>${s.mml}${sub}${this.simple().bare}</msubsup>`);
+        const tag = under ? 'munderover' : 'msubsup';
+        return scripted(`<${tag}>${s.mml}${sub}${this.simple().bare}</${tag}>`, s);
       }
-      return same(`<msub>${s.mml}${sub}</msub>`);
+      const tag = under ? 'munder' : 'msub';
+      return scripted(`<${tag}>${s.mml}${sub}</${tag}>`, s);
     }
     if (this.peek()?.type === 'sup') {
       this.pos += 1;
-      return same(`<msup>${s.mml}${this.simple().bare}</msup>`);
+      const tag = under ? 'mover' : 'msup';
+      return scripted(`<${tag}>${s.mml}${this.simple().bare}</${tag}>`, s);
     }
     return s;
   }
 
-  // E — a sequence of intermediates, with `/` forming fractions.
-  expr(): string {
+  // E — a sequence of intermediates, with `/` forming fractions. Inside a
+  // matrix row (`cell`) a comma ends the cell.
+  expr(cell = false): string {
     const parts: string[] = [];
-    while (this.pos < this.toks.length && this.peek()!.type !== 'right') {
+    while (this.pos < this.toks.length && !this.ends(cell)) {
       const left = this.inter();
       if (this.peek()?.type === 'frac') {
         this.pos += 1;
         parts.push(`<mfrac>${left.bare}${this.inter().bare}</mfrac>`);
       } else {
         parts.push(left.mml);
+        if (left.fn === true && this.pos < this.toks.length && !this.ends(cell)) parts.push(APPLY);
       }
     }
-    return parts.length === 1 ? parts[0]! : `<mrow>${parts.join('')}</mrow>`;
+    return parts.length === 1 ? parts[0]! : parts.length === 0 ? '' : `<mrow>${parts.join('')}</mrow>`;
+  }
+
+  private ends(cell: boolean): boolean {
+    const type = this.peek()!.type;
+    return type === 'right' || (type === 'comma' && cell);
   }
 }
 
 function same(mml: string): Node { return { mml, bare: mml }; }
 
+function scripted(mml: string, base: Node): Node {
+  return base.fn === true ? { mml, bare: mml, fn: true } : same(mml);
+}
+
+function leaf(t: Tok): Node {
+  if (t.type === 'text') return same(`<mtext>${esc(t.out)}</mtext>`);
+  if (t.type === 'num') return same(`<mn>${esc(t.out)}</mn>`);
+  if (t.type === 'space') return same(`<mspace width="${t.out}"></mspace>`);
+  const under = t.name !== undefined && UNDEROVER.has(t.name);
+  if (t.type === 'fn') return { ...same(`<mi>${esc(t.out)}</mi>`), fn: !under, under };
+  if (t.type === 'mi') return same(`<mi>${esc(t.out)}</mi>`);
+  return { ...same(`<mo>${esc(t.out)}</mo>`), under };
+}
+
+function fence(out: string): string {
+  return out === '' ? '' : `<mo>${out}</mo>`;
+}
+
+function table(rows: string[][]): string {
+  const tr = rows.map((r) => `<mtr>${r.map((c) => `<mtd>${c}</mtd>`).join('')}</mtr>`);
+  return `<mtable>${tr.join('')}</mtable>`;
+}
+
 function unary(name: string, a: string): string {
   if (name === 'sqrt') return `<msqrt>${a}</msqrt>`;
-  if (name === 'abs') return `<mrow><mo>|</mo>${a}<mo>|</mo></mrow>`;
+  const fences: Record<string, [string, string]> = {
+    abs: ['|', '|'], norm: ['∥', '∥'], floor: ['⌊', '⌋'], ceil: ['⌈', '⌉'],
+  };
+  if (name in fences) return `<mrow><mo>${fences[name]![0]}</mo>${a}<mo>${fences[name]![1]}</mo></mrow>`;
   if (name === 'ul') return `<munder>${a}<mo>―</mo></munder>`;
+  const variant: Record<string, string> = {
+    bb: 'bold', bbb: 'double-struck', cc: 'script', tt: 'monospace',
+  };
+  if (name in variant) return `<mstyle mathvariant="${variant[name]}">${a}</mstyle>`;
   const accent: Record<string, string> = {
-    hat: '^', bar: '‾', vec: '→', dot: '˙',
+    hat: '^', bar: '‾', vec: '→', dot: '˙', ddot: '¨', tilde: '~',
   };
   if (name in accent) {
     return `<mover accent="true">${a}<mo>${esc(accent[name]!)}</mo></mover>`;

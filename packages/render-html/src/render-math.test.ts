@@ -86,3 +86,54 @@ describe('renderHtml — @@diagram nodes', () => {
     expect(html).not.toContain('<p><pre');
   });
 });
+
+describe('renderMath — B21 gaps', () => {
+  it('reads whole symbol words instead of mangling them', () => {
+    const m = renderMath('forall x exists y');
+    expect(m).toContain('<mo>∀</mo>');
+    expect(m).toContain('<mo>∃</mo>');
+    expect(m).not.toContain('ξ');
+    expect(renderMath('upsilon')).toContain('<mi>υ</mi>');
+    expect(renderMath('RR')).toContain('<mi>ℝ</mi>');
+  });
+
+  it('spells an unknown word letter by letter, never as Greek', () => {
+    expect(renderMath('rexi')).toBe('<math><mrow><mi>r</mi><mi>e</mi><mi>x</mi><mi>i</mi></mrow></math>');
+  });
+
+  it('applies a function to its argument', () => {
+    expect(renderMath('sin x')).toContain('<mi>sin</mi><mo>&#x2061;</mo><mi>x</mi>');
+    expect(renderMath('sinx')).toContain('<mi>sin</mi><mo>&#x2061;</mo><mi>x</mi>');
+    expect(renderMath('arcsin x')).toContain('<mi>arcsin</mi>');
+  });
+
+  it('renders text(…) as text', () => {
+    expect(renderMath('x text( if ) y')).toContain('<mtext> if </mtext>');
+  });
+
+  it('keeps the dots after a number', () => {
+    expect(renderMath('x_1...x_n')).toContain('<msub><mi>x</mi><mn>1</mn></msub><mo>…</mo>');
+  });
+
+  it('puts display limits under and over sum, prod and lim', () => {
+    expect(renderMath('sum_(i=1)^n i')).toContain('<munderover><mo>∑</mo>');
+    expect(renderMath('lim_(x->0) f')).toContain('<munder><mi>lim</mi>');
+    expect(renderMath('int_0^1 x')).toContain('<msubsup><mo>∫</mo>');
+  });
+
+  it('keeps everything after an unmatched closing bracket', () => {
+    expect(renderMath('a) + b')).toContain('<mi>b</mi>');
+  });
+
+  it('renders a matrix as a table', () => {
+    const m = renderMath('[[a,b],[c,d]]');
+    expect(m).toContain('<mtable><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi></mtd></mtr>');
+    expect(m).toContain('<mo>[</mo><mtable>');
+  });
+
+  it('renders cases with an invisible right bracket', () => {
+    const m = renderMath('{(1, x > 0),(0, x <= 0):}');
+    expect(m).toContain('<mo>{</mo><mtable>');
+    expect(m).not.toContain('<mo>:}</mo>');
+  });
+});
