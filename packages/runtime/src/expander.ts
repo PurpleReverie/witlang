@@ -36,6 +36,7 @@ import {
   type Splice,
 } from './expander-inline.js';
 import { expandEntries, loopEntries } from './expander-entries.js';
+import { walkAccess } from './canonical-key.js';
 import { evaluateCondition, resolveAccessPath, type DataLookups } from './expander-conditions.js';
 import {
   createIterEnv,
@@ -275,6 +276,11 @@ function expandReservedUse(use: NodeUse, ctx: ExpandCtx): NodeUse {
 function expandIterRef(use: NodeUse, value: DataValue): Splice {
   const splice = expandDataValue(use, value);
   if (splice !== null) return splice;
+  // B17: a field the item doesn't have (`@i.nmae`) shows as unresolved,
+  // like a missing field on a data definition, instead of vanishing.
+  if (use.access !== undefined && walkAccess(value, use.access) === null) {
+    return [structuredClone(use) as NodeUse];
+  }
   // Container without access path inside iteration — defer per M1.11
   // (matches DataDef behavior). Emit empty text so the prose stays sane.
   return [emptyTextAt(use.loc)];

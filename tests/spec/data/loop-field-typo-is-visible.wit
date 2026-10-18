@@ -1,0 +1,4 @@
+#xs: [ { name: A } ]
+(each @xs as i)
+Name: @i.nmae
+(end)

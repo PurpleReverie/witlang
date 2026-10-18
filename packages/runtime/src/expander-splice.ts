@@ -141,6 +141,7 @@ export function inlineUse(node: Block | Inline): Block | Inline {
 export function isLiftedUse(node: Block | Inline): boolean {
   if (node.kind !== 'nodeUse') return false;
   const use = node as NodeUse;
+  if (use.access !== undefined && use.access.length > 0) return !use.inline; // data, never a core element
   return !use.inline || (use.raw !== true && isCoreBlockName(use.name)) ||
     (use.raw === true && (use.name === 'mathblock' || use.name === 'diagram'));
 }
