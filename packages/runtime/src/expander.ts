@@ -236,6 +236,11 @@ function expandUse(use: NodeUse, ctx: ExpandCtx): Splice {
   const iterValue = lookupIterEnv(ctx.iterEnv, use.name);
   if (iterValue !== undefined) return expandIterRef(use, iterValue);
   const def = ctx.defs.get(use.name);
+  // A field of a definition that isn't data (`@title.subtitle` on
+  // `#title: The Keeper !!`) is unresolved, not the whole definition.
+  if (def !== undefined && use.access !== undefined && use.access.length > 0) {
+    return [structuredClone(use) as NodeUse];
+  }
   if (def !== undefined) {
     const splice = expandWithDef(use, def, ctx);
     // W-13: an inline-position use of a block-form def should splice
