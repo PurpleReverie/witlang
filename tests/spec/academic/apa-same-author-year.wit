@@ -1,0 +1,9 @@
+#sources: [
+  { id: g, author: Weil, Simone, year: 1952, title: Gravity and Grace, publisher: Routledge },
+  { id: n, author: Weil, Simone, year: 1952, title: The Need for Roots, publisher: Routledge },
+  { id: s, author: Weil, Simone, year: 1951, title: Waiting for God: Letters and Essays, short: Waiting, publisher: Putnam },
+] !!
+
+See @cite(g, 3) and @cite(n).
+
+@bibliography

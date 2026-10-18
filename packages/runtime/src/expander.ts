@@ -86,7 +86,8 @@ export function expand(resolved: ResolvedDocument): ExpandedDocument {
     // data (C17: `lh.inject(id, '@greet there')` couldn't see `#greet`).
     parseAndExpand: (src) => expand({ ...resolved, children: parse(src, '<inject>').children }).children,
   });
-  return academicPass(runScripts(expanded, bridge), resolved);
+  const expandSnippet = (blocks: Block[]): Block[] => expand({ ...resolved, children: blocks }).children;
+  return academicPass(runScripts(expanded, bridge), resolved, expandSnippet);
 }
 
 function lookupsFromCtx(ctx: ExpandCtx): DataLookups {

@@ -1,0 +1,11 @@
+~ A journal's house style, as a library a template or project keeps.
+
+#wit_citation(surnames, year, locator)
+::surnames:: ::year::(if ::locator::): ::locator::(end)
+wit_citation#
+
+#wit_reference(author, year, title, journal, publisher)
+(strong ::author:: strong) — ::title:: (::year::).(if ::journal::) ::journal::.(end)(if ::publisher::) ::publisher::.(end)
+wit_reference#
+
+#wit_labels: { references: Literature } !!

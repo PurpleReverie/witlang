@@ -26,13 +26,22 @@ export function bibtexDocument(source: string, file: string): Document {
 const FIELD_NAMES: Record<string, string> = {
   author: 'author', editor: 'editor', title: 'title', year: 'year', publisher: 'publisher',
   address: 'place', journal: 'journal', volume: 'volume', number: 'issue', pages: 'pages',
-  doi: 'doi', url: 'url',
+  doi: 'doi', url: 'url', booktitle: 'booktitle', school: 'school', institution: 'institution',
+  shorttitle: 'short',
+};
+
+// BibTeX entry types the citation styles format differently.
+const TYPES: Record<string, Record<string, string>> = {
+  incollection: { type: 'chapter' }, inbook: { type: 'chapter' }, inproceedings: { type: 'chapter' },
+  phdthesis: { type: 'thesis', degree: 'PhD' }, mastersthesis: { type: 'thesis', degree: "Master's" },
+  techreport: { type: 'report' }, online: { type: 'web' },
 };
 
 function sourceDef(entry: Entry, loc: Loc): NodeDef {
   const fields = [{ key: 'id', value: str(entry.key, loc) }];
+  for (const [key, value] of Object.entries(TYPES[entry.type] ?? {})) fields.push({ key, value: str(value, loc) });
   for (const [bib, value] of entry.fields) {
-    const key = FIELD_NAMES[bib];
+    const key = bib === 'number' && entry.type === 'techreport' ? 'number' : FIELD_NAMES[bib];
     if (key !== undefined) fields.push({ key, value: str(cleanValue(key, value), loc) });
   }
   if (!entry.fields.has('author') && entry.fields.has('editor')) {

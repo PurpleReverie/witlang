@@ -1,0 +1,10 @@
+reference ./house-style.wit
+
+#sources: [
+  { id: weil, author: Weil, Simone, year: 1952, title: Gravity & Grace, publisher: Routledge },
+  { id: smith, author: Smith, Ann; Jones, Bo, year: 2020, title: Lights, journal: Maritime History },
+] !!
+
+As argued @cite(weil, 117; smith).
+
+@bibliography

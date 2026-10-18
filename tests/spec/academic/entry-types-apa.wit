@@ -1,0 +1,10 @@
+#sources: [
+  { id: c, author: Lee, Ann, year: 2010, title: Lamps at Night, booktitle: Coastal Lives, editor: Cole, Mary; Hart, Tom, pages: 12–30, publisher: Reed },
+  { id: t, author: Finch, Mara, year: 2024, title: The Keeper's Log, school: Victoria University of Wellington, degree: PhD },
+  { id: r, author: Coast Board, year: 2001, title: Light Survey, institution: Maritime NZ, number: 7 },
+  { id: w, author: Ross, John, year: 2019, title: Lighthouse List, site: Heritage NZ, url: https://x.org/l },
+] !!
+
+@cite(c; t; r; w)
+
+@bibliography

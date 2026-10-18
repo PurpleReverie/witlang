@@ -8,7 +8,7 @@ reference wit/paper
 
 #sources: [
   { id: weil-gravity, author: Weil, Simone, year: 1952, title: Gravity and Grace, publisher: Routledge },
-  { id: weil-school, author: Weil, Simone, year: 1951, title: Reflections on the right use of school studies with a view to the love of God, publisher: Putnam },
+  { id: weil-school, author: Weil, Simone, year: 1951, title: Reflections on the right use of school studies with a view to the love of God, short: Reflections, publisher: Putnam },
   { id: murdoch, author: Murdoch, Iris, year: 1970, title: The Sovereignty of Good, publisher: Routledge },
 ] !!
 
