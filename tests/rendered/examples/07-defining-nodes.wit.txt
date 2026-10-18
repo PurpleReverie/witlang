@@ -3,7 +3,7 @@
 <p><em>On the nature of attention</em></p>
 <p>For eleven days the lamp had burned untended.</p>
 <figure><figcaption>Uptime</figcaption>
-<strong>99.2%</strong><p> — target 99.5%</p>
+<p><strong>99.2%</strong> — target 99.5%</p>
 </figure>
 </article>
 
@@ -14,4 +14,4 @@
 
 For eleven days the lamp had burned untended.
 
-![— target 99.5%]()
+![**99.2%** — target 99.5%]()

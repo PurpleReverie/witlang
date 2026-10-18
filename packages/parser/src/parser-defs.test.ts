@@ -117,9 +117,16 @@ describe('parseNodeDef — captures', () => {
   });
 
   it('infers captures from body when ||...|| omitted (block)', () => {
+    const doc = parse('#callout\nFrom ::source::: ::topic::.\ncallout#');
+    const def = doc.children[0] as NodeDef;
+    expect(def.captures).toEqual(['source', 'topic']);
+  });
+
+  it('::body:: is the body slot, not a capture', () => {
     const doc = parse('#callout\nFrom ::source::: ::body::.\ncallout#');
     const def = doc.children[0] as NodeDef;
-    expect(def.captures).toEqual(['source', 'body']);
+    expect(def.captures).toEqual(['source']);
+    expect(JSON.stringify(def.body)).toContain('"kind":"bodySlot"');
   });
 
   it('explicit ||a|| wins over body interpolations', () => {

@@ -13,6 +13,7 @@ export interface Scope {
   valueBlock?: boolean; // `@name(…):` use, closed by `!!`
   index?: number; // node scopes: token index of the `@name` open
   inline?: boolean; // node scopes opened mid-line — end at a paragraph break
+  bodyCapture?: boolean; // def scopes using `::body::` — there `...` is prose
 }
 
 export interface StrayState {

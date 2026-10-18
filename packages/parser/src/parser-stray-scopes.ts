@@ -6,6 +6,7 @@ import {
   type Scope, type StrayState,
 } from './parser-stray-state.js';
 import type { NodeOpen } from './tokens.js';
+import { defEnd, usesBodyCapture } from './parser-closeless.js';
 
 // Every open is a candidate for the next `name@` close (nearest open wins).
 // Closeless names (void core names, definitions without a body slot) still
@@ -35,6 +36,7 @@ export function onHashOpen(st: StrayState, i: number): number {
     type: 'def', name: tok.name, line: tok.loc.line,
     closable: hasCloserAfter(st, `def:${tok.name}`, i),
     singleLine: isSingleLineHeader(st, i),
+    bodyCapture: usesBodyCapture(st.tokens, i + 1, defEnd(st.tokens, i, tok.name)),
   });
   return keep(st, i);
 }
@@ -57,8 +59,11 @@ function isSingleLineHeader(st: StrayState, i: number): boolean {
   return next?.kind === 'textRun' && /^:(?![ \t]*\n)/.test(next.value);
 }
 
+// `...` is the 0.2 body slot inside a definition — unless that definition
+// uses `::body::`, where `...` is prose (an ellipsis).
 export function insideDef(st: StrayState): boolean {
-  return st.scopes.some((s) => s.type === 'def');
+  const def = [...st.scopes].reverse().find((s) => s.type === 'def');
+  return def !== undefined && def.bodyCapture !== true;
 }
 
 // `name@` / `name#` close the nearest open scope of that name; with none

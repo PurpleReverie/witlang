@@ -3,11 +3,9 @@
 # Ids: `tests/spec/<path without .wit>` or `spec.md › <heading> #<n>`.
 
 
-spec.md › Quick taste #1                                 # ::body:: slot
 spec.md › Parameters #4                                  # glued statement after a reference
 spec.md › Attaching a node to a word #1                  # A14 glue to a word
 spec.md › Value-block use #1                             # @x(...): ... !! use form
-spec.md › Block definition #1                            # def header
 spec.md › Block definition #3                            # ::body:: slot; ... is prose
 spec.md › How values are read #1                         # literal modifier; header
 spec.md › Single-line and value-block definitions #3     # E_CONDITIONAL_DEFINITION (C15)
@@ -27,10 +25,8 @@ spec.md › Worked example #1                              # header, positional,
 
 # 0.3 counterparts of the frozen old-syntax fixtures
 tests/spec/body/form-fill-use-is-prose                   # ::body:: slot; form-fill uses removed
-tests/spec/body/params-then-multi-paragraph-body         # def header; ::body::
 tests/spec/body/scatter-is-prose                         # ::body::; colon-scatter removed
 tests/spec/defs/body-is-reserved                         # E_RESERVED_PARAM
-tests/spec/defs/body-slot-multi-paragraph                # ::body:: slot
 tests/spec/params/capture-in-core-param                  # def header; captures in params (B11)
 tests/spec/params/closeless-then-text                    # def header; closeless no-slot def
 tests/spec/params/flag-is-true                           # def header; captures in conditions (B12)
@@ -41,7 +37,6 @@ tests/spec/params/space-separated-removed                # E_REMOVED_SYNTAX
 
 # examples rewritten to 0.3 syntax
 examples/05-parameters                                   # header, positional, multi-line, values to next param, literal href, ::body::, value-block use, captures in conditions
-examples/07-defining-nodes                               # def header; ::body::; A13 inline in figure
 examples/14-iteration                                    # inline loops + @ch.last (B7)
 examples/15-references/master                            # def header; ::body::; closeless chapter uses
 examples/16-additive-partials/master                     # + entries as an iterable list (B15); closeless uses

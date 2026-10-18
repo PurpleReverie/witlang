@@ -151,15 +151,15 @@ function takeScriptCall(cursor: TokenCursor): ScriptCall {
   return parseScriptCall(cursor);
 }
 
-function takeInterpolation(cursor: TokenCursor): Interpolation {
+// `::name::` inserts a parameter; `::body::` is the body slot — where the
+// use's body goes.
+function takeInterpolation(cursor: TokenCursor): Interpolation | BodySlot {
   const open = cursor.advance() as InterpolationOpen;
   const nameTok = consumeInterpolationName(cursor);
   const close = consumeInterpolationClose(cursor, open.loc);
-  return {
-    kind: 'interpolation',
-    name: nameTok?.name ?? '',
-    loc: spanLoc(open.loc, close),
-  };
+  const loc = spanLoc(open.loc, close);
+  if (nameTok?.name === 'body') return { kind: 'bodySlot', loc };
+  return { kind: 'interpolation', name: nameTok?.name ?? '', loc };
 }
 
 function consumeInterpolationName(
