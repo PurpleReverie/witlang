@@ -62,8 +62,8 @@ local_styles#
 #page_stats
 @section(class: section, id: why)
   @div(class: wrap)
-    @h2 It's just a parser and an AST h2@
-    @p(class: lead) Wit parses your document into a small, typed AST. HTML, Markdown, and PDF are renderers over that tree — so when you need a different target, you write a function, not a fork. p@
+    (h2 It's just a parser and an AST h2)
+    (p(class: lead) Wit parses your document into a small, typed AST. HTML, Markdown, and PDF are renderers over that tree — so when you need a different target, you write a function, not a fork. p)
 
     ~ wrapper div that references the local CSS, then the table it styles
     @div(class: spec-table)
@@ -81,7 +81,7 @@ const mine = myRenderer(ast);    // so bring your own target
 pre@@@
     div@
 
-    @p(class: api-cap) Every built-in renderer is written exactly this way. p@
+    (p(class: api-cap) Every built-in renderer is written exactly this way. p)
   div@
 section@
 page_stats#
