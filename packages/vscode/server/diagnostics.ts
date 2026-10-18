@@ -7,7 +7,7 @@ import {
   type Diagnostic,
 } from 'vscode-languageserver/node';
 import { parse, WitError, type Document } from '@witlang/parser';
-import { ResolverError } from '@witlang/runtime';
+import { collectWarnings, ResolverError } from '@witlang/runtime';
 import { realpathSync } from 'node:fs';
 import { basename, dirname, resolve as resolvePath } from 'node:path';
 import type { DocumentState } from './document-cache.js';
@@ -34,7 +34,16 @@ export function diagnosticsFromState(state: DocumentState): Diagnostic[] {
     if (!(err instanceof ResolverError) && !(err instanceof WitError)) continue;
     out.push(inThisFile(err.loc.file, state) ? locToDiag(err.code, err.message, err.loc) : foreign(err, state));
   }
-  return out;
+  return [...out, ...warnings(state)];
+}
+
+// Warnings (W_UNUSED_DEFINITION, W_SUSPECT_PARAM) in this file, once it
+// resolves cleanly — a stale last-good resolve would point at old text.
+function warnings(state: DocumentState): Diagnostic[] {
+  if (state.resolved === null || state.parseErrors.length > 0 || state.resolveErrors.length > 0) return [];
+  return collectWarnings(state.resolved)
+    .filter((w) => inThisFile(w.loc.file, state))
+    .map((w) => ({ ...locToDiag(w.code, w.message, w.loc), severity: DiagnosticSeverity.Warning }));
 }
 
 function inThisFile(file: string, state: DocumentState): boolean {

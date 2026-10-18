@@ -39,3 +39,14 @@ describe('last good resolve (T4)', () => {
     expect(broken.resolved?.definitions.has('a')).toBe(true);
   });
 });
+
+describe('warnings', () => {
+  it('shows an unused definition as a warning', () => {
+    const dir = project({});
+    const state = new DocumentCache().update(uriFromFsPath(join(dir, 'main.wit')), '#note:\nHidden.\n!!\n\nProse.\n');
+    const [d] = diagnosticsFromState(state);
+    expect(d?.code).toBe('W_UNUSED_DEFINITION');
+    expect(d?.severity).toBe(2);
+    expect(d?.range.start.line).toBe(0);
+  });
+});

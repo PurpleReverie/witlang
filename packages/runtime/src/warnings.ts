@@ -23,10 +23,12 @@ export interface WitWarning {
 
 type Item = Block | Inline;
 
-export function collectWarnings(resolved: ResolvedDocument, expanded: ExpandedDocument): WitWarning[] {
+// Without the expanded document (an editor, which never runs scripts)
+// field references can't be checked; the rest still are.
+export function collectWarnings(resolved: ResolvedDocument, expanded?: ExpandedDocument): WitWarning[] {
   const sources = [resolved.children, ...[...resolved.resolvedFiles.values()].map((r) => r.children)];
   return [
-    ...unresolvedFields(expanded.children),
+    ...(expanded === undefined ? [] : unresolvedFields(expanded.children)),
     ...unusedDefinitions(resolved, sources),
     ...suspectParams(resolved, sources),
   ].sort((a, b) => a.loc.offset - b.loc.offset);
