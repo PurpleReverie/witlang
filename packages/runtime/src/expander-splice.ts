@@ -136,6 +136,10 @@ export function inlineUse(node: Block | Inline): Block | Inline {
   return use.inline || isCoreBlockName(use.name) ? use : { ...use, inline: true };
 }
 
+// Raw bodies that are blocks wherever they're written: display math, a
+// diagram, and page `<style>` / `<script>` (a <p> can't hold them).
+const RAW_BLOCKS = new Set(['mathblock', 'diagram', 'style', 'script']);
+
 // A use that leaves its paragraph: marked block by the parser, or a
 // block-level core name (B9 — `Above.\n@hr\nBelow.` is three blocks).
 export function isLiftedUse(node: Block | Inline): boolean {
@@ -143,7 +147,7 @@ export function isLiftedUse(node: Block | Inline): boolean {
   const use = node as NodeUse;
   if (use.access !== undefined && use.access.length > 0) return !use.inline; // data, never a core element
   return !use.inline || (use.raw !== true && isCoreBlockName(use.name)) ||
-    (use.raw === true && (use.name === 'mathblock' || use.name === 'diagram'));
+    (use.raw === true && RAW_BLOCKS.has(use.name));
 }
 
 export function isBlockKind(kind: string): boolean {
