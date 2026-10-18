@@ -1,5 +1,5 @@
 === html (exit 1) ===
-tests/fixtures/17-combinations/script-injects-rendered-content.wit:8:1: E_MISMATCHED_CLOSE: expected inset@ but got chapter@
+tests/fixtures/17-combinations/script-injects-rendered-content.wit:6:1: E_UNRESOLVED_REFERENCE: Unresolved reference @chapter
 
 === md (exit 1) ===
-tests/fixtures/17-combinations/script-injects-rendered-content.wit:8:1: E_MISMATCHED_CLOSE: expected inset@ but got chapter@
+tests/fixtures/17-combinations/script-injects-rendered-content.wit:6:1: E_UNRESOLVED_REFERENCE: Unresolved reference @chapter

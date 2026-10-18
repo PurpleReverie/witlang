@@ -1,7 +1,38 @@
 {
-  "error": {
-    "code": "E_MISMATCHED_CLOSE",
-    "message": "expected inset@ but got chapter@"
+  "ast": {
+    "children": [
+      {
+        "content": "\nconst fragment = '@em the lamp had burned untended !!';\nlh.inject('inset', fragment);\n",
+        "inline": false,
+        "kind": "scriptBlock"
+      },
+      {
+        "argsRaw": "title: The Keeper",
+        "body": [
+          {
+            "body": null,
+            "closeStyle": "bare",
+            "inline": true,
+            "kind": "nodeUse",
+            "name": "inset",
+            "params": [],
+            "paramsSource": "none"
+          }
+        ],
+        "closeStyle": "named",
+        "inline": false,
+        "kind": "nodeUse",
+        "name": "chapter",
+        "params": [
+          {
+            "name": "title",
+            "value": "The Keeper"
+          }
+        ],
+        "paramsSource": "parens"
+      }
+    ],
+    "kind": "document"
   },
-  "ok": false
+  "ok": true
 }

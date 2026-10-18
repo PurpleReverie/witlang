@@ -5,7 +5,7 @@
 
 import type { NodeUse, Param } from './ast.js';
 import type { TokenCursor } from './parser-cursor.js';
-import type { NodeOpen } from './tokens.js';
+import type { NodeOpen, Token } from './tokens.js';
 
 // ---------------------------------------------------------------------------
 // Shape detection.
@@ -36,12 +36,20 @@ function atParagraphEnd(cursor: TokenCursor): boolean {
   // W-15: a bare `@name` at end of a def body should self-close. The
   // surrounding closer (`name#` hash-close, `!!`, next def opener) is
   // an implicit paragraph boundary for shape-detection purposes.
+  // C11: so does the close of an enclosing node (`@div\n@bib\ndiv@`) and
+  // the `(end)` / `(else)` of an enclosing statement.
   return tok.kind === 'paragraphBreak' ||
          tok.kind === 'eof' ||
          tok.kind === 'hashClose' ||
          tok.kind === 'bangBang' ||
          tok.kind === 'hashOpen' ||
-         tok.kind === 'additivePrefix';
+         tok.kind === 'additivePrefix' ||
+         tok.kind === 'nodeClose' ||
+         (tok.kind === 'parenStatementOpen' && endsStatement(cursor.peek(1)));
+}
+
+function endsStatement(tok: Token): boolean {
+  return tok.kind === 'keyword' && (tok.name === 'end' || tok.name === 'else');
 }
 
 // ---------------------------------------------------------------------------

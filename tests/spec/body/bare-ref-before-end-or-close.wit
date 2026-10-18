@@ -1,0 +1,9 @@
+#xs: [ a, b ]
+
+(each @xs as i)
+@i
+(end)
+
+@div
+@xs.0
+div@
