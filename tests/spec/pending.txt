@@ -77,5 +77,4 @@ examples/14-iteration                                    # inline loops + @ch.la
 examples/15-references/master                            # def header; ::body::; closeless chapter uses
 examples/16-additive-partials/master                     # + entries as an iterable list (B15); closeless uses
 examples/18-math                                         # display limits munderover (B21); raw-node key: value params (P0-6)
-examples/19-diagrams                                     # raw-node key: value params (P0-6)
 examples/thesis/master                                   # headers, closeless uses, + lists, scripts in node bodies (B14)

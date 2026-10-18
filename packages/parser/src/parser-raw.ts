@@ -30,17 +30,28 @@ export function parseRawNodeUse(cursor: TokenCursor): NodeUse {
 // Parse glued `(key value)` group(s) on a raw node into params. Each group is
 // one param; the first space splits name from value (a value-only group is
 // positional). Enough for metadata like `(engine asciimath)`.
+// Parse glued `(key: value, …)` group(s) on a raw node into params —
+// metadata like `(engine: graphviz)`. A slot without `:` is positional;
+// the 0.2 space form `(engine graphviz)` is still read until removal.
 function parseRawParams(src: string | undefined, loc: Loc): Param[] {
   if (src === undefined || src === '') return [];
   const out: Param[] = [];
   const re = /\(([^)]*)\)/g;
   let m: RegExpExecArray | null;
   while ((m = re.exec(src)) !== null) {
-    const inner = m[1]!.trim();
-    if (inner === '') continue;
-    const sp = inner.indexOf(' ');
-    if (sp === -1) out.push({ name: null, value: inner, loc });
-    else out.push({ name: inner.slice(0, sp), value: inner.slice(sp + 1).trim(), loc });
+    for (const slot of m[1]!.split(',')) {
+      const p = rawSlotToParam(slot.trim(), loc);
+      if (p !== null) out.push(p);
+    }
   }
   return out;
+}
+
+function rawSlotToParam(slot: string, loc: Loc): Param | null {
+  if (slot === '') return null;
+  const colon = /^([A-Za-z][\w-]*)\s*:\s*(.*)$/.exec(slot);
+  if (colon) return { name: colon[1]!, value: colon[2]!.trim(), loc };
+  const sp = slot.indexOf(' ');
+  if (sp === -1) return { name: null, value: slot, loc };
+  return { name: slot.slice(0, sp), value: slot.slice(sp + 1).trim(), loc };
 }
