@@ -69,7 +69,8 @@ export function lex(
 
 // Core names, every `#name` defined at a line start here, and `extra`.
 function knownNames(src: string, extra: Iterable<string>): Set<string> {
-  const names = new Set<string>([...CORE_VOCAB_NAMES, ...extra]);
+  // `node` is the opaque pass-through (`@node(type: footnote) … node@`).
+  const names = new Set<string>([...CORE_VOCAB_NAMES, 'node', ...extra]);
   for (const m of src.matchAll(/^[ \t]*\+?#([A-Za-z][\w-]*)/gm)) names.add(m[1]!);
   return names;
 }

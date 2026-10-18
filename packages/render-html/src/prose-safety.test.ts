@@ -291,3 +291,19 @@ describe('a comment or prose line right above a block use', () => {
     expect(onePara('the text\n@em word em@\nmore')).toBe('<p>the text <em>word</em> more</p>');
   });
 });
+
+describe('@node in a sentence', () => {
+  it('attaches to a word and renders inline', () => {
+    expect(onePara('Days@node(type: footnote) a note node@ later.'))
+      .toBe('<p>Days<span data-type="footnote">a note</span> later.</p>');
+  });
+
+  it('opens the parenthesis form', () => {
+    expect(onePara('A (node(type: term) word node) here.'))
+      .toBe('<p>A <span data-type="term">word</span> here.</p>');
+  });
+
+  it('leaves an address at node alone', () => {
+    expect(onePara('Mail ops@node.example.com today.')).toBe('<p>Mail ops@node.example.com today.</p>');
+  });
+});

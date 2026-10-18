@@ -31,10 +31,12 @@ function renderOpaque(use: NodeUse, renderBody: BodyRenderer): string {
   if (type !== undefined && isCoreVocabName(type)) {
     return renderCoreElement(type, use, renderBody);
   }
-  // Unknown type → emit a generic div carrying every param as data-*.
+  // Unknown type → a generic element carrying every param as data-*: a
+  // span inside a sentence, a div on its own.
   const attrs = passThroughAttrs(use.params);
-  const body = renderBody(use);
-  return `<div${attrs}>${body}</div>`;
+  const tag = use.inline ? 'span' : 'div';
+  const body = use.inline ? flattenInline(renderBody(use)) : renderBody(use);
+  return `<${tag}${attrs}>${body}</${tag}>`;
 }
 
 function passThroughAttrs(params: readonly Param[]): string {
@@ -95,6 +97,10 @@ const INLINE_CONTEXT_TAGS = new Set<string>([
 // lines separated by a blank line, not <p> elements inside it.
 function preText(body: string): string {
   return body.trim().replace(/^<p>/, '').replace(/<\/p>$/, '').replace(/<\/p>\s*<p>/g, '\n\n');
+}
+
+function flattenInline(body: string): string {
+  return singleParagraph(body) ?? body.trim();
 }
 
 function flattenIfInline(tag: string, body: string): string {
