@@ -1,7 +1,835 @@
 {
-  "error": {
-    "code": "E_MALFORMED_STATEMENT",
-    "message": "a condition cannot test a capture (`::name::`) yet — test a data path like `@x.y`"
+  "ast": {
+    "children": [
+      {
+        "inline": false,
+        "kind": "comment",
+        "text": "quarterly report — data-driven sections, metrics against targets, status flips a watermark."
+      },
+      {
+        "kind": "dataDef",
+        "name": "report",
+        "value": {
+          "fields": [
+            {
+              "key": "title",
+              "value": {
+                "kind": "stringValue",
+                "value": "Q3 Operations Review"
+              }
+            },
+            {
+              "key": "author",
+              "value": {
+                "kind": "stringValue",
+                "value": "Mara Finch"
+              }
+            },
+            {
+              "key": "department",
+              "value": {
+                "kind": "stringValue",
+                "value": "Coastal Infrastructure"
+              }
+            },
+            {
+              "key": "quarter",
+              "value": {
+                "kind": "stringValue",
+                "value": "Q3 2024"
+              }
+            },
+            {
+              "key": "status",
+              "value": {
+                "kind": "stringValue",
+                "value": "final"
+              }
+            }
+          ],
+          "kind": "record"
+        }
+      },
+      {
+        "kind": "dataDef",
+        "name": "metrics",
+        "value": {
+          "items": [
+            {
+              "fields": [
+                {
+                  "key": "label",
+                  "value": {
+                    "kind": "stringValue",
+                    "value": "Uptime"
+                  }
+                },
+                {
+                  "key": "value",
+                  "value": {
+                    "kind": "stringValue",
+                    "value": "99.2%"
+                  }
+                },
+                {
+                  "key": "target",
+                  "value": {
+                    "kind": "stringValue",
+                    "value": "99.5%"
+                  }
+                },
+                {
+                  "key": "met",
+                  "value": {
+                    "kind": "booleanValue",
+                    "value": false
+                  }
+                }
+              ],
+              "kind": "record"
+            },
+            {
+              "fields": [
+                {
+                  "key": "label",
+                  "value": {
+                    "kind": "stringValue",
+                    "value": "Incidents"
+                  }
+                },
+                {
+                  "key": "value",
+                  "value": {
+                    "kind": "numberValue",
+                    "value": 3
+                  }
+                },
+                {
+                  "key": "target",
+                  "value": {
+                    "kind": "numberValue",
+                    "value": 5
+                  }
+                },
+                {
+                  "key": "met",
+                  "value": {
+                    "kind": "booleanValue",
+                    "value": true
+                  }
+                }
+              ],
+              "kind": "record"
+            },
+            {
+              "fields": [
+                {
+                  "key": "label",
+                  "value": {
+                    "kind": "stringValue",
+                    "value": "Response time"
+                  }
+                },
+                {
+                  "key": "value",
+                  "value": {
+                    "kind": "stringValue",
+                    "value": "12 min"
+                  }
+                },
+                {
+                  "key": "target",
+                  "value": {
+                    "kind": "stringValue",
+                    "value": "15 min"
+                  }
+                },
+                {
+                  "key": "met",
+                  "value": {
+                    "kind": "booleanValue",
+                    "value": true
+                  }
+                }
+              ],
+              "kind": "record"
+            },
+            {
+              "fields": [
+                {
+                  "key": "label",
+                  "value": {
+                    "kind": "stringValue",
+                    "value": "Budget used"
+                  }
+                },
+                {
+                  "key": "value",
+                  "value": {
+                    "kind": "stringValue",
+                    "value": "84%"
+                  }
+                },
+                {
+                  "key": "target",
+                  "value": {
+                    "kind": "stringValue",
+                    "value": "100%"
+                  }
+                },
+                {
+                  "key": "met",
+                  "value": {
+                    "kind": "booleanValue",
+                    "value": true
+                  }
+                }
+              ],
+              "kind": "record"
+            }
+          ],
+          "kind": "collection"
+        }
+      },
+      {
+        "kind": "dataDef",
+        "name": "sites",
+        "value": {
+          "items": [
+            {
+              "fields": [
+                {
+                  "key": "name",
+                  "value": {
+                    "kind": "stringValue",
+                    "value": "Dunmore Head"
+                  }
+                },
+                {
+                  "key": "status",
+                  "value": {
+                    "kind": "stringValue",
+                    "value": "operational"
+                  }
+                },
+                {
+                  "key": "inspected",
+                  "value": {
+                    "kind": "stringValue",
+                    "value": "2024-08-14"
+                  }
+                }
+              ],
+              "kind": "record"
+            },
+            {
+              "fields": [
+                {
+                  "key": "name",
+                  "value": {
+                    "kind": "stringValue",
+                    "value": "Carrick Point"
+                  }
+                },
+                {
+                  "key": "status",
+                  "value": {
+                    "kind": "stringValue",
+                    "value": "maintenance"
+                  }
+                },
+                {
+                  "key": "inspected",
+                  "value": {
+                    "kind": "stringValue",
+                    "value": "2024-09-02"
+                  }
+                }
+              ],
+              "kind": "record"
+            },
+            {
+              "fields": [
+                {
+                  "key": "name",
+                  "value": {
+                    "kind": "stringValue",
+                    "value": "Ines Rock"
+                  }
+                },
+                {
+                  "key": "status",
+                  "value": {
+                    "kind": "stringValue",
+                    "value": "operational"
+                  }
+                },
+                {
+                  "key": "inspected",
+                  "value": {
+                    "kind": "stringValue",
+                    "value": "2024-07-30"
+                  }
+                }
+              ],
+              "kind": "record"
+            }
+          ],
+          "kind": "collection"
+        }
+      },
+      {
+        "inline": false,
+        "kind": "comment",
+        "text": "a metric renders green when it hit target, amber when it didn't"
+      },
+      {
+        "additive": false,
+        "body": [
+          {
+            "body": [
+              {
+                "body": [
+                  {
+                    "children": [
+                      {
+                        "kind": "text",
+                        "value": " "
+                      },
+                      {
+                        "kind": "interpolation",
+                        "name": "label"
+                      },
+                      {
+                        "kind": "text",
+                        "value": " "
+                      }
+                    ],
+                    "kind": "paragraph"
+                  }
+                ],
+                "closeStyle": "named",
+                "inline": false,
+                "kind": "nodeUse",
+                "name": "metriclabel",
+                "params": [],
+                "paramsSource": "none"
+              },
+              {
+                "body": [
+                  {
+                    "children": [
+                      {
+                        "kind": "text",
+                        "value": " "
+                      },
+                      {
+                        "kind": "interpolation",
+                        "name": "value"
+                      },
+                      {
+                        "kind": "text",
+                        "value": " "
+                      }
+                    ],
+                    "kind": "paragraph"
+                  }
+                ],
+                "closeStyle": "named",
+                "inline": false,
+                "kind": "nodeUse",
+                "name": "metricvalue",
+                "params": [],
+                "paramsSource": "none"
+              },
+              {
+                "cond": {
+                  "kind": "comparisonCondition",
+                  "left": {
+                    "capture": true,
+                    "segments": [
+                      "met"
+                    ]
+                  },
+                  "op": "is",
+                  "right": {
+                    "kind": "booleanValue",
+                    "value": true
+                  }
+                },
+                "else": [
+                  {
+                    "body": [
+                      {
+                        "children": [
+                          {
+                            "kind": "text",
+                            "value": " below target — goal "
+                          },
+                          {
+                            "kind": "interpolation",
+                            "name": "target"
+                          },
+                          {
+                            "kind": "text",
+                            "value": " "
+                          }
+                        ],
+                        "kind": "paragraph"
+                      }
+                    ],
+                    "closeStyle": "named",
+                    "inline": false,
+                    "kind": "nodeUse",
+                    "name": "badge",
+                    "params": [
+                      {
+                        "name": "tone",
+                        "value": "warn"
+                      }
+                    ],
+                    "paramsSource": "pipes"
+                  }
+                ],
+                "kind": "ifStatement",
+                "then": [
+                  {
+                    "body": [
+                      {
+                        "children": [
+                          {
+                            "kind": "text",
+                            "value": " on target "
+                          }
+                        ],
+                        "kind": "paragraph"
+                      }
+                    ],
+                    "closeStyle": "named",
+                    "inline": false,
+                    "kind": "nodeUse",
+                    "name": "badge",
+                    "params": [
+                      {
+                        "name": "tone",
+                        "value": "good"
+                      }
+                    ],
+                    "paramsSource": "pipes"
+                  }
+                ]
+              }
+            ],
+            "closeStyle": "named",
+            "inline": false,
+            "kind": "nodeUse",
+            "name": "metriccard",
+            "params": [],
+            "paramsSource": "none"
+          }
+        ],
+        "captures": [
+          "label",
+          "value",
+          "target",
+          "met"
+        ],
+        "kind": "nodeDef",
+        "name": "metric",
+        "shape": "block"
+      },
+      {
+        "body": [
+          {
+            "cond": {
+              "kind": "comparisonCondition",
+              "left": {
+                "segments": [
+                  "report",
+                  "status"
+                ]
+              },
+              "op": "is",
+              "right": {
+                "kind": "stringValue",
+                "value": "draft"
+              }
+            },
+            "kind": "ifStatement",
+            "then": [
+              {
+                "body": [
+                  {
+                    "children": [
+                      {
+                        "kind": "text",
+                        "value": " Draft — not for circulation "
+                      }
+                    ],
+                    "kind": "paragraph"
+                  }
+                ],
+                "closeStyle": "named",
+                "inline": false,
+                "kind": "nodeUse",
+                "name": "watermark",
+                "params": [],
+                "paramsSource": "none"
+              }
+            ]
+          },
+          {
+            "body": [
+              {
+                "children": [
+                  {
+                    "access": [
+                      "title"
+                    ],
+                    "body": null,
+                    "closeStyle": "bare",
+                    "inline": true,
+                    "kind": "nodeUse",
+                    "name": "report",
+                    "params": [],
+                    "paramsSource": "none"
+                  },
+                  {
+                    "access": [
+                      "department"
+                    ],
+                    "body": null,
+                    "closeStyle": "bare",
+                    "inline": true,
+                    "kind": "nodeUse",
+                    "name": "report",
+                    "params": [],
+                    "paramsSource": "none"
+                  },
+                  {
+                    "kind": "text",
+                    "value": " · "
+                  },
+                  {
+                    "access": [
+                      "quarter"
+                    ],
+                    "body": null,
+                    "closeStyle": "bare",
+                    "inline": true,
+                    "kind": "nodeUse",
+                    "name": "report",
+                    "params": [],
+                    "paramsSource": "none"
+                  },
+                  {
+                    "kind": "text",
+                    "value": " Prepared by "
+                  },
+                  {
+                    "access": [
+                      "author"
+                    ],
+                    "body": null,
+                    "closeStyle": "bare",
+                    "inline": true,
+                    "kind": "nodeUse",
+                    "name": "report",
+                    "params": [],
+                    "paramsSource": "none"
+                  }
+                ],
+                "kind": "paragraph"
+              }
+            ],
+            "closeStyle": "named",
+            "inline": false,
+            "kind": "nodeUse",
+            "name": "reportheader",
+            "params": [],
+            "paramsSource": "none"
+          },
+          {
+            "body": [
+              {
+                "children": [
+                  {
+                    "kind": "text",
+                    "value": " Executive summary "
+                  }
+                ],
+                "kind": "paragraph"
+              }
+            ],
+            "closeStyle": "named",
+            "inline": false,
+            "kind": "nodeUse",
+            "name": "h1",
+            "params": [],
+            "paramsSource": "none"
+          },
+          {
+            "children": [
+              {
+                "kind": "text",
+                "value": "Operations held steady through Q3 despite the Carrick Point outage\nin August. Three of four targets were met; uptime fell marginally\nshort owing to the scheduled maintenance window. No safety\nincidents were recorded."
+              }
+            ],
+            "kind": "paragraph"
+          },
+          {
+            "body": [
+              {
+                "children": [
+                  {
+                    "kind": "text",
+                    "value": " Key metrics "
+                  }
+                ],
+                "kind": "paragraph"
+              }
+            ],
+            "closeStyle": "named",
+            "inline": false,
+            "kind": "nodeUse",
+            "name": "h1",
+            "params": [],
+            "paramsSource": "none"
+          },
+          {
+            "body": [
+              {
+                "body": [
+                  {
+                    "kind": "text",
+                    "value": " "
+                  }
+                ],
+                "closeStyle": "named",
+                "inline": false,
+                "kind": "nodeUse",
+                "name": "metric",
+                "params": [
+                  {
+                    "name": "label",
+                    "value": "@m.label"
+                  },
+                  {
+                    "name": "value",
+                    "value": "@m.value"
+                  },
+                  {
+                    "name": "target",
+                    "value": "@m.target"
+                  },
+                  {
+                    "name": "met",
+                    "value": "@m.met"
+                  }
+                ],
+                "paramsSource": "pipes"
+              }
+            ],
+            "collection": {
+              "segments": [
+                "metrics"
+              ]
+            },
+            "itemName": "m",
+            "kind": "eachStatement"
+          },
+          {
+            "body": [
+              {
+                "children": [
+                  {
+                    "kind": "text",
+                    "value": " Site status "
+                  }
+                ],
+                "kind": "paragraph"
+              }
+            ],
+            "closeStyle": "named",
+            "inline": false,
+            "kind": "nodeUse",
+            "name": "h1",
+            "params": [],
+            "paramsSource": "none"
+          },
+          {
+            "body": [
+              {
+                "body": [
+                  {
+                    "body": [
+                      {
+                        "access": [
+                          "name"
+                        ],
+                        "body": null,
+                        "closeStyle": "bare",
+                        "inline": false,
+                        "kind": "nodeUse",
+                        "name": "site",
+                        "params": [],
+                        "paramsSource": "none"
+                      }
+                    ],
+                    "closeStyle": "named",
+                    "inline": false,
+                    "kind": "nodeUse",
+                    "name": "sitename",
+                    "params": [],
+                    "paramsSource": "none"
+                  },
+                  {
+                    "body": [
+                      {
+                        "access": [
+                          "status"
+                        ],
+                        "body": null,
+                        "closeStyle": "bare",
+                        "inline": false,
+                        "kind": "nodeUse",
+                        "name": "site",
+                        "params": [],
+                        "paramsSource": "none"
+                      }
+                    ],
+                    "closeStyle": "named",
+                    "inline": false,
+                    "kind": "nodeUse",
+                    "name": "sitestatus",
+                    "params": [
+                      {
+                        "name": "state",
+                        "value": "@site.status"
+                      }
+                    ],
+                    "paramsSource": "pipes"
+                  },
+                  {
+                    "children": [
+                      {
+                        "kind": "text",
+                        "value": "Last inspected "
+                      },
+                      {
+                        "access": [
+                          "inspected"
+                        ],
+                        "body": null,
+                        "closeStyle": "bare",
+                        "inline": true,
+                        "kind": "nodeUse",
+                        "name": "site",
+                        "params": [],
+                        "paramsSource": "none"
+                      }
+                    ],
+                    "kind": "paragraph"
+                  }
+                ],
+                "closeStyle": "named",
+                "inline": false,
+                "kind": "nodeUse",
+                "name": "siterow",
+                "params": [],
+                "paramsSource": "none"
+              }
+            ],
+            "collection": {
+              "segments": [
+                "sites"
+              ]
+            },
+            "itemName": "site",
+            "kind": "eachStatement"
+          },
+          {
+            "body": [
+              {
+                "children": [
+                  {
+                    "kind": "text",
+                    "value": " Recommendations "
+                  }
+                ],
+                "kind": "paragraph"
+              }
+            ],
+            "closeStyle": "named",
+            "inline": false,
+            "kind": "nodeUse",
+            "name": "h1",
+            "params": [],
+            "paramsSource": "none"
+          },
+          {
+            "body": [
+              {
+                "children": [
+                  {
+                    "kind": "text",
+                    "value": "Bring the Carrick Point lamp replacement forward to Q4 to recover\nthe uptime shortfall before storm season."
+                  }
+                ],
+                "kind": "paragraph"
+              }
+            ],
+            "closeStyle": "named",
+            "inline": false,
+            "kind": "nodeUse",
+            "name": "recommendation",
+            "params": [
+              {
+                "name": "priority",
+                "value": "high"
+              }
+            ],
+            "paramsSource": "pipes"
+          },
+          {
+            "body": [
+              {
+                "children": [
+                  {
+                    "kind": "text",
+                    "value": "Increase inspection frequency at Ines Rock after the long gap\nsince July."
+                  }
+                ],
+                "kind": "paragraph"
+              }
+            ],
+            "closeStyle": "named",
+            "inline": false,
+            "kind": "nodeUse",
+            "name": "recommendation",
+            "params": [
+              {
+                "name": "priority",
+                "value": "medium"
+              }
+            ],
+            "paramsSource": "pipes"
+          }
+        ],
+        "closeStyle": "named",
+        "inline": false,
+        "kind": "nodeUse",
+        "name": "document",
+        "params": [
+          {
+            "name": "title",
+            "value": "@report.title"
+          }
+        ],
+        "paramsSource": "pipes"
+      }
+    ],
+    "kind": "document"
   },
-  "ok": false
+  "ok": true
 }

@@ -1,27 +1,6 @@
 === html (exit 0) ===
-<article class="wit-doc"><p> one, </p>
-<p> two, </p>
-<p> three, </p>
-<p> four, </p>
-<p> five, </p>
-<p> six, </p>
-<p> seven, </p>
-<p> eight, </p>
+<article class="wit-doc"><p> one,  two,  three,  four,  five,  six,  seven,  eight, </p>
 </article>
 
 === md (exit 0) ===
-one,
-
-two,
-
-three,
-
-four,
-
-five,
-
-six,
-
-seven,
-
-eight,
+one, two, three, four, five, six, seven, eight,

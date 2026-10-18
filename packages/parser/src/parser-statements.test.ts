@@ -14,18 +14,29 @@ import type {
   Text,
 } from './ast.js';
 
+// A statement on its own lines is a block; one written inside a line of
+// prose is inline, inside a paragraph. Find the first either way.
+function firstOfKind(src: string, kind: string): unknown {
+  const top = parse(src).children;
+  const nested = top.flatMap((c) => (c.kind === 'paragraph' ? c.children : []));
+  const found = [...top, ...nested].find((c) => c.kind === kind);
+  if (!found) throw new Error(`no ${kind} in document`);
+  return found;
+}
+
+// Inline statements keep their bodies as one paragraph: look inside it.
+function findIn(blocks: readonly { kind: string }[], kind: string): unknown {
+  const nested = blocks.flatMap((b) => (b.kind === 'paragraph'
+    ? (b as unknown as { children: { kind: string }[] }).children : []));
+  return [...blocks, ...nested].find((c) => c.kind === kind);
+}
+
 function firstIf(src: string): IfStatement {
-  const doc = parse(src);
-  const found = doc.children.find((c) => c.kind === 'ifStatement');
-  if (!found) throw new Error('no ifStatement in document');
-  return found as IfStatement;
+  return firstOfKind(src, 'ifStatement') as IfStatement;
 }
 
 function firstEach(src: string): EachStatement {
-  const doc = parse(src);
-  const found = doc.children.find((c) => c.kind === 'eachStatement');
-  if (!found) throw new Error('no eachStatement in document');
-  return found as EachStatement;
+  return firstOfKind(src, 'eachStatement') as EachStatement;
 }
 
 describe('parseIfStatement', () => {
@@ -67,8 +78,7 @@ describe('parseIfStatement', () => {
 
   it('handles nested (if ...) inside the then-branch', () => {
     const node = firstIf('(if @a.x) (if @b.y) inner (end) (end)');
-    const inner = node.then.find((c) => c.kind === 'ifStatement') as
-      IfStatement | undefined;
+    const inner = findIn(node.then, 'ifStatement') as IfStatement | undefined;
     expect(inner).toBeDefined();
     if (inner) {
       const cond = inner.cond as ExistenceCondition;
@@ -103,8 +113,7 @@ describe('parseEachStatement', () => {
     const node = firstEach(
       '(each @decks as deck) (each @deck.hands as hand) @hand (end) (end)',
     );
-    const inner = node.body.find((c) => c.kind === 'eachStatement') as
-      EachStatement | undefined;
+    const inner = findIn(node.body, 'eachStatement') as EachStatement | undefined;
     expect(inner).toBeDefined();
     if (inner) {
       expect(inner.collection.segments).toEqual(['deck', 'hands']);
@@ -116,7 +125,7 @@ describe('parseEachStatement', () => {
     const node = firstEach(
       '(each @hands as item) (if @item.awake is true) hi (end) (end)',
     );
-    const inner = node.body.find((c) => c.kind === 'ifStatement');
+    const inner = findIn(node.body, 'ifStatement');
     expect(inner).toBeDefined();
   });
 

@@ -18,32 +18,38 @@
         }
       },
       {
-        "cond": {
-          "kind": "comparisonCondition",
-          "left": {
-            "segments": [
-              "meter",
-              "value"
-            ]
-          },
-          "op": "is",
-          "right": {
-            "kind": "numberValue",
-            "value": 99
-          }
-        },
-        "kind": "ifStatement",
-        "then": [
+        "children": [
           {
-            "children": [
-              {
-                "kind": "text",
-                "value": " The meter reads full. "
+            "cond": {
+              "kind": "comparisonCondition",
+              "left": {
+                "segments": [
+                  "meter",
+                  "value"
+                ]
+              },
+              "op": "is",
+              "right": {
+                "kind": "numberValue",
+                "value": 99
               }
-            ],
-            "kind": "paragraph"
+            },
+            "inline": true,
+            "kind": "ifStatement",
+            "then": [
+              {
+                "children": [
+                  {
+                    "kind": "text",
+                    "value": " The meter reads full. "
+                  }
+                ],
+                "kind": "paragraph"
+              }
+            ]
           }
-        ]
+        ],
+        "kind": "paragraph"
       }
     ],
     "kind": "document"

@@ -18,43 +18,49 @@
         }
       },
       {
-        "cond": {
-          "kind": "comparisonCondition",
-          "left": {
-            "segments": [
-              "lamp",
-              "flag"
-            ]
-          },
-          "op": "is",
-          "right": {
-            "kind": "booleanValue",
-            "value": true
-          }
-        },
-        "else": [
+        "children": [
           {
-            "children": [
+            "cond": {
+              "kind": "comparisonCondition",
+              "left": {
+                "segments": [
+                  "lamp",
+                  "flag"
+                ]
+              },
+              "op": "is",
+              "right": {
+                "kind": "booleanValue",
+                "value": true
+              }
+            },
+            "else": [
               {
-                "kind": "text",
-                "value": " The lamp was dark. "
+                "children": [
+                  {
+                    "kind": "text",
+                    "value": " The lamp was dark. "
+                  }
+                ],
+                "kind": "paragraph"
               }
             ],
-            "kind": "paragraph"
+            "inline": true,
+            "kind": "ifStatement",
+            "then": [
+              {
+                "children": [
+                  {
+                    "kind": "text",
+                    "value": " The lamp burned. "
+                  }
+                ],
+                "kind": "paragraph"
+              }
+            ]
           }
         ],
-        "kind": "ifStatement",
-        "then": [
-          {
-            "children": [
-              {
-                "kind": "text",
-                "value": " The lamp burned. "
-              }
-            ],
-            "kind": "paragraph"
-          }
-        ]
+        "kind": "paragraph"
       }
     ],
     "kind": "document"

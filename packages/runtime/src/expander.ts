@@ -155,6 +155,10 @@ function expandParagraphToBlocks(p: Paragraph, ctx: ExpandCtx): Block[] {
       emitSplice(expandUse(child as NodeUse, ctx));
       continue;
     }
+    if (child.kind === 'ifStatement' || child.kind === 'eachStatement') {
+      emitSplice(inlineStatementSplice(expandBlock(child as Block, ctx)));
+      continue;
+    }
     for (const i of expandInline(child, ctx)) run.push(i);
   }
   flush();
@@ -520,6 +524,12 @@ function paragraphOrLoneUse(run: Inline[], loc: Loc): Block {
   const only = content.length === 1 ? content[0] : undefined;
   if (only?.kind === 'nodeUse') return { ...(only as NodeUse), inline: false };
   return { kind: 'paragraph', children: run, loc: structuredClone(loc) };
+}
+
+// B7: an inline statement's branch or loop iterations come back as
+// blocks; their paragraphs are this line's content, so splice them in.
+function inlineStatementSplice(blocks: Block[]): Splice {
+  return blocks.flatMap((b): Splice => (b.kind === 'paragraph' ? (b as Paragraph).children : [b]));
 }
 
 // R10: a use spliced in from an inline use's definition (`@a(…) ::label:: a@`

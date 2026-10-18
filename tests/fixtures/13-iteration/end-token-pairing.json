@@ -36,82 +36,79 @@
         }
       },
       {
-        "body": [
+        "children": [
           {
-            "children": [
+            "body": [
               {
-                "kind": "text",
-                "value": " "
-              },
-              {
-                "body": null,
-                "closeStyle": "bare",
-                "inline": true,
-                "kind": "nodeUse",
-                "name": "item",
-                "params": [],
-                "paramsSource": "none"
-              },
-              {
-                "kind": "text",
-                "value": ", "
+                "children": [
+                  {
+                    "kind": "text",
+                    "value": " "
+                  },
+                  {
+                    "body": null,
+                    "closeStyle": "bare",
+                    "inline": true,
+                    "kind": "nodeUse",
+                    "name": "item",
+                    "params": [],
+                    "paramsSource": "none"
+                  },
+                  {
+                    "kind": "text",
+                    "value": ", "
+                  }
+                ],
+                "kind": "paragraph"
               }
             ],
-            "kind": "paragraph"
-          }
-        ],
-        "collection": {
-          "segments": [
-            "watch"
-          ]
-        },
-        "itemName": "item",
-        "kind": "eachStatement"
-      },
-      {
-        "children": [
+            "collection": {
+              "segments": [
+                "watch"
+              ]
+            },
+            "inline": true,
+            "itemName": "item",
+            "kind": "eachStatement"
+          },
           {
             "kind": "text",
             "value": " "
-          }
-        ],
-        "kind": "paragraph"
-      },
-      {
-        "body": [
+          },
           {
-            "children": [
+            "body": [
               {
-                "kind": "text",
-                "value": " "
-              },
-              {
-                "body": null,
-                "closeStyle": "bare",
-                "inline": true,
-                "kind": "nodeUse",
-                "name": "item",
-                "params": [],
-                "paramsSource": "none"
-              },
-              {
-                "kind": "text",
-                "value": ", "
+                "children": [
+                  {
+                    "kind": "text",
+                    "value": " "
+                  },
+                  {
+                    "body": null,
+                    "closeStyle": "bare",
+                    "inline": true,
+                    "kind": "nodeUse",
+                    "name": "item",
+                    "params": [],
+                    "paramsSource": "none"
+                  },
+                  {
+                    "kind": "text",
+                    "value": ", "
+                  }
+                ],
+                "kind": "paragraph"
               }
             ],
-            "kind": "paragraph"
-          }
-        ],
-        "collection": {
-          "segments": [
-            "relief"
-          ]
-        },
-        "itemName": "item",
-        "kind": "eachStatement"
-      },
-      {
-        "children": [
+            "collection": {
+              "segments": [
+                "relief"
+              ]
+            },
+            "inline": true,
+            "itemName": "item",
+            "kind": "eachStatement"
+          },
           {
             "kind": "text",
             "value": " and the deck was full."

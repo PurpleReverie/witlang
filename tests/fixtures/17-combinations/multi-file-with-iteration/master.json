@@ -6,56 +6,62 @@
         "path": "./hands.wit"
       },
       {
-        "body": [
+        "children": [
           {
-            "children": [
+            "body": [
               {
-                "kind": "text",
-                "value": " "
-              },
-              {
-                "access": [
-                  "name"
+                "children": [
+                  {
+                    "kind": "text",
+                    "value": " "
+                  },
+                  {
+                    "access": [
+                      "name"
+                    ],
+                    "body": null,
+                    "closeStyle": "bare",
+                    "inline": true,
+                    "kind": "nodeUse",
+                    "name": "hand",
+                    "params": [],
+                    "paramsSource": "none"
+                  },
+                  {
+                    "kind": "text",
+                    "value": " signed at "
+                  },
+                  {
+                    "access": [
+                      "hour"
+                    ],
+                    "body": null,
+                    "closeStyle": "bare",
+                    "inline": true,
+                    "kind": "nodeUse",
+                    "name": "hand",
+                    "params": [],
+                    "paramsSource": "none"
+                  },
+                  {
+                    "kind": "text",
+                    "value": ". "
+                  }
                 ],
-                "body": null,
-                "closeStyle": "bare",
-                "inline": true,
-                "kind": "nodeUse",
-                "name": "hand",
-                "params": [],
-                "paramsSource": "none"
-              },
-              {
-                "kind": "text",
-                "value": " signed at "
-              },
-              {
-                "access": [
-                  "hour"
-                ],
-                "body": null,
-                "closeStyle": "bare",
-                "inline": true,
-                "kind": "nodeUse",
-                "name": "hand",
-                "params": [],
-                "paramsSource": "none"
-              },
-              {
-                "kind": "text",
-                "value": ". "
+                "kind": "paragraph"
               }
             ],
-            "kind": "paragraph"
+            "collection": {
+              "segments": [
+                "hands"
+              ]
+            },
+            "inline": true,
+            "itemName": "hand",
+            "kind": "eachStatement"
           }
         ],
-        "collection": {
-          "segments": [
-            "hands"
-          ]
-        },
-        "itemName": "hand",
-        "kind": "eachStatement"
+        "kind": "paragraph"
       }
     ],
     "kind": "document"

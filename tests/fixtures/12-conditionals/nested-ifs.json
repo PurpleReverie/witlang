@@ -25,64 +25,66 @@
         }
       },
       {
-        "cond": {
-          "kind": "existenceCondition",
-          "path": {
-            "segments": [
-              "lamp",
-              "lit"
-            ]
-          }
-        },
-        "kind": "ifStatement",
-        "then": [
-          {
-            "children": [
-              {
-                "kind": "text",
-                "value": " "
-              }
-            ],
-            "kind": "paragraph"
-          },
+        "children": [
           {
             "cond": {
-              "kind": "comparisonCondition",
-              "left": {
+              "kind": "existenceCondition",
+              "path": {
                 "segments": [
                   "lamp",
-                  "oil"
+                  "lit"
                 ]
-              },
-              "op": "is",
-              "right": {
-                "kind": "stringValue",
-                "value": "full"
               }
             },
+            "inline": true,
             "kind": "ifStatement",
             "then": [
               {
                 "children": [
                   {
                     "kind": "text",
-                    "value": " The lamp will last the night. "
+                    "value": " "
+                  },
+                  {
+                    "cond": {
+                      "kind": "comparisonCondition",
+                      "left": {
+                        "segments": [
+                          "lamp",
+                          "oil"
+                        ]
+                      },
+                      "op": "is",
+                      "right": {
+                        "kind": "stringValue",
+                        "value": "full"
+                      }
+                    },
+                    "inline": true,
+                    "kind": "ifStatement",
+                    "then": [
+                      {
+                        "children": [
+                          {
+                            "kind": "text",
+                            "value": " The lamp will last the night. "
+                          }
+                        ],
+                        "kind": "paragraph"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "text",
+                    "value": " "
                   }
                 ],
                 "kind": "paragraph"
               }
             ]
-          },
-          {
-            "children": [
-              {
-                "kind": "text",
-                "value": " "
-              }
-            ],
-            "kind": "paragraph"
           }
-        ]
+        ],
+        "kind": "paragraph"
       }
     ],
     "kind": "document"

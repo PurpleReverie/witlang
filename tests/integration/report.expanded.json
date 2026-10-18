@@ -1,8 +1,8 @@
 {
   "error": {
-    "code": "E_MALFORMED_STATEMENT",
-    "message": "a condition cannot test a capture (`::name::`) yet — test a data path like `@x.y`"
+    "code": "E_UNRESOLVED_REFERENCE",
+    "message": "Unresolved reference @metriccard"
   },
   "ok": false,
-  "stage": "parse"
+  "stage": "resolve"
 }

@@ -63,52 +63,69 @@
         }
       },
       {
-        "body": [
-          {
-            "children": [
-              {
-                "kind": "text",
-                "value": " The "
-              },
-              {
-                "access": [
-                  "name"
-                ],
-                "body": null,
-                "closeStyle": "bare",
-                "inline": true,
-                "kind": "nodeUse",
-                "name": "deck",
-                "params": [],
-                "paramsSource": "none"
-              },
-              {
-                "kind": "text",
-                "value": " deck held "
-              }
-            ],
-            "kind": "paragraph"
-          },
+        "children": [
           {
             "body": [
               {
                 "children": [
                   {
                     "kind": "text",
-                    "value": " "
+                    "value": " The "
                   },
                   {
+                    "access": [
+                      "name"
+                    ],
                     "body": null,
                     "closeStyle": "bare",
                     "inline": true,
                     "kind": "nodeUse",
-                    "name": "hand",
+                    "name": "deck",
                     "params": [],
                     "paramsSource": "none"
                   },
                   {
                     "kind": "text",
-                    "value": ", "
+                    "value": " deck held "
+                  },
+                  {
+                    "body": [
+                      {
+                        "children": [
+                          {
+                            "kind": "text",
+                            "value": " "
+                          },
+                          {
+                            "body": null,
+                            "closeStyle": "bare",
+                            "inline": true,
+                            "kind": "nodeUse",
+                            "name": "hand",
+                            "params": [],
+                            "paramsSource": "none"
+                          },
+                          {
+                            "kind": "text",
+                            "value": ", "
+                          }
+                        ],
+                        "kind": "paragraph"
+                      }
+                    ],
+                    "collection": {
+                      "segments": [
+                        "deck",
+                        "hands"
+                      ]
+                    },
+                    "inline": true,
+                    "itemName": "hand",
+                    "kind": "eachStatement"
+                  },
+                  {
+                    "kind": "text",
+                    "value": " and stood ready. "
                   }
                 ],
                 "kind": "paragraph"
@@ -116,30 +133,15 @@
             ],
             "collection": {
               "segments": [
-                "deck",
-                "hands"
+                "decks"
               ]
             },
-            "itemName": "hand",
+            "inline": true,
+            "itemName": "deck",
             "kind": "eachStatement"
-          },
-          {
-            "children": [
-              {
-                "kind": "text",
-                "value": " and stood ready. "
-              }
-            ],
-            "kind": "paragraph"
           }
         ],
-        "collection": {
-          "segments": [
-            "decks"
-          ]
-        },
-        "itemName": "deck",
-        "kind": "eachStatement"
+        "kind": "paragraph"
       }
     ],
     "kind": "document"

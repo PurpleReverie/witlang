@@ -54,11 +54,15 @@ function walkNode(
 }
 
 interface IfLike {
+  cond?: { path?: { segments: string[]; capture?: boolean }; left?: { segments: string[]; capture?: boolean } };
   then: Block[];
   else?: Block[];
 }
 
+// A condition on a capture (`(if ::met::)`) names a parameter too.
 function walkIf(node: IfLike, seen: Set<string>, out: string[]): void {
+  const subject = node.cond?.path ?? node.cond?.left;
+  if (subject?.capture === true) addName(subject.segments[0]!, seen, out);
   walkChildren(node.then, seen, out);
   if (node.else !== undefined) walkChildren(node.else, seen, out);
 }

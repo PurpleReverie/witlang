@@ -18,38 +18,44 @@
         }
       },
       {
-        "cond": {
-          "kind": "existenceCondition",
-          "path": {
-            "segments": [
-              "lamp",
-              "flag"
+        "children": [
+          {
+            "cond": {
+              "kind": "existenceCondition",
+              "path": {
+                "segments": [
+                  "lamp",
+                  "flag"
+                ]
+              }
+            },
+            "else": [
+              {
+                "children": [
+                  {
+                    "kind": "text",
+                    "value": " "
+                  }
+                ],
+                "kind": "paragraph"
+              }
+            ],
+            "inline": true,
+            "kind": "ifStatement",
+            "then": [
+              {
+                "children": [
+                  {
+                    "kind": "text",
+                    "value": " The lamp burned. "
+                  }
+                ],
+                "kind": "paragraph"
+              }
             ]
           }
-        },
-        "else": [
-          {
-            "children": [
-              {
-                "kind": "text",
-                "value": " "
-              }
-            ],
-            "kind": "paragraph"
-          }
         ],
-        "kind": "ifStatement",
-        "then": [
-          {
-            "children": [
-              {
-                "kind": "text",
-                "value": " The lamp burned. "
-              }
-            ],
-            "kind": "paragraph"
-          }
-        ]
+        "kind": "paragraph"
       }
     ],
     "kind": "document"

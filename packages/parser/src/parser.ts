@@ -103,9 +103,20 @@ function parseBlock(cursor: TokenCursor): Block | null {
   if (tok.kind === 'nodeOpen' && isBlockBodiedOpen(cursor)) {
     return parseUseBlock(cursor);
   }
-  if (isStatementStart(cursor)) return parseStatementBlock(cursor);
+  if (isStatementStart(cursor) && headerEndsLine(cursor)) return parseStatementBlock(cursor);
   if (isStandaloneComment(cursor)) return parseStandaloneComment(cursor);
   return parseParagraph(cursor);
+}
+
+// A statement is a block only when its header ends its line — `(if @x)`
+// with the body below. `(if @draft)Draft.(end)` on one line is inline
+// prose and parses as part of a paragraph.
+function headerEndsLine(cursor: TokenCursor): boolean {
+  for (let i = 0; ; i += 1) {
+    const t = cursor.peek(i);
+    if (t.kind === 'eof' || t.kind === 'paragraphBreak') return true;
+    if (t.kind === 'parenClose') return endsLine(cursor.source(), t.loc.offset + t.loc.length);
+  }
 }
 
 function isBlockLevelScript(cursor: TokenCursor): boolean {

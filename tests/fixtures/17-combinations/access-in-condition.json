@@ -18,32 +18,38 @@
         }
       },
       {
-        "cond": {
-          "kind": "comparisonCondition",
-          "left": {
-            "segments": [
-              "book",
-              "status"
-            ]
-          },
-          "op": "is",
-          "right": {
-            "kind": "stringValue",
-            "value": "draft"
-          }
-        },
-        "kind": "ifStatement",
-        "then": [
+        "children": [
           {
-            "children": [
-              {
-                "kind": "text",
-                "value": " The book is unfinished. "
+            "cond": {
+              "kind": "comparisonCondition",
+              "left": {
+                "segments": [
+                  "book",
+                  "status"
+                ]
+              },
+              "op": "is",
+              "right": {
+                "kind": "stringValue",
+                "value": "draft"
               }
-            ],
-            "kind": "paragraph"
+            },
+            "inline": true,
+            "kind": "ifStatement",
+            "then": [
+              {
+                "children": [
+                  {
+                    "kind": "text",
+                    "value": " The book is unfinished. "
+                  }
+                ],
+                "kind": "paragraph"
+              }
+            ]
           }
-        ]
+        ],
+        "kind": "paragraph"
       }
     ],
     "kind": "document"

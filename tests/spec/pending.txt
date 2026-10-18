@@ -3,7 +3,6 @@
 # Ids: `tests/spec/<path without .wit>` or `spec.md › <heading> #<n>`.
 
 
-spec.md › Parameters #4                                  # glued statement after a reference
 spec.md › Attaching a node to a word #1                  # A14 glue to a word
 spec.md › Value-block use #1                             # @x(...): ... !! use form
 spec.md › Single-line and value-block definitions #3     # E_CONDITIONAL_DEFINITION (C15)
@@ -24,7 +23,6 @@ spec.md › Worked example #1                              # header, positional,
 # 0.3 counterparts of the frozen old-syntax fixtures
 tests/spec/body/form-fill-use-is-prose                   # ::body:: slot; form-fill uses removed
 tests/spec/body/scatter-is-prose                         # ::body::; colon-scatter removed
-tests/spec/params/flag-is-true                           # def header; captures in conditions (B12)
 tests/spec/params/pipe-capture-list-removed              # E_PIPE_SYNTAX_REMOVED
 tests/spec/params/record-arg-call-removed                # E_REMOVED_SYNTAX
 

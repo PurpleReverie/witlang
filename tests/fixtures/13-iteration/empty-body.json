@@ -23,24 +23,30 @@
         }
       },
       {
-        "body": [
+        "children": [
           {
-            "children": [
+            "body": [
               {
-                "kind": "text",
-                "value": " "
+                "children": [
+                  {
+                    "kind": "text",
+                    "value": " "
+                  }
+                ],
+                "kind": "paragraph"
               }
             ],
-            "kind": "paragraph"
+            "collection": {
+              "segments": [
+                "themes"
+              ]
+            },
+            "inline": true,
+            "itemName": "item",
+            "kind": "eachStatement"
           }
         ],
-        "collection": {
-          "segments": [
-            "themes"
-          ]
-        },
-        "itemName": "item",
-        "kind": "eachStatement"
+        "kind": "paragraph"
       }
     ],
     "kind": "document"

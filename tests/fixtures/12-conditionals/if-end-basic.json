@@ -18,32 +18,38 @@
         }
       },
       {
-        "cond": {
-          "kind": "comparisonCondition",
-          "left": {
-            "segments": [
-              "lamp",
-              "flag"
-            ]
-          },
-          "op": "is",
-          "right": {
-            "kind": "booleanValue",
-            "value": true
-          }
-        },
-        "kind": "ifStatement",
-        "then": [
+        "children": [
           {
-            "children": [
-              {
-                "kind": "text",
-                "value": " The lamp burned through the watch. "
+            "cond": {
+              "kind": "comparisonCondition",
+              "left": {
+                "segments": [
+                  "lamp",
+                  "flag"
+                ]
+              },
+              "op": "is",
+              "right": {
+                "kind": "booleanValue",
+                "value": true
               }
-            ],
-            "kind": "paragraph"
+            },
+            "inline": true,
+            "kind": "ifStatement",
+            "then": [
+              {
+                "children": [
+                  {
+                    "kind": "text",
+                    "value": " The lamp burned through the watch. "
+                  }
+                ],
+                "kind": "paragraph"
+              }
+            ]
           }
-        ]
+        ],
+        "kind": "paragraph"
       }
     ],
     "kind": "document"

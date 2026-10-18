@@ -97,52 +97,53 @@
                     "name": "post",
                     "params": [],
                     "paramsSource": "none"
-                  }
-                ],
-                "kind": "paragraph"
-              },
-              {
-                "body": [
+                  },
                   {
-                    "children": [
+                    "body": [
                       {
-                        "body": null,
-                        "closeStyle": "bare",
-                        "inline": true,
-                        "kind": "nodeUse",
-                        "name": "tag",
-                        "params": [],
-                        "paramsSource": "none"
-                      },
-                      {
-                        "kind": "text",
-                        "value": " "
-                      },
-                      {
-                        "body": [
+                        "children": [
+                          {
+                            "body": null,
+                            "closeStyle": "bare",
+                            "inline": true,
+                            "kind": "nodeUse",
+                            "name": "tag",
+                            "params": [],
+                            "paramsSource": "none"
+                          },
                           {
                             "kind": "text",
                             "value": " "
+                          },
+                          {
+                            "body": [
+                              {
+                                "kind": "text",
+                                "value": " "
+                              }
+                            ],
+                            "closeStyle": "named",
+                            "inline": true,
+                            "kind": "nodeUse",
+                            "name": "tag",
+                            "params": [],
+                            "paramsSource": "none"
                           }
                         ],
-                        "closeStyle": "named",
-                        "inline": true,
-                        "kind": "nodeUse",
-                        "name": "tag",
-                        "params": [],
-                        "paramsSource": "none"
+                        "kind": "paragraph"
                       }
                     ],
-                    "kind": "paragraph"
+                    "collection": {
+                      "segments": [
+                        "tags"
+                      ]
+                    },
+                    "inline": true,
+                    "itemName": "tag",
+                    "kind": "eachStatement"
                   }
                 ],
-                "collection": {
-                  "segments": [
-                    "tags"
-                  ]
-                },
-                "itemName": "tag",
-                "kind": "eachStatement"
+                "kind": "paragraph"
               }
             ],
             "closeStyle": "named",

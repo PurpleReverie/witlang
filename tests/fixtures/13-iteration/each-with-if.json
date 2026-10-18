@@ -49,33 +49,9 @@
         }
       },
       {
-        "body": [
+        "children": [
           {
-            "children": [
-              {
-                "kind": "text",
-                "value": " "
-              }
-            ],
-            "kind": "paragraph"
-          },
-          {
-            "cond": {
-              "kind": "comparisonCondition",
-              "left": {
-                "segments": [
-                  "item",
-                  "awake"
-                ]
-              },
-              "op": "is",
-              "right": {
-                "kind": "booleanValue",
-                "value": true
-              }
-            },
-            "kind": "ifStatement",
-            "then": [
+            "body": [
               {
                 "children": [
                   {
@@ -83,43 +59,69 @@
                     "value": " "
                   },
                   {
-                    "access": [
-                      "name"
-                    ],
-                    "body": null,
-                    "closeStyle": "bare",
+                    "cond": {
+                      "kind": "comparisonCondition",
+                      "left": {
+                        "segments": [
+                          "item",
+                          "awake"
+                        ]
+                      },
+                      "op": "is",
+                      "right": {
+                        "kind": "booleanValue",
+                        "value": true
+                      }
+                    },
                     "inline": true,
-                    "kind": "nodeUse",
-                    "name": "item",
-                    "params": [],
-                    "paramsSource": "none"
+                    "kind": "ifStatement",
+                    "then": [
+                      {
+                        "children": [
+                          {
+                            "kind": "text",
+                            "value": " "
+                          },
+                          {
+                            "access": [
+                              "name"
+                            ],
+                            "body": null,
+                            "closeStyle": "bare",
+                            "inline": true,
+                            "kind": "nodeUse",
+                            "name": "item",
+                            "params": [],
+                            "paramsSource": "none"
+                          },
+                          {
+                            "kind": "text",
+                            "value": " kept the watch. "
+                          }
+                        ],
+                        "kind": "paragraph"
+                      }
+                    ]
                   },
                   {
                     "kind": "text",
-                    "value": " kept the watch. "
+                    "value": " "
                   }
                 ],
                 "kind": "paragraph"
               }
-            ]
-          },
-          {
-            "children": [
-              {
-                "kind": "text",
-                "value": " "
-              }
             ],
-            "kind": "paragraph"
+            "collection": {
+              "segments": [
+                "hands"
+              ]
+            },
+            "inline": true,
+            "itemName": "item",
+            "kind": "eachStatement"
           }
         ],
-        "collection": {
-          "segments": [
-            "hands"
-          ]
-        },
-        "itemName": "item",
-        "kind": "eachStatement"
+        "kind": "paragraph"
       }
     ],
     "kind": "document"

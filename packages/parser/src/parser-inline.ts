@@ -28,10 +28,18 @@ import {
   parseScriptCall,
 } from './parser-script.js';
 import { TokenCursor } from './parser-cursor.js';
+import {
+  isStatementStart,
+  parseStatementAfterParen,
+  type BlockStopFn,
+} from './parser-statements.js';
 import type {
+  Block,
   Bold,
   BodySlot,
   Comment,
+  EachStatement,
+  IfStatement,
   Inline,
   Interpolation,
   Italic,
@@ -109,6 +117,9 @@ function isParagraphBoundary(tok: Token): boolean {
 
 function parseOneInline(cursor: TokenCursor): Inline | null {
   const tok = cursor.current();
+  if (tok.kind === 'parenStatementOpen' && isStatementStart(cursor)) {
+    return parseInlineStatement(cursor);
+  }
   if (isInlineStop(tok.kind)) return null;
   if (tok.kind === 'textRun') return takeText(cursor);
   if (tok.kind === 'emphasisOpen') return takeEmphasisOrLiteral(cursor);
@@ -126,6 +137,24 @@ function parseOneInline(cursor: TokenCursor): Inline | null {
   if (tok.kind === 'interpolationOpen') return takeInterpolation(cursor);
   if (tok.kind === 'bodySlotMarker') return takeBodySlot(cursor);
   return fallbackText(cursor);
+}
+
+// B7: a statement inside a line of prose is inline — its bodies are the
+// inline content up to `(else)` / `(end)`, one paragraph each.
+function parseInlineStatement(cursor: TokenCursor): IfStatement | EachStatement {
+  const stmt = parseStatementAfterParen(cursor, { parseBlocks: inlineBody });
+  return { ...stmt, inline: true };
+}
+
+function inlineBody(cursor: TokenCursor, stop: BlockStopFn): Block[] {
+  const start = cursor.current().loc;
+  const out: Inline[] = [];
+  while (!cursor.isAtEnd() && !stop(cursor) && !isParagraphBoundary(cursor.current())) {
+    const inline = parseOneInline(cursor);
+    if (inline === null) break;
+    out.push(inline);
+  }
+  return out.length === 0 ? [] : [{ kind: 'paragraph', children: out, loc: start }];
 }
 
 function isInlineStop(kind: string): boolean {

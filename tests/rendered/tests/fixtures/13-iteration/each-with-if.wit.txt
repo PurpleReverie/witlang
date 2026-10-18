@@ -1,5 +1,5 @@
 === html (exit 0) ===
-<article class="wit-doc"><p> Marlow kept the watch. </p>
+<article class="wit-doc"><p>  Marlow kept the watch.    </p>
 </article>
 
 === md (exit 0) ===

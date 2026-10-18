@@ -255,6 +255,8 @@ function makeComparisonCondition(
 
 function parseAccessPath(cursor: TokenCursor): AccessPath {
   const open = cursor.current();
+  const capture = captureSubject(cursor);
+  if (capture !== null) return capture;
   if (open.kind !== 'nodeOpen') return emptyAccessPath(open.loc);
   cursor.advance();
   const segments: string[] = [open.name];
@@ -268,6 +270,17 @@ function parseAccessPath(cursor: TokenCursor): AccessPath {
     endLoc = seg.loc;
   }
   return { segments, loc: spanLoc(open.loc, endLoc) };
+}
+
+// `(if ::met:: …)` — inside a statement header the lexer leaves `::met::`
+// as text. Consume it as a capture subject when it is the whole text run.
+function captureSubject(cursor: TokenCursor): AccessPath | null {
+  const tok = cursor.current();
+  if (tok.kind !== 'textRun') return null;
+  const m = /^[ \t]*::([A-Za-z_][\w-]*)::[ \t]*$/.exec(tok.value);
+  if (m === null) return null;
+  cursor.advance();
+  return { segments: [m[1]!], capture: true, loc: tok.loc };
 }
 
 function emptyAccessPath(loc: Loc): AccessPath {

@@ -22,6 +22,9 @@ export interface Param extends HasLoc {
 export interface AccessPath extends HasLoc {
   // Dotted access like `foo.bar.baz`.
   segments: string[];
+  // `::name::` — a definition parameter, decided when the definition is
+  // expanded (`(if ::met::)`). `segments` is then `[name]`.
+  capture?: boolean;
 }
 
 // ---------------------------------------------------------------------------
@@ -187,11 +190,14 @@ export interface ReferenceDirective extends HasLoc {
   path: string;
 }
 
+// A statement written inside a line of prose (`By (each @a as x)@x(end).`)
+// is `inline`: its bodies are one paragraph each, spliced into the line.
 export interface IfStatement extends HasLoc {
   kind: 'ifStatement';
   cond: Condition;
   then: Block[];
   else?: Block[];
+  inline?: boolean;
 }
 
 export interface EachStatement extends HasLoc {
@@ -199,6 +205,7 @@ export interface EachStatement extends HasLoc {
   collection: AccessPath;
   itemName: string;
   body: Block[];
+  inline?: boolean;
 }
 
 export interface ScriptBlock extends HasLoc {
@@ -226,7 +233,9 @@ export type Inline =
   | NodeUse
   | ScriptCall
   | ScriptBlock
-  | Comment;
+  | Comment
+  | IfStatement
+  | EachStatement;
 
 export type Block =
   | Paragraph

@@ -1,12 +1,6 @@
 === html (exit 0) ===
-<article class="wit-doc"><p> The watch returned to attention. </p>
-<p> The watch returned to perception. </p>
-<p> The watch returned to failure. </p>
+<article class="wit-doc"><p> The watch returned to attention.  The watch returned to perception.  The watch returned to failure. </p>
 </article>
 
 === md (exit 0) ===
-The watch returned to attention.
-
-The watch returned to perception.
-
-The watch returned to failure.
+The watch returned to attention. The watch returned to perception. The watch returned to failure.

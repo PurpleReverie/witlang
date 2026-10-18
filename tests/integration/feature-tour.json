@@ -928,133 +928,157 @@
         "text": "---------------------------------------------------------------------"
       },
       {
-        "cond": {
-          "kind": "existenceCondition",
-          "path": {
-            "segments": [
-              "name"
-            ]
-          }
-        },
-        "kind": "ifStatement",
-        "then": [
+        "children": [
           {
-            "children": [
-              {
-                "kind": "text",
-                "value": " The name is set: "
-              },
-              {
-                "body": null,
-                "closeStyle": "bare",
-                "inline": true,
-                "kind": "nodeUse",
-                "name": "name",
-                "params": [],
-                "paramsSource": "none"
-              },
-              {
-                "kind": "text",
-                "value": ". "
+            "cond": {
+              "kind": "existenceCondition",
+              "path": {
+                "segments": [
+                  "name"
+                ]
               }
-            ],
-            "kind": "paragraph"
-          }
-        ]
-      },
-      {
-        "cond": {
-          "kind": "comparisonCondition",
-          "left": {
-            "segments": [
-              "person",
-              "age"
+            },
+            "inline": true,
+            "kind": "ifStatement",
+            "then": [
+              {
+                "children": [
+                  {
+                    "kind": "text",
+                    "value": " The name is set: "
+                  },
+                  {
+                    "body": null,
+                    "closeStyle": "bare",
+                    "inline": true,
+                    "kind": "nodeUse",
+                    "name": "name",
+                    "params": [],
+                    "paramsSource": "none"
+                  },
+                  {
+                    "kind": "text",
+                    "value": ". "
+                  }
+                ],
+                "kind": "paragraph"
+              }
             ]
-          },
-          "op": "is",
-          "right": {
-            "kind": "numberValue",
-            "value": 31
-          }
-        },
-        "else": [
-          {
-            "children": [
-              {
-                "kind": "text",
-                "value": " Not thirty-one. "
-              }
-            ],
-            "kind": "paragraph"
           }
         ],
-        "kind": "ifStatement",
-        "then": [
-          {
-            "children": [
-              {
-                "kind": "text",
-                "value": " Thirty-one. "
-              }
-            ],
-            "kind": "paragraph"
-          }
-        ]
+        "kind": "paragraph"
       },
       {
-        "cond": {
-          "kind": "comparisonCondition",
-          "left": {
-            "segments": [
-              "flags",
-              "enabled"
-            ]
-          },
-          "op": "is",
-          "right": {
-            "kind": "booleanValue",
-            "value": true
-          }
-        },
-        "kind": "ifStatement",
-        "then": [
+        "children": [
           {
-            "children": [
+            "cond": {
+              "kind": "comparisonCondition",
+              "left": {
+                "segments": [
+                  "person",
+                  "age"
+                ]
+              },
+              "op": "is",
+              "right": {
+                "kind": "numberValue",
+                "value": 31
+              }
+            },
+            "else": [
               {
-                "kind": "text",
-                "value": " Enabled flag is on. "
+                "children": [
+                  {
+                    "kind": "text",
+                    "value": " Not thirty-one. "
+                  }
+                ],
+                "kind": "paragraph"
               }
             ],
-            "kind": "paragraph"
+            "inline": true,
+            "kind": "ifStatement",
+            "then": [
+              {
+                "children": [
+                  {
+                    "kind": "text",
+                    "value": " Thirty-one. "
+                  }
+                ],
+                "kind": "paragraph"
+              }
+            ]
           }
-        ]
+        ],
+        "kind": "paragraph"
       },
       {
-        "cond": {
-          "kind": "comparisonCondition",
-          "left": {
-            "segments": [
-              "flags",
-              "optional"
-            ]
-          },
-          "op": "is",
-          "right": {
-            "kind": "nullValue"
-          }
-        },
-        "kind": "ifStatement",
-        "then": [
+        "children": [
           {
-            "children": [
-              {
-                "kind": "text",
-                "value": " Optional value is unset. "
+            "cond": {
+              "kind": "comparisonCondition",
+              "left": {
+                "segments": [
+                  "flags",
+                  "enabled"
+                ]
+              },
+              "op": "is",
+              "right": {
+                "kind": "booleanValue",
+                "value": true
               }
-            ],
-            "kind": "paragraph"
+            },
+            "inline": true,
+            "kind": "ifStatement",
+            "then": [
+              {
+                "children": [
+                  {
+                    "kind": "text",
+                    "value": " Enabled flag is on. "
+                  }
+                ],
+                "kind": "paragraph"
+              }
+            ]
           }
-        ]
+        ],
+        "kind": "paragraph"
+      },
+      {
+        "children": [
+          {
+            "cond": {
+              "kind": "comparisonCondition",
+              "left": {
+                "segments": [
+                  "flags",
+                  "optional"
+                ]
+              },
+              "op": "is",
+              "right": {
+                "kind": "nullValue"
+              }
+            },
+            "inline": true,
+            "kind": "ifStatement",
+            "then": [
+              {
+                "children": [
+                  {
+                    "kind": "text",
+                    "value": " Optional value is unset. "
+                  }
+                ],
+                "kind": "paragraph"
+              }
+            ]
+          }
+        ],
+        "kind": "paragraph"
       },
       {
         "inline": false,
@@ -1072,37 +1096,43 @@
         "text": "---------------------------------------------------------------------"
       },
       {
-        "body": [
+        "children": [
           {
-            "children": [
+            "body": [
               {
-                "kind": "text",
-                "value": " item "
-              },
-              {
-                "body": null,
-                "closeStyle": "bare",
-                "inline": true,
-                "kind": "nodeUse",
-                "name": "n",
-                "params": [],
-                "paramsSource": "none"
-              },
-              {
-                "kind": "text",
-                "value": "; "
+                "children": [
+                  {
+                    "kind": "text",
+                    "value": " item "
+                  },
+                  {
+                    "body": null,
+                    "closeStyle": "bare",
+                    "inline": true,
+                    "kind": "nodeUse",
+                    "name": "n",
+                    "params": [],
+                    "paramsSource": "none"
+                  },
+                  {
+                    "kind": "text",
+                    "value": "; "
+                  }
+                ],
+                "kind": "paragraph"
               }
             ],
-            "kind": "paragraph"
+            "collection": {
+              "segments": [
+                "nums"
+              ]
+            },
+            "inline": true,
+            "itemName": "n",
+            "kind": "eachStatement"
           }
         ],
-        "collection": {
-          "segments": [
-            "nums"
-          ]
-        },
-        "itemName": "n",
-        "kind": "eachStatement"
+        "kind": "paragraph"
       },
       {
         "inline": false,

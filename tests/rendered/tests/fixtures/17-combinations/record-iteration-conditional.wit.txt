@@ -1,9 +1,6 @@
 === html (exit 0) ===
-<article class="wit-doc"><p> Marlow kept the watch. </p>
-<p> Vane kept the watch. </p>
+<article class="wit-doc"><p>  Marlow kept the watch.      Vane kept the watch.  </p>
 </article>
 
 === md (exit 0) ===
-Marlow kept the watch.
-
-Vane kept the watch.
+Marlow kept the watch. Vane kept the watch.

@@ -178,37 +178,42 @@ document
 ├── comment (line, "----------------------------------------…")
 ├── comment (line, "Conditionals — existence + comparison, t…")
 ├── comment (line, "----------------------------------------…")
-├── ifStatement [existence]
-│   ├── existenceCondition @name
-│   └── paragraph
-│       ├── text " The name is set: "
-│       ├── nodeUse @name [paramsSource: none, params: 0]
-│       └── text ". "
-├── ifStatement [comparison, else]
-│   ├── comparisonCondition @person.age is "31"
-│   │   └── numberValue 31
-│   ├── paragraph
-│   │   └── text " Thirty-one. "
-│   └── paragraph
-│       └── text " Not thirty-one. "
-├── ifStatement [comparison]
-│   ├── comparisonCondition @flags.enabled is "true"
-│   │   └── booleanValue true
-│   └── paragraph
-│       └── text " Enabled flag is on. "
-├── ifStatement [comparison]
-│   ├── comparisonCondition @flags.optional is "<?>"
-│   │   └── nullValue
-│   └── paragraph
-│       └── text " Optional value is unset. "
+├── paragraph
+│   └── ifStatement [existence]
+│       ├── existenceCondition @name
+│       └── paragraph
+│           ├── text " The name is set: "
+│           ├── nodeUse @name [paramsSource: none, params: 0]
+│           └── text ". "
+├── paragraph
+│   └── ifStatement [comparison, else]
+│       ├── comparisonCondition @person.age is "31"
+│       │   └── numberValue 31
+│       ├── paragraph
+│       │   └── text " Thirty-one. "
+│       └── paragraph
+│           └── text " Not thirty-one. "
+├── paragraph
+│   └── ifStatement [comparison]
+│       ├── comparisonCondition @flags.enabled is "true"
+│       │   └── booleanValue true
+│       └── paragraph
+│           └── text " Enabled flag is on. "
+├── paragraph
+│   └── ifStatement [comparison]
+│       ├── comparisonCondition @flags.optional is "<?>"
+│       │   └── nullValue
+│       └── paragraph
+│           └── text " Optional value is unset. "
 ├── comment (line, "----------------------------------------…")
 ├── comment (line, "Iteration.")
 ├── comment (line, "----------------------------------------…")
-├── eachStatement @nums as n
-│   └── paragraph
-│       ├── text " item "
-│       ├── nodeUse @n [paramsSource: none, params: 0]
-│       └── text "; "
+├── paragraph
+│   └── eachStatement @nums as n
+│       └── paragraph
+│           ├── text " item "
+│           ├── nodeUse @n [paramsSource: none, params: 0]
+│           └── text "; "
 ├── comment (line, "----------------------------------------…")
 ├── comment (line, "Scripting — script block and inline scri…")
 ├── comment (line, "----------------------------------------…")
