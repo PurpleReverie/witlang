@@ -1,7 +1,8 @@
 // Footnotes: `(fn … fn)` becomes a numbered superscript link, and its text
 // joins a notes list. The list goes where `@footnotes` stands — each one
 // takes the notes since the previous — or, without any, before each new
-// chapter (`h1` with class `wit-chapter`) and at the end of the document.
+// chapter (`h1` with class `wit-chapter`), before the reference list
+// (`@bibliography`), and at the end of the document.
 // Chrome's PDF can't place notes at the foot of a page, so these are
 // endnotes. Numbers run through the whole document.
 //
@@ -22,7 +23,7 @@ export function collectFootnotes(children: Item[]): void {
   }
   const out: Item[] = [];
   for (const block of children) {
-    if (isChapter(block)) out.push(...flush(notes, block.loc));
+    if (isChapter(block) || isUse(block, 'bibliography')) out.push(...flush(notes, block.loc));
     const one = [block];
     rewrite(one, visitor(notes));
     out.push(...one);
