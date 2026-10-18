@@ -10,7 +10,7 @@
 // pre-pass; error locations therefore reflect the normalized text.
 
 import { CORE_VOCAB_NAMES } from './core-names.js';
-import { isAsciiPunctuation, isHandleChar } from './char.js';
+import { isAsciiLetter, isAsciiPunctuation, isHandleChar } from './char.js';
 import {
   tryAdditivePrefix,
   tryBangBang,
@@ -171,7 +171,10 @@ function skipStructuralIndent(state: LexState): void {
 
 function lineStartsStructural(src: string, i: number, known: ReadonlySet<string>): boolean {
   const c = src.charAt(i);
-  if (c === '@' || c === '#' || c === '+') return true; // opener / additive
+  // `@name`, `#name`, `+#name` — a sigil alone (`# comment` in code) is not.
+  if ((c === '@' || c === '#') && isAsciiLetter(src.charAt(i + 1))) return true;
+  if (c === '+' && src.charAt(i + 1) === '#' && isAsciiLetter(src.charAt(i + 2))) return true;
+  if (c === '@' && src.charAt(i + 1) === '@') return true;              // raw @@name
   if (c === '(' && known.has(/^\(([A-Za-z][\w-]*)/.exec(src.slice(i))?.[1] ?? '')) return true; // (name …
   let j = i;                                            // close: handle+ then @ or #
   while (isHandleChar(src.charAt(j))) j += 1;

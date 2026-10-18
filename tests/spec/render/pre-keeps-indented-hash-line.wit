@@ -1,0 +1,5 @@
+@pre
+def f():
+    # a comment
+    return 1
+pre@
