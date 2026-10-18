@@ -70,7 +70,7 @@ function parseBangBangDef(
   // and splits the body's single Text node — silently downgrading
   // what should be a dataDef(value=collection) into a nodeDef.
   const rawForData = rawValBlock ?? (shape === 'single-line'
-    ? peekRawBangBangBody(cursor, open) : null);
+    ? peekRawBangBangBody(cursor, open, true) : null);
   const rawDataValue = rawForData !== null && !additive && captures === null
     ? probeRawDataValue(rawForData, open.loc) : null;
   const raw = shape === 'single-line'
@@ -129,17 +129,18 @@ function probeRawDataValue(
 }
 
 // Peek raw source between the value-block opener and its closing `!!`
-// (or the implicit end: the next definition, or the end of the file)
+// (or the implicit end: the next definition, the end of the file, or —
+// for a single-line definition — the end of its paragraph)
 // without consuming tokens. The returned
 // substring has the leading `:` and inline whitespace stripped (those
 // are the value-block opener punctuation, not body content), so form-
 // fill detection sees the first real content line.
 function peekRawBangBangBody(
-  cursor: TokenCursor, open: HashOpen,
+  cursor: TokenCursor, open: HashOpen, singleLine = false,
 ): string | null {
   for (let i = 0; ; i += 1) {
     const tok = cursor.peek(i);
-    const implicit = tok.kind === 'eof' ||
+    const implicit = tok.kind === 'eof' || (singleLine && tok.kind === 'paragraphBreak') ||
       (i > 0 && (tok.kind === 'hashOpen' || tok.kind === 'additivePrefix'));
     if (implicit || tok.kind === 'bangBang') {
       const raw = cursor.sliceSource(open.loc.offset + open.loc.length, tok.loc.offset);
