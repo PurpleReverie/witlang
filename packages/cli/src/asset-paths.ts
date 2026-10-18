@@ -1,7 +1,8 @@
 // Asset paths written in a referenced file (C19). `@img(src: figs/a.png)`
 // in `chapters/one.wit` means `chapters/figs/a.png`, but the page is built
 // for the root file, so its relative paths are rebased onto the root's
-// folder. URLs, absolute paths and `#fragments` are left alone, and so is
+// folder — when the file is there and not beside the root. URLs, absolute
+// paths and `#fragments` are left alone, and so is
 // a value that isn't written at the node in that file — one filled in
 // from a capture (`@img(src: ::src::)` in a shared definition) was written
 // by the caller.
@@ -39,7 +40,12 @@ function rebase(params: Params, loc: Loc, walk: Walk): void {
   for (const p of params) {
     if (p.name === null || !PATH_PARAMS.has(p.name) || !isRelativePath(p.value)) continue;
     if (!written.includes(p.value)) continue;
-    p.value = path.relative(rootDir, path.join(path.dirname(file), p.value)).split(path.sep).join('/');
+    // A path that already works from the root (a link to another page of
+    // the built site) stays; one that only exists beside the referenced
+    // file (its image) is rebased.
+    const local = path.join(path.dirname(file), p.value);
+    if (fs.existsSync(path.join(rootDir, p.value)) || !fs.existsSync(local)) continue;
+    p.value = path.relative(rootDir, local).split(path.sep).join('/');
   }
 }
 
