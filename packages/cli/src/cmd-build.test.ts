@@ -102,6 +102,37 @@ describe('runBuild', () => {
     expect(cap.err).toMatch(/--paper takes one of/);
   });
 
+  it('--paper wins over a template\'s page size', () => {
+    const file = path.join(tmpDir, 'a.wit');
+    const out = path.join(tmpDir, 'a.html');
+    fs.writeFileSync(file, 'reference wit/paper\n\n(title Hi title)\n');
+    const { io } = mkIo();
+    expect(runBuild([file, '-o', out, '--paper', 'letter'], io)).toBe(0);
+    const html = fs.readFileSync(out, 'utf8');
+    expect(html.lastIndexOf('@page { size: letter; }')).toBeGreaterThan(html.lastIndexOf('size: A4'));
+  });
+
+  it('--template swaps the manuscript\'s template, or adds one', () => {
+    const file = path.join(tmpDir, 'a.wit');
+    const { io, cap } = mkIo();
+    fs.writeFileSync(file, 'reference wit/paper\n\n(chapter One chapter)\n');
+    expect(runBuild([file, '--fragment', '--template', 'thesis'], io)).toBe(0);
+    expect(cap.out).toContain('<h1 class="wit-chapter">One</h1>');
+    expect(cap.out).toContain('break-before: page');
+    fs.writeFileSync(file, '(chapter One chapter)\n');
+    cap.out = '';
+    expect(runBuild([file, '--fragment', '--template', 'book'], io)).toBe(0);
+    expect(cap.out).toContain('<h1 class="wit-chapter">One</h1>');
+  });
+
+  it('--template refuses an unknown name and lists the bundled ones', () => {
+    const file = path.join(tmpDir, 'a.wit');
+    fs.writeFileSync(file, 'Hi.\n');
+    const { io, cap } = mkIo();
+    expect(runBuild([file, '--template', 'nope'], io)).toBe(2);
+    expect(cap.err).toMatch(/--template takes one of .*paper.*thesis/);
+  });
+
   it('--raw emits a full document with a reset only, no default theme', () => {
     const file = path.join(tmpDir, 'a.wit');
     const out = path.join(tmpDir, 'a.html');

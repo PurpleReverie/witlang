@@ -17,6 +17,7 @@ import { renderHtml, rawThemeCss, type RenderHtmlOptions } from '@witlang/render
 import { renderMarkdown } from '@witlang/render-markdown';
 import { compile, formatStageError } from './pipeline.js';
 import { PAPER_NAMES, paperSize, withPaper } from './paper.js';
+import { templateList, templateName, withTemplate } from './template.js';
 import type { CliIo } from './bin.js';
 
 export type OutputFormat = 'html' | 'md' | 'pdf';
@@ -31,6 +32,7 @@ export interface BuildArgs {
   envPath: string | undefined;
   allowExec: boolean;
   paper?: string; // a CSS page size (`A4`), from --paper
+  template?: string; // a bundled template, from --template
 }
 
 export function runBuild(args: readonly string[], io: CliIo): number {
@@ -52,6 +54,7 @@ export function runBuild(args: readonly string[], io: CliIo): number {
     envPath: raw.envPath,
     allowExec: raw.allowExec,
     paper: raw.paper,
+    template: raw.template,
   };
   const source = readSource(parsed.file, io);
   if (source === null) return 1;
@@ -68,6 +71,7 @@ interface RawArgs {
   envPath: string | undefined;
   allowExec: boolean;
   paper?: string;
+  template?: string;
 }
 
 function collectRawArgs(args: readonly string[], io: CliIo): RawArgs | null {
@@ -121,6 +125,12 @@ function applyArg(args: readonly string[], i: number, raw: RawArgs, io: CliIo): 
     raw.paper = size;
     return i + 1;
   }
+  if (a === '--template') {
+    const name = templateName(args[i + 1]);
+    if (name === null) { io.stderr(`wit build: --template takes one of ${templateList()}\n`); return null; }
+    raw.template = name;
+    return i + 1;
+  }
   if (raw.file === undefined) { raw.file = a; return i; }
   io.stderr(`wit build: unexpected arg "${a}"\n`);
   return null;
@@ -167,7 +177,7 @@ function readSource(file: string, io: CliIo): string | null {
 function performBuild(args: BuildArgs, source: string, io: CliIo): number {
   let expanded: ExpandedDocument;
   try {
-    expanded = compile(args.file, source, args);
+    expanded = compile(args.file, withTemplate(source, args.template), args);
   } catch (err) {
     io.stderr(formatStageError(err, args.file, 'build'));
     return 1;
