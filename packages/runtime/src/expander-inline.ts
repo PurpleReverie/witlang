@@ -166,7 +166,7 @@ export function expandDataValue(use: NodeUse, root: DataValue): Splice | null {
 // collection). Used by `{{path}}` interpolation in raw bodies.
 export function scalarToString(value: DataValue): string | null {
   if (value.kind === 'stringValue') return value.value;
-  if (value.kind === 'numberValue') return String(value.value);
+  if (value.kind === 'numberValue') return value.raw ?? String(value.value);
   if (value.kind === 'booleanValue') return String(value.value);
   if (value.kind === 'nullValue') return '';
   return null;
@@ -178,7 +178,7 @@ export { walkAccess };
 
 function renderTerminal(value: DataValue, loc: Loc): Text | null {
   if (value.kind === 'stringValue') return textNode(value.value, loc);
-  if (value.kind === 'numberValue') return textNode(String(value.value), loc);
+  if (value.kind === 'numberValue') return textNode(value.raw ?? String(value.value), loc);
   if (value.kind === 'booleanValue') return textNode(String(value.value), loc);
   if (value.kind === 'nullValue') return textNode('', loc);
   // Container without access — deferred per M1.11.

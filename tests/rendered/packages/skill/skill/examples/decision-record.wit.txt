@@ -1,5 +1,5 @@
 === html (exit 0) ===
-<article class="wit-doc"><h1>ADR 14 — Adopt Wit for project documentation</h1>
+<article class="wit-doc"><h1>ADR 0014 — Adopt Wit for project documentation</h1>
 <p><strong>Status</strong>: accepted · <strong>Date</strong>: 2026-03-14 · <strong>Authors</strong>: Mara Finch and Aldous Vane</p>
 <h2>Context</h2>
 <p>Our documentation has outgrown Markdown. Citations are increasingly
@@ -33,7 +33,7 @@ opportunistically.</p>
 </article>
 
 === md (exit 0) ===
-# ADR 14 — Adopt Wit for project documentation
+# ADR 0014 — Adopt Wit for project documentation
 
 **Status**: accepted · **Date**: 2026-03-14 · **Authors**: Mara Finch and Aldous Vane
 

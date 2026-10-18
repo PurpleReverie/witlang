@@ -133,6 +133,7 @@
               "key": "a",
               "value": {
                 "kind": "numberValue",
+                "raw": "1",
                 "value": 1
               }
             },
@@ -140,6 +141,7 @@
               "key": "b",
               "value": {
                 "kind": "numberValue",
+                "raw": "2",
                 "value": 2
               }
             }
@@ -154,14 +156,17 @@
           "items": [
             {
               "kind": "numberValue",
+              "raw": "1",
               "value": 1
             },
             {
               "kind": "numberValue",
+              "raw": "2",
               "value": 2
             },
             {
               "kind": "numberValue",
+              "raw": "3",
               "value": 3
             }
           ],
@@ -192,6 +197,7 @@
               "key": "total",
               "value": {
                 "kind": "numberValue",
+                "raw": "42",
                 "value": 42
               }
             },
@@ -219,6 +225,7 @@
           "items": [
             {
               "kind": "numberValue",
+              "raw": "42",
               "value": 42
             },
             {
@@ -483,6 +490,7 @@
                 "name": "year",
                 "typedValue": {
                   "kind": "numberValue",
+                  "raw": "2024",
                   "value": 2024
                 },
                 "value": "2024"
@@ -514,6 +522,7 @@
                 "name": "year",
                 "typedValue": {
                   "kind": "numberValue",
+                  "raw": "2024",
                   "value": 2024
                 },
                 "value": "2024"
@@ -640,6 +649,7 @@
                 "name": "year",
                 "typedValue": {
                   "kind": "numberValue",
+                  "raw": "2024",
                   "value": 2024
                 },
                 "value": "2024"
@@ -672,6 +682,7 @@
                 "name": "year",
                 "typedValue": {
                   "kind": "numberValue",
+                  "raw": "2024",
                   "value": 2024
                 },
                 "value": "2024"
@@ -759,6 +770,7 @@
             "name": "year",
             "typedValue": {
               "kind": "numberValue",
+              "raw": "2024",
               "value": 2024
             },
             "value": "2024"
@@ -982,6 +994,7 @@
               "op": "is",
               "right": {
                 "kind": "numberValue",
+                "raw": "31",
                 "value": 31
               }
             },

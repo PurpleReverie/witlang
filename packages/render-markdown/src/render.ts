@@ -140,7 +140,7 @@ function renderCollectionBlock(col: Collection): string {
 
 function renderDataValueInline(value: DataValue): string {
   if (value.kind === 'stringValue') return value.value;
-  if (value.kind === 'numberValue') return String(value.value);
+  if (value.kind === 'numberValue') return value.raw ?? String(value.value);
   if (value.kind === 'booleanValue') return String(value.value);
   if (value.kind === 'nullValue') return '';
   if (value.kind === 'record') return renderRecordInline(value);

@@ -10,10 +10,12 @@
               "items": [
                 {
                   "kind": "numberValue",
+                  "raw": "1",
                   "value": 1
                 },
                 {
                   "kind": "numberValue",
+                  "raw": "2",
                   "value": 2
                 }
               ],
@@ -23,10 +25,12 @@
               "items": [
                 {
                   "kind": "numberValue",
+                  "raw": "3",
                   "value": 3
                 },
                 {
                   "kind": "numberValue",
+                  "raw": "4",
                   "value": 4
                 }
               ],

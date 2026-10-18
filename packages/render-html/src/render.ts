@@ -352,7 +352,7 @@ function renderCollection(col: Collection): string {
 
 function renderDataValue(value: DataValue): string {
   if (value.kind === 'stringValue') return escapeHtml(value.value);
-  if (value.kind === 'numberValue') return escapeHtml(String(value.value));
+  if (value.kind === 'numberValue') return escapeHtml(value.raw ?? String(value.value));
   if (value.kind === 'booleanValue') return escapeHtml(String(value.value));
   if (value.kind === 'nullValue') return '';
   if (value.kind === 'record') return renderRecord(value);

@@ -7,7 +7,6 @@ spec.md › Attaching a node to a word #1                  # A14 glue to a word
 spec.md › Value-block use #1                             # @x(...): ... !! use form
 spec.md › Single-line and value-block definitions #3     # E_CONDITIONAL_DEFINITION (C15)
 spec.md › Additive partials #1                           # + entries form an iterable list (B15)
-spec.md › Records #4                                     # numbers keep source form (B3)
 spec.md › Records #6                                     # key - value removed
 spec.md › Conditionals #4                                # equals removed
 spec.md › Scripting #1                                   # scripts inside node bodies (B14)

@@ -10,6 +10,7 @@
               "key": "a",
               "value": {
                 "kind": "numberValue",
+                "raw": "1",
                 "value": 1
               }
             }

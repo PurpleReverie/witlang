@@ -66,6 +66,7 @@
                 "name": "year",
                 "typedValue": {
                   "kind": "numberValue",
+                  "raw": "2001",
                   "value": 2001
                 },
                 "value": "2001"

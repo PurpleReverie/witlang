@@ -17,6 +17,7 @@
               "key": "quarter",
               "value": {
                 "kind": "numberValue",
+                "raw": "2024",
                 "value": 2024
               }
             },

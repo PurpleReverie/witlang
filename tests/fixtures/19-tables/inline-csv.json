@@ -41,14 +41,17 @@
                     },
                     {
                       "kind": "numberValue",
+                      "raw": "62.75",
                       "value": 62.75
                     },
                     {
                       "kind": "numberValue",
+                      "raw": "41.25",
                       "value": 41.25
                     },
                     {
                       "kind": "numberValue",
+                      "raw": "104",
                       "value": 104
                     }
                   ],
@@ -62,14 +65,17 @@
                     },
                     {
                       "kind": "numberValue",
+                      "raw": "0.75",
                       "value": 0.75
                     },
                     {
                       "kind": "numberValue",
+                      "raw": "0",
                       "value": 0
                     },
                     {
                       "kind": "numberValue",
+                      "raw": "0.75",
                       "value": 0.75
                     }
                   ],

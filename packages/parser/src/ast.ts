@@ -39,6 +39,9 @@ export interface StringValue extends HasLoc {
 export interface NumberValue extends HasLoc {
   kind: 'numberValue';
   value: number;
+  // The number as written (`0.050`, `0262033844`, `3.10`), for rendering —
+  // `value` alone would print 0.05, 262033844, 3.1.
+  raw?: string;
 }
 
 export interface BooleanValue extends HasLoc {

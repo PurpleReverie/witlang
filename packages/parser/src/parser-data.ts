@@ -57,7 +57,7 @@ export function classifyScalar(raw: string, loc: Loc): DataValue {
     return { kind: 'nullValue', loc } as NullValue;
   }
   if (NUMBER_RE.test(trimmed)) {
-    return { kind: 'numberValue', value: Number(trimmed), loc } as NumberValue;
+    return { kind: 'numberValue', value: Number(trimmed), raw: trimmed, loc } as NumberValue;
   }
   return { kind: 'stringValue', value: trimmed, loc };
 }

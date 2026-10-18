@@ -78,7 +78,7 @@ function recordToParams(recordArg: RecordArg): Param[] {
 
 function dataValueToString(v: DataValue): string {
   if (v.kind === 'stringValue') return v.value;
-  if (v.kind === 'numberValue') return String(v.value);
+  if (v.kind === 'numberValue') return v.raw ?? String(v.value);
   if (v.kind === 'booleanValue') return String(v.value);
   if (v.kind === 'nullValue') return '';
   // Record/Collection nested values — uncommon path. Serialize as JSON so

@@ -328,7 +328,7 @@ function findParam(params: readonly Param[], name: string): Param | undefined {
 
 function asStringValue(v: DataValue): string {
   if (v.kind === 'stringValue') return v.value;
-  if (v.kind === 'numberValue') return String(v.value);
+  if (v.kind === 'numberValue') return v.raw ?? String(v.value);
   if (v.kind === 'booleanValue') return String(v.value);
   if (v.kind === 'nullValue') return '';
   return '';

@@ -53,6 +53,7 @@
             "name": "year",
             "typedValue": {
               "kind": "numberValue",
+              "raw": "2024",
               "value": 2024
             },
             "value": "2024"

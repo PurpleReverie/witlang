@@ -21,6 +21,7 @@
                     "key": "years",
                     "value": {
                       "kind": "numberValue",
+                      "raw": "31",
                       "value": 31
                     }
                   },

@@ -17,6 +17,7 @@
               "key": "b",
               "value": {
                 "kind": "numberValue",
+                "raw": "2",
                 "value": 2
               }
             }

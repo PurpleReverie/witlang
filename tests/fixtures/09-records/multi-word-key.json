@@ -10,6 +10,7 @@
               "key": "years at post",
               "value": {
                 "kind": "numberValue",
+                "raw": "31",
                 "value": 31
               }
             }

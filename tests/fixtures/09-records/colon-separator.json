@@ -10,6 +10,7 @@
               "key": "x",
               "value": {
                 "kind": "numberValue",
+                "raw": "3",
                 "value": 3
               }
             },
@@ -17,6 +18,7 @@
               "key": "y",
               "value": {
                 "kind": "numberValue",
+                "raw": "7",
                 "value": 7
               }
             }

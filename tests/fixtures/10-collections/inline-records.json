@@ -12,6 +12,7 @@
                   "key": "a",
                   "value": {
                     "kind": "numberValue",
+                    "raw": "1",
                     "value": 1
                   }
                 }
@@ -24,6 +25,7 @@
                   "key": "a",
                   "value": {
                     "kind": "numberValue",
+                    "raw": "2",
                     "value": 2
                   }
                 }
