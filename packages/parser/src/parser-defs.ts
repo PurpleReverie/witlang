@@ -9,6 +9,7 @@ import {
   isFormFillRawText,
 } from './parser-body-forms.js';
 import { resolveCaptures, type CaptureList } from './parser-captures.js';
+import { consumeHeader } from './parser-def-header.js';
 import {
   maybeAsDataValue,
   tryParseCollectionFromText,
@@ -21,7 +22,7 @@ import {
   parseStatementAfterParen,
 } from './parser-statements.js';
 import type {
-  Block, Collection as CollectionNode, DataDef, Inline, NodeDef,
+  Block, Collection as CollectionNode, DataDef, HeaderParam, Inline, NodeDef,
   Record as RecordNode,
 } from './ast.js';
 import type { Loc } from './loc.js';
@@ -43,7 +44,17 @@ export function parseNodeDef(
 ): NodeDef | DataDef {
   const additive = consumeAdditive(cursor);
   const open = cursor.advance() as HashOpen;
-  let captures = consumeCaptures(cursor);
+  const header = consumeHeader(cursor);
+  const def = parseDefAfterHeader(cursor, open, additive, opts, header);
+  if (header !== null && def.kind === 'nodeDef') def.header = header;
+  return def;
+}
+
+function parseDefAfterHeader(
+  cursor: TokenCursor, open: HashOpen, additive: boolean,
+  opts: NodeDefOptions, header: HeaderParam[] | null,
+): NodeDef | DataDef {
+  let captures = header?.map((h) => h.name) ?? consumeCaptures(cursor);
   const shape = detectDefShape(cursor, open.name);
   // W-1: single-line / value-block defs can write `#name: ||a, b|| body !!`
   // — the capture list comes AFTER the leading colon. consumeCaptures

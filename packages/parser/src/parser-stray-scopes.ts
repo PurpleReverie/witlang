@@ -52,7 +52,8 @@ function isDefHeader(st: StrayState, i: number): boolean {
 }
 
 function isSingleLineHeader(st: StrayState, i: number): boolean {
-  const next = st.tokens[i + 1];
+  const j = st.tokens[i + 1]?.kind === 'parenArgs' ? i + 2 : i + 1; // `#x(a):`
+  const next = st.tokens[j];
   return next?.kind === 'textRun' && /^:(?![ \t]*\n)/.test(next.value);
 }
 

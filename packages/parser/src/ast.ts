@@ -140,10 +140,21 @@ export interface NodeUse extends HasLoc {
   frozen?: boolean;
 }
 
+// One parameter of a definition header `#cite(author, literal url)`.
+// A `literal` parameter's value is used exactly as written — never read
+// as Wit markup.
+export interface HeaderParam {
+  name: string;
+  literal: boolean;
+}
+
 export interface NodeDef extends HasLoc {
   kind: 'nodeDef';
   name: string;
   captures: string[];
+  // The declared header, when the definition has one. Positional values
+  // bind in this order; without a header a use passes params by name.
+  header?: HeaderParam[];
   shape: 'block' | 'single-line' | 'value-block';
   // Body is normally a list of Block/Inline children, but a single-line
   // def whose entire value is a record or collection literal collapses

@@ -19,6 +19,7 @@ export type {
   Comment,
   NodeUse,
   NodeDef,
+  HeaderParam,
   DataDef,
   Record,
   Collection,

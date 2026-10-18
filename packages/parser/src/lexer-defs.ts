@@ -9,6 +9,7 @@
 // I.36 handle class applies (`[A-Za-z0-9_-]`, must start with a letter)
 // for hash-open/close names and interpolation names.
 
+import { lexParenArgs } from './lexer-args.js';
 import { isAsciiLetter, isHandleChar } from './char.js';
 import {
   advance,
@@ -43,6 +44,8 @@ export function tryHashOpen(state: LexState, buf: RunBuf): boolean {
   if (!isAtHandleBoundary(state)) return false;
   flushTextRun(state, buf);
   emitHashOpen(state);
+  // `#cite(author, year)` — a definition header, lexed like call params.
+  if (state.src.charAt(state.cur.offset) === '(') lexParenArgs(state);
   return true;
 }
 

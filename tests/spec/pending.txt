@@ -5,7 +5,6 @@
 
 spec.md › Quick taste #1                                 # ::body:: slot
 spec.md › Parameters #4                                  # glued statement after a reference
-spec.md › Positional parameters #1                       # def header + positional; inline parens (A13)
 spec.md › Positional parameters #2                       # E_TOO_MANY_ARGUMENTS
 spec.md › Positional parameters #3                       # E_POSITIONAL_WITHOUT_HEADER
 spec.md › Attaching a node to a word #1                  # A14 glue to a word
@@ -13,7 +12,6 @@ spec.md › Value-block use #1                             # @x(...): ... !! use
 spec.md › Block definition #1                            # def header
 spec.md › Block definition #3                            # ::body:: slot; ... is prose
 spec.md › How values are read #1                         # literal modifier; header
-spec.md › Single-line and value-block definitions #2     # header on single-line def
 spec.md › Single-line and value-block definitions #3     # E_CONDITIONAL_DEFINITION (C15)
 spec.md › Additive partials #1                           # + entries form an iterable list (B15)
 spec.md › Records #4                                     # numbers keep source form (B3)
@@ -34,34 +32,21 @@ tests/spec/body/form-fill-use-is-prose                   # ::body:: slot; form-f
 tests/spec/body/params-then-multi-paragraph-body         # def header; ::body::
 tests/spec/body/scatter-is-prose                         # ::body::; colon-scatter removed
 tests/spec/defs/body-is-reserved                         # E_RESERVED_PARAM
-tests/spec/defs/body-slot-in-header-def                  # def header + positional
 tests/spec/defs/body-slot-multi-paragraph                # ::body:: slot
-tests/spec/defs/header-on-single-line                    # header on single-line def
 tests/spec/params/capture-in-core-param                  # def header; captures in params (B11)
 tests/spec/params/closeless-then-text                    # def header; closeless no-slot def
-tests/spec/params/comments-in-multi-line                 # def header; multi-line params
-tests/spec/params/emphasis-in-value                      # def header
 tests/spec/params/flag-is-true                           # def header; captures in conditions (B12)
 tests/spec/params/missing-param                          # def header; E_MISSING_PARAM
-tests/spec/params/multi-word-value                       # def header
-tests/spec/params/named                                  # def header
 tests/spec/params/params-then-body                       # def header; ::body::; captures in params
 tests/spec/params/pipe-capture-list-removed              # E_PIPE_SYNTAX_REMOVED
-tests/spec/params/positional-and-named                   # def header + positional
-tests/spec/params/quotes-are-content                     # def header; quotes are content
 tests/spec/params/record-arg-call-removed                # E_REMOVED_SYNTAX
-tests/spec/params/reference-in-value                     # def header
-tests/spec/params/slot-whitespace-trimmed                # def header + positional
 tests/spec/params/space-separated-removed                # E_REMOVED_SYNTAX
-tests/spec/params/trailing-comma                         # def header + positional
 tests/spec/params/undeclared-key-is-content              # def header; values run to the next declared param
 tests/spec/params/unknown-first-key                      # def header; E_UNKNOWN_PARAM
 
 # examples rewritten to 0.3 syntax
 examples/05-parameters                                   # header, positional, multi-line, values to next param, literal href, ::body::, value-block use, captures in conditions
 examples/07-defining-nodes                               # def header; ::body::; A13 inline in figure
-examples/08-single-line-defs                             # header on single-line def
-examples/09-citations                                    # def header, positional, multi-line params, values to next param
 examples/14-iteration                                    # inline loops + @ch.last (B7)
 examples/15-references/master                            # def header; ::body::; closeless chapter uses
 examples/16-additive-partials/master                     # + entries as an iterable list (B15); closeless uses
