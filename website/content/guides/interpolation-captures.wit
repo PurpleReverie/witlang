@@ -1,100 +1,97 @@
-@h1 Interpolation & captures h1@
+(h1 Interpolation & captures h1)
 
-Wit has two substitution mechanisms, and keeping them straight is the single
-most common point of confusion. @strong Captures strong@ —
-@@@code ::name:: code@@@ and the body slot @@@code ... code@@@ — carry @strong
-rich markup strong@, whole blocks of content. @strong Interpolation strong@ —
-@@@code {{path}} code@@@ — drops a @strong scalar string strong@ into one narrow
-context. This page shows what each becomes and, crucially, where each is live.
+Wit has three ways to drop a value into place, and each is live in one context:
 
-@h2 Captures carry rich content h2@
+@ul
+(li @@@code ::name:: code@@@ and @@@code ::body:: code@@@ — inside a definition
+body; carry rich content. li)
+(li @@@code @name.field code@@@ — in prose and parameter values; inserts the
+value. li)
+(li @@@code {{path}} code@@@ — inside a raw @@@code @@name code@@@ body; inserts
+plain text. li)
+ul@
 
-A captured value is not just a string — it is @strong re-parsed as a full
-document strong@ at substitution time. So a captured value that is a bulleted
-list becomes a real list:
+(h2 Captures carry rich content h2)
+
+A parameter or body inserted with @@@code ::name:: code@@@ /
+@@@code ::body:: code@@@ keeps its markup — emphasis, lists, headings, several
+paragraphs.
 
 @@@pre
-#wrap ||body||
+#panel(heading)
+@section
+(h3 ::heading:: h3)
 ::body::
-wrap#
+section@
+panel#
 
-@wrap
-  body:
-    @ul
-    @li One li@
-    @li Two li@
-    ul@
-wrap@
+@panel(heading: What to _pack_):
+@ul
+(li Waterproofs li)
+(li A head torch li)
+ul@
+!!
 pre@@@
 
-That renders a genuine @code <ul> code@ with two items. The same holds for a heading
-(value-contains-heading becomes a real heading) and multiple paragraphs
-(multi-paragraph-value). At an @strong inline strong@ position a
-single-paragraph value splices its inline content, while a multi-block value
-lifts into blocks (value-at-inline-position); an inline-only value takes a fast
-path (value-with-emphasis-only).
+@@@pre
+<section><h3>What to <em>pack</em></h3><ul><li>Waterproofs</li><li>A head torch</li></ul></section>
+pre@@@
 
-@h2 Interpolation is a scalar hole h2@
+A one-paragraph value used inline splices into the sentence; a multi-block value
+becomes blocks. A parameter marked @@@code literal code@@@ in the header is
+inserted exactly as written instead (see
+(a(href: /docs/guides/parameters/) Parameters a)).
 
-@@@code {{path}} code@@@ is a doubled-brace @strong scalar strong@ hole. The path
-is @code [A-Za-z0-9_.-]+ code@ (inner spaces allowed), and it resolves against
-iteration variables, data definitions, or a bare scalar def. A number, boolean,
-or null coerces to a string; a record or collection is
-@code E_UNRESOLVED_REFERENCE code@ — you can only interpolate a scalar.
+(h2 Data into prose h2)
 
-@h2 Where interpolation is live: only inside raw nodes h2@
-
-This is the rule to memorise: @@@code {{…}} code@@@ interpolates @strong only
-inside @@ raw-node bodies strong@. It is perfect for CSS holes:
+Outside a definition, @@@code ::name:: code@@@ renders an unresolved marker.
+Put data into a sentence with a dotted path:
 
 @@@pre
-#theme: { accent - green }
+#tour: { city: Lisbon, days: 5 } !!
+
+The tour spends @tour.days days in @tour.city.
+pre@@@
+
+That renders (code The tour spends 5 days in Lisbon. code)
+
+(h2 Interpolation in raw bodies h2)
+
+@@@code {{path}} code@@@ is live only inside a raw @@@code @@name … name@@ code@@@
+body, where Wit syntax is otherwise inert — which makes it the tool for
+stylesheets driven by data.
+
+@@@pre
+#theme: { accent: teal, radius: 6 } !!
 
 @@style
-.badge { color: {{theme.accent}}; }
+.badge { color: {{theme.accent}}; border-radius: {{theme.radius}}px; }
 style@@
 pre@@@
 
-That renders @@@code .badge { color: green; } code@@@. In ordinary prose,
-@@@code { code@@@ is record-arg syntax, so a brace pair renders @strong literally
-strong@:
-
 @@@pre
-#book: { title - The Keeper }
-
-The book {{book.title}} versus @book.title here.
+<style>.badge { color: teal; border-radius: 6px; }</style>
 pre@@@
 
-That outputs the literal text @@@code {{book.title}} code@@@ next to the
-resolved @code The Keeper code@. A frozen @@@code @@@ code@@@ body
-makes @@@code {{…}} code@@@ inert too — see
-@a(href: /docs/guides/literal-raw-css/) Literal & raw nodes a@.
+The path may name a field or a single-value definition
+(@@@code #accent: teal !! code@@@ then @@@code {{accent}} code@@@). Numbers and
+booleans become their text; a whole record or list is
+(code E_UNRESOLVED_REFERENCE code). In prose and in a frozen
+@@@code @@@name code@@@ body, @@@code {{…}} code@@@ stays literal text.
 
-@h2 Two outputs, one lookup h2@
-
-The same lookup feeds both mechanisms, but they emit different things:
-
-@ul
-@li @@@code {{name}} code@@@ → a scalar string, for class names, colours, CSS
-holes — live only in @@ bodies. li@
-@li @@@code ::name:: code@@@ and @@@code ... code@@@ → rich content, live only in
-a definition body. li@
-@li @strong Data into prose strong@ is @@@code @name.field code@@@ — never
-@@@code {{…}} code@@@. li@
-ul@
-
-@h2 Common mistakes h2@
+(h2 Common mistakes h2)
 
 @ul
-@li Expecting @@@code {{book.title}} code@@@ to interpolate in a paragraph — it
-renders literally; use @@@code @book.title code@@@. li@
-@li Writing @@@code ::loopvar.field:: code@@@ in prose — that is drift from older
-notes; use data access @@@code @loopvar.field code@@@. li@
+(li Writing @@@code {{tour.city}} code@@@ in a paragraph — it prints as typed;
+use @@@code @tour.city code@@@. li)
+(li Writing @@@code ::item.name:: code@@@ inside a loop in prose — use
+@@@code @item.name code@@@. li)
+(li Interpolating a record into CSS — name the field. li)
 ul@
 
-@h2 See also h2@
+(h2 See also h2)
 
-@a(href: /docs/guides/defining-nodes/) Defining nodes a@ ·
-@a(href: /docs/guides/data/) Data access a@ ·
-@a(href: /docs/guides/literal-raw-css/) Literal & raw nodes a@ ·
-@a(href: /docs/guides/parameters/) Form-fill (rich values) a@
+(a(href: /docs/guides/defining-nodes/) Defining nodes a) ·
+(a(href: /docs/guides/data/) Data a) ·
+(a(href: /docs/guides/literal-raw-css/) Literal & raw nodes a) ·
+(a(href: /docs/guides/parameters/) Parameters a)

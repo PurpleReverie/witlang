@@ -1,89 +1,118 @@
-@h1 Additive partials h1@
+(h1 Additive partials h1)
 
-An additive partial lets @strong many places contribute to one growing node
-strong@. Prefix a definition with @@@code + code@@@ — @@@code +#name code@@@ —
-and every declaration of that name @strong merges strong@ in document order.
-This is how a table of contents, a bibliography, or a figure list assembles
-itself as chapters are written and reordered.
+@@@code +#name code@@@ adds an entry to a list instead of defining the name
+once. Each chapter registers its own bibliography entry, figure or contents row
+where it is written, and one loop renders them all.
 
-@h2 The problem it solves h2@
-
-Without additive partials, a bibliography is a second list you maintain by hand,
-always drifting from the citations. With them, each chapter registers its own
-entry where the citation lives, and the bibliography is simply the merge of all
-of them.
-
-@h2 The two shapes h2@
-
-Both definition shapes take the @@@code + code@@@ prefix. Block:
+(h2 Add entries, render with each h2)
 
 @@@pre
-+#toc
-I. The Lamp
-toc#
+@ol
+(each @bibliography as entry)
+(li @entry li)
+(end)
+ol@
 
-+#toc
-II. The Watch
-toc#
-
-@toc
++#bibliography: Weil, S. (1952). _Gravity and Grace_. !!
++#bibliography: Berger, J. (1972). _Ways of Seeing_. !!
 pre@@@
 
-That merges to @code I. The Lamp II. The Watch code@. And
-single-line:
-
 @@@pre
-+#bibliography: @weil Simone Weil, Gravity and Grace, 1952 !!
+<ol><li>Weil, S. (1952). <em>Gravity and Grace</em>.</li><li>Berger, J. (1972). <em>Ways of Seeing</em>.</li></ol>
 pre@@@
 
- A lone
-@@@code +#name code@@@ with no sibling is a complete one-entry definition
-(simple-additive-prefix). Additive defs may carry captures with
-@@@code ::name:: code@@@ just like ordinary defs (additive-with-captures).
+Entries are collected before rendering, so the loop may sit above them. An
+entry's value is read as Wit — emphasis and references work.
 
-@h2 Order and mixing h2@
+(h2 Block entries h2)
 
-Contributions merge in @strong document order strong@, and across files in
-reference (depth-first) order. A non-additive @strong base strong@ can
-seed the node and additives extend it (mix-normal-and-additive).
-
-@aside(class: note) 💡 All contributions to one name must agree on @strong body shape strong@ — you cannot mix a block contribution with a single-line one. A mismatch is @code E_PARTIAL_SHAPE_MISMATCH code@. aside@
-
-@h2 Across files h2@
-
-The pattern that makes a self-organising bibliography work: a master file
-references each chapter and holds a bare @@@code @bibliography code@@@; each
-chapter self-registers with @@@code +#bibliography code@@@.
+The block shape works too, for entries longer than a line:
 
 @@@pre
-~ master.wit
+@ol
+(each @contents as row)
+(li @row li)
+(end)
+ol@
+
++#contents
+(strong I. strong) The Lamp
+contents#
+
++#contents
+(strong II. strong) The Watch
+contents#
+pre@@@
+
+@@@pre
+<ol><li><strong>I.</strong> The Lamp</li><li><strong>II.</strong> The Watch</li></ol>
+pre@@@
+
+Every entry for one name must have the same shape — mixing single-line and
+block entries is (code E_PARTIAL_SHAPE_MISMATCH code).
+
+(h2 Across files h2)
+
+Entries collect from every file in the reference graph. A master file holds the
+loop; each chapter registers its own entries.
+
+@@@pre
+~ main.wit
 reference ./one.wit
 reference ./two.wit
 
-@bibliography
+(h2 References h2)
+
+@ol
+(each @bibliography as entry)
+(li @entry li)
+(end)
+ol@
 
 ~ one.wit
-+#bibliography: @weil Simone Weil, Gravity and Grace, 1952 !!
+reference ./shared.wit
++#bibliography: Weil, S. (1952). _Gravity and Grace_. !!
+
+~ two.wit
+reference ./shared.wit
++#bibliography: Berger, J. (1972). _Ways of Seeing_. !!
+
+~ shared.wit
++#bibliography: Sontag, S. (1977). _On Photography_. !!
 pre@@@
 
-Every referenced file's contributions merge into the one node, in reference
-order. The reference graph is
-the scope.
-
-@h2 Common mistakes h2@
+The list is Sontag, Weil, Berger:
 
 @ul
-@li Mixing body shapes across contributions (block vs single-line) —
-@code E_PARTIAL_SHAPE_MISMATCH code@. li@
-@li Declaring a plain @@@code #bibliography code@@@ in the master when chapters
-already use @@@code +#bibliography code@@@ — unless you mean it as the base. li@
-@li Putting whitespace between the @@@code + code@@@ and the @@@code # code@@@ —
-write @@@code +#name code@@@. li@
+(li (strong Order is the order entries are met strong), reading depth-first
+from the root — (code one.wit code) references (code shared.wit code) before its
+own entry, so Sontag comes first. li)
+(li (strong Each file contributes once strong) — (code shared.wit code) is
+reached twice but its entry appears once. li)
 ul@
 
-@h2 See also h2@
+To sort entries some other way, sort the data instead (see
+(a(href: /docs/guides/derived-content/) Derived content a)).
 
-@a(href: /docs/guides/defining-nodes/) Defining nodes a@ ·
-@a(href: /docs/guides/multi-file/) Multi-file references a@ ·
-@a(href: /docs/guides/self-organising/) Self-organising documents a@ ·
-@a(href: /docs/reference/glossary/) Glossary & cross-references a@
+(aside(class: note) 💡 An entry is content. Field access into a record entry —
+@@@code +#figures: { n: 1, caption: … } !! code@@@ then
+@@@code @f.caption code@@@ — does not resolve yet; keep structured lists in an
+ordinary collection. aside)
+
+(h2 Common mistakes h2)
+
+@ul
+(li Rendering with a bare @@@code @bibliography code@@@ — that runs the entries
+together; loop with @@@code (each … as …) code@@@ and wrap each one. li)
+(li Writing @@@code #bibliography code@@@ once and @@@code +#bibliography code@@@
+elsewhere — make every entry additive. li)
+(li A space between @@@code + code@@@ and @@@code # code@@@ — write
+@@@code +#name code@@@. li)
+ul@
+
+(h2 See also h2)
+
+(a(href: /docs/guides/multi-file/) Multi-file documents a) ·
+(a(href: /docs/guides/iteration/) Iteration a) ·
+(a(href: /docs/guides/self-organising/) Self-organising documents a) ·
+(a(href: /docs/guides/defining-nodes/) Defining nodes a)

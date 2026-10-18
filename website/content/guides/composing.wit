@@ -1,78 +1,90 @@
-@h1 Composing constructs h1@
+(h1 Composing constructs h1)
 
-Once you know each primitive, the interesting question is how they stack: data
-feeding iteration feeding conditionals, captures fed by data access, definitions
-that use other definitions. This short bridge page shows the happy seams — and
-the two places where constructs intentionally do @strong not strong@ compose, so
-you meet the errors before they surprise you.
+The primitives stack: data feeds loops, loops feed conditions, definitions take
+data as parameters and use other definitions. This page shows the common seams
+and the few places they do not join.
 
-@h2 Data, iteration, and conditionals together h2@
+(h2 Loop, then filter h2)
 
-The workhorse pattern — loop a collection of records, gate each with a condition:
+Loop a collection of records and gate each item with a condition:
 
 @@@pre
-#hands: [ { name - Ada, awake - true }, { name - Bo, awake - false } ]
-
-(each @hands as hand)
-  (if @hand.awake is true) @hand.name is on watch. (end)
-(end)
-pre@@@
-
- Data access works as a
-parameter value (access-in-param) and as a condition's left-hand side
-(access-in-condition).
-
-@h2 Captures fed by data h2@
-
-A definition's captures can be filled from a data record read with dotted
-access:
-
-@@@pre
-#weil: { author - Simone Weil, work - Gravity and Grace }
-
-#cite ||author, work|| ::author::, _::work::_. cite#
-
-@cite |author @weil.author| |work @weil.work| cite@
-pre@@@
-
- A definition body may reference
-another definition (def-of-def), and inline emphasis composes inside a block
-body:
-
-@@@pre
-@aside She _crossed_ the *threshold* at dusk. aside@
-pre@@@
-
-(emphasis-inside-node-body.)
-
-@h2 The seams that do not compose h2@
-
-@strong Seam 1 — @@@code !! code@@@ is not a use-side closer. strong@ The
-@@@code !! code@@@ token closes a value-block @em definition em@; it does not
-short-close a node @em use em@. So an inner node left open inside a body is never
-closed by @@@code !! code@@@ and you get @code E_UNCLOSED_NODE code@. Close inner nodes with their own
-@@@code name@ code@@@.
-
-@strong Seam 2 — an injected node still needs its closer. strong@ A bare
-@@@code @inset code@@@ on its own line opens a block that expects
-@@@code inset@ code@@@; if the surrounding body closes first, it hits the wrong
-closer — @code E_MISMATCHED_CLOSE code@. A script that injects rendered content must
-supply balanced open/close, not a half-open node.
-
-@h2 Common mistakes h2@
+#shifts: [
+  { name: Ada, awake: true }
+  { name: Bo, awake: false }
+  { name: Cy, awake: true }
+] !!
 
 @ul
-@li Using @@@code !! code@@@ to close a node use — it closes a value-block
-definition only. li@
-@li Expecting a script-injected node to auto-close — supply its
-@@@code name@ code@@@. li@
+(each @shifts as s)
+(if @s.awake)
+(li @s.name is on watch. li)
+(end)
+(end)
+ul@
+pre@@@
+
+@@@pre
+<ul><li>Ada is on watch.</li><li>Cy is on watch.</li></ul>
+pre@@@
+
+(h2 Data into a definition h2)
+
+A data path is a parameter value like any other, by position or by name:
+
+@@@pre
+#source: { author: Simone Weil, work: Gravity and Grace } !!
+
+#cite(author, work)
+::author::, _::work::_
+cite#
+
+As @cite(@source.author, @source.work) has it.
+pre@@@
+
+That renders @@@code <p>As Simone Weil, <em>Gravity and Grace</em> has it.</p> code@@@.
+Emphasis around a placeholder, as in
+@@@code _::work::_ code@@@, applies to the inserted value.
+
+(h2 Definitions inside definitions h2)
+
+A definition body may use other definitions and data; a parameter value may
+carry emphasis:
+
+@@@pre
+#price: 12 !!
+#menu-line(dish)
+::dish:: — £@price
+menu-line#
+
+@menu-line(dish: _Hake_ with samphire)
+pre@@@
+
+That renders @@@code <p><em>Hake</em> with samphire — £12</p> code@@@.
+
+(h2 Seams that do not join h2)
+
+@ul
+(li (strong No definitions inside statements. strong) A definition inside
+@@@code (if …) code@@@ or @@@code (each …) code@@@ is
+(code E_CONDITIONAL_DEFINITION code). Put the condition inside the definition,
+and test a parameter with @@@code (if ::name::) code@@@. li)
+(li (strong No statements inside raw bodies. strong) A
+@@@code @@style code@@@ body is verbatim, so a loop there is text and its
+@@@code {{t}} code@@@ is (code E_UNRESOLVED_REFERENCE code). Interpolate named
+fields instead (see (a(href: /docs/guides/literal-raw-css/) Literal & raw
+nodes a)). li)
+(li (strong @@@code !! code@@@ closes value blocks only. strong) It ends a
+@@@code #name: code@@@ definition or a @@@code @name(…): code@@@ use; anywhere
+else it is two exclamation marks, and an inner node still needs its own close. li)
+(li (strong A reference cannot be conditional. strong) Pick a different root
+file per edition (see (a(href: /docs/guides/faceted/) Faceted content a)). li)
 ul@
 
-@h2 See also h2@
+(h2 See also h2)
 
-@a(href: /docs/guides/iteration/) Iteration a@ ·
-@a(href: /docs/guides/conditionals/) Conditionals a@ ·
-@a(href: /docs/guides/interpolation-captures/) Interpolation & captures a@ ·
-@a(href: /docs/guides/multi-file/) Multi-file references a@ ·
-@a(href: /docs/guides/derived-content/) Derived content a@ ·
-@a(href: /docs/guides/gotchas/) Gotchas a@
+(a(href: /docs/guides/iteration/) Iteration a) ·
+(a(href: /docs/guides/conditionals/) Conditionals a) ·
+(a(href: /docs/guides/interpolation-captures/) Interpolation & captures a) ·
+(a(href: /docs/guides/derived-content/) Derived content a) ·
+(a(href: /docs/guides/gotchas/) Gotchas a)

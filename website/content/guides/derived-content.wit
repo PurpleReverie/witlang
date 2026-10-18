@@ -1,77 +1,95 @@
-@h1 Derived content h1@
+(h1 Derived content h1)
 
-Some content is computed from the document itself — a word count, a reading
-time, findings sorted by strength, a "3 of 7 done" badge. Wit's script bridge,
-@@@code <% %> code@@@, post-processes a rendered document through an @code lh
-code@ object. This page is a cookbook; the full @code lh code@ API lives in the
-Build track.
+Some content is computed from the document itself — a reading time, a
+"2 of 3 supported" badge, a list sorted by a key. @@@code <% … %> code@@@ runs
+JavaScript against the expanded document through an (code lh code) object.
+The full API is in (a(href: /docs/build/scripting/) Scripting & the lh bridge a).
 
-@aside(class: note) 💡 Reach for a script last. If @@@code (each) code@@@ over a data collection can produce the view, prefer that — it is declarative, verifiable, and needs no renderer support. Scripts are for genuinely @strong derived strong@ values. aside@
+(aside(class: note) 💡 Reach for a script last. If a loop over data can produce
+the view, use the loop — it needs no JavaScript and every renderer understands
+it. aside)
 
-@h2 The surface to rely on h2@
+(h2 Inline values h2)
 
-These members are stable enough to build on:
+An inline @@@code <% expr %> code@@@ inserts the expression's value, inside
+node bodies too:
 
-@ul
-@li @code lh.data code@ — the document's data definitions. li@
-@li @code lh.query(name) code@ — nodes of a given kind. li@
-@li @code lh.sort(name, fn) code@ — reorder a collection. li@
-@li @code lh.inject(id, src) code@ — insert rendered content at a marker. li@
-@li @code lh.prose().wordCount() code@ — a word count of the prose. li@
-@li A node exposes @code params code@ and @code content code@. li@
-ul@
+@@@pre
+#findings: [
+  { claim: Tides follow the moon, supported: true }
+  { claim: Gulls predict storms, supported: false }
+  { claim: Fog lifts by noon, supported: true }
+] !!
 
-@h2 Recipes h2@
+<% lh.data.findings.filter((f) => f.supported).length %> of <% lh.data.findings.length %> claims supported.
+pre@@@
 
-@strong Word count and reading time: strong@
+That renders (code 2 of 3 claims supported. code) (code lh.data code) gives
+plain JavaScript values: numbers, real booleans, strings, arrays, and records
+whose keys match loosely ((code lh.data.paper.word_target code) reaches
+(code word target code)).
+
+(h2 Word count and reading time h2)
+
+@code lh.prose().wordCount() code@ counts the document's prose;
+@code lh.inject(id, source) code@ fills the node whose (code id code) matches
+with new Wit:
 
 @@@pre
 <%
   const words = lh.prose().wordCount();
   lh.inject('stats', `${words} words · ${Math.ceil(words / 200)} min read`);
 %>
+
+(p(id: stats) p)
+
+The keeper trimmed the wick at dusk and logged the weather before the tide.
 pre@@@
 
-@strong Sort findings by strength, then a "X of Y" badge: strong@
+@@@pre
+<p id="stats">14 words · 1 min read</p>
+<p>The keeper trimmed the wick at dusk and logged the weather before the tide.</p>
+pre@@@
+
+(h2 Sorting h2)
+
+@code lh.sort(kind, compare) code@ reorders siblings of one AST kind — for node
+uses, (code 'nodeUse' code) — comparing on their parameters:
 
 @@@pre
 <%
-  lh.sort('findings', (a, b) => b.strength - a.strength);
-  const done = lh.data.findings.filter(f => f.supported === 'true').length;
-  lh.inject('badge', `${done} of ${lh.data.findings.length} supported`);
+  const key = (n) => n.params.find((p) => p.name === 'id').value;
+  lh.sort('nodeUse', (a, b) => key(a).localeCompare(key(b)));
 %>
-pre@@@
-
-Note the @strong boolean-as-string quirk strong@: a value typed as a boolean
-compares as the string @code 'true' code@ here, so write
-@code f.supported === 'true' code@. Other recipes follow the same shape —
-group items by an owner field, or build a table of contents from
-@code lh.query('h2') code@.
-
-@h2 Honesty about the surface h2@
-
-Some members are @strong renderer-specific or unverified strong@ — check them
-against your renderer before relying on them: @code lh.target code@ (per-target
-dispatch), @code node.params.injectId code@ and @code backrefsInjectId code@,
-and a heading's @code kind code@. Treat these as "verify in your build".
-
-@h2 The injection seam that errors h2@
-
-A script that injects @strong rendered content strong@ must supply balanced
-nodes. A half-open node — a bare opener with no matching closer — collides with
-the surrounding body's close and raises @code E_MISMATCHED_CLOSE code@.
-
-@h2 Common mistakes h2@
 
 @ul
-@li Reaching for a script when @@@code (each) code@@@ over data would do. li@
-@li Relying on unverified @code lh code@ members without checking your renderer. li@
-@li Injecting a half-open node (balance the open and close). li@
+(li(id: c) Fog lifts by noon li)
+(li(id: a) Tides follow the moon li)
+(li(id: b) Gulls predict storms li)
+ul@
+pre@@@
+
+@@@pre
+<ul><li id="a">Tides follow the moon</li><li id="b">Gulls predict storms</li><li id="c">Fog lifts by noon</li></ul>
+pre@@@
+
+(aside(class: note) 💡 In the current build, (code lh.inject code) and
+(code lh.sort code) only reach content that comes (em after em) the script
+block. Put such scripts at the top of the file. aside)
+
+(h2 Limits h2)
+
+@ul
+(li Scripts are trusted input: there is no sandbox. Never run them on documents
+you did not write. li)
+(li A script that throws is (code E_SCRIPT_ERROR code). li)
+(li Script output is plain text or freshly parsed Wit; renderers never see the
+script itself. li)
 ul@
 
-@h2 See also h2@
+(h2 See also h2)
 
-@a(href: /docs/guides/composing/) Composing constructs a@ ·
-@a(href: /docs/guides/literal-raw-css/) Literal & raw nodes a@ ·
-@a(href: /docs/guides/self-organising/) Self-organising documents a@ ·
-@a(href: /docs/guides/faceted/) Faceted content a@
+(a(href: /docs/build/scripting/) Scripting & the lh bridge a) ·
+(a(href: /docs/guides/composing/) Composing constructs a) ·
+(a(href: /docs/guides/self-organising/) Self-organising documents a) ·
+(a(href: /docs/guides/faceted/) Faceted content a)

@@ -1,105 +1,101 @@
-@h1 Conditionals h1@
+(h1 Conditionals h1)
 
-A conditional shows content only when the data agrees. @@@code (if @path is
-value) … (end) code@@@ compares; @@@code (if @path) … (end) code@@@ tests
-truthiness. Use them for status banners, draft asides, and gated variants.
+A conditional shows content only when the data agrees — order states, draft
+banners, sale prices. Statements sit in parentheses, so logic reads as an aside.
 
-@aside(class: note) 💡 Statements are whitespace-delimited: @@@code (if …) code@@@, @@@code (each …) code@@@, and @@@code (end) code@@@ are recognised only when the @code ( code@ follows whitespace or the start of a line. Keep a space or newline between adjacent statements — see the last section. aside@
-
-@h2 Comparison h2@
+(h2 Compare with is h2)
 
 @@@pre
-#book: { status - draft }
+#order: { status: shipped, items: 3 } !!
 
-(if @book.status is draft) DRAFT WATERMARK (end)
-pre@@@
-
-That renders the watermark. The comparison keyword is @strong is
-strong@ or @strong equals strong@ — they are @strong exact synonyms strong@. There is @strong no
-strong@ other operator: no @code == code@, @code != code@, @code < code@,
-@code > code@, and no @code not code@, @code and code@, @code or code@, or
-@code contains code@.
-
-@h2 Equality coerces to strings h2@
-
-The right-hand side is a bareword or number, and equality stringifies both
-sides. So a number compares equal to its digits:
-
-@@@pre
-#meter: { value - 99 }
-
-(if @meter.value is 99) ON TARGET (end)
-pre@@@
-
-That is @strong true strong@ — the number @code 99 code@ stringifies to
-@code 99 code@. A record or collection
-stringifies to the empty string, so a container never equals a literal
-(compare-against-string).
-
-@h2 Existence and truthiness h2@
-
-Drop the operator to test whether a value is present and truthy:
-
-@@@pre
-#book: { flag - true }
-
-(if @book.flag) TRUTHY (end)
-pre@@@
-
- The @strong falsy set strong@ is: missing or
-unresolved, the empty string, the string @code false code@, the number
-@code 0 code@, boolean @code false code@, null, an empty record @@@code {} code@@@,
-and an empty collection @code [] code@. Everything else is truthy.
-
-@h2 Else, empties, and nesting h2@
-
-An @@@code (else) code@@@ branch is optional:
-
-@@@pre
-#book: { status - draft }
-
-(if @book.status equals final) FINAL (else) NOT FINAL (end)
-pre@@@
-
-That renders @code NOT FINAL code@. Empty then
-or else branches are legal no-ops (empty-then-body, empty-else-body), and ifs
-nest with their own @@@code (end) code@@@:
-
-@@@pre
-(if @lamp.lit)
-  (if @lamp.oil is full) BRIGHT (end)
+(if @order.status is shipped)
+Your order is on its way.
+(else)
+We are packing your order.
 (end)
 pre@@@
 
-(nested-ifs; if-end-basic for the plain then-only form.)
-
-@h2 The glued-statement gotcha h2@
-
-Because statements need whitespace before the @code ( code@, a statement glued
-to a preceding @code ) code@ is @strong not recognised strong@ and renders
-literally:
-
 @@@pre
-(each @xs as x)(if @x is a)Y(end)(end)   ~ inner (if …) prints as text
-(each @xs as x) (if @x is a) Y (end) (end)   ~ works
+<p>Your order is on its way.</p>
 pre@@@
 
- Always separate adjacent statements with a space or newline.
+@@@code is code@@@ is the only operator; the right side is a value. There is no
+(code not code), (code and code), (code or code), (code < code) or
+(code contains code) — a header other than @@@code (if @path …) code@@@ is
+(code E_MALFORMED_STATEMENT code). Numbers compare by value, so
+@@@code (if @order.items is 3) code@@@ matches.
 
-@h2 Common mistakes h2@
+(h2 Test truthiness h2)
+
+Drop @@@code is code@@@ to test whether a value is present and truthy. Falsy is:
+missing, empty, (code false code), (code null code), (code 0 code), an empty
+record and an empty collection. Everything else is truthy. Simple definitions
+can be tested too.
+
+@@@pre
+#gift: false !!
+#order: { items: 3 } !!
+
+(if @order.items)Three items. (end)(if @gift)Gift-wrapped. (end)Thanks!
+pre@@@
+
+That renders (code Three items. Thanks! code)
+
+(h2 Else and nesting h2)
+
+@@@code (else) code@@@ is optional, either branch may be empty, and ifs nest,
+each with its own @@@code (end) code@@@:
+
+@@@pre
+#lamp: { lit: true, oil: low } !!
+
+(if @lamp.lit)
+(if @lamp.oil is low)
+Lit, but refill the oil tonight.
+(else)
+Lit and fuelled.
+(end)
+(end)
+pre@@@
+
+That renders (code Lit, but refill the oil tonight. code)
+
+(h2 Inside a definition h2)
+
+Test a parameter with @@@code (if ::name::) code@@@:
+
+@@@pre
+#price(amount, sale)
+£::amount::(if ::sale::) (on sale)(end)
+price#
+
+Soup @price(amount: 12, sale: true), bread @price(amount: 9, sale: false).
+pre@@@
+
+That renders @code Soup £12 (on sale), bread £9. code@ A definition cannot sit
+inside a conditional — (code E_CONDITIONAL_DEFINITION code) — so put the
+condition inside the definition, as here.
+
+(h2 Inline statements h2)
+
+Written inside a sentence, a statement stays inline. It may follow a space,
+punctuation, a reference or another statement's @@@code ) code@@@. Glued to a
+letter it is prose: in @@@code (if @x)Done(end) code@@@ the
+@@@code Done(end) code@@@ reads like a function call, so the statement never
+closes. Write @@@code Done.(end) code@@@ or @@@code Done (end) code@@@.
+
+(h2 Errors h2)
 
 @ul
-@li Reaching for @code contains code@, @code < code@, @code > code@,
-@code and code@, or @code or code@ — none exist. li@
-@li Comparing a whole record to a literal — a container stringifies to empty and
-never matches. li@
-@li Gluing @@@code (if code@@@ to a preceding @code ) code@ — keep a space. li@
+(li (code E_UNCLOSED_STATEMENT code) — no @@@code (end) code@@@. li)
+(li (code E_MALFORMED_STATEMENT code) — an operator other than
+@@@code is code@@@, or a subject that is not @@@code @path code@@@. li)
+(li (code E_CONDITIONAL_DEFINITION code) — a definition inside a branch. li)
 ul@
 
-@h2 See also h2@
+(h2 See also h2)
 
-@a(href: /docs/guides/iteration/) Iteration a@ ·
-@a(href: /docs/guides/data/) Data access a@ ·
-@a(href: /docs/guides/data/) Type-classified scalars a@ ·
-@a(href: /docs/guides/faceted/) Faceted content a@ ·
-@a(href: /docs/guides/gotchas/) Gotchas a@
+(a(href: /docs/guides/iteration/) Iteration a) ·
+(a(href: /docs/guides/data/) Data a) ·
+(a(href: /docs/guides/faceted/) Faceted content a) ·
+(a(href: /docs/guides/gotchas/) Gotchas a)
