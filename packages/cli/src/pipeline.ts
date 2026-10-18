@@ -1,0 +1,45 @@
+// The compile pipeline shared by `wit build` and `wit check`: parse →
+// load external data → resolve references → expand. Sharing it is what
+// makes `check` a faithful dry run — it used to stop after resolve, so it
+// passed files that `build` then rejected.
+
+import * as path from 'node:path';
+import { parse, WitError } from '@witlang/parser';
+import {
+  expand, loadExternalData, resolve, RuntimeError,
+  type ExpandedDocument,
+} from '@witlang/runtime';
+import { makeDataLoader } from './data-sources.js';
+
+export interface DataOptions {
+  sourcesPath: string | undefined;
+  envPath: string | undefined;
+  allowExec: boolean;
+}
+
+export function compile(file: string, source: string, data: DataOptions): ExpandedDocument {
+  const parsed = parse(source, file);
+  // External-data seam: rewrite `@load <alias>` uses into DataDefs before
+  // resolution, so loaded data behaves like any other data def downstream.
+  const loader = makeDataLoader({ ...data, cwd: path.dirname(path.resolve(file)) });
+  const doc = loadExternalData(parsed, loader);
+  const resolved = resolve(doc, { rootPath: path.resolve(file) });
+  return expand(resolved);
+}
+
+// `file:line:col: CODE: message`, naming the file the error is actually
+// in — a referenced chapter, not always the root file the user ran.
+export function formatStageError(err: unknown, file: string, cmd: string): string {
+  if (err instanceof WitError || err instanceof RuntimeError) {
+    const { line, col } = err.loc;
+    return `${errorFile(err.loc.file, file)}:${line}:${col}: ${err.code}: ${err.message}\n`;
+  }
+  return `wit ${cmd}: ${(err as Error).message ?? String(err)}\n`;
+}
+
+function errorFile(locFile: string | undefined, rootFile: string): string {
+  if (locFile === undefined || locFile === '' || locFile.startsWith('<')) return rootFile;
+  if (path.resolve(locFile) === path.resolve(rootFile)) return rootFile;
+  const rel = path.relative(process.cwd(), locFile);
+  return rel.startsWith('..') ? locFile : rel;
+}

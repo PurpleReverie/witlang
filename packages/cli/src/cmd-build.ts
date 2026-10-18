@@ -12,11 +12,10 @@ import * as os from 'node:os';
 import * as path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
-import { parse, WitError } from '@witlang/parser';
-import { resolve, expand, loadExternalData, RuntimeError } from '@witlang/runtime';
+import type { ExpandedDocument } from '@witlang/runtime';
 import { renderHtml, rawThemeCss, type RenderHtmlOptions } from '@witlang/render-html';
 import { renderMarkdown } from '@witlang/render-markdown';
-import { makeDataLoader } from './data-sources.js';
+import { compile, formatStageError } from './pipeline.js';
 import type { CliIo } from './bin.js';
 
 export type OutputFormat = 'html' | 'md' | 'pdf';
@@ -156,22 +155,11 @@ function readSource(file: string, io: CliIo): string | null {
 }
 
 function performBuild(args: BuildArgs, source: string, io: CliIo): number {
-  let expanded: ReturnType<typeof expand>;
+  let expanded: ExpandedDocument;
   try {
-    const parsed = parse(source, args.file);
-    // External-data seam: rewrite `@load <alias>` uses into DataDefs before
-    // resolution, so loaded data behaves like any other data def downstream.
-    const loader = makeDataLoader({
-      sourcesPath: args.sourcesPath,
-      envPath: args.envPath,
-      allowExec: args.allowExec,
-      cwd: path.dirname(path.resolve(args.file)),
-    });
-    const doc = loadExternalData(parsed, loader);
-    const resolved = resolve(doc, { rootPath: path.resolve(args.file) });
-    expanded = expand(resolved);
+    expanded = compile(args.file, source, args);
   } catch (err) {
-    io.stderr(formatStageError(err, args.file));
+    io.stderr(formatStageError(err, args.file, 'build'));
     return 1;
   }
   if (args.format === 'pdf') return emitPdf(expanded, args, io);
@@ -200,7 +188,7 @@ function htmlOptions(args: BuildArgs): RenderHtmlOptions | undefined {
 // Both paths are for PDF — default gives a Word-like document, `--raw`
 // gives a fully author-designed page (its own `@page` rules in `@@style`).
 function emitPdf(
-  expanded: ReturnType<typeof expand>, args: BuildArgs, io: CliIo,
+  expanded: ExpandedDocument, args: BuildArgs, io: CliIo,
 ): number {
   if (args.outPath === undefined) {
     io.stderr('wit build: PDF output needs an -o <file.pdf> path\n');
@@ -295,12 +283,4 @@ function emit(rendered: string, outPath: string | undefined, io: CliIo): number 
     io.stderr(`wit build: cannot write ${outPath}: ${(err as Error).message}\n`);
     return 1;
   }
-}
-
-function formatStageError(err: unknown, file: string): string {
-  if (err instanceof WitError || err instanceof RuntimeError) {
-    const { line, col } = err.loc;
-    return `${file}:${line}:${col}: ${err.code}: ${err.message}\n`;
-  }
-  return `wit build: ${(err as Error).message ?? String(err)}\n`;
 }

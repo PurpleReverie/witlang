@@ -4,7 +4,8 @@
 //
 // Usage:
 //   wit parse <file>            Parse a .wit file, print AST as JSON.
-//   wit check <file>            Parse + resolve, report errors (exit 1).
+//   wit check <file>…           Dry-run build (parse, load, resolve, expand);
+//                               report errors (exit 1).
 //   wit fmt <file> [-w]         Re-indent to match structural nesting; -w
 //                               writes in place. Prose is preserved; raw
 //                               @@ bodies and values are left untouched.
@@ -36,7 +37,7 @@ export const HELP_TEXT = [
   '',
   'Usage:',
   '  wit parse <file>',
-  '  wit check <file>',
+  '  wit check <file>… [--sources wit.sources.json --allow-exec] [--env .env]',
   '  wit fmt <file> [-w|--write]',
   '  wit build <file> [-o out.html|out.md|out.pdf] [--format html|md|pdf] [--raw | --fragment]',
   '                    [--sources wit.sources.json --allow-exec] [--env .env]',
