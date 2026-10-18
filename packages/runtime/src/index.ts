@@ -45,3 +45,4 @@ export {
 
 export { scanCloseless, scanNames, type GraphNames } from './closeless-scan.js';
 export { templateNames, templatesDir } from './template-paths.js';
+export { collectWarnings, type WitWarning } from './warnings.js';

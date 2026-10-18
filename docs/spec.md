@@ -1319,6 +1319,15 @@ in.
 | `E_NOT_ITERABLE`, `E_AMBIGUOUS_RECORD_KEY`, `E_TYPE_MISMATCH` | data problems |
 | `E_EXPANSION_DEPTH_LIMIT`, `E_SCRIPT_ERROR`, `E_LOAD_FAILED` | runtime problems |
 
+`wit check` and `wit build` also print warnings, as `file:line:col: warning:
+CODE: message`. A warning never stops a build.
+
+| Warning | Meaning |
+| --- | --- |
+| `W_UNRESOLVED_FIELD` | `@r.autor` names no value; it renders as a marker |
+| `W_UNUSED_DEFINITION` | a definition in a file with content of its own that nothing uses, so its text never appears |
+| `W_SUSPECT_PARAM` | `@img(src: a.png, bogus: 1)`: a `, key:` the node doesn't declare, read as part of the value before it |
+
 # The AST
 
 A document parses into a tree; every node has a `kind` and a source `loc`.

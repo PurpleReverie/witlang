@@ -21,9 +21,12 @@
 // will no longer appear once expansion is complete, not new node kinds.
 
 import type { Block, Loc } from '@witlang/parser';
+import type { WitWarning } from './warnings.js';
 
 export interface ExpandedDocument {
   kind: 'expanded-document';
   children: Block[];
   loc: Loc;
+  // Set by hosts that run collectWarnings (the CLI's compile).
+  warnings?: WitWarning[];
 }

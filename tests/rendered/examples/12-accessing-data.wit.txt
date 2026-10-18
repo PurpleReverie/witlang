@@ -1,4 +1,5 @@
 === html (exit 0) ===
+examples/12-accessing-data.wit:23:24: warning: W_UNRESOLVED_FIELD: @keeper.nickname names no value — check the field name
 <article class="wit-doc"><p>Aldous Vane served for 31 years.</p>
 <p>The first finding was: Attention precedes perception</p>
 <p>Both spellings work: 31 and 31.</p>
@@ -6,6 +7,7 @@
 </article>
 
 === md (exit 0) ===
+examples/12-accessing-data.wit:23:24: warning: W_UNRESOLVED_FIELD: @keeper.nickname names no value — check the field name
 Aldous Vane served for 31 years.
 
 The first finding was: Attention precedes perception

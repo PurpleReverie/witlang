@@ -75,11 +75,14 @@ function writeTemp(c: SpecCase): string {
 
 interface Built { code: number; out: string; }
 
+// Warnings go to stderr and aren't part of the output; a failed build
+// reports what it printed there.
 function build(file: string, extra: string[]): Built {
   let out = '';
-  const io = { stdout: (s: string) => { out += s; }, stderr: (s: string) => { out += s; } };
+  let err = '';
+  const io = { stdout: (s: string) => { out += s; }, stderr: (s: string) => { err += s; } };
   const code = runBuild([file, '--fragment', ...extra], io);
-  return { code, out };
+  return { code, out: code === 0 ? out : err + out };
 }
 
 function compare(kind: 'html' | 'md', got: Built, want: string): string[] {

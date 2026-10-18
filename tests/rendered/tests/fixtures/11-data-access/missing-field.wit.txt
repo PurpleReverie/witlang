@@ -1,6 +1,8 @@
 === html (exit 0) ===
+tests/fixtures/11-data-access/missing-field.wit:3:11: warning: W_UNRESOLVED_FIELD: @keeper.nonexistent names no value — check the field name
 <article class="wit-doc"><p>Looked up <span class="wit-unresolved">@keeper.nonexistent</span> and found nothing.</p>
 </article>
 
 === md (exit 0) ===
+tests/fixtures/11-data-access/missing-field.wit:3:11: warning: W_UNRESOLVED_FIELD: @keeper.nonexistent names no value — check the field name
 Looked up @keeper.nonexistent and found nothing.

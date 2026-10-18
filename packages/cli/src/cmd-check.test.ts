@@ -26,6 +26,14 @@ describe('runCheck', () => {
     expect(cap.out).toContain('ok:');
   });
 
+  it('prints warnings with their location and still passes', () => {
+    const file = path.join(tmpDir, 'a.wit');
+    fs.writeFileSync(file, '#note:\nHidden.\n!!\n\nProse.\n');
+    const { io, cap } = mkIo();
+    expect(runCheck([file], io)).toBe(0);
+    expect(cap.err).toMatch(/a\.wit:1:1: warning: W_UNUSED_DEFINITION: #note is defined but never used/);
+  });
+
   it('returns 2 on missing arg', () => {
     const { io, cap } = mkIo();
     const code = runCheck([], io);

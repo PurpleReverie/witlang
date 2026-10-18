@@ -15,7 +15,7 @@ import { pathToFileURL } from 'node:url';
 import type { ExpandedDocument } from '@witlang/runtime';
 import { renderHtml, rawThemeCss, type RenderHtmlOptions } from '@witlang/render-html';
 import { renderMarkdown } from '@witlang/render-markdown';
-import { compile, formatStageError } from './pipeline.js';
+import { compile, formatStageError, formatWarnings } from './pipeline.js';
 import { PAPER_NAMES, paperSize, withPaper } from './paper.js';
 import { templateList, templateName, withTemplate } from './template.js';
 import type { CliIo } from './bin.js';
@@ -182,6 +182,7 @@ function performBuild(args: BuildArgs, source: string, io: CliIo): number {
     io.stderr(formatStageError(err, args.file, 'build'));
     return 1;
   }
+  io.stderr(formatWarnings(expanded.warnings, args.file));
   if (args.format === 'pdf') return emitPdf(expanded, args, io);
   const rendered = args.format === 'md'
     ? renderMarkdown(expanded)

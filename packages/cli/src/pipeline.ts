@@ -6,8 +6,8 @@
 import * as path from 'node:path';
 import { parse, WitError, type Document } from '@witlang/parser';
 import {
-  expand, loadExternalData, resolve, RuntimeError, scanNames,
-  type ExpandedDocument,
+  collectWarnings, expand, loadExternalData, resolve, RuntimeError, scanNames,
+  type ExpandedDocument, type WitWarning,
 } from '@witlang/runtime';
 import { makeDataLoader } from './data-sources.js';
 import { rebaseAssetPaths } from './asset-paths.js';
@@ -31,8 +31,16 @@ export function compile(file: string, source: string, data: DataOptions): Expand
   const prepare = (d: Document): Document => loadExternalData(d, loader);
   const resolved = resolve(doc, { rootPath, closeless, names, prepare });
   const expanded = expand(resolved);
+  expanded.warnings = collectWarnings(resolved, expanded);
   rebaseAssetPaths(expanded, file);
   return expanded;
+}
+
+// `file:line:col: warning: CODE: message`, one per line, for stderr.
+export function formatWarnings(warnings: readonly WitWarning[] | undefined, file: string): string {
+  return (warnings ?? [])
+    .map((w) => `${errorFile(w.loc.file, file)}:${w.loc.line}:${w.loc.col}: warning: ${w.code}: ${w.message}\n`)
+    .join('');
 }
 
 // `file:line:col: CODE: message`, naming the file the error is actually

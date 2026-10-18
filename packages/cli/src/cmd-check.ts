@@ -5,7 +5,7 @@
 
 import * as fs from 'node:fs';
 import type { CliIo } from './bin.js';
-import { compile, formatStageError, type DataOptions } from './pipeline.js';
+import { compile, formatStageError, formatWarnings, type DataOptions } from './pipeline.js';
 import { templateList, templateName, withTemplate } from './template.js';
 
 interface CheckArgs extends DataOptions {
@@ -65,7 +65,8 @@ function checkOne(file: string, data: CheckArgs, io: CliIo): boolean {
     return false;
   }
   try {
-    compile(file, withTemplate(source, data.template), data);
+    const expanded = compile(file, withTemplate(source, data.template), data);
+    io.stderr(formatWarnings(expanded.warnings, file));
     io.stdout(`ok: ${file}\n`);
     return true;
   } catch (err) {

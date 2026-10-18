@@ -1,7 +1,9 @@
 === html (exit 0) ===
+tests/fixtures/05-nodes-parens/mixed-params.wit:1:1: warning: W_SUSPECT_PARAM: @figure has no parameter "full_width" — it was read as part of src
 <article class="wit-doc"><figure><img src="lamp.png, full_width: true" alt="The lens"><figcaption>The lens</figcaption>
 </figure>
 </article>
 
 === md (exit 0) ===
+tests/fixtures/05-nodes-parens/mixed-params.wit:1:1: warning: W_SUSPECT_PARAM: @figure has no parameter "full_width" — it was read as part of src
 ![The lens](lamp.png, full_width: true)
