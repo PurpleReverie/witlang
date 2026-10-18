@@ -292,7 +292,7 @@ export function textNode(value: string, loc: Loc): Text {
 // of a body-slot splice. Recurses into a leading/trailing Paragraph so
 // `@x Yell x@` → `[Paragraph([Text("Yell")])]` not `[Paragraph([Text(" Yell ")])]`.
 // Drops empty Text nodes at the edges.
-function trimBodyEdges(items: (Block | Inline)[]): (Block | Inline)[] {
+export function trimBodyEdges(items: (Block | Inline)[]): (Block | Inline)[] {
   if (items.length === 0) return items;
   trimLeading(items);
   trimTrailing(items);

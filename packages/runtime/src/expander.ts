@@ -36,6 +36,7 @@ import {
   type Splice,
 } from './expander-inline.js';
 import { expandEntries, loopEntries } from './expander-entries.js';
+import { trimBodyEdges } from './expander-substitute.js';
 import { walkAccess } from './canonical-key.js';
 import { evaluateCondition, resolveAccessPath, type DataLookups } from './expander-conditions.js';
 import {
@@ -270,7 +271,10 @@ function expandReservedUse(use: NodeUse, ctx: ExpandCtx): NodeUse {
   const clone = structuredClone(rebindCoreArgs(use)) as NodeUse;
   resolveRefParams(clone, lookupsFromCtx(ctx));
   if (use.body === null) return clone;
-  clone.body = expandSplice(use.body, ctx) as (typeof clone.body);
+  const body = expandSplice(use.body, ctx) as (Block | Inline)[];
+  // The space after `@aside` / `(span` and before the close is not
+  // content: `<span>x</span>`, not `<span> x </span>`. Code keeps its own.
+  clone.body = (use.name === 'pre' || use.name === 'code' ? body : trimBodyEdges(body)) as (typeof clone.body);
   return clone;
 }
 
