@@ -1,0 +1,8 @@
+#x: true !!
+#xs: [a, b] !!
+
+B (if @x) (em hi em) (end) C.
+
+By (each @xs as x)@em @x em@(end).
+
+(each @xs as x)(em @x em)(end) end.

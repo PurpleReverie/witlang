@@ -124,7 +124,9 @@ export function trimRunEdges(run: Inline[], afterLift: boolean, beforeLift: bool
 // B7: an inline statement's branch or loop iterations come back as
 // blocks; their paragraphs are this line's content, so splice them in.
 export function inlineStatementSplice(blocks: Block[]): Splice {
-  return blocks.flatMap((b): Splice => (b.kind === 'paragraph' ? (b as Paragraph).children : [b]));
+  // A use standing alone in a branch (`(if @x) (em hi em) (end)`) is still
+  // this line's content, unless it is a block-level element.
+  return blocks.flatMap((b): Splice => (b.kind === 'paragraph' ? (b as Paragraph).children : [inlineUse(b)]));
 }
 
 // R10: a use spliced in from an inline use's definition (`@a(…) ::label:: a@`
