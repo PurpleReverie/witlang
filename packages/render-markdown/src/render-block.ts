@@ -48,6 +48,9 @@ export function renderNodeUseBlock(use: NodeUse): string {
   if (use.name === 'table') return renderTableMarkdown(use, renderCellInline);
   if (use.name === 'diagram') return renderDiagramMarkdown(use);
   if (use.raw === true && use.name === 'mathblock') return codeFence(rawNodeText(use).trim(), 'asciimath');
+  // Page styling and scripts have no Markdown form; they used to leak in
+  // as prose (C4).
+  if (use.raw === true && (use.name === 'style' || use.name === 'script')) return '';
   if (use.name === RESERVED_OPAQUE) return renderOpaqueBlock(use);
   const handler = HANDLERS.get(use.name);
   if (handler !== undefined) return handler(use);
@@ -148,6 +151,18 @@ function listHandler(ordered: boolean): (use: NodeUse) => string {
   return (use) => renderList(use, ordered);
 }
 
+// A list item's chunks: prose runs join on one line; a nested list goes on
+// its own lines, indented under the item (C4 — it was flattened).
+function listItemText(chunks: readonly string[], indent: number): string {
+  let out = '';
+  for (const chunk of chunks.map((c) => c.trim()).filter((c) => c !== '')) {
+    if (/^(?:[-*+]|\d+\.)\s/.test(chunk)) {
+      out += '\n' + chunk.split('\n').map((l) => ' '.repeat(indent) + l).join('\n');
+    } else out += (out === '' ? '' : ' ') + chunk;
+  }
+  return out;
+}
+
 function renderList(use: NodeUse, ordered: boolean): string {
   if (use.body === null) return '';
   const lines: string[] = [];
@@ -156,9 +171,8 @@ function renderList(use: NodeUse, ordered: boolean): string {
     if ((child as { kind: string }).kind !== 'nodeUse') continue;
     const liUse = child as NodeUse;
     if (liUse.name !== 'li') continue;
-    const inner = renderBodyChunks(liUse).join(' ').trim();
     const prefix = ordered ? `${i}.` : '-';
-    lines.push(`${prefix} ${inner}`);
+    lines.push(`${prefix} ${listItemText(renderBodyChunks(liUse), prefix.length + 1)}`);
     i += 1;
   }
   return lines.join('\n');
@@ -324,7 +338,7 @@ function renderChild(child: Block | Inline): string {
   const kind = (child as { kind: string }).kind;
   if (kind === 'nodeUse') {
     const u = child as NodeUse;
-    return u.inline ? renderInline(u) : renderNodeUseBlock(u);
+    return isBlockLevelUse(u) ? renderNodeUseBlock(u) : renderInline(u);
   }
   if (isInlineKind(kind)) return renderInlines([child as Inline]);
   return recurse(child as Block);
