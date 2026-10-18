@@ -5,14 +5,10 @@
 
 spec.md › Records #6                                     # key - value removed
 spec.md › Conditionals #4                                # equals removed
-spec.md › Removed syntax #1                              # E_PIPE_SYNTAX_REMOVED
-spec.md › Removed syntax #2                              # E_REMOVED_SYNTAX
 
 # 0.3 counterparts of the frozen old-syntax fixtures
 tests/spec/body/form-fill-use-is-prose                   # ::body:: slot; form-fill uses removed
 tests/spec/body/scatter-is-prose                         # ::body::; colon-scatter removed
-tests/spec/params/pipe-capture-list-removed              # E_PIPE_SYNTAX_REMOVED
-tests/spec/params/record-arg-call-removed                # E_REMOVED_SYNTAX
 
 # examples rewritten to 0.3 syntax
 examples/18-math                                         # display limits munderover (B21); raw-node key: value params (P0-6)

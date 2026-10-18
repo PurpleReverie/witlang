@@ -24,7 +24,7 @@ function paramsOf(src: string): Param[] {
 
 describe('W-16 — capture shape inference', () => {
   it('pipe-form: `[ a, b ]` typedValue is a collection', () => {
-    const params = paramsOf('@x |authors [ Smith, Brown, Jones ]|');
+    const params = paramsOf('@x(authors: [ Smith, Brown, Jones ])');
     expect(params).toHaveLength(1);
     const p = params[0]!;
     expect(p.name).toBe('authors');
@@ -32,30 +32,30 @@ describe('W-16 — capture shape inference', () => {
   });
 
   it('pipe-form: `{ a - b }` typedValue is a record', () => {
-    const params = paramsOf('@x |meta { kind - test, n - 2 }|');
+    const params = paramsOf('@x(meta: { kind - test, n - 2 })');
     expect(params).toHaveLength(1);
     expect(params[0]!.typedValue?.kind).toBe('record');
   });
 
   it('pipe-form: numeric value typed as numberValue', () => {
-    const params = paramsOf('@x |year 2024|');
+    const params = paramsOf('@x(year: 2024)');
     const t = params[0]!.typedValue;
     expect(t?.kind).toBe('numberValue');
     if (t?.kind === 'numberValue') expect(t.value).toBe(2024);
   });
 
   it('pipe-form: boolean literal typed as booleanValue', () => {
-    const params = paramsOf('@x |flag true|');
+    const params = paramsOf('@x(flag: true)');
     expect(params[0]!.typedValue?.kind).toBe('booleanValue');
   });
 
   it('pipe-form: null literal typed as nullValue', () => {
-    const params = paramsOf('@x |slot null|');
+    const params = paramsOf('@x(slot: null)');
     expect(params[0]!.typedValue?.kind).toBe('nullValue');
   });
 
   it('pipe-form: pure prose stays untyped', () => {
-    const params = paramsOf('@x |name Robert|');
+    const params = paramsOf('@x(name: Robert)');
     expect(params[0]!.value).toBe('Robert');
     expect(params[0]!.typedValue).toBeUndefined();
   });

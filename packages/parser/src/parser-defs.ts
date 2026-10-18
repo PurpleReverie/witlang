@@ -12,6 +12,7 @@ import { resolveCaptures, type CaptureList } from './parser-captures.js';
 import { consumeHeader } from './parser-def-header.js';
 import { parseSingleLineDef, parseValueBlockDef } from './parser-defs-value.js';
 import { ParseError } from './parser-errors.js';
+import { pipeSyntaxRemoved } from './removed-syntax.js';
 import type { Block, DataDef, HeaderParam, Inline, NodeDef } from './ast.js';
 import type { Loc } from './loc.js';
 import type { TokenCursor } from './parser-cursor.js';
@@ -79,10 +80,7 @@ function consumeCapturesAfterColon(cursor: TokenCursor): CaptureList {
     cursor.reset(saved);
     return null;
   }
-  cursor.advance();
-  const text = readCaptureText(cursor);
-  expectCaptureClose(cursor);
-  return splitCaptureNames(text);
+  throw pipeSyntaxRemoved(cursor.current().loc, true);
 }
 
 
@@ -103,10 +101,7 @@ function consumeCaptures(cursor: TokenCursor): CaptureList {
     cursor.reset(saved);
     return null;
   }
-  cursor.advance();
-  const text = readCaptureText(cursor);
-  expectCaptureClose(cursor);
-  return splitCaptureNames(text);
+  throw pipeSyntaxRemoved(cursor.current().loc, true);
 }
 
 function skipInlineWhitespace(cursor: TokenCursor): void {

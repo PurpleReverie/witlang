@@ -30,7 +30,7 @@ describe('collectSemanticTokens', () => {
   });
 
   it('uses macro for capturing definitions', () => {
-    const tokens = tokenize('#chapter ||num|| ::num:: chapter#\n');
+    const tokens = tokenize('#chapter(num) ::num:: chapter#\n');
     const macros = tokens.filter((t) => t.tokenType === 'macro');
     expect(macros.length).toBeGreaterThan(0);
   });
@@ -48,7 +48,7 @@ describe('collectSemanticTokens', () => {
   });
 
   it('emits variable for interpolations', () => {
-    const tokens = tokenize('#chapter ||x|| ::x:: chapter#\n');
+    const tokens = tokenize('#chapter(x) ::x:: chapter#\n');
     const vars = tokens.filter((t) => t.tokenType === 'variable');
     expect(vars.length).toBeGreaterThan(0);
   });

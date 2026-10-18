@@ -143,19 +143,16 @@ describe('parseNodeUse — parens / self-closing', () => {
   });
 });
 
-describe('parseNodeUse — pipe-form params', () => {
-  it('parses `@x |a y|`', () => {
-    const doc = parse('@x |a y| x@');
-    const node = doc.children[0] as NodeUse;
-    expect(node.paramsSource).toBe('pipes');
-    expect(node.params[0].name).toBe('a');
-    expect(node.params[0].value).toBe('y');
+describe('parseNodeUse — removed 0.2 params', () => {
+  it('rejects pipe params with E_PIPE_SYNTAX_REMOVED', () => {
+    expect(() => parse('@x |a y| x@')).toThrow(/E_PIPE_SYNTAX_REMOVED|pipe params/);
   });
 
-  it('parses multiple consecutive pipe pairs', () => {
-    const doc = parse('@x |a 1| |b 2| x@');
-    const node = doc.children[0] as NodeUse;
-    expect(node.params).toHaveLength(2);
-    expect(node.params[1].name).toBe('b');
+  it('rejects a `{ … }` call with E_REMOVED_SYNTAX', () => {
+    expect(() => parse('@x { a: 1 }')).toThrow(/call was removed/);
+  });
+
+  it('leaves prose pipes alone', () => {
+    expect(() => parse('a | b | c')).not.toThrow();
   });
 });

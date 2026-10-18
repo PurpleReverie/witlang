@@ -14,6 +14,7 @@
 
 import { ErrorCode } from './errors.js';
 import { ParseError } from './parser-errors.js';
+import { recordArgRemoved } from './removed-syntax.js';
 import { tryParseRecordFromText } from './parser-data.js';
 import type {
   DataValue,
@@ -26,7 +27,9 @@ import type { NodeOpen, RecordArg } from './tokens.js';
 
 export function tryConsumeRecordArg(cursor: TokenCursor): RecordArg | null {
   if (cursor.current().kind !== 'recordArg') return null;
-  return cursor.advance() as RecordArg;
+  const loc = cursor.current().loc;
+  const lead = /^[ \t]*/.exec(cursor.source().slice(loc.offset))![0].length;
+  throw recordArgRemoved({ ...loc, col: loc.col + lead, offset: loc.offset + lead });
 }
 
 export function finalizeRecordArgUse(

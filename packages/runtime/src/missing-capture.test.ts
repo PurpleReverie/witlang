@@ -16,7 +16,7 @@ function expandSrc(src: string): unknown {
 
 describe('W-8 — missing required capture errors', () => {
   it('bare reference to a captured def throws', () => {
-    const src = `#greeting ||name||
+    const src = `#greeting(name)
 Hello, ::name::.
 greeting#
 
@@ -33,11 +33,11 @@ A bare reference inline: @greeting.`;
   });
 
   it('use with one capture but def has two throws on the missing one', () => {
-    const src = `#cite ||a, b||
+    const src = `#cite(a, b)
 ::a:: / ::b::.
 cite#
 
-@cite |a Smith|`;
+@cite(a: Smith)`;
     try {
       expandSrc(src);
       throw new Error('expected ExpanderError');
@@ -47,13 +47,13 @@ cite#
   });
 
   it('a flag param with empty string value still satisfies the capture', () => {
-    // Flag params (`@x |flag!|`) bind name -> "". This should NOT throw —
+    // Flag params (`@x(flag: true)`) bind name -> "". This should NOT throw —
     // the env has the key, just with an empty value.
-    const src = `#x ||flag||
+    const src = `#x(flag)
 Flag is "::flag::".
 x#
 
-@x |flag!|`;
+@x(flag: true)`;
     expect(() => expandSrc(src)).not.toThrow();
   });
 });

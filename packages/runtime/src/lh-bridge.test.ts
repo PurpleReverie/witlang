@@ -50,7 +50,7 @@ describe('lh.data', () => {
   it('exposes a DataDef record as a nested object with canonical keys', () => {
     // M7.datadef-classify: `#paper: { word target - 5000 }` should be
     // reachable as `lh.data.paper.word_target` from scripts.
-    const src = '#paper: { word target - 5000, status - draft } !!\n\nhi\n';
+    const src = '#paper: { word target: 5000, status: draft } !!\n\nhi\n';
     const { bridge } = build(src);
     const paper = bridge.data['paper'] as Record<string, unknown> | undefined;
     expect(paper).toBeDefined();
@@ -91,7 +91,7 @@ describe('lh.set', () => {
 
 describe('lh.inject', () => {
   it('re-parses a snippet and replaces the matched node body', () => {
-    const src = '#slot: hello !!\n\n@slot |id placeholder| @slot.access\n';
+    const src = '#slot: hello !!\n\n@slot\n';
     // Build with the real expand-chain so parseAndExpand is wired.
     const doc = parse(src, '<inline>');
     const resolved = resolve(doc);

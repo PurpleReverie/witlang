@@ -21,12 +21,12 @@ describe('renderMarkdown — core vocab', () => {
   });
 
   it('emits link form for `@a`', () => {
-    const out = render('@a |href https://example.org| ex a@');
+    const out = render('@a(href: https://example.org) ex a@');
     expect(out).toContain('[ex](https://example.org)');
   });
 
   it('emits image form for `@img`', () => {
-    const out = render('@img |src ./x.png| |alt A picture|');
+    const out = render('@img(src: ./x.png, alt: A picture)');
     expect(out).toContain('![A picture](./x.png)');
   });
 
@@ -43,31 +43,31 @@ describe('renderMarkdown — core vocab', () => {
 
 describe('renderMarkdown — @node passthrough', () => {
   it('dispatches `@node(type h2)` to h2 handler', () => {
-    const out = render('@node |type h2| Caption node@');
+    const out = render('@node(type: h2) Caption node@');
     expect(out).toContain('## Caption');
   });
 
   it('emits body when type is unknown (no opaque container in MD)', () => {
-    const out = render('@node |type custom| just body content node@');
+    const out = render('@node(type: custom) just body content node@');
     expect(out).toContain('just body content');
   });
 });
 
 describe('renderMarkdown — @table', () => {
   it('renders inline CSV rows with pipe-table', () => {
-    const out = render('@table |rows [[A, B], [1, 2], [3, 4]]|');
+    const out = render('@table(rows: [[A, B], [1, 2], [3, 4]])');
     expect(out).toContain('| A | B |');
     expect(out).toContain('| --- | --- |');
     expect(out).toContain('| 1 | 2 |');
   });
 
   it('renders caption as bold heading line', () => {
-    const out = render('@table |rows [[A, B], [1, 2]]| |caption Hours|');
+    const out = render('@table(rows: [[A, B], [1, 2]], caption: Hours)');
     expect(out).toContain('**Hours**');
   });
 
   it('omits header when |header false|', () => {
-    const out = render('@table |rows [[a, b], [c, d]]| |header false|');
+    const out = render('@table(rows: [[a, b], [c, d]], header: false)');
     expect(out).not.toContain('---');
     expect(out).toContain('| a | b |');
   });
@@ -83,7 +83,7 @@ describe('renderMarkdown — @table', () => {
 
   it('keeps rich cell content (link + emphasis) in body-form cells', () => {
     const out = render(
-      '@table |header false|\n  @row @col see @a |href /r| the route a@ and _go_ col@ row@\ntable@',
+      '@table(header: false)\n  @row @col see @a(href: /r) the route a@ and _go_ col@ row@\ntable@',
     );
     expect(out).toContain('[the route](/r)');
     expect(out).toContain('*go*');

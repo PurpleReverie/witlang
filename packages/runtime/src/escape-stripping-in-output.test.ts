@@ -29,14 +29,14 @@ function flattenText(blocks: Block[]): string {
 
 describe('W-20 — backslash escapes stripped from captured values', () => {
   it('`\\,` inside a form-fill collection value renders as `,`', () => {
-    const src = `#bib_entry ||authors, year||
+    const src = `#bib_entry(authors, year)
 ::authors:: (::year::)
 bib_entry#
 
-@bib_entry
+@bib_entry(
   authors: [ Buda\\, M., Maki\\, A. ]
   year: 2018
-bib_entry@`;
+)`;
     const blocks = expandSrc(src);
     const text = flattenText(blocks);
     expect(text).not.toContain('\\,');
@@ -45,14 +45,14 @@ bib_entry@`;
   });
 
   it('`\\:` inside a form-fill value renders as `:`', () => {
-    const src = `#x ||val, filler||
+    const src = `#x(val, filler)
 ::val::
 x#
 
-@x
+@x(
   val: name\\:Tauraj
   filler: f
-x@`;
+)`;
     const blocks = expandSrc(src);
     const text = flattenText(blocks);
     expect(text).not.toContain('\\:');

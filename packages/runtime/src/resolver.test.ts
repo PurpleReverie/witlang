@@ -293,7 +293,7 @@ describe('resolver — merge partials', () => {
 
 describe('resolver — M10.core-vocab reserved names', () => {
   it('skips binding lookup for `@node`', () => {
-    const doc = parse('@node |type img| |src ./lamp.png|');
+    const doc = parse('@node(type: img, src: ./lamp.png)');
     const resolved = resolve(doc);
     expect(resolved.definitions.has('node')).toBe(false);
     expect(resolved.bindings.size).toBe(0);

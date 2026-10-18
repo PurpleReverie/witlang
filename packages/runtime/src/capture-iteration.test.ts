@@ -32,11 +32,11 @@ function paragraphTexts(blocks: Block[]): string[] {
 
 describe('W-16 — capture iteration / field access', () => {
   it('(each) over a captured collection iterates per item', () => {
-    const src = `#fmt ||authors||
+    const src = `#fmt(authors)
 (each @authors as a)@a, (end)
 fmt#
 
-@fmt |authors [ Smith, Brown ]|`;
+@fmt(authors: [ Smith, Brown ])`;
     const blocks = expandSrc(src);
     const all = paragraphTexts(blocks).join('|');
     expect(all).toContain('Smith');
@@ -49,11 +49,11 @@ fmt#
     // `@meta.title` reads field via NodeUse access path; this routes
     // through expandIterRef -> expandDataValue which already walks
     // record fields.
-    const src = `#fmt ||meta||
+    const src = `#fmt(meta)
 @meta.title
 fmt#
 
-@fmt |meta { title - Lighthouses }|`;
+@fmt(meta: { title - Lighthouses })`;
     const blocks = expandSrc(src);
     const all = paragraphTexts(blocks).join('|');
     expect(all).toContain('Lighthouses');
@@ -62,14 +62,14 @@ fmt#
   it('form-fill captured collection iterates inside def', () => {
     // Form-fill needs ≥2 content lines per parser-body-forms shape rule;
     // declare both captures so the strict record-arg check passes.
-    const src = `#bib ||authors, year||
+    const src = `#bib(authors, year)
 (each @authors as a)@a, (end)(::year::)
 bib#
 
-@bib
+@bib(
   authors: [ Smith, Brown, Jones ]
   year: 2024
-bib@`;
+)`;
     const blocks = expandSrc(src);
     const all = paragraphTexts(blocks).join('|');
     expect(all).toContain('Smith');

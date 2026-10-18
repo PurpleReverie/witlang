@@ -30,23 +30,9 @@ describe('params — paren form', () => {
   });
 });
 
-describe('params — pipe form', () => {
-  it('flag inside pipe `|full width!|`', () => {
-    const doc = parse('@figure |full width!| figure@');
-    const n = doc.children[0] as NodeUse;
-    expect(n.params[0].name).toBe('full width');
-    expect(n.params[0].value).toBe('');
-  });
-
-  it('hyphen multi-word `|background colour - dark slate|`', () => {
-    const doc = parse('@panel |background colour - dark slate| panel@');
-    const n = doc.children[0] as NodeUse;
-    expect(n.params[0].name).toBe('background colour');
-    expect(n.params[0].value).toBe('dark slate');
-  });
-
-  it('positional pipe `|full|`', () => {
-    const doc = parse('@figure |full| figure@');
+describe('params — positional', () => {
+  it('a lone value is positional', () => {
+    const doc = parse('@figure(full) figure@');
     const n = doc.children[0] as NodeUse;
     expect(n.params[0].name).toBeNull();
     expect(n.params[0].value).toBe('full');

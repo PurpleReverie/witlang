@@ -287,7 +287,7 @@ describe('renderHtml — body-based @table (@row/@col)', () => {
 
   it('renders @row/@col children; first row is the header', () => {
     const src = [
-      '@table |caption Splits|',
+      '@table(caption: Splits)',
       '  @row @col Segment col@ @col Distance col@ row@',
       '  @row @col Ridge col@ @col 2.8 km col@ row@',
       'table@',
@@ -300,8 +300,8 @@ describe('renderHtml — body-based @table (@row/@col)', () => {
 
   it('keeps rich cell content (links, emphasis) the param form cannot', () => {
     const src = [
-      '@table |header false|',
-      '  @row @col A *steep* climb; see @a |href /r| the route a@. col@ row@',
+      '@table(header: false)',
+      '  @row @col A *steep* climb; see @a(href: /r) the route a@. col@ row@',
       'table@',
     ].join('\n');
     const html = render(src);
@@ -312,7 +312,7 @@ describe('renderHtml — body-based @table (@row/@col)', () => {
 
   it('|header false| puts every row in <tbody> with no <thead>', () => {
     const src = [
-      '@table |header false|',
+      '@table(header: false)',
       '  @row @col a col@ @col b col@ row@',
       '  @row @col c col@ @col d col@ row@',
       'table@',
@@ -326,7 +326,7 @@ describe('renderHtml — body-based @table (@row/@col)', () => {
 
   it('an explicit @th is a header cell even in a body row', () => {
     const src = [
-      '@table |header false|',
+      '@table(header: false)',
       '  @row @th Key th@ @col value col@ row@',
       'table@',
     ].join('\n');

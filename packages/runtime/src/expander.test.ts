@@ -44,10 +44,10 @@ describe('expander — inline NodeDef expansion', () => {
 
   it('binds capture params and substitutes interpolation', () => {
     const src =
-      '#chapter ||num, title||\n' +
+      '#chapter(num, title)\n' +
       '::num::: ::title::\n' +
       'chapter#\n\n' +
-      '@chapter |num 1| |title Intro| chapter@\n';
+      '@chapter(num: 1, title: Intro) chapter@\n';
     const doc = parse(src, '<inline>');
     const resolved = resolve(doc);
     const expanded = expand(resolved);
@@ -101,7 +101,7 @@ describe('expander — inline NodeDef expansion', () => {
     // nodes — without this, renderers (HTML in particular) emit the
     // underscores as literal bytes.
     const src =
-      '#cite ||author, journal||\n' +
+      '#cite(author, journal)\n' +
       '::author:: in ::journal::\n' +
       'cite#\n\n' +
       '@cite\n' +
@@ -120,7 +120,7 @@ describe('expander — inline NodeDef expansion', () => {
 
   it('treats empty captured form-fill value as a no-op splice', () => {
     const src =
-      '#cite ||a, b||\n' +
+      '#cite(a, b)\n' +
       '[::a::~::b::]\n' +
       'cite#\n\n' +
       '@cite\n' +
@@ -164,7 +164,7 @@ describe('expander — DataDef resolution', () => {
     // Record key `word target` (with space) must reach via the
     // canonical `word_target` access path used in prose.
     const src =
-      '#paper: { word target - 5000, status - draft } !!\n\n' +
+      '#paper: { word target: 5000, status: draft } !!\n\n' +
       'The target is @paper.word_target words.\n' +
       'The status is @paper.status.\n';
     const doc = parse(src, '<inline>');
@@ -246,7 +246,7 @@ describe('expander — IfStatement evaluation', () => {
   it('treats `is` and `equals` as synonyms', () => {
     const src =
       '#x: { status - draft }\n\n' +
-      '(if @x.status equals draft)\nOK\n(end)\n';
+      '(if @x.status is draft)\nOK\n(end)\n';
     const doc = parse(src, '<inline>');
     const resolved = resolve(doc);
     const expanded = expand(resolved);

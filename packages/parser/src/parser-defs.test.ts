@@ -104,8 +104,8 @@ describe('parseNodeDef — value-block shape', () => {
 });
 
 describe('parseNodeDef — captures', () => {
-  it('parses `#x ||a, b||` capture list', () => {
-    const doc = parse('#x ||a, b||\nbody\nx#');
+  it('parses `#x(a, b)` capture list', () => {
+    const doc = parse('#x(a, b)\nbody\nx#');
     const def = doc.children[0] as NodeDef;
     expect(def.captures).toEqual(['a', 'b']);
   });
@@ -130,7 +130,7 @@ describe('parseNodeDef — captures', () => {
   });
 
   it('explicit ||a|| wins over body interpolations', () => {
-    const doc = parse('#x ||a||: ::a:: ::b:: !!');
+    const doc = parse('#x(a): ::a:: ::b:: !!');
     const def = doc.children[0] as NodeDef;
     expect(def.captures).toEqual(['a']);
   });
@@ -147,8 +147,8 @@ describe('parseNodeDef — additive prefix', () => {
 });
 
 describe('M7.datadef-classify — pure record/collection bodies', () => {
-  it('classifies `#x: { a - 1 } !!` as DataDef, not NodeDef', () => {
-    const doc = parse('#x: { a - 1 } !!');
+  it('classifies `#x: { a: 1 } !!` as DataDef, not NodeDef', () => {
+    const doc = parse('#x: { a: 1 } !!');
     const def = doc.children[0] as DataDef;
     expect(def.kind).toBe('dataDef');
     expect(def.name).toBe('x');
@@ -171,7 +171,7 @@ describe('M7.datadef-classify — pure record/collection bodies', () => {
   it('keeps NodeDef when value mixes interpolation with text content', () => {
     // `#cite: ::author:: (::year::) !!` — has interpolation tokens, not
     // a pure record/collection literal. Must stay NodeDef.
-    const doc = parse('#cite ||author, year||: ::author:: (::year::) !!');
+    const doc = parse('#cite(author, year): ::author:: (::year::) !!');
     const def = doc.children[0] as NodeDef;
     expect(def.kind).toBe('nodeDef');
     expect(def.shape).toBe('single-line');
@@ -180,7 +180,7 @@ describe('M7.datadef-classify — pure record/collection bodies', () => {
   it('keeps NodeDef for additive single-line defs with record literal', () => {
     // Additive defs feed merge logic — reclassifying mid-stack would
     // surprise the resolver. Leave as NodeDef for now (OUT OF SCOPE).
-    const doc = parse('+#x: { a - 1 } !!');
+    const doc = parse('+#x: { a: 1 } !!');
     const def = doc.children[0] as NodeDef;
     expect(def.kind).toBe('nodeDef');
     expect(def.additive).toBe(true);
@@ -189,7 +189,7 @@ describe('M7.datadef-classify — pure record/collection bodies', () => {
 
 describe('parseNodeDef — interpolation', () => {
   it('parses `::name::` as Interpolation in def body', () => {
-    const doc = parse('#g ||name||\nHello, ::name::.\ng#');
+    const doc = parse('#g(name)\nHello, ::name::.\ng#');
     const def = doc.children[0] as NodeDef;
     expect(def.shape).toBe('block');
     const para = def.body[0] as Paragraph;
@@ -203,7 +203,7 @@ describe('parseNodeDef — interpolation', () => {
 
 describe('parseNodeDef — body slot', () => {
   it('parses `...` standalone as BodySlot marker', () => {
-    const doc = parse('#wrapper\n...\nwrapper#');
+    const doc = parse('#wrapper\n::body::\nwrapper#');
     const def = doc.children[0] as NodeDef;
     expect(def.shape).toBe('block');
     const para = def.body[0] as Paragraph;

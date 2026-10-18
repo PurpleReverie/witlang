@@ -26,9 +26,9 @@ function findInlines(blocks: Block[]): Inline[] {
 
 describe('W-2 — emphasis around `::name::` interpolation', () => {
   it('`_::title::_` parses italic around the interpolation', () => {
-    const src = `#cite: ||a, y, title|| ::a:: (::y::). _::title::_. !!
+    const src = `#cite(a, y, title): ::a:: (::y::). _::title::_. !!
 
-@cite |a Smith| |y 2024| |title Lighthouses|.`;
+@cite(a: Smith, y: 2024, title: Lighthouses).`;
     const blocks = expandSrc(src);
     const inlines = findInlines(blocks);
     const italic = inlines.find((i) => i.kind === 'italic');
@@ -38,7 +38,7 @@ describe('W-2 — emphasis around `::name::` interpolation', () => {
 
 describe('W-3 / W-3a — body slot `*...*` parses bold and trims edges', () => {
   it('`*...*` wraps body content in bold without leading/trailing space', () => {
-    const src = `#shout: *...* !!
+    const src = `#shout: *::body::* !!
 
 We can now @shout Yell shout@ inline.`;
     const blocks = expandSrc(src);

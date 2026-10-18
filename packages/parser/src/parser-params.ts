@@ -18,6 +18,7 @@ import type { Loc } from './loc.js';
 import { ErrorCode } from './errors.js';
 import { ParseError } from './parser-errors.js';
 import { probeParamValue } from './parser-data.js';
+import { pipeSyntaxRemoved } from './removed-syntax.js';
 import type { TokenCursor } from './parser-cursor.js';
 import type { Token } from './tokens.js';
 
@@ -78,6 +79,10 @@ export function parsePipeRun(cursor: TokenCursor): Param[] {
   // CaptureOpen/Close by the lexer — in a use-side context it represents
   // an empty pipe-pair, contributing zero params.
   const out: Param[] = [];
+  if (canExtendPipeRun(cursor)) {
+    skipWhitespaceText(cursor);
+    throw pipeSyntaxRemoved(cursor.current().loc, false);
+  }
   while (canExtendPipeRun(cursor)) {
     skipWhitespaceText(cursor);
     const cur = cursor.current();

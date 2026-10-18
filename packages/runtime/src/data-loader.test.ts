@@ -45,7 +45,7 @@ describe('loadExternalData — @load → DataDef rewrite', () => {
 
   it('honours |as name| as the binding name (all-pipes form)', () => {
     const doc = loadExternalData(
-      parse('@load |from meta| |as info| load@\n', '<inline>'),
+      parse('@load(from: meta, as: info) load@\n', '<inline>'),
       mapLoader,
     );
     const def = doc.children[0] as DataDef;
@@ -59,7 +59,7 @@ describe('loadExternalData — @load → DataDef rewrite', () => {
       return { ok: true };
     };
     loadExternalData(
-      parse('@load |from cite| |key devlin2019| load@\n', '<inline>'),
+      parse('@load(from: cite, key: devlin2019) load@\n', '<inline>'),
       spy,
     );
     expect(seen).toEqual({ key: 'devlin2019' });

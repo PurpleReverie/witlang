@@ -69,7 +69,7 @@ describe('`...` outside a def stays literal (A2)', () => {
   });
 
   it('still marks the body slot inside a def', () => {
-    const out = html('#w\n[...]\nw#\n\n@w filled w@\n');
+    const out = html('#w\n[::body::]\nw#\n\n@w filled w@\n');
     expect(out).toContain('filled');
     expect(out).not.toContain('...');
   });
@@ -134,7 +134,7 @@ describe('"Label: text" lines stay prose (A6)', () => {
   });
 
   it('still reads lowercase form-fill fields', () => {
-    const out = html('#card ||title, year||\n::title:: (::year::)\ncard#\n\n@card\n  title: Gravity\n  year: 1947\ncard@\n');
+    const out = html('#card(title, year)\n::title:: (::year::)\ncard#\n\n@card(\n  title: Gravity\n  year: 1947\n)\n');
     expect(out).toContain('Gravity (1947)');
   });
 });
@@ -164,13 +164,13 @@ describe('identifiers with colons survive colon-scatter (A7)', () => {
   });
 
   it('still lifts a scatter param', () => {
-    const out = html('#cue ||who||\n::who:: says ...\ncue#\n\n@cue who:MIA Then we go. cue@\n');
+    const out = html('#cue(who)\n::who:: says ::body::\ncue#\n\n@cue(who: MIA) Then we go. cue@\n');
     expect(out).toContain('MIA says');
     expect(out).toContain('Then we go.');
   });
 
   it('honours an escaped colon in the value', () => {
-    const out = html('#k ||key||\n[::key::] ...\nk#\n\n@k key:name\\:Nu rest k@\n');
+    const out = html('#k(key)\n[::key::] ::body::\nk#\n\n@k(key: name:Nu) rest k@\n');
     expect(out).toContain('[name:Nu]');
     expect(out).not.toContain(':Nu rest');
   });
@@ -183,7 +183,7 @@ describe('a line break after inline content is a space (A9)', () => {
   });
 
   it('after a data reference that ends the line', () => {
-    expect(onePara('#a: { name - Mara } !!\n\nBy @a.name\nand more.\n'))
+    expect(onePara('#a: { name: Mara } !!\n\nBy @a.name\nand more.\n'))
       .toContain('Mara and more.');
   });
 
@@ -194,7 +194,7 @@ describe('a line break after inline content is a space (A9)', () => {
 
 describe('an unbalanced quote cannot swallow the document (A10)', () => {
   it('keeps an inch mark in an image alt', () => {
-    const out = html('@img |src r.png| |alt A 12" ruler|\n\nMore text.\n\nEven more.\n');
+    const out = html('@img(src: r.png, alt: A 12" ruler)\n\nMore text.\n\nEven more.\n');
     expect(out).toContain('alt="A 12&quot; ruler"');
     expect(out).toContain('More text.');
     expect(out).toContain('Even more.');
@@ -206,7 +206,7 @@ describe('an unbalanced quote cannot swallow the document (A10)', () => {
   });
 
   it('still reads a quoted value', () => {
-    expect(html('@a |href "https://x.org/a|b"| site a@\n')).toContain('href="https://x.org/a|b"');
+    expect(html('@a(href: https://x.org/a|b) site a@\n')).toContain('href="https://x.org/a|b"');
   });
 });
 
@@ -241,7 +241,7 @@ describe('pipes in prose stay literal (A4)', () => {
   });
 
   it('still reads a pipe param', () => {
-    expect(html('@a |href https://x.org| site a@\n'))
+    expect(html('@a(href: https://x.org) site a@\n'))
       .toContain('href="https://x.org"');
   });
 });
