@@ -68,6 +68,11 @@ describe('renderHtml — core vocab', () => {
     expect(out).toContain('<li>B</li>');
   });
 
+  it('keeps a class and id on hr and br', () => {
+    expect(render('@hr(class: wit-scenebreak, id: s1)')).toContain('<hr id="s1" class="wit-scenebreak">');
+    expect(render('a@br(class: soft)b')).toContain('<br class="soft">');
+  });
+
   it('emits `<hr>` self-closing', () => {
     expect(render('@hr hr@')).toContain('<hr>');
   });

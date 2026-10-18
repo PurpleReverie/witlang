@@ -63,7 +63,7 @@ function renderCoreElement(
   if (tag === 'row') return renderRow(use, renderBody);
   if (tag === 'col') return renderColumn(use, renderBody);
   if (tag === 'audio' || tag === 'video') return renderMedia(tag, use, renderBody);
-  if (tag === 'br' || tag === 'hr') return `<${tag}>`;
+  if (tag === 'br' || tag === 'hr') return `<${tag}${coreAttrs(use.params, tag)}>`;
   if (tag === 'table') {
     // table handled in render-table; this branch is a fallback.
     return renderGeneric(tag, use, renderBody);
