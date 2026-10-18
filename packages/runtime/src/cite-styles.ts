@@ -102,7 +102,7 @@ const APA: Style = {
   heading: 'References',
   inText(cites, narrative) {
     const one = (c: Cited, n: boolean): string => {
-      const who = etAl(c.source.authors, '&', 2, () => '');
+      const who = etAl(c.source.authors, n ? 'and' : '&', 2, () => ''); // "and" in running text
       const loc = c.locator === undefined ? '' : `, ${apaLocator(c.locator)}`;
       return n ? `${who} (${year(c.source)}${loc})` : `${who}, ${year(c.source)}${loc}`;
     };

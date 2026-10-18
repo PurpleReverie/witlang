@@ -1,0 +1,5 @@
+#sources: [{ id: b, author: Berger, John; Blomberg, Sven, year: 1972, title: Ways }, { id: l, author: Coast Board, year: 2001, title: Lighthouse list, url: https://x.org/l }] !!
+
+As @cite(b, narrative: true) say, and @cite(b) too; see @cite(l).
+
+@bibliography
