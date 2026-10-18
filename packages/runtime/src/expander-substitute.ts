@@ -220,8 +220,10 @@ function isBlankText(n: Block | Inline): boolean {
   return n.kind === 'text' && (n as Text).value.trim() === '';
 }
 
+// An inline script, comment or statement (`C: <% n %> x.`) is prose
+// content, not a block.
 function isBlockShape(node: Block | Inline): boolean {
-  return BLOCK_KINDS.has(node.kind);
+  return BLOCK_KINDS.has(node.kind) && (node as { inline?: boolean }).inline !== true;
 }
 
 const BLOCK_KINDS = new Set<string>([
