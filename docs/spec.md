@@ -807,6 +807,20 @@ inside the definition instead.
 E_CONDITIONAL_DEFINITION at 4:1
 ```
 
+Nor can a `reference` — files are read before any condition is tested.
+
+```wit
+#draft: true !!
+
+(if @draft)
+reference ./draft-notes.wit
+(end)
+```
+
+```text expected-error
+E_CONDITIONAL_DEFINITION at 4:1
+```
+
 ## Additive partials
 
 `+#name` adds an entry to a list instead of redefining. Entries are collected

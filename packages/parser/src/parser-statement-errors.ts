@@ -38,15 +38,17 @@ export function malformedHeader(next: Token, openLoc: Loc): ParseError {
   );
 }
 
-// Definitions are collected before anything is evaluated, so one inside a
-// conditional or loop would apply whatever the condition said. Reject it;
-// the condition belongs inside the definition.
+// Definitions are collected, and referenced files read, before anything is
+// evaluated, so one inside a conditional or loop would apply whatever the
+// condition said. Reject it; the condition belongs inside the definition.
 export function noDefinitions(blocks: Block[]): Block[] {
-  const def = blocks.find((b) => b.kind === 'nodeDef' || b.kind === 'dataDef');
+  const def = blocks.find((b) => b.kind === 'nodeDef' || b.kind === 'dataDef' || b.kind === 'reference');
   if (def === undefined) return blocks;
   throw new ParseError(
     ErrorCode.E_CONDITIONAL_DEFINITION,
-    'a definition cannot sit inside (if …) or (each …) — put the condition inside the definition',
+    def.kind === 'reference'
+      ? 'a reference cannot sit inside (if …) or (each …) — referenced files are read before any condition'
+      : 'a definition cannot sit inside (if …) or (each …) — put the condition inside the definition',
     def.loc,
   );
 }
