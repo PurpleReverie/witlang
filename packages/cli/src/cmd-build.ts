@@ -246,7 +246,7 @@ function runChromePdf(
     fs.writeFileSync(tmpHtml, html, 'utf8');
     const res = spawnSync(chrome, [
       '--headless=new', '--disable-gpu', '--no-sandbox',
-      '--no-pdf-header-footer', `--print-to-pdf=${outAbs}`,
+      '--no-pdf-header-footer', '--generate-pdf-document-outline', `--print-to-pdf=${outAbs}`,
       pathToFileURL(tmpHtml).href,
     ], { stdio: 'ignore', timeout: 60_000 });
     if (res.status !== 0 || !fs.existsSync(outAbs)) {
