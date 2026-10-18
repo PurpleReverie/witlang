@@ -44,5 +44,9 @@ export interface ResolvedDocument {
   partials: Map<string, NodeDef[]>;
   resolvedFiles: Map<string, ResolvedDocument>;
   unresolvedAt: Loc[];
+  // Uses this file could not bind on its own: a referenced file may use a
+  // name defined by the file that references it, or by a sibling. The
+  // referencing file checks them again; the root reports what is left.
+  pendingUses?: NodeUse[];
   loc: Loc;
 }

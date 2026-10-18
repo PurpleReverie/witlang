@@ -7,7 +7,9 @@
 //   2. Merge in definitions from referenced files (cross-file pass).
 //   3. Walk every NodeUse. A bare `@x` binds to a NodeDef of the same
 //      name; a dotted `@x.y` binds to a DataDef of name `x`. Unresolved
-//      uses throw E_UNRESOLVED_REFERENCE at the first miss.
+//      uses in a referenced file are checked again by the file that
+//      references it (a name may come from it or a sibling); the root
+//      throws E_UNRESOLVED_REFERENCE at the first use still unbound.
 
 import type {
   Document,
@@ -73,10 +75,18 @@ export function resolve(
   guardReferences(doc, rootPath);
   if (rootPath !== undefined) ctx.resolving.add(rootPath);
   try {
-    return resolveDocument(doc, ctx, rootPath ?? '<inline>');
+    return reportPending(resolveDocument(doc, ctx, rootPath ?? '<inline>'));
   } finally {
     if (rootPath !== undefined) ctx.resolving.delete(rootPath);
   }
+}
+
+function reportPending(resolved: ResolvedDocument): ResolvedDocument {
+  const use = resolved.pendingUses?.[0];
+  if (use === undefined) return resolved;
+  throw new ResolverError(
+    RuntimeErrorCode.E_UNRESOLVED_REFERENCE, `Unresolved reference @${use.name}`, use.loc,
+  );
 }
 
 function guardReferences(doc: Document, rootPath: string | undefined): void {
@@ -111,8 +121,17 @@ function resolveDocument(
   );
   const references = new Set<string>();
   const bindings = new Map<NodeUse, Binding>();
-  bindUses(doc.children, targets.definitions, targets.dataDefs, references, bindings);
-  return buildResolved(doc, targets, references, bindings);
+  const pending: NodeUse[] = [];
+  bindUses(doc.children, targets.definitions, targets.dataDefs, references, bindings, pending);
+  const resolved = buildResolved(doc, targets, references, bindings);
+  resolved.pendingUses = stillUnbound(
+    [...pending, ...targets.referenced.flatMap((r) => r.pendingUses ?? [])], targets);
+  return resolved;
+}
+
+function stillUnbound(uses: NodeUse[], targets: MergeTargets): NodeUse[] {
+  const ctx = { defs: targets.definitions, data: targets.dataDefs } as BindCtx;
+  return uses.filter((use) => lookupBinding(use, ctx) === undefined);
 }
 
 function buildResolved(
@@ -144,6 +163,7 @@ interface BindCtx {
   data: Map<string, DataDef>;
   refs: Set<string>;
   bindings: Map<NodeUse, Binding>;
+  pending: NodeUse[]; // unbound here; checked again by the referencing file
   // Iteration item names currently in scope (each ... as X stack). A
   // NodeUse whose name matches a scope entry resolves at expand time
   // against the iteration env, not the defs map — no binding recorded.
@@ -156,8 +176,9 @@ function bindUses(
   data: Map<string, DataDef>,
   refs: Set<string>,
   bindings: Map<NodeUse, Binding>,
+  pending: NodeUse[],
 ): void {
-  const ctx: BindCtx = { defs, data, refs, bindings, iterScope: [] };
+  const ctx: BindCtx = { defs, data, refs, bindings, pending, iterScope: [] };
   for (const block of blocks) bindBlock(block, ctx);
 }
 
@@ -214,13 +235,8 @@ function bindNodeUse(use: NodeUse, ctx: BindCtx): void {
     if (use.body) bindChildren(use.body, ctx);
     return;
   }
-  if (binding === undefined) {
-    throw new ResolverError(
-      RuntimeErrorCode.E_UNRESOLVED_REFERENCE,
-      `Unresolved reference @${use.name}`, use.loc,
-    );
-  }
-  ctx.bindings.set(use, binding);
+  if (binding === undefined) ctx.pending.push(use);
+  else ctx.bindings.set(use, binding);
   if (use.body) bindChildren(use.body, ctx);
 }
 

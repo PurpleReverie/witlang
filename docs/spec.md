@@ -1172,7 +1172,8 @@ reference ./shared/schema.wit
 reference ./chapters/one.wit
 ```
 
-Definitions from every referenced file are visible everywhere, and `+#`
+Definitions from every file of the graph are visible everywhere — a
+referenced file may use a name its parent or a sibling defines — and `+#`
 entries from all of them collect into one list — so each chapter can register
 its own bibliography entries and table-of-contents rows. A file's own
 definition overrides a referenced one of the same name, everywhere it is used;
