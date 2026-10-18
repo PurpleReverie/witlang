@@ -11,6 +11,7 @@
 <h3>I — The Lamp</h3>
 <h3>II — The Voice</h3>
 <h3>III — The Stranger</h3>
+<p>The chapters are The Lamp, The Voice, The Stranger.</p>
 <table><caption>Stations</caption><thead><tr><th>Site</th><th>Status</th><th>Keeper</th></tr>
 </thead>
 <tbody><tr><td>Dunmore Head</td><td><em>operational</em></td><td>A. Vane</td></tr>
@@ -33,6 +34,8 @@
 ### II — The Voice
 
 ### III — The Stranger
+
+The chapters are The Lamp, The Voice, The Stranger.
 
 **Stations**
 

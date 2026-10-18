@@ -39,8 +39,8 @@ document
 │   ├── comment (inline, "Typed scalars — number / boolean / null …")
 │   └── comment (inline, "literals and the conditional RHS (v0.1.0…")
 ├── dataDef #flags [type: record]
-│   └── record [keys: count,enabled,optional]
-│       ├── field "count"
+│   └── record [keys: total,enabled,optional]
+│       ├── field "total"
 │       │   └── numberValue 42
 │       ├── field "enabled"
 │       │   └── booleanValue true

@@ -189,7 +189,7 @@
         "value": {
           "fields": [
             {
-              "key": "count",
+              "key": "total",
               "value": {
                 "kind": "numberValue",
                 "value": 42

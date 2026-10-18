@@ -71,14 +71,38 @@ function expandPerItem(
   ctx: EachEvalCtx,
 ): Block[] {
   const out: Block[] = [];
-  for (const item of items) {
-    const frame: IterFrame = new Map([[each.itemName, item]]);
+  items.forEach((item, index) => {
+    const frame = itemFrame(each, item, index, items.length);
     ctx.pushFrame(frame);
     try {
       for (const b of ctx.expandBody(each.body)) out.push(b);
     } finally {
       ctx.popFrame();
     }
-  }
+  });
   return out;
+}
+
+// The loop variable, plus its position: `@a.index` (from 0), `@a.count`,
+// `@a.last`. Records can't use those field names (E_RESERVED_FIELD), so
+// the position is never ambiguous.
+function itemFrame(each: EachStatement, item: DataValue, index: number, count: number): IterFrame {
+  const loc = each.collection.loc;
+  const name = each.itemName;
+  return new Map<string, DataValue>([
+    [name, item],
+    [`${name}.index`, { kind: 'numberValue', value: index, loc }],
+    [`${name}.count`, { kind: 'numberValue', value: count, loc }],
+    [`${name}.last`, { kind: 'booleanValue', value: index === count - 1, loc }],
+  ]);
+}
+
+export const POSITION_FIELDS: ReadonlySet<string> = new Set(['index', 'count', 'last']);
+
+// `@a.index` / `@a.count` / `@a.last` for a loop variable `a`, else undefined.
+export function lookupPosition(
+  env: IterEnv | undefined, head: string, segments: readonly string[],
+): DataValue | undefined {
+  if (env === undefined || segments.length !== 1 || !POSITION_FIELDS.has(segments[0]!)) return undefined;
+  return lookupIterEnv(env, `${head}.${segments[0]}`);
 }

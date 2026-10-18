@@ -21,6 +21,7 @@
 //   value against the stringified RHS literal. Records / collections
 //   stringify to the empty string for now (no structured equality yet).
 
+import { lookupPosition } from './expander-iteration.js';
 import type {
   AccessPath,
   Condition,
@@ -73,6 +74,8 @@ export function resolveAccessPath(
   if (segments.length === 0) return null;
   const head = segments[0]!;
   const rest = segments.slice(1);
+  const position = lookupPosition(lookups.iterEnv, head, rest);
+  if (position !== undefined) return position;
   const root = resolveRoot(head, lookups);
   if (root === null) return null;
   return walkAccess(root, rest);

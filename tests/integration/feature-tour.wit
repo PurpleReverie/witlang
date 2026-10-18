@@ -24,7 +24,7 @@ A second paragraph keeps the blank-line rule honest.
 
 ~ Typed scalars — number / boolean / null inside record + collection
 ~ literals and the conditional RHS (v0.1.0 wires up these producers).
-#flags: { count - 42, enabled - true, optional - null } !!
+#flags: { total - 42, enabled - true, optional - null } !!
 #values: [ 42, true, null ] !!
 
 #person

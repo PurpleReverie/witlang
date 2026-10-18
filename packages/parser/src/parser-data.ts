@@ -225,10 +225,24 @@ function parseField(s: Scanner): { key: string; value: DataValue } | null {
       locAt(s, s.pos),
     );
   }
+  const keyAt = s.pos;
   const rawKey = s.src.slice(s.pos, keyEnd.keyTextEnd);
+  if (RESERVED_FIELDS.has(rawKey.trim().toLowerCase())) throwReservedField(s, keyAt, rawKey.trim());
   s.pos = keyEnd.afterKey;
   const value = parseFieldValue(s, keyEnd.kind);
   return { key: rawKey.trim(), value };
+}
+
+// Loop items expose their position as `@a.index` / `@a.count` / `@a.last`,
+// so a record may not use those names as fields.
+const RESERVED_FIELDS = new Set(['index', 'count', 'last']);
+
+function throwReservedField(s: Scanner, at: number, key: string): never {
+  throw new ParseError(
+    ErrorCode.E_RESERVED_FIELD,
+    `"${key}" is reserved for loop positions (@item.${key}) — rename the field, e.g. "${key === 'last' ? 'surname' : key + '_no'}"`,
+    locAt(s, at),
+  );
 }
 
 interface KeyEnd {

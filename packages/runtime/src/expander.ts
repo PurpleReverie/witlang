@@ -44,6 +44,7 @@ import {
   createIterEnv,
   evalEachStatement,
   lookupIterEnv,
+  lookupPosition,
   type IterEnv,
   type IterFrame,
 } from './expander-iteration.js';
@@ -268,6 +269,8 @@ function expandUse(use: NodeUse, ctx: ExpandCtx): Splice {
   // def). A double-`@@` body still gets `{{path}}` interpolation; a frozen
   // triple-`@@@` body passes through fully verbatim.
   if (use.raw) return [expandRawUse(use, ctx)];
+  const position = lookupPosition(ctx.iterEnv, use.name, use.access ?? []);
+  if (position !== undefined) return expandIterRef({ ...use, access: undefined }, position);
   const iterValue = lookupIterEnv(ctx.iterEnv, use.name);
   if (iterValue !== undefined) return expandIterRef(use, iterValue);
   const def = ctx.defs.get(use.name);
