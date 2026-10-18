@@ -768,6 +768,18 @@ contain spaces; the first `:` ends it.
 <p>Aldous Vane served 31 years.</p>
 ```
 
+A value runs until the next `key:`, so it may hold commas.
+
+```wit
+#paper: { abstract: Short, plain, and honest., year: 2026 } !!
+
+@paper.abstract (@paper.year)
+```
+
+```html expected
+<p>Short, plain, and honest. (2026)</p>
+```
+
 Records may span lines; commas are then optional. They nest.
 
 ```wit

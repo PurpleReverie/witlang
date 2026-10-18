@@ -184,8 +184,12 @@ function parseRecord(s: Scanner): RecordNode {
   const fields: RecordNode['fields'] = [];
   skipWsAndNewlines(s);
   while (s.pos < s.src.length && s.src.charAt(s.pos) !== '}') {
-    const field = parseField(s);
-    if (field !== null) fields.push(field);
+    const last = fields[fields.length - 1];
+    if (last !== undefined && continuesValue(s, last.value)) appendPiece(s, last.value as StringValue);
+    else {
+      const field = parseField(s);
+      if (field !== null) fields.push(field);
+    }
     if (!consumeSeparator(s, '}')) break;
   }
   expectBracket(s, '}', ErrorCode.E_MALFORMED_RECORD);
@@ -194,6 +198,23 @@ function parseRecord(s: Scanner): RecordNode {
     fields,
     loc: locOfRange(s, openPos, s.pos),
   };
+}
+
+// C8: like a param value, a plain record value runs until the next
+// `key:` — after a comma, a piece with no key of its own continues it
+// (`abstract: Wit is a language, prose first, and simple.`).
+function continuesValue(s: Scanner, prev: DataValue): boolean {
+  if (prev.kind !== 'stringValue' || prev.literal === true) return false;
+  if (!/,[ \t]*$/.test(s.src.slice(0, s.pos))) return false;
+  const c = s.src.charAt(s.pos);
+  if (c === '{' || c === '[' || c === '"') return false;
+  return findFieldKeyEnd(s) === null;
+}
+
+function appendPiece(s: Scanner, prev: StringValue): void {
+  const start = s.pos;
+  parseStringValue(s, '}');
+  prev.value += `, ${s.src.slice(start, s.pos).trim()}`;
 }
 
 function consumeSeparator(s: Scanner, closer: '}' | ']'): boolean {

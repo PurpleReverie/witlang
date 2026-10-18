@@ -90,10 +90,14 @@ describe('tryParseRecordFromText', () => {
     expect(tryParseRecordFromText('not a record', BASE_LOC)).toBeNull();
   });
 
-  it('throws on a malformed field (bare word after a comma)', () => {
-    expect(() =>
-      tryParseRecordFromText('{ msg: hello, world }', BASE_LOC),
-    ).toThrow(/record field missing key/);
+  it('continues a plain value across a comma with no key after it (C8)', () => {
+    const rec = tryParseRecordFromText('{ msg: hello, world, 3, n: 2 }', BASE_LOC)!.record;
+    expect((rec.fields[0]!.value as StringValue).value).toBe('hello, world, 3');
+    expect(rec.fields[1]!.key).toBe('n');
+  });
+
+  it('still rejects a piece with no key after a quoted value', () => {
+    expect(() => tryParseRecordFromText('{ msg: "hi", world }', BASE_LOC)).toThrow(/missing key/);
   });
 });
 

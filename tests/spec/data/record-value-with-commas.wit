@@ -1,0 +1,3 @@
+#a: { abstract: Wit is a language, prose first, and simple. }
+
+@a.abstract

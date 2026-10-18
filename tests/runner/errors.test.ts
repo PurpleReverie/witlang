@@ -34,7 +34,6 @@ const KNOWN_SKIPS: Record<string, string> = {
   'mismatched-shape-additive.wit': 'E_PARTIAL_SHAPE_MISMATCH — resolver shape-merge not implemented',
   'mixed-types-impossible.wit': 'E_TYPE_MISMATCH — resolver type checker not implemented',
   // Parser stage but not yet emitting these errors:
-  'comma-in-record-value-bare-word.wit': 'E_BARE_FIELD — record bare-word rejection not wired',
   'unclosed-definition.wit': 'E_UNCLOSED_DEFINITION — definition closer check not wired',
   'unclosed-paren.wit': 'E_UNCLOSED_PAREN — paren-close check missing on EOL/EOF',
   // Parser throws correct code+loc but message wording mismatches the

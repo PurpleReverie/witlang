@@ -1,7 +1,24 @@
 {
-  "error": {
-    "code": "E_MALFORMED_RECORD",
-    "message": "record field missing key"
+  "ast": {
+    "children": [
+      {
+        "kind": "dataDef",
+        "name": "x",
+        "value": {
+          "fields": [
+            {
+              "key": "msg",
+              "value": {
+                "kind": "stringValue",
+                "value": "hello, world"
+              }
+            }
+          ],
+          "kind": "record"
+        }
+      }
+    ],
+    "kind": "document"
   },
-  "ok": false
+  "ok": true
 }
