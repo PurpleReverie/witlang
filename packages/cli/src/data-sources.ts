@@ -172,18 +172,35 @@ function parseOutput(stdout: string, format: Format): unknown {
   }
 }
 
-// Minimal delimited parser: first row is the header, each later row becomes
-// a record keyed by the header. No quoted-field handling (kept simple).
+// Delimited text: the first row is the header, each later row a record
+// keyed by it. Fields may be quoted (RFC 4180): `"Smith, J."` is one
+// field, `""` inside quotes is a quote, and a quoted field may span lines.
 function parseDelimited(text: string, sep: string): Record<string, string>[] {
-  const lines = text.split(/\r?\n/).filter((l) => l.trim().length > 0);
-  if (lines.length === 0) return [];
-  const header = lines[0]!.split(sep).map((h) => h.trim());
-  return lines.slice(1).map((line) => {
-    const cells = line.split(sep);
+  const rows = delimitedRows(text, sep).filter((r) => r.some((c) => c.trim() !== ''));
+  if (rows.length === 0) return [];
+  const header = rows[0]!.map((h) => h.trim());
+  return rows.slice(1).map((cells) => {
     const rec: Record<string, string> = {};
-    header.forEach((h, i) => {
-      rec[h] = (cells[i] ?? '').trim();
-    });
+    header.forEach((h, i) => { rec[h] = (cells[i] ?? '').trim(); });
     return rec;
   });
+}
+
+function delimitedRows(text: string, sep: string): string[][] {
+  const rows: string[][] = [[]];
+  let cell = '';
+  let quoted = false;
+  for (let i = 0; i < text.length; i += 1) {
+    const c = text.charAt(i);
+    if (quoted) {
+      if (c === '"' && text.charAt(i + 1) === '"') { cell += '"'; i += 1; }
+      else if (c === '"') quoted = false;
+      else cell += c;
+    } else if (c === '"' && cell.trim() === '') { quoted = true; cell = ''; }
+    else if (c === sep) { rows[rows.length - 1]!.push(cell); cell = ''; }
+    else if (c === '\n') { rows[rows.length - 1]!.push(cell.replace(/\r$/, '')); rows.push([]); cell = ''; }
+    else cell += c;
+  }
+  rows[rows.length - 1]!.push(cell);
+  return rows;
 }
