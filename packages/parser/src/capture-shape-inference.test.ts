@@ -31,8 +31,8 @@ describe('W-16 — capture shape inference', () => {
     expect(p.typedValue?.kind).toBe('collection');
   });
 
-  it('pipe-form: `{ a - b }` typedValue is a record', () => {
-    const params = paramsOf('@x(meta: { kind - test, n - 2 })');
+  it('a `{ a: b }` value has a record typedValue', () => {
+    const params = paramsOf('@x(meta: { kind: test, n: 2 })');
     expect(params).toHaveLength(1);
     expect(params[0]!.typedValue?.kind).toBe('record');
   });

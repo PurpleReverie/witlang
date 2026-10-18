@@ -74,7 +74,7 @@ describe('resolver — bind refs', () => {
   });
 
   it('binds @x.y dotted access to a DataDef of the same name', () => {
-    const doc = parse('#person: { name - Ada }\n\nhi @person.name today.\n', '<inline>');
+    const doc = parse('#person: { name: Ada }\n\nhi @person.name today.\n', '<inline>');
     const resolved = resolve(doc);
     const use = firstUse(doc.children);
     const bound = resolved.bindings.get(use) as DataDef | NodeDef | undefined;

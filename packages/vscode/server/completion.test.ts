@@ -37,7 +37,7 @@ describe('buildCompletion — CASE 2 (#)', () => {
 
 describe('buildCompletion — CASE 5 (access path)', () => {
   it('offers record field names after @x.', () => {
-    const src = '#paper: { title - T, year - 2024 } !!\n@paper.';
+    const src = '#paper: { title: T, year: 2024 } !!\n@paper.';
     const state = stateFromSource(src);
     const items = buildCompletion(state, 2, 9);
     const labels = items.map((i) => i.label);

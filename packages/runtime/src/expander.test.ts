@@ -152,7 +152,7 @@ describe('expander — inline NodeDef expansion', () => {
 
 describe('expander — DataDef resolution', () => {
   it('renders `@p.name()` from a record DataDef as text', () => {
-    const src = '#p: { name - Ada, city - London }\n\n@p.name()\n';
+    const src = '#p: { name: Ada, city: London }\n\n@p.name()\n';
     const doc = parse(src, '<inline>');
     const resolved = resolve(doc);
     const expanded = expand(resolved);
@@ -208,7 +208,7 @@ describe('expander — loop guard', () => {
 describe('expander — IfStatement evaluation', () => {
   it('emits then branch when comparison condition holds', () => {
     const src =
-      '#x: { status - draft }\n\n' +
+      '#x: { status: draft }\n\n' +
       '(if @x.status is draft)\nHELLO\n(end)\n';
     const doc = parse(src, '<inline>');
     const resolved = resolve(doc);
@@ -222,7 +222,7 @@ describe('expander — IfStatement evaluation', () => {
 
   it('drops then branch when comparison fails (no else)', () => {
     const src =
-      '#x: { status - final }\n\n' +
+      '#x: { status: final }\n\n' +
       '(if @x.status is draft)\nHELLO\n(end)\n';
     const doc = parse(src, '<inline>');
     const resolved = resolve(doc);
@@ -233,7 +233,7 @@ describe('expander — IfStatement evaluation', () => {
 
   it('emits else branch when condition fails', () => {
     const src =
-      '#x: { status - final }\n\n' +
+      '#x: { status: final }\n\n' +
       '(if @x.status is draft)\nYES\n(else)\nNO\n(end)\n';
     const doc = parse(src, '<inline>');
     const resolved = resolve(doc);
@@ -245,7 +245,7 @@ describe('expander — IfStatement evaluation', () => {
 
   it('treats `is` and `equals` as synonyms', () => {
     const src =
-      '#x: { status - draft }\n\n' +
+      '#x: { status: draft }\n\n' +
       '(if @x.status is draft)\nOK\n(end)\n';
     const doc = parse(src, '<inline>');
     const resolved = resolve(doc);
@@ -255,7 +255,7 @@ describe('expander — IfStatement evaluation', () => {
 
   it('existence condition is truthy for non-empty value', () => {
     const src =
-      '#x: { status - draft }\n\n' +
+      '#x: { status: draft }\n\n' +
       '(if @x.status)\nSEEN\n(end)\n';
     const doc = parse(src, '<inline>');
     const resolved = resolve(doc);
@@ -265,7 +265,7 @@ describe('expander — IfStatement evaluation', () => {
 
   it('existence condition is falsy for missing field', () => {
     const src =
-      '#x: { status - draft }\n\n' +
+      '#x: { status: draft }\n\n' +
       '(if @x.nonexistent)\nSEEN\n(else)\nMISS\n(end)\n';
     const doc = parse(src, '<inline>');
     const resolved = resolve(doc);
@@ -277,7 +277,7 @@ describe('expander — IfStatement evaluation', () => {
 
   it('nested ifs: inner evaluates within outer then branch', () => {
     const src =
-      '#x: { a - yes, b - go }\n\n' +
+      '#x: { a: yes, b: go }\n\n' +
       '(if @x.a is yes)\n(if @x.b is go)\nNESTED\n(end)\n(end)\n';
     const doc = parse(src, '<inline>');
     const resolved = resolve(doc);
@@ -305,7 +305,7 @@ describe('expander — EachStatement evaluation', () => {
 
   it('iterates a record collection with field access', () => {
     const src =
-      '#watchers: [ { name - Marlow, post - bridge }, { name - Singleton, post - foredeck } ]\n\n' +
+      '#watchers: [ { name: Marlow, post: bridge }, { name: Singleton, post: foredeck } ]\n\n' +
       '(each @watchers as w)\n@w.name kept the @w.post.\n(end)\n';
     const doc = parse(src, '<inline>');
     const resolved = resolve(doc);
@@ -347,7 +347,7 @@ describe('expander — EachStatement evaluation', () => {
 
   it('throws E_NOT_ITERABLE when target is not a collection', () => {
     const src =
-      '#x: { name - Ada }\n\n' +
+      '#x: { name: Ada }\n\n' +
       '(each @x as item)\n@item.name\n(end)\n';
     const doc = parse(src, '<inline>');
     const resolved = resolve(doc);
@@ -377,7 +377,7 @@ describe('expander — EachStatement evaluation', () => {
 
   it('if inside each evaluates against the iteration item', () => {
     const src =
-      '#items: [ { name - A, ok - yes }, { name - B, ok - no } ]\n\n' +
+      '#items: [ { name: A, ok: yes }, { name: B, ok: no } ]\n\n' +
       '(each @items as it) (if @it.ok is yes) KEEP @it.name (end) (end)\n';
     const doc = parse(src, '<inline>');
     const resolved = resolve(doc);

@@ -38,7 +38,7 @@ describe('renderHtml — raw nodes', () => {
 
 describe('renderHtml — raw node {{interpolation}}', () => {
   it('substitutes {{path}} in a @@ body; single CSS braces stay literal', () => {
-    const out = render('#theme: { accent - green }\n\n@@style\n.x { color: {{theme.accent}} }\nstyle@@\n');
+    const out = render('#theme: { accent: green }\n\n@@style\n.x { color: {{theme.accent}} }\nstyle@@\n');
     expect(out).toContain('<style>.x { color: green }</style>');
   });
 

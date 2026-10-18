@@ -38,14 +38,14 @@ describe('buildHover', () => {
   });
 
   it('describes a DataDef on hover', () => {
-    const state = stateFromSource('#paper: { name - Foo, year - 2024 } !!\n');
+    const state = stateFromSource('#paper: { name: Foo, year: 2024 } !!\n');
     const hover = buildHover(state, 1, 2);
     expect(hover?.contents).toContain('DataDef');
     expect(hover?.contents).toContain('Fields');
   });
 
   it('describes an access segment as a field', () => {
-    const state = stateFromSource('#p: { a - 1 } !!\nSee @p.a now.\n');
+    const state = stateFromSource('#p: { a: 1 } !!\nSee @p.a now.\n');
     const hover = buildHover(state, 2, 8);
     expect(hover?.contents.toLowerCase()).toContain('field');
   });

@@ -53,7 +53,7 @@ fmt#
 @meta.title
 fmt#
 
-@fmt(meta: { title - Lighthouses })`;
+@fmt(meta: { title: Lighthouses })`;
     const blocks = expandSrc(src);
     const all = paragraphTexts(blocks).join('|');
     expect(all).toContain('Lighthouses');

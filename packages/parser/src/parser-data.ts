@@ -259,9 +259,7 @@ function findFieldKeyEnd(s: Scanner): KeyEnd | null {
     const c = s.src.charAt(i);
     if (c === '\\' && isEscapableInRecord(s.src.charAt(i + 1))) { i += 2; continue; }
     if (c === ',' || c === '\n' || c === '}') return null;
-    if (isHyphenSeparatorAt(s.src, i)) {
-      return { keyTextEnd: i, afterKey: i + 3, kind: 'hyphen' };
-    }
+    if (isHyphenSeparatorAt(s.src, i) && !colonLater(s.src, i)) throwDashField(s);
     if (c === ':') {
       return { keyTextEnd: i, afterKey: i + 1, kind: 'hyphen' };
     }
@@ -271,6 +269,25 @@ function findFieldKeyEnd(s: Scanner): KeyEnd | null {
     i += 1;
   }
   return null;
+}
+
+// ` - ` inside a key (`Q1 - Q2: 40`) is fine; as the separator it is the
+// removed 0.2 form.
+function colonLater(src: string, from: number): boolean {
+  for (let i = from; i < src.length; i += 1) {
+    const c = src.charAt(i);
+    if (c === ':') return true;
+    if (c === ',' || c === '\n' || c === '}' || c === '{' || c === '[') return false;
+  }
+  return false;
+}
+
+function throwDashField(s: Scanner): never {
+  throw new ParseError(
+    ErrorCode.E_MALFORMED_RECORD,
+    '`key - value` was removed — write `key: value` (wit migrate rewrites it)',
+    locAt(s, s.pos),
+  );
 }
 
 function isEscapableInRecord(c: string): boolean {

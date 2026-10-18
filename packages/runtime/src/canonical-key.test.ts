@@ -82,7 +82,7 @@ describe('lookupRecordField — fuzzy access', () => {
 describe('expander — fuzzy record field access end-to-end', () => {
   it('resolves @x.years_at_post against `years at post` field', () => {
     const src =
-      '#x: { years at post - 12 }\n\n' +
+      '#x: { years at post: 12 }\n\n' +
       '(if @x.years_at_post is 12)\nOK\n(end)\n';
     const doc = parse(src, '<inline>');
     const resolved = resolve(doc);
@@ -92,7 +92,7 @@ describe('expander — fuzzy record field access end-to-end', () => {
 
   it('resolves @x.yearsAtPost against `years at post` field', () => {
     const src =
-      '#x: { years at post - 12 }\n\n' +
+      '#x: { years at post: 12 }\n\n' +
       '(if @x.yearsAtPost is 12)\nOK\n(end)\n';
     const doc = parse(src, '<inline>');
     const resolved = resolve(doc);
@@ -102,7 +102,7 @@ describe('expander — fuzzy record field access end-to-end', () => {
 
   it('still resolves the canonical key form itself', () => {
     const src =
-      '#x: { years_at_post - 12 }\n\n' +
+      '#x: { years_at_post: 12 }\n\n' +
       '(if @x.YearsAtPost is 12)\nOK\n(end)\n';
     const doc = parse(src, '<inline>');
     const resolved = resolve(doc);
@@ -112,7 +112,7 @@ describe('expander — fuzzy record field access end-to-end', () => {
 
   it('missing-after-canonicalization falls through to falsy', () => {
     const src =
-      '#x: { name - Ada }\n\n' +
+      '#x: { name: Ada }\n\n' +
       '(if @x.years_at_post)\nSEEN\n(else)\nMISS\n(end)\n';
     const doc = parse(src, '<inline>');
     const resolved = resolve(doc);
@@ -126,7 +126,7 @@ describe('expander — collection index access end-to-end', () => {
 
   it('indexes a collection of records in prose (@findings.0.claim)', () => {
     const src =
-      '#findings: [ { claim - A, strength - high }, { claim - B, strength - low } ]\n\n' +
+      '#findings: [ { claim: A, strength: high }, { claim: B, strength: low } ]\n\n' +
       'First: @findings.0.claim. Strength: @findings.1.strength.\n';
     const out = build(src);
     expect(out).toContain('A');
@@ -144,7 +144,7 @@ describe('expander — collection index access end-to-end', () => {
 
   it('resolves index access inside a conditional', () => {
     const src =
-      '#findings: [ { claim - A } ]\n\n' +
+      '#findings: [ { claim: A } ]\n\n' +
       '(if @findings.0.claim is A)\nOK\n(end)\n';
     expect(build(src)).toContain('OK');
   });

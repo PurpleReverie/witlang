@@ -13,7 +13,7 @@ describe('buildDocumentSymbols', () => {
   });
 
   it('emits a variable entry for each DataDef', () => {
-    const src = '#paper: { name - Foo } !!\n#year: 2024 !!\n';
+    const src = '#paper: { name: Foo } !!\n#year: 2024 !!\n';
     const syms = buildDocumentSymbols(stateFromSource(src));
     const paper = syms.find((s) => s.name === 'paper');
     expect(paper?.kind).toBe('variable');

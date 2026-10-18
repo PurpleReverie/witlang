@@ -2,7 +2,7 @@
   "ast": {
     "children": [
       {
-        "argsRaw": "schema: { name - Site, status - Status }, rows: [[Dunmore Head, operational], [Carrick Point, maintenance]]",
+        "argsRaw": "schema: { name: Site, status: Status }, rows: [[Dunmore Head, operational], [Carrick Point, maintenance]]",
         "body": null,
         "closeStyle": "parens",
         "inline": false,
@@ -30,7 +30,7 @@
               ],
               "kind": "record"
             },
-            "value": "{ name - Site, status - Status }"
+            "value": "{ name: Site, status: Status }"
           },
           {
             "name": "rows",

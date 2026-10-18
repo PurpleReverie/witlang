@@ -26,7 +26,7 @@ describe('tryParseRecordFromText', () => {
   });
 
   it('parses a single-field inline record', () => {
-    const result = tryParseRecordFromText('{ a - 1 }', BASE_LOC);
+    const result = tryParseRecordFromText('{ a: 1 }', BASE_LOC);
     expect(result).not.toBeNull();
     const rec = result!.record;
     expect(rec.fields).toHaveLength(1);
@@ -36,40 +36,49 @@ describe('tryParseRecordFromText', () => {
   });
 
   it('parses a multi-field inline record (comma-separated)', () => {
-    const result = tryParseRecordFromText('{ a - 1, b - 2 }', BASE_LOC);
+    const result = tryParseRecordFromText('{ a: 1, b: 2 }', BASE_LOC);
     const rec = result!.record;
     expect(rec.fields.map((f) => f.key)).toEqual(['a', 'b']);
     expect((rec.fields[1].value as NumberValue).value).toBe(2);
   });
 
   it('tolerates a trailing comma', () => {
-    const result = tryParseRecordFromText('{ a - 1, }', BASE_LOC);
+    const result = tryParseRecordFromText('{ a: 1, }', BASE_LOC);
     expect(result!.record.fields).toHaveLength(1);
   });
 
   it('parses newline-separated fields (multi-line body)', () => {
-    const src = '{\n  a - 1\n  b - 2\n}';
+    const src = '{\n  a: 1\n  b: 2\n}';
     const result = tryParseRecordFromText(src, BASE_LOC);
     const rec = result!.record;
     expect(rec.fields.map((f) => f.key)).toEqual(['a', 'b']);
   });
 
-  it('parses multi-word keys (`years at post - 31`)', () => {
-    const result = tryParseRecordFromText('{ years at post - 31 }', BASE_LOC);
+  it('parses multi-word keys (`years at post: 31`)', () => {
+    const result = tryParseRecordFromText('{ years at post: 31 }', BASE_LOC);
     const rec = result!.record;
     expect(rec.fields[0].key).toBe('years at post');
     expect((rec.fields[0].value as NumberValue).value).toBe(31);
   });
 
-  it('parses multi-word values (`name - Aldous Vane`)', () => {
-    const result = tryParseRecordFromText('{ name - Aldous Vane }', BASE_LOC);
+  it('parses multi-word values (`name: Aldous Vane`)', () => {
+    const result = tryParseRecordFromText('{ name: Aldous Vane }', BASE_LOC);
     expect((result!.record.fields[0].value as StringValue).value).toBe(
       'Aldous Vane',
     );
   });
 
-  it('parses a nested record (brace value, no `-`)', () => {
-    const result = tryParseRecordFromText('{ a { b - 1 } }', BASE_LOC);
+  it('rejects the removed `key - value` form', () => {
+    expect(() => tryParseRecordFromText('{ a - 1 }', BASE_LOC)).toThrow(/key - value/);
+  });
+
+  it('keeps ` - ` inside a key (`Q1 - Q2: 40`)', () => {
+    const result = tryParseRecordFromText('{ Q1 - Q2: 40 }', BASE_LOC);
+    expect(result!.record.fields[0].key).toBe('Q1 - Q2');
+  });
+
+  it('parses a nested record (brace value, no `:`)', () => {
+    const result = tryParseRecordFromText('{ a { b: 1 } }', BASE_LOC);
     const rec = result!.record;
     expect(rec.fields[0].key).toBe('a');
     const inner = rec.fields[0].value as RecordNode;
@@ -83,16 +92,16 @@ describe('tryParseRecordFromText', () => {
 
   it('throws on a malformed field (bare word after a comma)', () => {
     expect(() =>
-      tryParseRecordFromText('{ msg - hello, world }', BASE_LOC),
+      tryParseRecordFromText('{ msg: hello, world }', BASE_LOC),
     ).toThrow(/record field missing key/);
   });
 });
 
 describe('parse — single-line def with record literal body', () => {
-  it('parses `#x: { a - 1 }` as a DataDef wrapping a Record', () => {
+  it('parses `#x: { a: 1 }` as a DataDef wrapping a Record', () => {
     // M7.datadef-classify: a single-line def whose value is purely a
     // record literal is data, not a node template.
-    const doc = parse('#x: { a - 1 }');
+    const doc = parse('#x: { a: 1 }');
     const def = doc.children[0] as DataDef;
     expect(def.kind).toBe('dataDef');
     expect(def.name).toBe('x');
@@ -109,7 +118,7 @@ describe('parse — single-line def with record literal body', () => {
   });
 
   it('parses a multi-line record def body as DataDef', () => {
-    const src = '#k: {\n  name - Aldous Vane\n  years at post - 31\n}';
+    const src = '#k: {\n  name: Aldous Vane\n  years at post: 31\n}';
     const doc = parse(src);
     const def = doc.children[0] as DataDef;
     expect(def.kind).toBe('dataDef');
@@ -176,7 +185,7 @@ describe('tryParseCollectionFromText', () => {
 
   it('records inside a collection', () => {
     const result = tryParseCollectionFromText(
-      '[ { a - 1 }, { a - 2 } ]', BASE_LOC,
+      '[ { a: 1 }, { a: 2 } ]', BASE_LOC,
     );
     const items = result!.collection.items;
     expect(items).toHaveLength(2);
@@ -220,7 +229,7 @@ describe('parse — single-line def with collection literal body', () => {
 
   it('parses a multi-line collection of records', () => {
     const src =
-      '#sites: [\n  { name - A, status - ok }\n  { name - B, status - down }\n]';
+      '#sites: [\n  { name: A, status: ok }\n  { name: B, status: down }\n]';
     const doc = parse(src);
     const def = doc.children[0] as DataDef;
     expect(def.kind).toBe('dataDef');

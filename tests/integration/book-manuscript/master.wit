@@ -7,10 +7,10 @@ reference ./chapters/one.wit
 reference ./chapters/two.wit
 
 #book: {
-  title - The Keeper
-  subtitle - Essays on attention and the moral life
-  author - Aldous Vane
-  status - draft
+  title: The Keeper
+  subtitle: Essays on attention and the moral life
+  author: Aldous Vane
+  status: draft
 }
 
 @book(title: @book.title, status: @book.status)

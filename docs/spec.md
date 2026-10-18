@@ -829,7 +829,7 @@ The old `key - value` separator is no longer accepted.
 ```
 
 ```text expected-error
-E_MALFORMED_RECORD at 1:9
+E_MALFORMED_RECORD at 1:11
 ```
 
 # Collections

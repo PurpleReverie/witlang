@@ -30,7 +30,7 @@ describe('buildReferences', () => {
   });
 
   it('finds access-path uses of a DataDef', () => {
-    const src = '#p: { a - 1 } !!\n@p.a x.\n@p.a y.\n';
+    const src = '#p: { a: 1 } !!\n@p.a x.\n@p.a y.\n';
     const state = stateFromSource(src);
     const refs = buildReferences(state, 1, 2);
     expect(refs.length).toBeGreaterThanOrEqual(2);

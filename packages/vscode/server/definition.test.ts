@@ -14,7 +14,7 @@ describe('buildDefinition', () => {
   });
 
   it('returns the DataDef location for an access path', () => {
-    const src = '#p: { a - 1 } !!\nSee @p.a.\n';
+    const src = '#p: { a: 1 } !!\nSee @p.a.\n';
     const state = stateFromSource(src);
     const locs = buildDefinition(state, 2, 8);
     expect(locs.length).toBe(1);

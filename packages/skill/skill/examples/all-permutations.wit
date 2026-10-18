@@ -700,7 +700,7 @@ quoted#
 #keeper_detailed: {
   name: Aldous Vane
   posted: Dunmore Head
-  history { years - 31, incidents - 2 }
+  history { years: 31, incidents: 2 }
 }
 
 ~ 17.4  Mixed value types — strings, numbers, booleans, ints.

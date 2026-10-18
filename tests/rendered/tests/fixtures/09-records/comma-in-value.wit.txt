@@ -1,5 +1,5 @@
 === html (exit 1) ===
-tests/fixtures/09-records/comma-in-value.wit:1:20: E_MALFORMED_RECORD: record field missing key
+tests/fixtures/09-records/comma-in-value.wit:1:19: E_MALFORMED_RECORD: record field missing key
 
 === md (exit 1) ===
-tests/fixtures/09-records/comma-in-value.wit:1:20: E_MALFORMED_RECORD: record field missing key
+tests/fixtures/09-records/comma-in-value.wit:1:19: E_MALFORMED_RECORD: record field missing key
