@@ -22,6 +22,7 @@ export function renderInline(item: Inline): string {
   if (item.kind === 'italic') return renderItalic(item);
   if (item.kind === 'bold') return renderBold(item);
   if (item.kind === 'interpolation') return renderInterpolation(item);
+  if (item.kind === 'bodySlot') return '::body::'; // outside a definition: visible
   if (item.kind === 'nodeUse') return renderInlineNodeUse(item);
   // comment, bodySlot, scriptBlock, scriptCall: omitted (or post-expand).
   return '';

@@ -153,7 +153,10 @@ function renderInline(item: Inline): string {
   if (item.kind === 'nodeUse') return renderNodeUse(item);
   if (item.kind === 'interpolation') return renderInterpolation(item);
   if (item.kind === 'comment') return renderComment(item);
-  // bodySlot, scriptBlock, scriptCall: omitted (or unreachable post-expand).
+  // `::body::` outside a definition has no body to show — visible, like
+  // any unresolved capture, rather than silently empty.
+  if (item.kind === 'bodySlot') return '<span class="wit-unresolved">::body::</span>';
+  // scriptBlock, scriptCall: unreachable post-expand.
   return '';
 }
 
