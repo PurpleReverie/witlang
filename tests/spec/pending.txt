@@ -16,7 +16,6 @@ tests/spec/params/pipe-capture-list-removed              # E_PIPE_SYNTAX_REMOVED
 tests/spec/params/record-arg-call-removed                # E_REMOVED_SYNTAX
 
 # examples rewritten to 0.3 syntax
-examples/15-references/master                            # def header; ::body::; closeless chapter uses
 examples/18-math                                         # display limits munderover (B21); raw-node key: value params (P0-6)
 examples/thesis/master                                   # headers, closeless uses, + lists, scripts in node bodies (B14)
 tests/spec/body/form-fill-use-without-slot               # E_BODY_WITHOUT_SLOT once form-fill uses are removed

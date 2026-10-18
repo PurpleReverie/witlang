@@ -7,7 +7,7 @@
             "argsRaw": "weight: 3, claim: \"low\"",
             "body": null,
             "closeStyle": "parens",
-            "inline": true,
+            "inline": false,
             "kind": "nodeUse",
             "name": "finding",
             "params": [
@@ -35,7 +35,7 @@
             "argsRaw": "weight: 9, claim: \"high\"",
             "body": null,
             "closeStyle": "parens",
-            "inline": true,
+            "inline": false,
             "kind": "nodeUse",
             "name": "finding",
             "params": [
@@ -63,7 +63,7 @@
             "argsRaw": "weight: 6, claim: \"mid\"",
             "body": null,
             "closeStyle": "parens",
-            "inline": true,
+            "inline": false,
             "kind": "nodeUse",
             "name": "finding",
             "params": [

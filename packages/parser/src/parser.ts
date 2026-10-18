@@ -307,7 +307,7 @@ function parseParagraph(cursor: TokenCursor): Block | null {
   if (lone !== null) return { ...lone, inline: false };
   return {
     kind: 'paragraph',
-    children: inlines,
+    children: liftOwnLineUses(inlines, cursor.source()),
     loc: spanLoc(startLoc, inlines[inlines.length - 1].loc),
   };
 }
@@ -316,6 +316,22 @@ function loneUse(inlines: Inline[]): NodeUse | null {
   const content = inlines.filter((n) => !(n.kind === 'text' && n.value.trim() === ''));
   const only = content.length === 1 ? content[0] : undefined;
   return only?.kind === 'nodeUse' ? only : null;
+}
+
+// A paragraph made only of uses, each on its own line (`@chapter_one` /
+// `@chapter_two`), is a sequence of blocks: every line is a lone use.
+function liftOwnLineUses(inlines: Inline[], source: string): Inline[] {
+  const content = inlines.filter((n) => !(n.kind === 'text' && n.value.trim() === ''));
+  if (!content.every((n) => n.kind === 'nodeUse' && fillsLines(n.loc, source))) return inlines;
+  return inlines.map((n) => (n.kind === 'nodeUse' ? { ...n, inline: false } : n));
+}
+
+function fillsLines(loc: Loc, source: string): boolean {
+  const before = source.slice(source.lastIndexOf('\n', loc.offset - 1) + 1, loc.offset);
+  const end = loc.offset + loc.length;
+  const lineEnd = source.indexOf('\n', end);
+  const after = source.slice(end, lineEnd === -1 ? source.length : lineEnd);
+  return before.trim() === '' && after.trim() === '';
 }
 
 function spanLoc(start: Loc, end: Loc): Loc {
