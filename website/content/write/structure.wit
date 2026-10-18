@@ -1,46 +1,54 @@
-@h1 Structure & layout h1@
+(h1 Structure & layout h1)
 
 Headings give a document its outline; sectioning wrappers give it a skeleton;
 lists, quotes, and rules set pieces apart; rows and columns place blocks side by
-side. Every one is a node — no CSS, no floats.
+side. Every one is a node.
 
-@h2 Headings h2@
+(h2 Two ways to write a node h2)
 
-Six levels, @@@code @h1 code@@@ through @@@code @h6 code@@@. Level one is the
-title; deeper levels nest under it to trace your argument.
+A node that fits on one line uses the parenthesis form,
+@@@code (name … name) code@@@. A container that spans several lines uses the
+block form, @@@code @name code@@@ on its own line and @@@code name@ code@@@ to
+close. They mean the same thing:
 
 @@@pre
-@h1 Coastal survey 2024 h1@
-@h2 Methods h2@
-@h3 Tide-gauge calibration h3@
+(h2 Methods h2)
+
+@section
+The survey ran from May to September.
+section@
+pre@@@
+
+Parameters glue to the name in either form: @@@code (span(class: lede) … span) code@@@,
+@@@code @div(class: card) code@@@.
+
+(h2 Headings h2)
+
+Six levels, @@@code h1 code@@@ through @@@code h6 code@@@. Level one is the title;
+deeper levels nest under it.
+
+@@@pre
+(h1 Coastal survey 2024 h1)
+(h2 Methods h2)
+(h3(id: calibration) Tide-gauge calibration h3)
 pre@@@
 
 Each renders straight into its tag — @@@code <h1>Coastal survey 2024</h1> code@@@ —
-with no paragraph around the text. Don't skip a level for a smaller heading; the
-jump breaks the outline, and size is a
-@a(href: /docs/write/rendering/) rendering a@ concern.
+and an @@@code id code@@@ becomes an anchor you can link to. Don't skip a level for
+a smaller heading; size is a (a(href: /docs/write/rendering/) styling a) concern.
 
-@h2 Sectioning wrappers h2@
+(h2 Sectioning wrappers h2)
 
 Semantic containers describe the shape of the page. Each maps to the same-named
-HTML element that a screen reader, print engine, or search index looks for:
-
-@@@pre
-@article … article@   a self-contained piece
-@section … section@   a thematic division
-@header  … header@    an opening block (title, byline)
-@footer  … footer@    a closing block (date, credits)
-@nav     … nav@        navigation links
-@aside   … aside@      supporting or marginal content
-@main    … main@       the primary content region
-pre@@@
-
-Nest them and the document gains real structure:
+HTML element: @@@code article code@@@ (a self-contained piece),
+@@@code section code@@@ (a thematic division), @@@code header code@@@ and
+@@@code footer code@@@ (opening and closing blocks), @@@code nav code@@@,
+@@@code aside code@@@ (supporting content), and @@@code main code@@@.
 
 @@@pre
 @article
 @header
-@h1 A survey of the northern reef h1@
+(h1 A survey of the northern reef h1)
 header@
 
 @section
@@ -48,93 +56,83 @@ The season opened early this year.
 section@
 
 @footer
-@small Published 2024. small@
+(small Published 2024. small)
 footer@
 article@
 pre@@@
 
 That builds an @@@code <article> code@@@ holding a @@@code <header> code@@@,
-@@@code <section> code@@@, and @@@code <footer> code@@@. A @@@code @section code@@@
-already paragraph-wraps its prose, so don't add an inner @@@code @p … p@ code@@@.
+@@@code <section> code@@@, and @@@code <footer> code@@@. Prose inside a container
+is wrapped in paragraphs for you, so don't add an inner @@@code (p … p) code@@@.
 
-@h2 Generic containers h2@
+(h2 Generic containers h2)
 
-When you need a box to style or label and no semantic wrapper fits, use the
-block @@@code @div code@@@ or inline @@@code @span code@@@. Both accept
-@code(class: …) code@ and @code(id: …) code@ to hook them for CSS:
+When no semantic wrapper fits, use the block @@@code div code@@@ or the inline
+@@@code span code@@@. Give either a @@@code class code@@@ or @@@code id code@@@
+to hook it for CSS:
 
 @@@pre
-@div |class callout-card|
+@div(class: callout-card)
 A boxed note, grouped for styling.
 div@
 
-An @span |id lede| opening clause span@ inside a sentence.
+An (span(class: lede) opening clause span) inside a sentence.
 pre@@@
 
-The block becomes a @@@code <div> code@@@, the inline one a
-@@@code <span> code@@@. @a(href: /docs/write/rendering/) Rendering a@ covers how a
-class name reaches your stylesheet.
+The block becomes @@@code <div class="callout-card"> code@@@, the inline one a
+@@@code <span class="lede"> code@@@.
 
-@h2 Bulleted & numbered lists h2@
+(h2 Bulleted & numbered lists h2)
 
-A list is a list node holding one @@@code @li code@@@ per item. The theme draws
-the markers — never type a dash or a number yourself.
+A list holds one @@@code li code@@@ per item. The theme draws the markers — never
+type a dash or a number yourself.
 
 @@@pre
 @ul
-@li Salt marsh li@
-@li Mud flat li@
-@li Shingle bank li@
+(li Salt marsh li)
+(li Mud flat li)
+(li Shingle bank li)
 ul@
 pre@@@
 
-Swap @@@code @ul code@@@ for @@@code @ol code@@@ and the numbers come
-automatically; reorder items and they renumber for free:
+Swap @@@code ul code@@@ for @@@code ol code@@@ and the items are numbered;
+reorder them and they renumber.
 
-@@@pre
-@ol
-@li Record the water level. li@
-@li Note wind direction. li@
-@li Photograph the transect. li@
-ol@
-pre@@@
+(h2 Definition lists h2)
 
-@h2 Definition lists h2@
-
-A @@@code @dl code@@@ pairs a term (@@@code @dt code@@@) with its description
-(@@@code @dd code@@@) — a glossary, a field key, a set of parameters:
+A @@@code dl code@@@ pairs a term (@@@code dt code@@@) with its description
+(@@@code dd code@@@) — a glossary, a field key:
 
 @@@pre
 @dl
-@dt Transect dt@
-@dd A fixed line along which measurements are repeated. dd@
-@dt Datum dt@
-@dd The reference level all heights are measured from. dd@
+(dt Transect dt)
+(dd A fixed line along which measurements are repeated. dd)
+(dt Datum dt)
+(dd The reference level all heights are measured from. dd)
 dl@
 pre@@@
 
-@h2 Items hold rich content h2@
+(h2 Nested lists h2)
 
-An item is inline-context: a one-line item flattens to just its text, with no
-inner paragraph. But it can still carry marks, links, or a nested list — drop a
-whole list node inside an item's body to nest:
+An item can carry marks, links, or a whole list. When an item holds a nested
+list it spans several lines, so write it in the block form:
 
 @@@pre
 @ul
-@li The _daily_ readings, taken at dawn. li@
+(li The _daily_ readings, taken at dawn. li)
 @li Supplies aboard the tender:
 @ul
-@li spare batteries li@
-@li calibration weights li@
+(li spare batteries li)
+(li calibration weights li)
 ul@
 li@
 ul@
 pre@@@
 
-@h2 Block quotations h2@
+(h2 Block quotations h2)
 
-A @@@code @blockquote code@@@ lifts a passage off the page — an epigraph, a
-pulled quote, a cited paragraph. The theme adds a left rule and muted colour:
+A @@@code blockquote code@@@ lifts a passage off the page — an epigraph, a pulled
+quote, a cited paragraph:
 
 @@@pre
 @blockquote
@@ -145,23 +143,23 @@ pre@@@
 
 For a short quoted phrase inside a sentence, plain quotation marks are enough.
 
-@h2 Preformatted text h2@
+(h2 Preformatted text h2)
 
-A @@@code @pre code@@@ block renders monospaced — a code sample, a data
-fragment, anything shown in a fixed-width face:
+A @@@code pre code@@@ block renders monospaced and keeps its line breaks and
+indentation. Its body is still read as Wit, so @@@code _x_ code@@@ would turn
+italic. For code, use the verbatim form @@@code @@pre … pre@@ code@@@, which shows
+its body exactly as typed:
 
 @@@pre
-@pre gauge.read() -> 2.41 m pre@
+@@pre
+def read():
+    return gauge.level_m  # 2.41
+pre@@
 pre@@@
 
-@aside(class: note) 💡 An honest limit: @@@code @pre code@@@ renders monospaced,
-but its body still passes through normal paragraph-wrapping, so it is not a
-strict significant-whitespace block. Where exact indentation and line breaks
-_must_ survive, build the file and check the output. aside@
+(h2 Horizontal rule h2)
 
-@h2 Horizontal rule h2@
-
-A self-closing divider — a visual break with no heading. It takes no body:
+A divider — a visual break with no heading. It takes no body and no closer:
 
 @@@pre
 The first movement ends here.
@@ -171,19 +169,18 @@ The first movement ends here.
 The second begins.
 pre@@@
 
-That produces a plain @@@code <hr> code@@@.
+That produces a plain @@@code <hr> code@@@ between two paragraphs.
 
-@h2 Side-by-side: rows & columns h2@
+(h2 Side-by-side: rows & columns h2)
 
-A @@@code @row code@@@ is an invisible flexbox that lays its columns out
-horizontally. A @@@code @col |size 260| code@@@ fixes a column's width; a bare
-@@@code @col code@@@ fills whatever space is left. Put anything in a column —
-prose, an image, a table:
+A @@@code row code@@@ lays its columns out horizontally. @@@code @col(size: 260) code@@@
+fixes a column's width; a bare @@@code @col code@@@ fills whatever space is left.
+Put anything in a column — prose, an image, a table:
 
 @@@pre
 @row
-@col |size 260|
-@img |src ./gauge.png| |alt The tide gauge|
+@col(size: 260)
+@img(src: ./gauge.png, alt: The tide gauge)
 col@
 @col
 The gauge logged every hour of every tide, its readings the backbone of the
@@ -192,8 +189,7 @@ col@
 row@
 pre@@@
 
-The fixed-plus-flexible pair is the workhorse for an image beside its
-explanation. Two bare columns split the row evenly — here it is live:
+Two bare columns split the row evenly — here it is live:
 
 @row
 @col
@@ -207,15 +203,13 @@ col@
 row@
 
 A size takes a named preset (small, medium, large — 220, 380, 600 pixels), a
-pixel number, or a percentage; several bare columns share the leftover equally.
-The row wraps: when the viewport or printed page is too narrow, the columns stack
-— two columns on a wide screen, one readable column on a phone, no media query.
-Separate a row from surrounding prose with blank lines so it stays top-level.
+pixel number, or a percentage. The row wraps: when the screen or page is too
+narrow, the columns stack. Separate a row from surrounding prose with blank lines.
 
-@h2 See also h2@
+(h2 See also h2)
 
 @ul
-@li @a(href: /docs/write/prose/) Writing prose a@ — text, emphasis, and the inline marks these blocks hold. li@
-@li @a(href: /docs/write/tables/) Tables a@ — a captioned table to place inside a column. li@
-@li @a(href: /docs/write/media/) Images & media a@ — sizing a figure in a fixed column. li@
+(li (a(href: /docs/write/prose/) Writing text a) — the inline marks these blocks hold. li)
+(li (a(href: /docs/write/tables/) Tables a) — a captioned table to place inside a column. li)
+(li (a(href: /docs/write/media/) Images & media a) — sizing a figure in a fixed column. li)
 ul@
