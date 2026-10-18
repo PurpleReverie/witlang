@@ -2,37 +2,96 @@
   "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
   "name": "Wit",
   "scopeName": "source.wit",
-  "fileTypes": ["wit"],
+  "fileTypes": [
+    "wit"
+  ],
   "patterns": [
-    { "include": "#block-comment" },
-    { "include": "#line-comment" },
-    { "include": "#reference" },
-    { "include": "#form-field" },
-    { "include": "#script-block" },
-    { "include": "#raw-frozen" },
-    { "include": "#raw-style" },
-    { "include": "#raw-script" },
-    { "include": "#raw-math" },
-    { "include": "#raw-diagram-graphviz" },
-    { "include": "#raw-diagram" },
-    { "include": "#raw-node" },
-    { "include": "#paren-statement" },
-    { "include": "#value-block-terminator" },
-    { "include": "#capture-list" },
-    { "include": "#interpolation" },
-    { "include": "#capture-interp" },
-    { "include": "#additive-def" },
-    { "include": "#node-def-open" },
-    { "include": "#node-def-close" },
-    { "include": "#node-open" },
-    { "include": "#node-close" },
-    { "include": "#pipe-param" },
-    { "include": "#bold" },
-    { "include": "#italic" }
+    {
+      "include": "#block-comment"
+    },
+    {
+      "include": "#line-comment"
+    },
+    {
+      "include": "#escape"
+    },
+    {
+      "include": "#reference"
+    },
+    {
+      "include": "#form-field"
+    },
+    {
+      "include": "#script-block"
+    },
+    {
+      "include": "#raw-frozen"
+    },
+    {
+      "include": "#raw-style"
+    },
+    {
+      "include": "#raw-script"
+    },
+    {
+      "include": "#raw-math"
+    },
+    {
+      "include": "#raw-diagram-graphviz"
+    },
+    {
+      "include": "#raw-diagram"
+    },
+    {
+      "include": "#raw-node"
+    },
+    {
+      "include": "#paren-statement"
+    },
+    {
+      "include": "#def-header"
+    },
+    {
+      "include": "#node-args"
+    },
+    {
+      "include": "#value-block-terminator"
+    },
+    {
+      "include": "#interpolation"
+    },
+    {
+      "include": "#body-slot"
+    },
+    {
+      "include": "#capture-interp"
+    },
+    {
+      "include": "#additive-def"
+    },
+    {
+      "include": "#node-def-open"
+    },
+    {
+      "include": "#node-def-close"
+    },
+    {
+      "include": "#node-open"
+    },
+    {
+      "include": "#node-close"
+    },
+    {
+      "include": "#bold"
+    },
+    {
+      "include": "#italic"
+    }
   ],
   "repository": {
     "line-comment": {
-      "match": "^\\s*~ .*$",
+      "comment": "~ comment — to end of line; a bare ~ line too (S2)",
+      "match": "(?:^|(?<=\\s))~(?=\\s|$).*$",
       "name": "comment.line.tilde.wit"
     },
     "block-comment": {
@@ -44,16 +103,24 @@
       "comment": "reference ./other.wit — cross-file include directive",
       "match": "^\\s*(reference)\\s+(.+)$",
       "captures": {
-        "1": { "name": "keyword.control.import.wit" },
-        "2": { "name": "string.unquoted.path.wit" }
+        "1": {
+          "name": "keyword.control.import.wit"
+        },
+        "2": {
+          "name": "string.unquoted.path.wit"
+        }
       }
     },
     "form-field": {
-      "comment": "key: value — a form-fill / value-block body field (indented)",
+      "comment": "key: value — a field of a form-fill data definition (indented)",
       "match": "^(\\s+)([A-Za-z0-9_-]+)(:)(?=\\s)",
       "captures": {
-        "2": { "name": "entity.other.attribute-name.wit" },
-        "3": { "name": "punctuation.separator.key-value.wit" }
+        "2": {
+          "name": "entity.other.attribute-name.wit"
+        },
+        "3": {
+          "name": "punctuation.separator.key-value.wit"
+        }
       }
     },
     "script-block": {
@@ -61,7 +128,9 @@
       "end": "%>",
       "name": "meta.embedded.javascript.wit",
       "patterns": [
-        { "include": "source.js" }
+        {
+          "include": "source.js"
+        }
       ]
     },
     "interpolation": {
@@ -70,44 +139,34 @@
       "name": "variable.other.interpolation.wit"
     },
     "capture-interp": {
-      "comment": "::name:: — capture interpolation inside a def body",
+      "comment": "::name:: — a parameter inside a definition body",
       "match": "(::)([A-Za-z0-9_-]+)(::)",
       "captures": {
-        "1": { "name": "punctuation.definition.interpolation.wit" },
-        "2": { "name": "variable.other.interpolation.wit" },
-        "3": { "name": "punctuation.definition.interpolation.wit" }
-      }
-    },
-    "capture-list": {
-      "comment": "||a, b, c|| — capture (parameter) declarations on a def",
-      "begin": "\\|\\|",
-      "end": "\\|\\|",
-      "beginCaptures": { "0": { "name": "punctuation.definition.capture.wit" } },
-      "endCaptures": { "0": { "name": "punctuation.definition.capture.wit" } },
-      "patterns": [
-        { "match": "[A-Za-z0-9_-]+", "name": "variable.parameter.wit" }
-      ]
-    },
-    "pipe-param": {
-      "comment": "|key value| — a param slot; the key reads as an attribute",
-      "begin": "\\|(?!\\|)",
-      "end": "\\|",
-      "beginCaptures": { "0": { "name": "punctuation.definition.param.wit" } },
-      "endCaptures": { "0": { "name": "punctuation.definition.param.wit" } },
-      "patterns": [
-        {
-          "match": "\\G\\s*([A-Za-z0-9_-]+)",
-          "captures": { "1": { "name": "entity.other.attribute-name.wit" } }
+        "1": {
+          "name": "punctuation.definition.interpolation.wit"
         },
-        { "include": "#capture-interp" }
-      ]
+        "2": {
+          "name": "variable.other.interpolation.wit"
+        },
+        "3": {
+          "name": "punctuation.definition.interpolation.wit"
+        }
+      }
     },
     "raw-frozen": {
       "comment": "@@@name ... name@@@ — fully verbatim; {{...}} NOT interpolated",
       "begin": "@@@[A-Za-z0-9_-]+",
       "end": "[A-Za-z0-9_-]+@@@",
-      "beginCaptures": { "0": { "name": "entity.name.tag.wit" } },
-      "endCaptures": { "0": { "name": "entity.name.tag.wit" } },
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.tag.wit"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "entity.name.tag.wit"
+        }
+      },
       "name": "meta.raw.frozen.wit",
       "contentName": "string.unquoted.raw.wit"
     },
@@ -115,72 +174,139 @@
       "comment": "@@style ... style@@ — literal CSS body, {{...}} live",
       "begin": "@@style\\b",
       "end": "style@@",
-      "beginCaptures": { "0": { "name": "entity.name.tag.wit" } },
-      "endCaptures": { "0": { "name": "entity.name.tag.wit" } },
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.tag.wit"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "entity.name.tag.wit"
+        }
+      },
       "name": "meta.embedded.block.css.wit",
       "patterns": [
-        { "include": "#interpolation" },
-        { "include": "source.css" }
+        {
+          "include": "#interpolation"
+        },
+        {
+          "include": "source.css"
+        }
       ]
     },
     "raw-script": {
       "comment": "@@script ... script@@ — literal JS body, {{...}} live",
       "begin": "@@script\\b",
       "end": "script@@",
-      "beginCaptures": { "0": { "name": "entity.name.tag.wit" } },
-      "endCaptures": { "0": { "name": "entity.name.tag.wit" } },
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.tag.wit"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "entity.name.tag.wit"
+        }
+      },
       "name": "meta.embedded.block.js.wit",
       "patterns": [
-        { "include": "#interpolation" },
-        { "include": "source.js" }
+        {
+          "include": "#interpolation"
+        },
+        {
+          "include": "source.js"
+        }
       ]
     },
     "raw-math": {
-      "comment": "@@math / @@mathblock ... — math body; embed LaTeX highlighting (needs a LaTeX grammar, e.g. LaTeX Workshop). {{...}} stays live.",
+      "comment": "@@math / @@mathblock ... — AsciiMath body; {{...}} stays live.",
       "begin": "@@(mathblock|math)\\b(\\([^)]*\\))?",
       "end": "(mathblock|math)@@",
-      "beginCaptures": { "0": { "name": "entity.name.tag.wit" } },
-      "endCaptures": { "0": { "name": "entity.name.tag.wit" } },
-      "name": "meta.embedded.block.latex.wit",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.tag.wit"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "entity.name.tag.wit"
+        }
+      },
+      "name": "meta.embedded.block.math.wit",
       "patterns": [
-        { "include": "#interpolation" },
-        { "include": "text.tex.latex" }
+        {
+          "include": "#interpolation"
+        }
       ]
     },
     "raw-diagram-graphviz": {
-      "comment": "@@diagram(engine graphviz) ... — embed Graphviz DOT highlighting (needs a DOT/Graphviz grammar).",
-      "begin": "@@diagram(\\(\\s*engine\\s+graphviz\\s*\\))",
+      "comment": "@@diagram(engine: graphviz) ... — embed Graphviz DOT highlighting (needs a DOT/Graphviz grammar).",
+      "begin": "@@diagram(\\(\\s*engine:\\s*graphviz\\s*\\))",
       "end": "diagram@@",
-      "beginCaptures": { "0": { "name": "entity.name.tag.wit" } },
-      "endCaptures": { "0": { "name": "entity.name.tag.wit" } },
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.tag.wit"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "entity.name.tag.wit"
+        }
+      },
       "name": "meta.embedded.block.graphviz.wit",
       "patterns": [
-        { "include": "#interpolation" },
-        { "include": "source.dot" }
+        {
+          "include": "#interpolation"
+        },
+        {
+          "include": "source.dot"
+        }
       ]
     },
     "raw-diagram": {
       "comment": "@@diagram ... diagram@@ — embed Mermaid highlighting (default engine; needs a Mermaid grammar). {{...}} stays live.",
       "begin": "@@diagram\\b(\\([^)]*\\))?",
       "end": "diagram@@",
-      "beginCaptures": { "0": { "name": "entity.name.tag.wit" } },
-      "endCaptures": { "0": { "name": "entity.name.tag.wit" } },
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.tag.wit"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "entity.name.tag.wit"
+        }
+      },
       "name": "meta.embedded.block.mermaid.wit",
       "patterns": [
-        { "include": "#interpolation" },
-        { "include": "source.mermaid" }
+        {
+          "include": "#interpolation"
+        },
+        {
+          "include": "source.mermaid"
+        }
       ]
     },
     "raw-node": {
       "comment": "@@name ... name@@ — generic literal node; body inert but {{...}} live",
       "begin": "@@[A-Za-z0-9_-]+",
       "end": "[A-Za-z0-9_-]+@@",
-      "beginCaptures": { "0": { "name": "entity.name.tag.wit" } },
-      "endCaptures": { "0": { "name": "entity.name.tag.wit" } },
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.tag.wit"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "entity.name.tag.wit"
+        }
+      },
       "name": "meta.raw.wit",
       "contentName": "string.unquoted.raw.wit",
       "patterns": [
-        { "include": "#interpolation" }
+        {
+          "include": "#interpolation"
+        }
       ]
     },
     "value-block-terminator": {
@@ -200,7 +326,7 @@
       "name": "entity.name.function.wit"
     },
     "node-open": {
-      "match": "@[A-Za-z0-9_-]+",
+      "match": "@[A-Za-z][A-Za-z0-9_-]*(?:\\.[\\p{L}\\p{N}_-]+)*",
       "name": "entity.name.tag.wit"
     },
     "node-close": {
@@ -208,21 +334,20 @@
       "name": "entity.name.tag.wit"
     },
     "paren-statement": {
-      "comment": "(if …)/(each …) statements AND (key value) node params",
-      "begin": "\\(",
+      "comment": "(if …) (each … as x) (else) (end)",
+      "begin": "\\((?=(?:if|each)\\s|else\\)|end\\))",
       "end": "\\)",
       "patterns": [
         {
-          "match": "\\b(if|else|end|each|as|is|equals)\\b",
+          "match": "\\b(if|else|end|each|as|is)\\b",
           "name": "keyword.control.wit"
         },
         {
-          "comment": "first identifier after ( is a param key, e.g. @div(class x)",
-          "match": "(?<=\\()([A-Za-z0-9_-]+)",
-          "name": "entity.other.attribute-name.wit"
+          "include": "#node-open"
         },
-        { "include": "#node-open" },
-        { "include": "#capture-interp" }
+        {
+          "include": "#capture-interp"
+        }
       ]
     },
     "italic": {
@@ -232,6 +357,100 @@
     "bold": {
       "match": "\\*[^*\\n]+\\*",
       "name": "markup.bold.wit"
+    },
+    "escape": {
+      "comment": "\\x — a backslash before punctuation makes it literal",
+      "match": "\\\\[!-/:-@\\[-`{-~]",
+      "name": "constant.character.escape.wit"
+    },
+    "body-slot": {
+      "comment": "::body:: — where a use's body goes",
+      "match": "::body::",
+      "name": "keyword.other.body-slot.wit"
+    },
+    "def-header": {
+      "comment": "#name(a, literal b) — a definition header",
+      "begin": "(\\+?#[A-Za-z][A-Za-z0-9_-]*)(\\()",
+      "end": "\\)",
+      "beginCaptures": {
+        "1": {
+          "name": "entity.name.function.wit"
+        },
+        "2": {
+          "name": "punctuation.definition.parameters.begin.wit"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.parameters.end.wit"
+        }
+      },
+      "patterns": [
+        {
+          "match": "\\bliteral\\b",
+          "name": "storage.modifier.wit"
+        },
+        {
+          "match": "[A-Za-z_][A-Za-z0-9_-]*",
+          "name": "variable.parameter.wit"
+        }
+      ]
+    },
+    "node-args": {
+      "comment": "@name(key: value, …) — params glued to a node; values run to the next key",
+      "begin": "(@[A-Za-z][A-Za-z0-9_-]*(?:\\.[\\p{L}\\p{N}_-]+)*)(\\()(?!(?:if|each)\\s|else\\)|end\\))",
+      "end": "\\)",
+      "beginCaptures": {
+        "1": {
+          "name": "entity.name.tag.wit"
+        },
+        "2": {
+          "name": "punctuation.definition.arguments.begin.wit"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.arguments.end.wit"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#escape"
+        },
+        {
+          "match": "(?:^|(?<=[(,]|\\s))([A-Za-z_][A-Za-z0-9_-]*)(:)(?=\\s|$)",
+          "captures": {
+            "1": {
+              "name": "entity.other.attribute-name.wit"
+            },
+            "2": {
+              "name": "punctuation.separator.key-value.wit"
+            }
+          }
+        },
+        {
+          "include": "#node-args"
+        },
+        {
+          "include": "#node-open"
+        },
+        {
+          "include": "#capture-interp"
+        },
+        {
+          "include": "#paren-group"
+        }
+      ]
+    },
+    "paren-group": {
+      "comment": "balanced ( … ) inside a value",
+      "begin": "\\(",
+      "end": "\\)",
+      "patterns": [
+        {
+          "include": "#paren-group"
+        }
+      ]
     }
   }
 }
