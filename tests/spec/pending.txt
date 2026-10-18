@@ -4,7 +4,6 @@
 
 
 spec.md › Attaching a node to a word #1                  # A14 glue to a word
-spec.md › Single-line and value-block definitions #3     # E_CONDITIONAL_DEFINITION (C15)
 spec.md › Additive partials #1                           # + entries form an iterable list (B15)
 spec.md › Records #6                                     # key - value removed
 spec.md › Conditionals #4                                # equals removed

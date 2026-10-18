@@ -34,7 +34,7 @@ import type {
   IfStatement,
 } from './ast.js';
 import type { Loc } from './loc.js';
-import { malformedHeader, unclosedStatement } from './parser-statement-errors.js';
+import { malformedHeader, noDefinitions, unclosedStatement } from './parser-statement-errors.js';
 import { classifyScalar } from './parser-data.js';
 import type { TokenCursor } from './parser-cursor.js';
 import type { ParenStatementOpen, Token } from './tokens.js';
@@ -94,7 +94,7 @@ export function parseIfStatement(
   cursor.advance(); // keyword('if')
   const cond = parseCondition(cursor);
   expectHeaderClose(cursor, open);
-  const thenBlocks = opts.parseBlocks(cursor, stopAtElseOrEnd);
+  const thenBlocks = noDefinitions(opts.parseBlocks(cursor, stopAtElseOrEnd));
   const elseBlocks = consumeElseBlocks(cursor, opts);
   const closeLoc = consumeEnd(cursor, open.loc);
   return buildIfStatement(open, cond, thenBlocks, elseBlocks, closeLoc);
@@ -112,7 +112,7 @@ function consumeElseBlocks(
   cursor.advance(); // parenStatementOpen
   cursor.advance(); // keyword('else')
   expectParenClose(cursor);
-  return opts.parseBlocks(cursor, isEndHere);
+  return noDefinitions(opts.parseBlocks(cursor, isEndHere));
 }
 
 function consumeEnd(cursor: TokenCursor, openLoc: Loc): Loc {
@@ -167,7 +167,7 @@ export function parseEachStatement(
   expectKeyword(cursor, 'as');
   const itemName = parseItemName(cursor);
   expectHeaderClose(cursor, open);
-  const body = opts.parseBlocks(cursor, isEndHere);
+  const body = noDefinitions(opts.parseBlocks(cursor, isEndHere));
   const closeLoc = consumeEnd(cursor, open.loc);
   return buildEachStatement(open, collection, itemName, body, closeLoc);
 }

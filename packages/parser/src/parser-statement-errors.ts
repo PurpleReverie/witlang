@@ -8,6 +8,7 @@
 import { ErrorCode } from './errors.js';
 import type { Loc } from './loc.js';
 import { ParseError } from './parser-errors.js';
+import type { Block } from './ast.js';
 import type { Token } from './tokens.js';
 
 export function unclosedStatement(openLoc: Loc): ParseError {
@@ -27,5 +28,18 @@ export function malformedHeader(next: Token, openLoc: Loc): ParseError {
       ? 'a condition cannot test a capture (`::name::`) yet — test a data path like `@x.y`'
       : 'malformed statement header — expected `(if @path …)` or `(each @path as name)`',
     openLoc,
+  );
+}
+
+// Definitions are collected before anything is evaluated, so one inside a
+// conditional or loop would apply whatever the condition said. Reject it;
+// the condition belongs inside the definition.
+export function noDefinitions(blocks: Block[]): Block[] {
+  const def = blocks.find((b) => b.kind === 'nodeDef' || b.kind === 'dataDef');
+  if (def === undefined) return blocks;
+  throw new ParseError(
+    ErrorCode.E_CONDITIONAL_DEFINITION,
+    'a definition cannot sit inside (if …) or (each …) — put the condition inside the definition',
+    def.loc,
   );
 }
