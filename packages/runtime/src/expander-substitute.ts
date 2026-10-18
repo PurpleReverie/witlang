@@ -271,7 +271,10 @@ function substituteInlines(
 ): Inline[] {
   const out: Inline[] = [];
   for (const item of items) {
-    for (const s of substituteOne(item, env, bodyContent)) {
+    // `*::body::*`: the body's paragraphs are this mark's content (L6 — a
+    // block-form use's body was dropped here).
+    const subs = substituteOne(item, env, bodyContent);
+    for (const s of item.kind === 'bodySlot' ? flattenParagraphs(subs) : subs) {
       if (isBlockShape(s)) continue;
       out.push(s as Inline);
     }
