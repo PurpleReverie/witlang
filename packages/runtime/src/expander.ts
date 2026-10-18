@@ -128,18 +128,18 @@ function expandParagraphToBlocks(p: Paragraph, ctx: ExpandCtx): Block[] {
   const out: Block[] = [];
   let run: Inline[] = [];
   const loc = p.loc;
-  const flush = (): void => {
-    if (run.length === 0) return;
-    out.push(paragraphOrLoneUse(run, loc));
+  const flush = (beforeLift = false): void => {
+    const trimmed = trimRunEdges(run, out.length > 0, beforeLift);
     run = [];
+    if (trimmed.length > 0) out.push(paragraphOrLoneUse(trimmed, loc));
   };
   const emitSplice = (splice: Splice): void => {
     for (const node of splice) {
       if (isBlockKind(node.kind) && node.kind !== 'nodeUse') {
-        flush();
+        flush(true);
         out.push(node as Block);
       } else if (isLiftedUse(node)) {
-        flush();
+        flush(true);
         out.push(node as Block);
       } else {
         run.push(...toInlines(node));
@@ -531,6 +531,19 @@ function paragraphOrLoneUse(run: Inline[], loc: Loc): Block {
   const only = content.length === 1 ? content[0] : undefined;
   if (only?.kind === 'nodeUse') return { ...(only as NodeUse), inline: false };
   return { kind: 'paragraph', children: run, loc: structuredClone(loc) };
+}
+
+// A line break beside a lifted block leaves a space at that edge of the
+// run (`untended. ` before `@two`); a paragraph's edges carry no space.
+function trimRunEdges(run: Inline[], afterLift: boolean, beforeLift: boolean): Inline[] {
+  const out = [...run];
+  const edge = (k: number, trim: (v: string) => string): void => {
+    const n = out[k];
+    if (n?.kind === 'text') out[k] = { ...n, value: trim(n.value) };
+  };
+  if (afterLift) edge(0, (v) => v.trimStart());
+  if (beforeLift) edge(out.length - 1, (v) => v.trimEnd());
+  return out.filter((n) => !(n.kind === 'text' && n.value === '' && (afterLift || beforeLift)));
 }
 
 // B7: an inline statement's branch or loop iterations come back as
