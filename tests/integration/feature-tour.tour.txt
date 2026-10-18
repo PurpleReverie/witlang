@@ -122,8 +122,8 @@ document
 ├── paragraph
 │   ├── comment (inline, "Parens, space-separated — standalone sel…")
 │   └── nodeUse @cite [paramsSource: parens, params: 2]
-│       ├── param name="author" value="Smith"
-│       └── param name="year" value="2024"
+│       ├── param positional value="author Smith"
+│       └── param positional value="year 2024"
 ├── paragraph
 │   ├── comment (inline, "Parens, colon-separated — standalone sel…")
 │   └── nodeUse @cite [paramsSource: parens, params: 2]

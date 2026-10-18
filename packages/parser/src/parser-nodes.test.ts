@@ -124,25 +124,22 @@ describe('parseNodeUse — parens / self-closing', () => {
     expect(node.params[0].value).toBe('a');
   });
 
-  it('parses `@badge(tone good)` as named param', () => {
-    const doc = parse('@badge(tone good)');
-    const node = firstUse(doc);
+  it('parses `@badge(tone: good)` as a named param', () => {
+    const node = firstUse(parse('@badge(tone: good)'));
     expect(node.params[0].name).toBe('tone');
     expect(node.params[0].value).toBe('good');
   });
 
-  it('parses `@panel(background colour - dark slate)` hyphen-multi-word', () => {
-    const doc = parse('@panel(background colour - dark slate)');
-    const node = firstUse(doc);
-    expect(node.params[0].name).toBe('background colour');
-    expect(node.params[0].value).toBe('dark slate');
+  it('a value runs until the next `key:` (commas and colons included)', () => {
+    const node = firstUse(parse('@img(src: a.png, alt: Note: a ruler, 12 in)'));
+    expect(node.params.map((p) => [p.name, p.value])).toEqual([
+      ['src', 'a.png'], ['alt', 'Note: a ruler, 12 in'],
+    ]);
   });
 
-  it('parses `@badge(verified!)` flag', () => {
-    const doc = parse('@badge(verified!)');
-    const node = firstUse(doc);
-    expect(node.params[0].name).toBe('verified');
-    expect(node.params[0].value).toBe('');
+  it('a value without `key:` is positional', () => {
+    const node = firstUse(parse('@cite(Weil, 1952)'));
+    expect(node.params.map((p) => [p.name, p.value])).toEqual([[null, 'Weil'], [null, '1952']]);
   });
 });
 

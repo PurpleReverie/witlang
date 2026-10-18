@@ -95,6 +95,15 @@ export interface ParenOpen extends HasLoc {
   kind: 'parenOpen';
 }
 
+// `(…)` glued to a name: the raw text between the parens (escapes not yet
+// applied), split into params by parser-args.ts. `rawOffset` is the
+// source offset of the first character inside the parens.
+export interface ParenArgs extends HasLoc {
+  kind: 'parenArgs';
+  raw: string;
+  rawOffset: number;
+}
+
 export interface ParenClose extends HasLoc {
   kind: 'parenClose';
 }
@@ -283,6 +292,7 @@ export type Token =
   | Dot
   | AccessSegment
   | ParenOpen
+  | ParenArgs
   | ParenClose
   | PipeOpen
   | PipeClose

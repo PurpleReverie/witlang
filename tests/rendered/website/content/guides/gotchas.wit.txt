@@ -107,7 +107,7 @@ that body (05-nodes-parens/parens-then-body). Pass bodies with pipes.</li>
 <tr><td>schema-array tables</td><td>inline CSV for structured data</td></tr>
 </tbody>
 </table>
-<aside class="note"><p>The LSP is <strong>stricter</strong> than the CLI in spots — a file can <code>wit check</code> clean yet show IDE squiggles (notably the colon-delimiter
+<aside><p>The LSP is <strong>stricter</strong> than the CLI in spots — a file can <code>wit check</code> clean yet show IDE squiggles (notably the colon-delimiter
 record). Prefer the portable form so both agree.</p>
 </aside>
 <h2>The fixes, at a glance</h2>

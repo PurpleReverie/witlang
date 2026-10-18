@@ -5,7 +5,7 @@ lookup for them and every renderer ships a handler. Grouped below by category,
 one entry per node, each with the HTML it emits, the parameters it honours, and
 its context. Also here: the <code>node</code> opaque container and the two
 special-cased renderers (<code>table</code>, <code>bibliography</code>).</p>
-<aside class="note"><p><strong>Two rules cover every generic node.</strong> (1) <strong>Attribute
+<aside><p><strong>Two rules cover every generic node.</strong> (1) <strong>Attribute
 allowlist:</strong> generic core elements accept only <code>id</code> and <code>class</code>; other params are ignored. The typed renderers below
 (<code>a</code>, <code>img</code>, <code>figure</code>, <code>audio</code>, <code>video</code>, <code>row</code>, <code>col</code>, <code>table</code>) accept
 their own params instead. (2) <strong>Inline-context unwrap:</strong> certain
@@ -22,7 +22,7 @@ failing silently.</p>
 <tr><td>bare data-def reference</td><td>&lt;span class=&quot;wit-node&quot; data-wit-name=&quot;name&quot;&gt;&lt;/span&gt;</td></tr>
 </tbody>
 </table>
-<aside class="note"><p>A data def is for <strong>access</strong> (<code>@author.name</code>) or <strong>iteration</strong>, not bare rendering: writing <code>@author</code> where <code>author</code> is a record emits an empty <code>&lt;span class=&quot;wit-node&quot;&gt;</code> placeholder, not a table.</p>
+<aside><p>A data def is for <strong>access</strong> (<code>@author.name</code>) or <strong>iteration</strong>, not bare rendering: writing <code>@author</code> where <code>author</code> is a record emits an empty <code>&lt;span class=&quot;wit-node&quot;&gt;</code> placeholder, not a table.</p>
 </aside>
 <h2>Headings — 6</h2>
 <table><caption>Headings</caption><thead><tr><th>Node</th><th>Emits</th><th>Context</th><th>Params</th></tr>
@@ -190,7 +190,7 @@ targets for <code>@@style</code>.</p>
 </tbody>
 </table>
 <pre>@nav(class toc) … nav@ → &lt;nav class=&quot;toc&quot;&gt;…&lt;/nav&gt;</pre>
-<aside class="note"><p>Gotcha: a <code>~comment</code> as the <strong>first</strong> child of a container
+<aside><p>Gotcha: a <code>~comment</code> as the <strong>first</strong> child of a container
 body collapses following blocks into one paragraph. Put a blank line after it.
 See <a href="/docs/guides/gotchas/">gotchas</a>. <strong>Fixture:</strong> <code>18-core-vocab/sectioning.wit</code>.</p>
 </aside>

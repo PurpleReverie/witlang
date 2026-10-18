@@ -1,7 +1,26 @@
 {
-  "error": {
-    "code": "E_UNCLOSED_PAREN",
-    "message": "unclosed `(` — params must close on the same line"
+  "ast": {
+    "children": [
+      {
+        "body": null,
+        "closeStyle": "parens",
+        "inline": false,
+        "kind": "nodeUse",
+        "name": "x",
+        "params": [
+          {
+            "name": "key",
+            "value": "value"
+          },
+          {
+            "name": "key2",
+            "value": "value2"
+          }
+        ],
+        "paramsSource": "parens"
+      }
+    ],
+    "kind": "document"
   },
-  "ok": false
+  "ok": true
 }

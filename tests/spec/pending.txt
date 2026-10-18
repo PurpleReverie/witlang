@@ -4,11 +4,7 @@
 
 
 spec.md › Quick taste #1                                 # ::body:: slot
-spec.md › Parameters #3                                  # values run to the next declared param (P0-5)
 spec.md › Parameters #4                                  # glued statement after a reference
-spec.md › Parameters #5                                  # balanced parens in values; https colon (P0-4)
-spec.md › Parameters #6                                  # multi-line params
-spec.md › Parameters #7                                  # blank line inside params: error at the paren
 spec.md › Positional parameters #1                       # def header + positional; inline parens (A13)
 spec.md › Positional parameters #2                       # E_TOO_MANY_ARGUMENTS
 spec.md › Positional parameters #3                       # E_POSITIONAL_WITHOUT_HEADER
@@ -29,7 +25,6 @@ spec.md › Iteration #1                                   # inline loops + @a.l
 spec.md › Iteration #2                                   # @a.index / @a.count
 spec.md › Iteration #3                                   # glued statement after a reference
 spec.md › Scripting #1                                   # scripts inside node bodies (B14)
-spec.md › Tables #1                                      # multi-line params with a collection
 spec.md › Tables #2                                      # record values in params (B4)
 spec.md › Removed syntax #1                              # E_PIPE_SYNTAX_REMOVED
 spec.md › Removed syntax #2                              # E_REMOVED_SYNTAX

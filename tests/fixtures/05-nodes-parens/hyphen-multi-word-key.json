@@ -9,8 +9,8 @@
         "name": "panel",
         "params": [
           {
-            "name": "background colour",
-            "value": "dark slate"
+            "name": null,
+            "value": "background colour - dark slate"
           }
         ],
         "paramsSource": "parens"

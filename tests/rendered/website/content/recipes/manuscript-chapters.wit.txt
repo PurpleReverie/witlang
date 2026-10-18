@@ -16,7 +16,7 @@ the <code>...</code> point.</p>
 @h2 ::title:: h2@
 ...
 section#</pre>
-<aside class="note"><p> 💡 Put a blank line after any comment that is the first line
+<aside><p> 💡 Put a blank line after any comment that is the first line
 inside a definition body — without it, the following block collapses into a stray
 paragraph. </p>
 </aside>

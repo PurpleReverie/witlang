@@ -81,7 +81,7 @@ x@`;
   });
 
   it('parens: bracket-nested commas do not split the slot', () => {
-    const params = paramsOf('@x(authors [ Smith, Brown, Jones ])');
+    const params = paramsOf('@x(authors: [ Smith, Brown, Jones ])');
     expect(params).toHaveLength(1);
     expect(params[0]!.name).toBe('authors');
     expect(params[0]!.typedValue?.kind).toBe('collection');

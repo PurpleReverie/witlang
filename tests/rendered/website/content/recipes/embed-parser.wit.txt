@@ -38,14 +38,14 @@ supply <code>css</code> to override the inlined theme.</p>
 <p>A data source is either a plain dictionary or a loader function. The dictionary
 form is simplest; a function of the shape <code>(req) =&gt; value</code> — where <code>req</code> carries the alias, its
 arguments, and a source location — fetches lazily per alias.</p>
-<aside class="note"><p> 💡 <code>loadExternalData</code> <strong>only rewrites <code>@load</code> uses.</strong> The document must contain the <code>@load</code> lines, and the dictionary keys must match those aliases.
+<aside><p> 💡 <code>loadExternalData</code> <strong>only rewrites <code>@load</code> uses.</strong> The document must contain the <code>@load</code> lines, and the dictionary keys must match those aliases.
 Omit the <code>@load meta load@</code> line and <code>@meta.version</code> throws an unresolved-reference error. </p>
 </aside>
 <h2>Multi-file documents</h2>
 <p>If the source uses <code>reference</code>, pass resolve options with a <code>rootPath</code> and a <strong>synchronous</strong> <code>fileReader</code> that
 takes an absolute path and returns the file&#39;s text. A single-file document needs
 no options.</p>
-<aside class="note"><p> 💡 Older reference prose shows an async <code>readFile</code> option — the current signature is a <strong>sync</strong> <code>fileReader</code>.
+<aside><p> 💡 Older reference prose shows an async <code>readFile</code> option — the current signature is a <strong>sync</strong> <code>fileReader</code>.
 Use the current one. </p>
 </aside>
 <h2>Pitfalls</h2>

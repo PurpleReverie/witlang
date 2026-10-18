@@ -9,8 +9,8 @@
         "name": "badge",
         "params": [
           {
-            "name": "tone",
-            "value": "good"
+            "name": null,
+            "value": "tone good"
           }
         ],
         "paramsSource": "parens"

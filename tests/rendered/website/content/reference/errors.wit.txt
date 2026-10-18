@@ -3,7 +3,7 @@
 <p>Every stable diagnostic Wit can raise: 12 parser codes plus 14 runtime codes,
 and the one non-coded <code>wit build</code> message. Paste a code here to find
 its cause and fix.</p>
-<aside class="note"><p><strong>Format everywhere:</strong> <code>file:line:col: E_CODE: message</code>. <strong>Exit codes:</strong> <code>0</code> ok · <code>1</code> stage or IO error · <code>2</code> usage error. <strong>Class hierarchy:</strong> <code>WitError</code> (parser); <code>RuntimeError</code> → <code>ResolverError</code> / <code>ExpanderError</code> (runtime).</p>
+<aside><p><strong>Format everywhere:</strong> <code>file:line:col: E_CODE: message</code>. <strong>Exit codes:</strong> <code>0</code> ok · <code>1</code> stage or IO error · <code>2</code> usage error. <strong>Class hierarchy:</strong> <code>WitError</code> (parser); <code>RuntimeError</code> → <code>ResolverError</code> / <code>ExpanderError</code> (runtime).</p>
 </aside>
 <h2>Parser codes — 12</h2>
 <p>Raised during lex and parse, before any name is resolved. Source: <code>packages/parser/src/errors.ts</code>.</p>

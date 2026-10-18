@@ -23,7 +23,7 @@ breaks that contract.</li>
 <p>Walk the expanded AST and dispatch on each node&#39;s <code>kind</code>. The kinds form
 a stable, serializable, exhaustive union — you can enumerate them with <code>wit tour</code>. A minimal skeleton switches on <code>kind</code>, recurses
 into children, and handles a node use by its name.</p>
-<aside class="note"><p> 💡 The full walkthrough, with a verified plain-text renderer,
+<aside><p> 💡 The full walkthrough, with a verified plain-text renderer,
 is <a href="/docs/recipes/custom-renderer/">Write a custom renderer</a>. This page
 is the map; that recipe is the territory. </p>
 </aside>

@@ -19,11 +19,11 @@ a substantial bonus for our multi-author manual.</p>
 <p>We commit to the v0.1.0 release and accept the smaller-community
 risk in exchange for the ergonomic gains.</p>
 <h2>Consequences</h2>
-<div data-type="callout" data-tone="info"><p>Authors will need a brief onboarding. The witlang/skill package
+<div><p>Authors will need a brief onboarding. The witlang/skill package
 ships a Claude Code skill that downstream agents and contributors
 can use to write idiomatic Wit.</p>
 </div>
-<div data-type="callout" data-tone="warn"><p>Editor support is currently limited to VS Code. Contributors using
+<div><p>Editor support is currently limited to VS Code. Contributors using
 other editors will lack syntax highlighting and live errors until
 we ship plugins for them. Planned: 2026-Q3.</p>
 </div>

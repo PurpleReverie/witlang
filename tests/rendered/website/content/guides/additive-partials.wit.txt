@@ -29,7 +29,7 @@ single-line:</p>
 <p>Contributions merge in <strong>document order</strong>, and across files in
 reference (depth-first) order. A non-additive <strong>base</strong> can
 seed the node and additives extend it (mix-normal-and-additive).</p>
-<aside class="note"><p> 💡 All contributions to one name must agree on <strong>body shape</strong> — you cannot mix a block contribution with a single-line one. A mismatch is <code>E_PARTIAL_SHAPE_MISMATCH</code>. </p>
+<aside><p> 💡 All contributions to one name must agree on <strong>body shape</strong> — you cannot mix a block contribution with a single-line one. A mismatch is <code>E_PARTIAL_SHAPE_MISMATCH</code>. </p>
 </aside>
 <h2>Across files</h2>
 <p>The pattern that makes a self-organising bibliography work: a master file

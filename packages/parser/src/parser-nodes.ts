@@ -21,7 +21,8 @@ import {
   liftBodyScatter,
   stripBodyEscapes,
 } from './parser-body-forms.js';
-import { parseParenParams, parsePipeRun } from './parser-params.js';
+import { parsePipeRun } from './parser-params.js';
+import { splitArgs } from './parser-args.js';
 import {
   finalizeRecordArgUse,
   tryConsumeRecordArg,
@@ -105,9 +106,10 @@ function consumeAccessPath(cursor: TokenCursor): string[] | undefined {
 // ---------------------------------------------------------------------------
 
 function tryConsumeParens(cursor: TokenCursor): Param[] | null {
-  if (cursor.current().kind !== 'parenOpen') return null;
+  const tok = cursor.current();
+  if (tok.kind !== 'parenArgs') return null;
   cursor.advance();
-  return parseParenParams(cursor);
+  return splitArgs(tok.raw, null, tok.loc);
 }
 
 function mergeParams(paren: Param[] | null, pipes: Param[]): Param[] {

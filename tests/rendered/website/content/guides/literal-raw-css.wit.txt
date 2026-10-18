@@ -35,7 +35,7 @@ style@@</pre>
 <p>That renders <code>.badge { color: green; }</code> — the <code>{{theme.accent}}</code> resolves because <code>@@style</code> is a
 two-marker raw node. Triple it and the hole stays literal:</p>
 <pre>@@@code {{x}} code@@@   ~ renders the literal text {{x}}</pre>
-<aside class="note"><p> 💡 Freezing has a cost: a frozen <code>@@table</code> will <strong>not</strong> resolve <code>@ref</code> rows from data. When a table reads from your data, use a plain <code>@table</code> instead. </p>
+<aside><p> 💡 Freezing has a cost: a frozen <code>@@table</code> will <strong>not</strong> resolve <code>@ref</code> rows from data. When a table reads from your data, use a plain <code>@table</code> instead. </p>
 </aside>
 <h2>Not shipped: component defs</h2>
 <p>You may see <code>##name … name##</code> raw-component definitions in older

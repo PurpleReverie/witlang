@@ -24,12 +24,9 @@ describe('params — paren form', () => {
     expect(n.params[1].value).toBe('b');
   });
 
-  it('mixed named+flag in single param-list', () => {
-    const n = nodeFromInline('@badge(tone good, verified!)');
-    expect(n.params[0].name).toBe('tone');
-    expect(n.params[0].value).toBe('good');
-    expect(n.params[1].name).toBe('verified');
-    expect(n.params[1].value).toBe('');
+  it('named params, with a flag written as true', () => {
+    const n = nodeFromInline('@badge(tone: good, verified: true)');
+    expect(n.params.map((p) => [p.name, p.value])).toEqual([['tone', 'good'], ['verified', 'true']]);
   });
 });
 

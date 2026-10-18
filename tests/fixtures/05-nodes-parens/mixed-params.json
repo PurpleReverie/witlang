@@ -9,16 +9,16 @@
         "name": "figure",
         "params": [
           {
-            "name": "src",
-            "value": "lamp.png"
+            "name": null,
+            "value": "src lamp.png"
           },
           {
-            "name": "full width",
-            "value": ""
+            "name": null,
+            "value": "full width!"
           },
           {
-            "name": "caption",
-            "value": "The lens"
+            "name": null,
+            "value": "caption The lens"
           }
         ],
         "paramsSource": "parens"

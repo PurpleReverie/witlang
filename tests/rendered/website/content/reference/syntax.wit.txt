@@ -3,7 +3,7 @@
 <p>Every surface form Wit accepts, with its canonical shape, the AST node it
 produces, and the rule that closes it. This is the &quot;how do I write X&quot; index.
 For depth on any form, follow its guide link; for the exact node HTML, see the <a href="/docs/reference/core-vocabulary/">core vocabulary</a>.</p>
-<aside class="note"><p>Terms used below: <strong>paramsSource</strong> is how a call&#39;s parameters were
+<aside><p>Terms used below: <strong>paramsSource</strong> is how a call&#39;s parameters were
 written; <strong>closeStyle</strong> is how it terminates. Both are recorded on
 the AST and are observable with <code>wit tour</code>. See the <a href="/docs/reference/glossary/">glossary</a>.</p>
 </aside>
@@ -52,7 +52,7 @@ quoted.</p>
 <h3>Pipes</h3>
 <p>Each pipe is one parameter; duplicate keys are last-one-wins. Closed by <code>name@</code>.</p>
 <pre>@a |href /docs| |target _blank| Read the docs a@</pre>
-<aside class="note"><p>Greedy-bind hazard: a pipes call with no <code>name@</code> on the same line
+<aside><p>Greedy-bind hazard: a pipes call with no <code>name@</code> on the same line
 binds to the next matching close below it. Put pipes calls last, or close on
 the same line. See <a href="/docs/guides/gotchas/">gotchas</a>.</p>
 </aside>
@@ -116,7 +116,7 @@ callout#
 #site: { name - Docs, year - 2026 }
 #tags: [ ref, spec, wit ]
 #count: 42</pre>
-<aside class="note"><p>A single-line def <strong>with</strong> a capture list renders the literal
+<aside><p>A single-line def <strong>with</strong> a capture list renders the literal
 capture list — use the block form for any def with captures. Data-def records
 need the hyphen delimiter; the colon form is call-site only.</p>
 </aside>
@@ -157,7 +157,7 @@ reference &quot;shared/defs.wit&quot;
 
 @load env load@
 @load sales |as rows| |region West| load@</pre>
-<aside class="note"><p>Emphasis marks wrap a <strong>token</strong>, so <code>3*4*5</code> and <code>file_name_here</code> stay plain. Interpolation <code>::name::</code> substitutes a <strong>capture</strong> inside a def body; <code>{{path}}</code> is a different hole that works <strong>only</strong> inside <code>@@</code> raw
+<aside><p>Emphasis marks wrap a <strong>token</strong>, so <code>3*4*5</code> and <code>file_name_here</code> stay plain. Interpolation <code>::name::</code> substitutes a <strong>capture</strong> inside a def body; <code>{{path}}</code> is a different hole that works <strong>only</strong> inside <code>@@</code> raw
 bodies.</p>
 </aside>
 <h2>The equivalence proof</h2>

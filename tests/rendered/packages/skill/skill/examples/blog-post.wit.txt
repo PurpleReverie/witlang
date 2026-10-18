@@ -4,7 +4,7 @@
 <p>Lighthouses signal <strong>safety</strong> across the <em>darkest</em> nights. The keepers
 who tended them performed a kind of attention I find moving:
 a slow, vigilant practice over conditions no one else could see.</p>
-<div data-type="callout" data-tone="info"><p>First-order Fresnel lenses were the most powerful; second-order —
+<div><p>First-order Fresnel lenses were the most powerful; second-order —
 typical of harbour lights — were small enough for one keeper to
 maintain through a quiet watch.</p>
 </div>
@@ -15,7 +15,7 @@ Weil, <em>Gravity and Grace</em> (1952), p. 117. argued, attention is the
 rarest form of generosity, and the keeper&#39;s work was precisely that:
 a generous expenditure of attention over hours nobody would notice
 unless the lamp went out.</p>
-<div data-type="pull_quote"><p>Attention is the rarest form of generosity.</p>
+<div><p>Attention is the rarest form of generosity.</p>
 </div>
 <p>Berger complicates the picture 
 Berger, <em>Ways of Seeing</em> (1972), p. 9. by insisting that

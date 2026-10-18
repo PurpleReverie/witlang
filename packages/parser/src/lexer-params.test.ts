@@ -7,70 +7,39 @@ function kinds(tokens: Token[]): string[] {
   return tokens.map((t) => t.kind);
 }
 
-describe('lex — parens (param state)', () => {
+describe('lex — glued parens are one raw token', () => {
+  function args(src: string): { kinds: string[]; raw?: string } {
+    const toks = lex(src);
+    const a = toks.find((t) => t.kind === 'parenArgs');
+    return { kinds: kinds(toks), raw: a?.kind === 'parenArgs' ? a.raw : undefined };
+  }
+
   it('empty parens: @x()', () => {
-    const toks = lex('@x()');
-    expect(kinds(toks)).toEqual(['nodeOpen', 'parenOpen', 'parenClose', 'eof']);
+    expect(args('@x()')).toEqual({ kinds: ['nodeOpen', 'parenArgs', 'eof'], raw: '' });
   });
 
-  it('single named param: @badge(tone good)', () => {
-    const toks = lex('@badge(tone good)');
-    expect(kinds(toks)).toEqual([
-      'nodeOpen', 'parenOpen', 'textRun', 'parenClose', 'eof',
-    ]);
-    expect((toks[2] as TextRun).value).toBe('tone good');
+  it('keeps the raw text for the splitter', () => {
+    expect(args('@img(src: a.png, alt: A, b)').raw).toBe('src: a.png, alt: A, b');
   });
 
-  it('multiple positional params with commas', () => {
-    const toks = lex('@badge(a, b, c)');
-    expect(kinds(toks)).toEqual([
-      'nodeOpen', 'parenOpen',
-      'textRun', 'comma',
-      'textRun', 'comma',
-      'textRun', 'parenClose', 'eof',
-    ]);
+  it('balances nested parens', () => {
+    expect(args('@a(href: x_(planet)) M a@').raw).toBe('href: x_(planet)');
   });
 
-  it('trailing comma: @x(a,)', () => {
-    const toks = lex('@x(a,)');
-    expect(kinds(toks)).toEqual([
-      'nodeOpen', 'parenOpen', 'textRun', 'comma', 'parenClose', 'eof',
-    ]);
+  it('spans lines', () => {
+    expect(args('@img(\n  src: a.png\n  alt: A\n)').raw).toBe('\n  src: a.png\n  alt: A\n');
   });
 
-  it('inner whitespace preserved: @x( a , b )', () => {
-    const toks = lex('@x( a , b )');
-    const texts = toks.filter((t) => t.kind === 'textRun') as TextRun[];
-    expect(texts.map((t) => t.value)).toEqual([' a ', ' b ']);
+  it('leaves escapes in the raw text', () => {
+    expect(args('@x(a: b\\)c)').raw).toBe('a: b\\)c');
   });
 
-  it('flag with bang at slot-end: verified!', () => {
-    const toks = lex('@badge(tone good, verified!)');
-    expect(kinds(toks)).toEqual([
-      'nodeOpen', 'parenOpen',
-      'textRun', 'comma',
-      'textRun', 'bang', 'parenClose', 'eof',
-    ]);
+  it('a blank line before the close is E_UNCLOSED_PAREN at the paren', () => {
+    expect(() => lex('@img(src: a.png,\n\nMore.')).toThrow(/unclosed `\(`/);
   });
 
-  it('hyphen-separator only when surrounded by spaces', () => {
-    const toks = lex('@panel(background colour - dark slate)');
-    expect(kinds(toks)).toEqual([
-      'nodeOpen', 'parenOpen',
-      'textRun', 'hyphenSeparator', 'textRun',
-      'parenClose', 'eof',
-    ]);
-    const texts = toks.filter((t) => t.kind === 'textRun') as TextRun[];
-    expect(texts[0]?.value).toBe('background colour');
-    expect(texts[1]?.value).toBe(' dark slate');
-  });
-
-  it('backslash escapes special chars inside parens', () => {
-    const toks = lex('@x(a\\,b)');
-    expect(kinds(toks)).toEqual([
-      'nodeOpen', 'parenOpen', 'textRun', 'parenClose', 'eof',
-    ]);
-    expect((toks[2] as TextRun).value).toBe('a,b');
+  it('a glued statement is not parameters', () => {
+    expect(kinds(lex('@a(end)'))).toEqual(['nodeOpen', 'parenStatementOpen', 'keyword', 'parenClose', 'eof']);
   });
 });
 
@@ -160,16 +129,6 @@ describe('lex — fixture round-trips (categories 04, 05, 06)', () => {
     const toks = lex('@aside\nFresnel lenses rarely fail. Keepers do.\naside@');
     expect(kinds(toks)).toEqual([
       'nodeOpen', 'textRun', 'nodeClose', 'eof',
-    ]);
-  });
-
-  it('05 mixed-params fixture shape', () => {
-    const toks = lex('@figure(src lamp.png, full width!, caption The lens)');
-    expect(kinds(toks)).toEqual([
-      'nodeOpen', 'parenOpen',
-      'textRun', 'comma',
-      'textRun', 'bang', 'comma',
-      'textRun', 'parenClose', 'eof',
     ]);
   });
 

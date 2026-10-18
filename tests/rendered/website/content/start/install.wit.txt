@@ -47,7 +47,7 @@ written inline:</p>
 <pre>@table |rows [[Segment, Distance, Time], [Trailhead to ridge, 4.2 km, 1h10], [Ridge to summit, 2.8 km, 55m]]| |caption Splits|</pre>
 <p>Wit builds a full <code>&lt;table&gt;</code>: a <code>&lt;caption&gt;</code>, a <code>&lt;thead&gt;</code> from the first row, and a <code>&lt;tbody&gt;</code> from the
 rest. The rows ride in a parameter because they&#39;re structured metadata.</p>
-<aside class="note"><p> 💡 Cells in <code>|rows [[…]]|</code> split on commas, and a
+<aside><p> 💡 Cells in <code>|rows [[…]]|</code> split on commas, and a
 comma inside a cell can&#39;t be escaped — keep cell text comma-free, or build the
 table from a <a href="/docs/guides/data/">data collection</a> instead. </p>
 </aside>
@@ -87,7 +87,7 @@ it built to HTML at every step.</p>
 <ul><li><code>wit check hike.wit</code> — report parse and reference errors without building.</li>
 <li><code>wit fmt hike.wit</code> — tidy indentation without changing meaning (<code>-w</code> writes it back).</li>
 </ul>
-<aside class="note"><p> 💡 There&#39;s no <code>--watch</code> flag yet. Builds are fast
+<aside><p> 💡 There&#39;s no <code>--watch</code> flag yet. Builds are fast
 enough to re-run on save, or wrap one in a loop: <code>while true; do wit build hike.wit -o hike.html; sleep 1; done</code>. </p>
 </aside>
 <h2>Build to PDF, Markdown, or a fragment</h2>

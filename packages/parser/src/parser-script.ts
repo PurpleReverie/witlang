@@ -21,10 +21,10 @@ import type { Loc } from './loc.js';
 import type { TokenCursor } from './parser-cursor.js';
 import type {
   NodeOpen,
+  ParenArgs,
   ScriptBlockContent,
   ScriptClose,
   ScriptOpen,
-  Token,
 } from './tokens.js';
 
 export function parseScriptBlock(
@@ -63,64 +63,44 @@ function consumeClose(cursor: TokenCursor, fallback: Loc): Loc {
 // ---------------------------------------------------------------------------
 
 // Returns true if the cursor sits at `nodeOpen` with name === 'scriptCall'
-// followed by `parenOpen` (the call form). Bare `@scriptCall` references
+// followed by its `(…)` args (the call form). Bare `@scriptCall` references
 // without parens fall through to the regular NodeUse path.
 export function isScriptCallStart(cursor: TokenCursor): boolean {
   const tok = cursor.current();
   if (tok.kind !== 'nodeOpen' || tok.name !== 'scriptCall') return false;
-  return cursor.peek(1).kind === 'parenOpen';
+  return cursor.peek(1).kind === 'parenArgs';
 }
 
 export function parseScriptCall(cursor: TokenCursor): ScriptCall {
   const open = cursor.advance() as NodeOpen;
-  cursor.advance(); // parenOpen
-  const args = collectArgs(cursor);
-  const closeLoc = consumeParenClose(cursor, open.loc);
-  const fnName = args.length > 0 ? args[0] : '';
+  const argsTok = cursor.advance() as ParenArgs;
+  const args = splitScriptArgs(argsTok.raw);
+  const fnName = args.length > 0 ? args[0]! : '';
   return {
     kind: 'scriptCall',
     fnName,
     args: args.slice(1),
-    loc: spanLoc(open.loc, closeLoc),
+    loc: spanLoc(open.loc, argsTok.loc),
   };
 }
 
-function collectArgs(cursor: TokenCursor): string[] {
+// JavaScript-like arguments: split on top-level commas, keeping commas
+// inside quotes and brackets.
+function splitScriptArgs(raw: string): string[] {
   const out: string[] = [];
   let buf = '';
-  while (!isArgTerminator(cursor.current())) {
-    const tok = cursor.current();
-    if (tok.kind === 'comma') {
-      cursor.advance();
-      out.push(buf.trim());
-      buf = '';
-      continue;
-    }
-    buf += tokenText(tok);
-    cursor.advance();
+  let quote: string | null = null;
+  let depth = 0;
+  for (const c of raw) {
+    if (quote !== null) { if (c === quote) quote = null; }
+    else if (c === '"' || c === "'") quote = c;
+    else if ('([{'.includes(c)) depth += 1;
+    else if (')]}'.includes(c)) depth -= 1;
+    else if (c === ',' && depth === 0) { out.push(buf.trim()); buf = ''; continue; }
+    buf += c;
   }
-  if (buf.trim().length > 0) out.push(buf.trim());
+  if (buf.trim() !== '') out.push(buf.trim());
   return out;
-}
-
-function isArgTerminator(tok: Token): boolean {
-  return tok.kind === 'parenClose' ||
-         tok.kind === 'eof' ||
-         tok.kind === 'paragraphBreak';
-}
-
-function tokenText(tok: Token): string {
-  if (tok.kind === 'textRun') return tok.value;
-  return '';
-}
-
-function consumeParenClose(cursor: TokenCursor, fallback: Loc): Loc {
-  const tok = cursor.current();
-  if (tok.kind === 'parenClose') {
-    cursor.advance();
-    return tok.loc;
-  }
-  return fallback;
 }
 
 function spanLoc(start: Loc, end: Loc): Loc {

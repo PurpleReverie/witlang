@@ -2,7 +2,7 @@
 <article class="wit-doc"><h1>The spec</h1>
 <p>A note on where the authoritative description of Wit lives, and where it is
 going.</p>
-<aside class="note"><p> 💡 The standalone spec document in the repository is <strong>stale</strong> and is not authoritative. Do not treat it as the source of
+<aside><p> 💡 The standalone spec document in the repository is <strong>stale</strong> and is not authoritative. Do not treat it as the source of
 truth for current behaviour. </p>
 </aside>
 <h2>What is authoritative instead</h2>

@@ -27,7 +27,7 @@ snake_case, and spaced keys all match.</p>
 <pre>#person: { firstName - Ada, role - Author }
 
 Name is @person.first_name → Name is Ada</pre>
-<aside class="note"><p><strong>Numeric index access renders unresolved.</strong> Verified: <code>@tags.0</code> and <code>@findings.0.claim</code> both emit <code>&lt;span class=&quot;wit-unresolved&quot;&gt;</code> in the current build. Reach into a
+<aside><p><strong>Numeric index access renders unresolved.</strong> Verified: <code>@tags.0</code> and <code>@findings.0.claim</code> both emit <code>&lt;span class=&quot;wit-unresolved&quot;&gt;</code> in the current build. Reach into a
 collection with <code>(each)</code> (below) or feed it to <code>@table |rows @ref|</code> instead. See <a href="/docs/reference/limitations/">limitations</a>.</p>
 </aside>
 <h2>Iteration</h2>

@@ -20,7 +20,7 @@
               },
               {
                 "name": "claim",
-                "value": "low"
+                "value": "\"low\""
               }
             ],
             "paramsSource": "parens"
@@ -42,7 +42,7 @@
               },
               {
                 "name": "claim",
-                "value": "high"
+                "value": "\"high\""
               }
             ],
             "paramsSource": "parens"
@@ -64,7 +64,7 @@
               },
               {
                 "name": "claim",
-                "value": "mid"
+                "value": "\"mid\""
               }
             ],
             "paramsSource": "parens"

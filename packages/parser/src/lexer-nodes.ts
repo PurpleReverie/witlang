@@ -11,6 +11,7 @@
 
 import { isAsciiLetter, isHandleChar } from './char.js';
 import { lexParamState } from './lexer-params.js';
+import { findArgsEnd, isGluedStatement, lexParenArgs } from './lexer-args.js';
 import {
   advance,
   bufHasAnyContent,
@@ -68,7 +69,10 @@ function inlineFormLookahead(src: string, atOffset: number): boolean {
     i += 1;
     while (isHandleChar(src.charAt(i))) i += 1;
   }
-  if (src.charAt(i) === '(') i = scanBalancedParen(src, i);
+  if (src.charAt(i) === '(' && !isGluedStatement(src, i)) {
+    const end = findArgsEnd(src, i);
+    i = end === -1 ? i : end;
+  }
   // Skip optional whitespace + balanced `{...}` (record-arg form M13).
   let j = i;
   while (src.charAt(j) === ' ' || src.charAt(j) === '\t') j += 1;
@@ -86,21 +90,6 @@ function scanBalancedBrace(src: string, openAt: number): number {
     const c = src.charAt(i);
     if (c === '{') depth += 1;
     else if (c === '}') depth -= 1;
-    i += 1;
-  }
-  return i;
-}
-
-function scanBalancedParen(src: string, openAt: number): number {
-  // Skip `(...)` with one level of nesting tolerance. Newlines exit
-  // (unclosed paren — parser diagnoses). Returns position past `)`.
-  let i = openAt + 1;
-  let depth = 1;
-  while (i < src.length && depth > 0) {
-    const c = src.charAt(i);
-    if (c === '\n') return i;
-    if (c === '(') depth += 1;
-    else if (c === ')') depth -= 1;
     i += 1;
   }
   return i;
@@ -155,9 +144,10 @@ function emitSegment(state: LexState): void {
 
 function tryAttachParens(state: LexState): void {
   // `@name(...)` form — parens directly adjacent to NodeOpen / AccessSegment.
-  if (state.src.charAt(state.cur.offset) !== '(') return;
-  emitParenOpen(state);
-  lexParamState(state, ')');
+  // A glued statement (`@a(if @a.last)`) is left to the statement lexer.
+  const at = state.cur.offset;
+  if (state.src.charAt(at) !== '(' || isGluedStatement(state.src, at)) return;
+  lexParenArgs(state);
 }
 
 export function tryAttachRecordArg(state: LexState): void {

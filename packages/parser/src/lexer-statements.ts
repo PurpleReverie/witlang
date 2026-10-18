@@ -51,12 +51,20 @@ export function tryParenStatement(state: LexState, buf: RunBuf): boolean {
 }
 
 function isOpenerBoundary(state: LexState): boolean {
-  // Paragraph start, or not glued to a word — so statements chain on one
-  // line: `(each @a as x)(each @b as y)<@y>(end)(end)`. A malformed
-  // header in prose is demoted back to text by parser-stray.
+  // Paragraph start, not glued to a word — so statements chain on one
+  // line: `(each @a as x)(each @b as y)<@y>(end)(end)` — or glued straight
+  // to a reference (`@a(if @a.last)`, `@x(end)`). A malformed header in
+  // prose is demoted back to text by parser-stray.
   if (state.cur.offset <= state.paragraphStart) return true;
   const prev = state.src.charAt(state.cur.offset - 1);
-  return !/[A-Za-z0-9_]/.test(prev);
+  return !/[A-Za-z0-9_]/.test(prev) || followsReference(state);
+}
+
+function followsReference(state: LexState): boolean {
+  const last = state.tokens[state.tokens.length - 1];
+  if (last === undefined) return false;
+  if (last.kind !== 'nodeOpen' && last.kind !== 'accessSegment') return false;
+  return last.loc.offset + last.loc.length === state.cur.offset;
 }
 
 function matchOpenerKeyword(src: string, from: number): KeywordName | null {

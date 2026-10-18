@@ -29,7 +29,7 @@ note#
 @note
 Deliveries pause for the harvest week.
 note@</pre>
-<aside class="note"><p> 💡 Definitions are hoisted, so a use may come before its
+<aside><p> 💡 Definitions are hoisted, so a use may come before its
 definition, and a definition body may reference another definition. </p>
 </aside>
 <h2>Captures: parameters for your own node</h2>
@@ -71,7 +71,7 @@ format, a schema, recurring values — in their own file, and pull them in with 
 reference ./shared/schema.wit</pre>
 <p>Everything defined in those files is now available here, as if typed in place. The
 namespace is flat and definitions hoist, so import order does not matter.</p>
-<aside class="note"><p> 💡 <code>reference</code> is only special at the very start of a
+<aside><p> 💡 <code>reference</code> is only special at the very start of a
 line, followed by a path — which is why you only ever see it in a code block. In
 running prose the same word is just a word. </p>
 </aside>
