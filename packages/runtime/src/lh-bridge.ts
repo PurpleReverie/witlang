@@ -97,7 +97,7 @@ function buildDataProxy(
       if (typeof key !== 'string') return undefined;
       if (overlay.has(key)) return overlay.get(key) as LhData;
       const def = resolved.dataDefs.get(key);
-      return def === undefined ? undefined : asLhValue(def.value);
+      return def === undefined ? undefined : asLhValue(def.value, { overlay, path: key });
     },
     has: (_t, key) => typeof key === 'string' && (overlay.has(key) || resolved.dataDefs.has(key)),
     set: () => false,
@@ -105,28 +105,49 @@ function buildDataProxy(
   });
 }
 
-function asLhValue(value: DataValue): LhData {
+// Where a value sits, so `lh.set('paper.word count', …)` shows through
+// the `paper` record it names.
+interface OverlayAt {
+  overlay: ReadonlyMap<string, unknown>;
+  path: string;
+}
+
+function asLhValue(value: DataValue, at?: OverlayAt): LhData {
   if (value.kind === 'stringValue') return value.value;
   if (value.kind === 'numberValue') return value.value;
   if (value.kind === 'booleanValue') return value.value;
   if (value.kind === 'nullValue') return null;
-  if (value.kind === 'record') return recordProxy(value);
+  if (value.kind === 'record') return recordProxy(value, at);
   return collectionArray(value);
 }
 
-function recordProxy(record: RecordNode): Record<string, LhData> {
+function recordProxy(record: RecordNode, at?: OverlayAt): Record<string, LhData> {
   const index = new Map<string, DataValue>();
   for (const f of record.fields) index.set(canonicalizeKey(f.key), f.value);
   return new Proxy({} as Record<string, LhData>, {
     get: (_t, key) => {
       if (typeof key !== 'string') return undefined;
+      const child = at === undefined ? undefined : { overlay: at.overlay, path: `${at.path}.${key}` };
+      const set = child === undefined ? NOT_SET : overlayValue(child);
+      if (set !== NOT_SET) return set as LhData;
       const hit = index.get(canonicalizeKey(key));
-      return hit === undefined ? undefined : asLhValue(hit);
+      return hit === undefined ? undefined : asLhValue(hit, child);
     },
     has: (_t, key) => typeof key === 'string' && index.has(canonicalizeKey(key)),
     ownKeys: () => record.fields.map((f) => f.key),
     getOwnPropertyDescriptor: () => ({ enumerable: true, configurable: true }),
   });
+}
+
+const NOT_SET = Symbol('not set');
+
+// Overlay paths compare segment by segment, as record keys do.
+function overlayValue(at: OverlayAt): unknown {
+  const want = at.path.split('.').map(canonicalizeKey).join('.');
+  for (const [path, value] of at.overlay) {
+    if (path.split('.').map(canonicalizeKey).join('.') === want) return value;
+  }
+  return NOT_SET;
 }
 
 function collectionArray(coll: CollectionNode): LhData[] {

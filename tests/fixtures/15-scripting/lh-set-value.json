@@ -2,17 +2,21 @@
   "ast": {
     "children": [
       {
-        "additive": false,
-        "body": [
-          {
-            "kind": "text",
-            "value": "\n  word count: 0"
-          }
-        ],
-        "captures": [],
-        "kind": "nodeDef",
+        "kind": "dataDef",
         "name": "paper",
-        "shape": "single-line"
+        "value": {
+          "fields": [
+            {
+              "key": "word count",
+              "value": {
+                "kind": "numberValue",
+                "raw": "0",
+                "value": 0
+              }
+            }
+          ],
+          "kind": "record"
+        }
       },
       {
         "content": "\nlh.set('paper.word count', 1200);\n",

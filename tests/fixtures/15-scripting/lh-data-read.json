@@ -2,17 +2,25 @@
   "ast": {
     "children": [
       {
-        "additive": false,
-        "body": [
-          {
-            "kind": "text",
-            "value": "\n  - clarity\n  - rigor\n  - depth"
-          }
-        ],
-        "captures": [],
-        "kind": "nodeDef",
+        "kind": "dataDef",
         "name": "themes",
-        "shape": "single-line"
+        "value": {
+          "items": [
+            {
+              "kind": "stringValue",
+              "value": "clarity"
+            },
+            {
+              "kind": "stringValue",
+              "value": "rigor"
+            },
+            {
+              "kind": "stringValue",
+              "value": "depth"
+            }
+          ],
+          "kind": "collection"
+        }
       },
       {
         "content": "\nconst themes = lh.data.themes;\nlh.inject('theme-count', `#total: ${themes.length}`);\n",

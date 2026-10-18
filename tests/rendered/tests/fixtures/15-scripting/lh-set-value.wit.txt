@@ -1,5 +1,6 @@
-=== html (exit 1) ===
-tests/fixtures/15-scripting/lh-set-value.wit:8:16: E_SCRIPT_ERROR: Script error in scriptBlock: Cannot read properties of undefined (reading 'word count')
+=== html (exit 0) ===
+<article class="wit-doc"><p>Current count: 1200</p>
+</article>
 
-=== md (exit 1) ===
-tests/fixtures/15-scripting/lh-set-value.wit:8:16: E_SCRIPT_ERROR: Script error in scriptBlock: Cannot read properties of undefined (reading 'word count')
+=== md (exit 0) ===
+Current count: 1200

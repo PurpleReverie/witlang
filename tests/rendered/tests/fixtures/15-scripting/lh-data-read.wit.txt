@@ -1,5 +1,5 @@
 === html (exit 1) ===
-tests/fixtures/15-scripting/lh-data-read.wit:11:1: E_UNRESOLVED_REFERENCE: Unresolved reference @theme-count
+tests/fixtures/15-scripting/lh-data-read.wit:8:1: E_UNRESOLVED_REFERENCE: Unresolved reference @theme-count
 
 === md (exit 1) ===
-tests/fixtures/15-scripting/lh-data-read.wit:11:1: E_UNRESOLVED_REFERENCE: Unresolved reference @theme-count
+tests/fixtures/15-scripting/lh-data-read.wit:8:1: E_UNRESOLVED_REFERENCE: Unresolved reference @theme-count

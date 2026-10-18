@@ -124,6 +124,17 @@ describe('lh.prose', () => {
   });
 });
 
+describe('lh.set on a field', () => {
+  it('shows a dotted path through the record it names', () => {
+    const { bridge } = build('#paper: { word count: 0, title: Lamps } !!\n\nhi\n');
+    bridge.set('paper.word count', 1200);
+    const paper = bridge.data['paper'] as Record<string, unknown>;
+    expect(paper['word count']).toBe(1200);
+    expect(paper['word_count']).toBe(1200);
+    expect(paper['title']).toBe('Lamps');
+  });
+});
+
 describe('lh smoke test via script', () => {
   it('runs `<% lh.set("x", 1) %>` without throwing', () => {
     // Block script: sets an overlay key, then a paragraph. Whole pipeline

@@ -1,5 +1,4 @@
-#paper:
-  word count: 0
+#paper: { word count: 0 } !!
 
 <%
 lh.set('paper.word count', 1200);
