@@ -76,8 +76,10 @@ function parseBangBangDef(
   const raw = shape === 'single-line'
     ? collectSingleLineValue(cursor, opts) : collectValueBlock(cursor, opts);
   const trimmed = shape === 'single-line' ? trimTrailingTextWs(raw) : raw;
+  // The raw probe read the value from source (escapes intact); the token
+  // body has `\,` / `\:` already unescaped, so don't re-read it as data.
   const body: (Block | Inline | RecordNode | CollectionNode)[] =
-    shape === 'single-line' ? maybeAsDataValue(trimmed) : trimmed;
+    shape === 'single-line' && rawDataValue === null ? maybeAsDataValue(trimmed) : trimmed;
   const closeLoc = expectBangBang(cursor, open);
   const loc = spanLoc(open.loc, closeLoc);
   if (rawDataValue !== null) {
@@ -127,28 +129,22 @@ function probeRawDataValue(
 }
 
 // Peek raw source between the value-block opener and its closing `!!`
-// without consuming tokens. Stops at the next def-start as well — those
-// are implicit terminators that don't carry a raw body. The returned
+// (or the implicit end: the next definition, or the end of the file)
+// without consuming tokens. The returned
 // substring has the leading `:` and inline whitespace stripped (those
 // are the value-block opener punctuation, not body content), so form-
 // fill detection sees the first real content line.
 function peekRawBangBangBody(
   cursor: TokenCursor, open: HashOpen,
 ): string | null {
-  let i = 0;
-  while (true) {
+  for (let i = 0; ; i += 1) {
     const tok = cursor.peek(i);
-    if (tok.kind === 'eof') return null;
-    if (i > 0 && (tok.kind === 'hashOpen' || tok.kind === 'additivePrefix')) {
-      return null;
-    }
-    if (tok.kind === 'bangBang') {
-      const start = open.loc.offset + open.loc.length;
-      const end = tok.loc.offset;
-      const raw = cursor.sliceSource(start, end);
+    const implicit = tok.kind === 'eof' ||
+      (i > 0 && (tok.kind === 'hashOpen' || tok.kind === 'additivePrefix'));
+    if (implicit || tok.kind === 'bangBang') {
+      const raw = cursor.sliceSource(open.loc.offset + open.loc.length, tok.loc.offset);
       return raw.replace(/^[ \t]*:[ \t]*/, '');
     }
-    i += 1;
   }
 }
 

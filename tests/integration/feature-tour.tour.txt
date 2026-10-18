@@ -162,7 +162,7 @@ document
 │   ├── param name="year" value="2024"
 │   └── param name="author" value="@strong Smith strong@"
 ├── paragraph
-│   └── text "The variable name\\:Tauraj is bad — backs…"
+│   └── text "The variable name:Tauraj is bad — backsl…"
 ├── comment (line, "----------------------------------------…")
 ├── comment (line, "Data access (dotted) — both bare and ins…")
 ├── comment (line, "----------------------------------------…")

@@ -376,10 +376,14 @@ describe('lex — prose backslash escapes', () => {
     expect((toks[0] as TextRun).value).toBe('ends with \\');
   });
 
-  it('backslash before a non-special char is left untouched (\\:)', () => {
-    const toks = lex('price \\: cost');
+  it('`\\:` and `\\,` escape like any punctuation', () => {
+    const toks = lex('price \\: cost\\, then');
     expect(kinds(toks)).toEqual(['textRun', 'eof']);
-    expect((toks[0] as TextRun).value).toBe('price \\: cost');
+    expect((toks[0] as TextRun).value).toBe('price : cost, then');
+  });
+
+  it('an escaped backslash before `:` stays a backslash', () => {
+    expect((lex('a\\\\:b')[0] as TextRun).value).toBe('a\\:b');
   });
 });
 

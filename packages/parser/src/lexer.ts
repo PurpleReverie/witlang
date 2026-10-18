@@ -204,14 +204,10 @@ function freshBuf(state: LexState): RunBuf {
 // character literal text and drops the backslash — `\@weil`, `\#tag`,
 // `\*not bold\*`, `\<%`, `\(if`, `\!!`. A backslash before a letter, digit
 // or space is an ordinary character (`C:\Users`).
-//
-// `\:` and `\,` are left in the text for now: the body post-processor
-// reads them (colon-scatter opt-out, record values) and strips them there.
-const DEFERRED_ESCAPES = ':,';
 function tryBackslashEscape(state: LexState, buf: RunBuf): boolean {
   if (state.src.charAt(state.cur.offset) !== '\\') return false;
   const next = state.src.charAt(state.cur.offset + 1);
-  if (!isAsciiPunctuation(next) || DEFERRED_ESCAPES.includes(next)) return false;
+  if (!isAsciiPunctuation(next)) return false;
   buf.value += next;
   advance(state);
   advance(state);

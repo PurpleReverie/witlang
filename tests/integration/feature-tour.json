@@ -894,7 +894,7 @@
         "children": [
           {
             "kind": "text",
-            "value": "The variable name\\:Tauraj is bad — backslash escape demo."
+            "value": "The variable name:Tauraj is bad — backslash escape demo."
           }
         ],
         "kind": "paragraph"

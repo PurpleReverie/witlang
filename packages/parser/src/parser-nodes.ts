@@ -15,7 +15,6 @@
 
 import { ErrorCode } from './errors.js';
 import { ParseError } from './parser-errors.js';
-import { stripBodyEscapes } from './parser-body-forms.js';
 import { parsePipeRun } from './parser-params.js';
 import { splitArgs } from './parser-args.js';
 import {
@@ -148,7 +147,7 @@ function parseBodied(
 ): NodeUse {
   // A body is always content: 0.2 form-fill bodies and colon-scatter
   // params are prose now (params go in `(…)`).
-  const body = stripBodyEscapes(parseBodyContent(cursor, open, opts));
+  const body = parseBodyContent(cursor, open, opts);
   const closeLoc = consumeMatchingClose(cursor, open);
   if (open.closeless && hasContent(body)) throwBodyWithoutSlot(open);
   return makeBodied(open, access, params, paramsSource, body, opts.inline, closeLoc);
