@@ -98,6 +98,23 @@ describe('statement keywords in prose stay literal (A1)', () => {
   });
 });
 
+describe('a line starting with "reference" stays prose (A5)', () => {
+  it('keeps a wrapped line', () => {
+    expect(onePara('In this chapter we make\nreference to earlier work by Smith.\n'))
+      .toContain('reference to earlier work by Smith.');
+  });
+
+  it('keeps a paragraph that opens with the word', () => {
+    expect(onePara('reference implementations vary.\n'))
+      .toContain('reference implementations vary.');
+  });
+
+  it('still reads a path-like directive', () => {
+    const doc = parse('reference ./ch/one.wit\nreference two.wit\n', 't.wit');
+    expect(doc.children.map((b) => b.kind)).toEqual(['reference', 'reference']);
+  });
+});
+
 describe('pipes in prose stay literal (A4)', () => {
   it('keeps a conditional probability', () => {
     expect(onePara('We compute P(A|B) using Bayes.\n')).toContain('P(A|B)');

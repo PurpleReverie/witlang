@@ -5,7 +5,7 @@
 //     character is a newline). Leading inline whitespace is allowed and
 //     consumed by the line-start check before this recognizer runs.
 //   - The next characters spell `reference` followed by a space or tab.
-//   - At least one non-whitespace path character follows.
+//   - A path-like argument follows (`./`, `../`, `/`, `~/`, or `*.wit`).
 //
 // The path runs verbatim from the character after the space up to (but
 // not including) the line-terminating `\n` or EOF. Trailing horizontal
@@ -34,7 +34,7 @@ export function tryReferenceDirective(
   if (!atLineStart(state)) return false;
   if (!matchesKeyword(state)) return false;
   const pathInfo = scanPath(state, state.cur.offset + KEYWORD.length + 1);
-  if (pathInfo === null) return false;
+  if (pathInfo === null || !isPathLike(pathInfo.path)) return false;
   flushTextRun(state, buf);
   emitReferenceDirective(state, pathInfo);
   return true;
@@ -73,6 +73,13 @@ function scanPath(state: LexState, from: number): PathScan | null {
   const path = raw.replace(/[ \t]+$/, '');
   if (path.length === 0) return null;
   return { path, endOffset: start + path.length };
+}
+
+// The argument must look like a path — `./x`, `../x`, `/x`, `~/x`, or
+// anything ending in `.wit` — so a wrapped prose line that happens to start
+// with the word ("reference to earlier work…") stays prose.
+function isPathLike(path: string): boolean {
+  return /^(\.{1,2}\/|\/|~\/)/.test(path) || /\.wit$/.test(path);
 }
 
 function emitReferenceDirective(state: LexState, pathInfo: PathScan): void {
