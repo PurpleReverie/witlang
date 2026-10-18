@@ -173,7 +173,7 @@ function trimTrailingTextWs(body: (Block | Inline)[]): (Block | Inline)[] {
   return [...body.slice(0, -1), newLast];
 }
 
-function stripLeadingColon(cursor: TokenCursor): void {
+export function stripLeadingColon(cursor: TokenCursor): void {
   const tok = cursor.current();
   if (tok.kind !== 'textRun') return;
   const m = /^[ \t]*:[ \t]*/.exec(tok.value);

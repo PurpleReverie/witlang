@@ -10,7 +10,7 @@ import {
 } from './parser-body-forms.js';
 import { resolveCaptures, type CaptureList } from './parser-captures.js';
 import { consumeHeader } from './parser-def-header.js';
-import { parseSingleLineDef, parseValueBlockDef } from './parser-defs-value.js';
+import { parseSingleLineDef, parseValueBlockDef, stripLeadingColon } from './parser-defs-value.js';
 import { ParseError } from './parser-errors.js';
 import { pipeSyntaxRemoved } from './removed-syntax.js';
 import type { Block, DataDef, HeaderParam, Inline, NodeDef } from './ast.js';
@@ -169,6 +169,10 @@ function parseBlockDef(
   cursor: TokenCursor, open: HashOpen, captures: CaptureList,
   additive: boolean, opts: NodeDefOptions,
 ): NodeDef | DataDef {
+  // `#aside:` ending its line but closed by `aside#` is a block
+  // definition; the colon is header punctuation, not body text.
+  const tok = cursor.current();
+  if (tok.kind === 'textRun' && /^[ \t]*:[ \t]*\n/.test(tok.value)) stripLeadingColon(cursor);
   // M15 form-fill bypass (mirrors parser-nodes.ts): probe the raw source
   // span between the hash-open and its matching `name#` close before
   // invoking the body parser. Form-fill bodies are parsed line-shaped
