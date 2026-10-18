@@ -5,7 +5,7 @@
 
 import type { Token } from '@witlang/parser';
 
-import type { MigrateCtx } from './migrate.js';
+import { warn, type MigrateCtx } from './migrate.js';
 import { applyEdits, splitPieces, type Edit } from './migrate-text.js';
 
 export interface DefInfo { captures: string[]; header: boolean; }
@@ -81,7 +81,19 @@ function defSpans(ctx: MigrateCtx): { start: number; end: number }[] {
 function migrateRecordDashes(ctx: MigrateCtx, i: number): void {
   const span = dataSpan(ctx, i);
   if (span === null) return;
-  fixRecords(ctx.src.slice(span.start, span.end), span.start, ctx.edits);
+  const text = ctx.src.slice(span.start, span.end);
+  fixRecords(text, span.start, ctx.edits);
+  flagReservedFields(ctx, text, span.start);
+}
+
+// 0.3 reserves `index`, `count` and `last` for loop positions
+// (`@a.last`); a record using one needs a new name, which only the author
+// can choose.
+function flagReservedFields(ctx: MigrateCtx, text: string, base: number): void {
+  for (const m of text.matchAll(/(^|[{,\n])[ \t]*(index|count|last)[ \t]*(?::|[ \t]-[ \t])/g)) {
+    const at = base + m.index! + m[1]!.length;
+    warn(ctx, at, `field "${m[2]}" is reserved for loop positions in 0.3 — rename it (e.g. "${m[2] === 'last' ? 'surname' : m[2] + '_no'}")`);
+  }
 }
 
 // The value of a data definition — `#x: { … } !!`, `#x: [ … ] !!` or a

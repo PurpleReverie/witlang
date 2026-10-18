@@ -106,6 +106,11 @@ describe('migrate — definitions', () => {
     expect(run('@@diagram(engine mermaid) a->b diagram@@')).toBe('@@diagram(engine: mermaid) a->b diagram@@');
   });
 
+  it('warns about a record field 0.3 reserves', () => {
+    const res = migrate('#a: [ { first: Simone, last - Weil } ] !!', '<t>', { defs: new Map() });
+    expect(res.warnings.map((w) => w.message).join()).toMatch(/"last" is reserved/);
+  });
+
   it('turns `equals` into `is`', () => {
     expect(run('(if @w.year equals 2) a (end)')).toBe('(if @w.year is 2) a (end)');
   });
