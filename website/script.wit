@@ -1,7 +1,7 @@
 ~ script.wit — client-side behaviour. Exposed as #scripts; a literal
-~ @@script block ships straight into a <script> tag. Two jobs: the
-~ dark/light toggle, and a self-contained Wit syntax highlighter that
-~ colours the code samples (no external dependencies).
+~ @@script block ships straight into a <script> tag. One job: the
+~ dark/light toggle. (Code samples are highlighted at build time by
+~ finalize-landing.mjs, with the docs' highlighter.)
 
 #scripts
 @@@script
@@ -68,40 +68,5 @@ document.querySelectorAll('.example-head').forEach(function (head) {
   });
 });
 
-// --- Wit syntax highlighter (single pass, ordered alternation) ---
-(function () {
-  var RE = new RegExp([
-    '(~[^\\n]*)',                        // 1 comment
-    '(@@@|@@|!!)',                       // 2 literal fences
-    '(\\((?:if|each|end)\\b[^)]*\\))',   // 3 (if…)/(each…)/(end)
-    '(\\{\\{[^}]*\\}\\})',               // 4 {{ interpolation }}
-    '(::[A-Za-z0-9_-]+::)',              // 5 ::capture::
-    '(\\|[^|\\n]*\\|)',                  // 6 |captures|
-    '((?<!\\S)reference\\b)',            // 7 reference
-    '((?<!\\S)wit(?=\\s))',              // 8 wit (CLI)
-    '(@[A-Za-z0-9_-]+)',                 // 9 @node open
-    '([A-Za-z0-9_-]+@(?!@))',            // 10 node@ close
-    '(#[A-Za-z0-9_-]+)',                 // 11 #def open
-    '([A-Za-z0-9_-]+#(?!#))',           // 12 def# close
-    '(\\.\\/[^\\s]+)'                    // 13 ./path
-  ].join('|'), 'g');
-  var CLS = ['tok-com','tok-fence','tok-ctrl','tok-interp','tok-interp','tok-cap',
-             'tok-kw','tok-kw','tok-node','tok-node','tok-def','tok-def','tok-str'];
-  function esc(s) {
-    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  }
-  function highlight(code) {
-    return esc(code).replace(RE, function () {
-      for (var i = 1; i <= CLS.length; i++) {
-        if (arguments[i] !== undefined)
-          return '<span class="' + CLS[i - 1] + '">' + arguments[0] + '</span>';
-      }
-      return arguments[0];
-    });
-  }
-  document.querySelectorAll('.code-card pre, .demo-src pre').forEach(function (pre) {
-    pre.innerHTML = highlight(pre.textContent);
-  });
-})();
 script@@@
 scripts#

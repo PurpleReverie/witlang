@@ -20,6 +20,7 @@ import { resolve, expand, scanCloseless } from '../packages/runtime/dist/index.j
 import { renderHtml } from '../packages/render-html/dist/index.js';
 
 import { site, nav } from './docs.nav.mjs';
+import { highlightWit } from './highlight-wit.mjs';
 import { headTags } from './site-meta.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -58,34 +59,6 @@ function titleFromFragment(html, fallback) {
 // The proper long-term signal is `<pre class="language-wit">` — see the
 // renderer enhancement noted in the docs plan.
 // ---------------------------------------------------------------------------
-
-const HL_RE = new RegExp([
-  '(~[^\\n]*)',                       // comment
-  '(@@@|@@|!!)',                      // literal fences
-  '(\\((?:if|each|end)\\b[^)]*\\))',  // (if…)/(each…)/(end)
-  '(\\{\\{[^}]*\\}\\})',              // {{ interpolation }}
-  '(::[A-Za-z0-9_-]+::)',             // ::capture::
-  '(\\|[^|\\n]*\\|)',                 // |captures|
-  '((?<!\\S)reference\\b)',           // reference
-  '((?<!\\S)wit(?=\\s))',             // wit (CLI)
-  '(@[A-Za-z0-9_-]+)',                // @node open
-  '([A-Za-z0-9_-]+@(?!@))',           // node@ close
-  '(#[A-Za-z0-9_-]+)',                // #def open
-  '([A-Za-z0-9_-]+#(?!#))',           // def# close
-  '(\\.\\/[^\\s]+)',                  // ./path
-  '(\\\\[@#|*_~])',                   // backslash escape — literal, no class
-].join('|'), 'g');
-const HL_CLS = ['tok-com', 'tok-fence', 'tok-ctrl', 'tok-interp', 'tok-interp',
-  'tok-cap', 'tok-kw', 'tok-kw', 'tok-node', 'tok-node', 'tok-def', 'tok-def', 'tok-str'];
-
-function highlightWit(escaped) {
-  return escaped.replace(HL_RE, (...a) => {
-    for (let i = 1; i <= HL_CLS.length; i++) {
-      if (a[i] !== undefined) return `<span class="${HL_CLS[i - 1]}">${a[0]}</span>`;
-    }
-    return a[0];
-  });
-}
 
 // Reverse the HTML escaping renderHtml applied to a <pre> body, recovering the
 // literal Wit source so we can re-render it for a live preview.
@@ -453,6 +426,7 @@ a{color:var(--accent)}
 .wit-doc pre .tok-cap{color:#a0c97e}
 .wit-doc pre .tok-kw{color:#c79ae0;font-weight:600}
 .wit-doc pre .tok-str{color:#a0c97e}
+.wit-doc pre .tok-key{color:#8fb8e8}
 .wit-doc table{border-collapse:collapse;width:100%;margin:1.2em auto;font-family:var(--sans);font-size:.93rem}
 .wit-doc th,.wit-doc td{border:1px solid var(--border);padding:.45rem .7rem;text-align:left;vertical-align:top}
 .wit-doc thead th{background:var(--surface-2)}

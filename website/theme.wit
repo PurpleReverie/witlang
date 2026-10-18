@@ -108,6 +108,7 @@ pre { max-width: 100%; overflow-x: auto; }
 .tok-cap   { color: #a0c97e; }
 .tok-kw    { color: #c79ae0; font-weight: 600; }
 .tok-str   { color: #a0c97e; }
+.tok-key   { color: #8fb8e8; }
 
 /* sections + features */
 .section { padding: 5.5rem 0; }
