@@ -12,13 +12,25 @@ import { computeAbsPath, defaultFileReader, type FileReader } from './resolver-f
 export function scanCloseless(
   rootPath: string, rootSource: string, reader: FileReader = defaultFileReader,
 ): Set<string> {
-  const out = new Set<string>();
+  return scanNames(rootPath, rootSource, reader).closeless;
+}
+
+export interface GraphNames {
+  closeless: Set<string>; // defined without a body slot: uses need no close
+  defined: Set<string>;   // every definition: `(name … name)` opens for it
+}
+
+export function scanNames(
+  rootPath: string, rootSource: string, reader: FileReader = defaultFileReader,
+): GraphNames {
+  const out: GraphNames = { closeless: new Set(), defined: new Set() };
   const seen = new Set<string>();
   const visit = (path: string, source: string): void => {
     if (seen.has(path)) return;
     seen.add(path);
     const tokens = safeTokens(source, path);
-    for (const name of closelessNames(tokens)) out.add(name);
+    for (const name of closelessNames(tokens)) out.closeless.add(name);
+    for (const t of tokens) if (t.kind === 'hashOpen') out.defined.add(t.name);
     for (const ref of referencePaths(tokens)) {
       const abs = computeAbsPath(path, ref);
       const child = safeRead(reader, abs);

@@ -48,6 +48,7 @@ export interface ResolveOptions {
   onMissingReference?: (path: string) => null | void;
   // Closeless names of the reference graph, for parsing referenced files.
   closeless?: ReadonlySet<string>;
+  names?: ReadonlySet<string>; // from scanNames: defined anywhere in the graph
   // Applied to each referenced file after it is parsed — the CLI loads its
   // `@load` data here, as it does for the root file (C16).
   prepare?: (doc: Document) => Document;
@@ -64,6 +65,7 @@ export function resolve(
     resolveDocument: resolveDocument,
     onMissingReference: options.onMissingReference,
     closeless: options.closeless,
+    names: options.names,
     prepare: options.prepare,
   };
   const rootPath = options.rootPath;

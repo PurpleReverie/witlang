@@ -43,6 +43,7 @@ export interface FileCtx {
   // Closeless names from the whole reference graph (closeless-scan.ts),
   // passed to every child parse.
   closeless?: ReadonlySet<string>;
+  names?: ReadonlySet<string>; // every name defined in the graph
   prepare?: (doc: Document) => Document;
 }
 
@@ -139,7 +140,7 @@ function resolveChild(
 ): ResolvedDocument {
   ctx.resolving.add(absPath);
   try {
-    const parsed = parse(source, absPath, { closeless: ctx.closeless });
+    const parsed = parse(source, absPath, { closeless: ctx.closeless, names: ctx.names });
     const childDoc = ctx.prepare === undefined ? parsed : ctx.prepare(parsed);
     const resolvedChild = ctx.resolveDocument(childDoc, ctx, absPath);
     ctx.resolved.set(absPath, resolvedChild);

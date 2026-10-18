@@ -22,6 +22,7 @@ export interface FormatOptions {
   // Closeless names from referenced files (as `wit build` scans them), so
   // a multi-file document parses the same way it builds.
   closeless?: Iterable<string>;
+  names?: Iterable<string>;
 }
 
 type Node = Block | Inline;
@@ -35,7 +36,7 @@ interface Ctx {
 
 export function format(raw: string, opts: FormatOptions = { indent: '  ' }): string {
   const source = normalizeNewlines(raw);
-  const doc = parse(source, '<inline>', { closeless: opts.closeless });
+  const doc = parse(source, '<inline>', { closeless: opts.closeless, names: opts.names });
   const lines = source.split('\n');
   const ctx: Ctx = {
     lines,

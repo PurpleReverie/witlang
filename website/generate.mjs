@@ -16,7 +16,7 @@ import * as path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { parse } from '../packages/parser/dist/index.js';
-import { resolve, expand, scanCloseless } from '../packages/runtime/dist/index.js';
+import { resolve, expand, scanNames } from '../packages/runtime/dist/index.js';
 import { renderHtml } from '../packages/render-html/dist/index.js';
 
 import { site, nav } from './docs.nav.mjs';
@@ -36,9 +36,9 @@ function renderWit(absFile) {
   const source = readFileSync(absFile, 'utf8');
   // Closeless names from the whole reference graph, as `wit build` scans
   // them — a page referencing a slot-less definition parses the same way.
-  const closeless = scanCloseless(absFile, source);
-  const doc = parse(source, absFile, { closeless });
-  const resolved = resolve(doc, { rootPath: absFile, closeless });
+  const { closeless, defined: names } = scanNames(absFile, source);
+  const doc = parse(source, absFile, { closeless, names });
+  const resolved = resolve(doc, { rootPath: absFile, closeless, names });
   const expanded = expand(resolved);
   return renderHtml(expanded, { mode: 'fragment' });
 }

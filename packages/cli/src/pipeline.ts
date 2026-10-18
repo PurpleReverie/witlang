@@ -6,7 +6,7 @@
 import * as path from 'node:path';
 import { parse, WitError, type Document } from '@witlang/parser';
 import {
-  expand, loadExternalData, resolve, RuntimeError, scanCloseless,
+  expand, loadExternalData, resolve, RuntimeError, scanNames,
   type ExpandedDocument,
 } from '@witlang/runtime';
 import { makeDataLoader } from './data-sources.js';
@@ -22,14 +22,14 @@ export function compile(file: string, source: string, data: DataOptions): Expand
   const rootPath = path.resolve(file);
   // Definitions anywhere in the reference graph decide which uses are
   // closeless, so scan the graph before parsing any of it.
-  const closeless = scanCloseless(rootPath, source);
-  const parsed = parse(source, file, { closeless });
+  const { closeless, defined: names } = scanNames(rootPath, source);
+  const parsed = parse(source, file, { closeless, names });
   // External-data seam: rewrite `@load <alias>` uses into DataDefs before
   // resolution, so loaded data behaves like any other data def downstream.
   const loader = makeDataLoader({ ...data, cwd: path.dirname(path.resolve(file)) });
   const doc = loadExternalData(parsed, loader);
   const prepare = (d: Document): Document => loadExternalData(d, loader);
-  const resolved = resolve(doc, { rootPath, closeless, prepare });
+  const resolved = resolve(doc, { rootPath, closeless, names, prepare });
   const expanded = expand(resolved);
   rebaseAssetPaths(expanded, file);
   return expanded;

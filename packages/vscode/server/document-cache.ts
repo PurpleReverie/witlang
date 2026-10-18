@@ -3,7 +3,7 @@
 // cross-file.ts so cache stays focused on individual document state.
 
 import { parse, WitError, type Document } from '@witlang/parser';
-import { resolve, ResolverError, scanCloseless, type ResolvedDocument } from '@witlang/runtime';
+import { resolve, ResolverError, scanNames, type GraphNames, type ResolvedDocument } from '@witlang/runtime';
 import {
   buildPositionIndex,
   type PositionEntry,
@@ -75,28 +75,28 @@ export class DocumentCache {
       positionIndex: [],
       referencedPaths: [],
     };
-    const closeless = graphCloseless(uri, source, this.overlay);
-    parseInto(state, uri, source, closeless);
-    if (state.parsed) resolveInto(state, uri, this.overlay, closeless);
+    const names = graphNames(uri, source, this.overlay);
+    parseInto(state, uri, source, names);
+    if (state.parsed) resolveInto(state, uri, this.overlay, names);
     return state;
   }
 }
 
-// Names defined without a body slot anywhere in the file's reference
-// graph — their uses need no close (matches the CLI's pipeline).
-function graphCloseless(
+// Names defined anywhere in the file's reference graph — which uses need
+// no close, and which `(name … name)` forms open (matches the CLI).
+function graphNames(
   uri: string, source: string, overlay: ReadonlyMap<string, string>,
-): Set<string> {
+): GraphNames {
   const fsPath = fsPathFromUri(uri);
-  if (!fsPath) return new Set();
-  return scanCloseless(fsPath, source, makeFileReader(overlay));
+  if (!fsPath) return { closeless: new Set(), defined: new Set() };
+  return scanNames(fsPath, source, makeFileReader(overlay));
 }
 
 function parseInto(
-  state: DocumentState, uri: string, source: string, closeless: Set<string>,
+  state: DocumentState, uri: string, source: string, names: GraphNames,
 ): void {
   try {
-    state.parsed = parse(source, uri, { closeless });
+    state.parsed = parse(source, uri, { closeless: names.closeless, names: names.defined });
   } catch (err) {
     if (err instanceof WitError) state.parseErrors.push(err);
     else throw err;
@@ -107,7 +107,7 @@ function resolveInto(
   state: DocumentState,
   uri: string,
   overlay: ReadonlyMap<string, string>,
-  closeless: Set<string>,
+  names: GraphNames,
 ): void {
   if (!state.parsed) return;
   const fsPath = fsPathFromUri(uri);
@@ -115,7 +115,8 @@ function resolveInto(
     const resolved = resolve(state.parsed, {
       rootPath: fsPath ?? undefined,
       fileReader: fsPath ? makeFileReader(overlay) : undefined,
-      closeless,
+      closeless: names.closeless,
+      names: names.defined,
     });
     state.resolved = resolved;
     state.referencedPaths = [...resolved.resolvedFiles.keys()];

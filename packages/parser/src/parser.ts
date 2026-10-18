@@ -42,6 +42,9 @@ export interface ParseOptions {
   // Names defined without a body slot in other files of the reference
   // graph (see @witlang/runtime scanCloseless): their uses need no close.
   closeless?: Iterable<string>;
+  // Names defined anywhere in the reference graph: `(name … name)` opens
+  // for them, as it does for a name defined in this file.
+  names?: Iterable<string>;
 }
 
 export function parse(
@@ -50,7 +53,7 @@ export function parse(
   // Token offsets index the newline-normalized text, so the cursor's
   // raw-source slices must use the same text.
   const source = normalizeNewlines(rawSource);
-  const cursor = new TokenCursor(parserTokens(source, file, options.closeless), source);
+  const cursor = new TokenCursor(parserTokens(source, file, options.closeless, options.names), source);
   const children: Block[] = [];
   while (!cursor.isAtEnd()) {
     skipParagraphBreaks(cursor);
@@ -69,9 +72,11 @@ export function parse(
 // source, with stray structural markers demoted back to prose.
 export function parserTokens(
   rawSource: string, file: string = '<inline>', closeless: Iterable<string> = [],
+  names: Iterable<string> = [],
 ): Token[] {
   const source = normalizeNewlines(rawSource);
-  return demoteStrayTokens(lexOrThrow(source, file, closeless), source, closeless);
+  const known = [...closeless, ...names];
+  return demoteStrayTokens(lexOrThrow(source, file, known), source, closeless);
 }
 
 function lexOrThrow(source: string, file: string, names: Iterable<string>): Token[] {

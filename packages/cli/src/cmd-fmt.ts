@@ -7,7 +7,7 @@
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { WitError, format } from '@witlang/parser';
-import { scanCloseless } from '@witlang/runtime';
+import { scanNames } from '@witlang/runtime';
 import type { CliIo } from './bin.js';
 
 export function runFmt(args: readonly string[], io: CliIo): number {
@@ -18,8 +18,8 @@ export function runFmt(args: readonly string[], io: CliIo): number {
   let out: string;
   try {
     // A use's shape can depend on definitions in referenced files.
-    const closeless = scanCloseless(path.resolve(parsed.file), source);
-    out = format(source, { indent: '  ', closeless });
+    const { closeless, defined: names } = scanNames(path.resolve(parsed.file), source);
+    out = format(source, { indent: '  ', closeless, names });
   } catch (err) {
     io.stderr(formatStageError(err, parsed.file));
     return 1;

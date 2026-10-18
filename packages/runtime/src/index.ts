@@ -43,4 +43,4 @@ export {
   isReservedNodeName,
 } from './core-vocab.js';
 
-export { scanCloseless } from './closeless-scan.js';
+export { scanCloseless, scanNames, type GraphNames } from './closeless-scan.js';
