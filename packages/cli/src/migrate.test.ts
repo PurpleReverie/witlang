@@ -62,6 +62,10 @@ describe('migrate — record and parens calls', () => {
     expect(run('@a(href https://x.org) link a@')).toBe('@a(href: https://x.org) link a@');
   });
 
+  it('names every space-separated attribute of @node', () => {
+    expect(run('@node(type callout, tone info) x node@')).toBe('@node(type: callout, tone: info) x node@');
+  });
+
   it('leaves 0.3 parens untouched', () => {
     const src = '#cite(author, year): ::author:: !!\n\n@cite(Simone Weil, 1952)';
     expect(run(src)).toBe(src);

@@ -4,7 +4,7 @@
 //
 // Functions ≤ 20 lines (RULES 2). File ≤ 350 lines (RULES 1).
 
-import { CORE_VOCAB_NAMES, type NodeOpen, type ParenArgs, type Token } from '@witlang/parser';
+import { CORE_PARAMS, CORE_VOCAB_NAMES, type NodeOpen, type ParenArgs, type Token } from '@witlang/parser';
 
 import { warn, type MigrateCtx } from './migrate.js';
 import { closeIndex, migrateBody } from './migrate-bodies.js';
@@ -14,18 +14,13 @@ import { param, splitPieces, unquote } from './migrate-text.js';
 const end = (t: Token): number => t.loc.offset + t.loc.length;
 const KEY_RE = /^([A-Za-z_][\w-]*):(?:\s|$)/;
 
-// Parameter names the core vocabulary reads.
-const CORE_PARAMS = [
-  'href', 'src', 'alt', 'title', 'caption', 'rows', 'schema', 'type', 'header', 'size',
-  'align', 'width', 'height', 'id', 'class', 'style', 'target', 'controls', 'cite', 'lang',
-  'from', 'as', 'start', 'poster', 'loop', 'autoplay', 'muted',
-];
 
 export interface UseTarget {
   names: readonly string[]; // declared parameter names
   captures: readonly string[]; // binding order for positional values, when no header
   header: boolean;
   user: boolean; // a definition (not core vocabulary)
+  anyName?: boolean; // every identifier is a parameter name (`@node`)
 }
 
 export interface Param { name: string | null; value: string; }
@@ -66,6 +61,8 @@ function targetOf(ctx: MigrateCtx, name: string): UseTarget {
   if (def !== undefined) {
     return { names: def.captures, captures: def.captures, header: def.header, user: true };
   }
+  // `@node` passes any attribute through, so every `name value` is named.
+  if (name === 'node') return { names: [], anyName: true, captures: [], header: true, user: false };
   const core = CORE_VOCAB_NAMES.includes(name);
   return { names: core ? CORE_PARAMS : [], captures: [], header: true, user: false };
 }
@@ -90,7 +87,7 @@ function fixSpaceSeparated(ctx: MigrateCtx, parens: ParenArgs, target: UseTarget
   for (const piece of splitPieces(parens.raw)) {
     if (KEY_RE.test(piece.text)) continue;
     const m = /^([A-Za-z_][\w-]*)[ \t]+\S/.exec(piece.text);
-    if (m === null || !target.names.includes(m[1]!)) continue;
+    if (m === null || !(target.anyName === true || target.names.includes(m[1]!))) continue;
     const at = parens.rawOffset + piece.start + m[1]!.length;
     ctx.edits.push({ start: at, end: at, text: ':' });
   }
