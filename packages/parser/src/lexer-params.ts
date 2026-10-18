@@ -116,6 +116,7 @@ function handleQuotedString(state: LexState, buf: RunBuf): boolean {
   // the buf so downstream consumers (parser-params, scriptCall) can see
   // the quoted-string boundary and strip if desired.
   if (state.src.charAt(state.cur.offset) !== '"') return false;
+  if (!opensQuotedValue(state)) return false; // a literal `"`, e.g. 12" ruler
   buf.value += '"';
   advance(state); // opening "
   while (state.cur.offset < state.src.length) {
@@ -131,6 +132,23 @@ function handleQuotedString(state: LexState, buf: RunBuf): boolean {
     advance(state);
   }
   return true;
+}
+
+// A `"` opens a quoted value only at the start of a value (after a slot
+// opener, separator or whitespace) and only when its closing quote comes
+// before the next blank line. Otherwise it is a literal character — an
+// inch mark or a stray quote must not swallow the rest of the document.
+function opensQuotedValue(state: LexState): boolean {
+  const { src, cur } = state;
+  const prev = src.charAt(cur.offset - 1);
+  if (!/[\s|(,:]/.test(prev)) return false;
+  for (let i = cur.offset + 1; i < src.length; i += 1) {
+    const c = src.charAt(i);
+    if (c === '\\') { i += 1; continue; }
+    if (c === '"') return true;
+    if (c === '\n' && src.charAt(i + 1) === '\n') return false;
+  }
+  return false;
 }
 
 function handleColon(state: LexState, buf: RunBuf, _closer: Closer): boolean {

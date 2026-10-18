@@ -192,6 +192,24 @@ describe('a line break after inline content is a space (A9)', () => {
   });
 });
 
+describe('an unbalanced quote cannot swallow the document (A10)', () => {
+  it('keeps an inch mark in an image alt', () => {
+    const out = html('@img |src r.png| |alt A 12" ruler|\n\nMore text.\n\nEven more.\n');
+    expect(out).toContain('alt="A 12&quot; ruler"');
+    expect(out).toContain('More text.');
+    expect(out).toContain('Even more.');
+  });
+
+  it('keeps later paragraphs after a stray quote in a pipe', () => {
+    const out = html('Odd | pipe with a "quote\n\nNext paragraph here.\n\nThird.\n');
+    expect(out.match(/<p>/g)).toHaveLength(3);
+  });
+
+  it('still reads a quoted value', () => {
+    expect(html('@a |href "https://x.org/a|b"| site a@\n')).toContain('href="https://x.org/a|b"');
+  });
+});
+
 describe('pipes in prose stay literal (A4)', () => {
   it('keeps a conditional probability', () => {
     expect(onePara('We compute P(A|B) using Bayes.\n')).toContain('P(A|B)');
