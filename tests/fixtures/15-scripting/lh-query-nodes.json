@@ -4,6 +4,7 @@
       {
         "children": [
           {
+            "argsRaw": "claim: \"A holds\"",
             "body": null,
             "closeStyle": "parens",
             "inline": true,
@@ -18,6 +19,7 @@
             "paramsSource": "parens"
           },
           {
+            "argsRaw": "claim: \"B holds\"",
             "body": null,
             "closeStyle": "parens",
             "inline": true,
@@ -32,6 +34,7 @@
             "paramsSource": "parens"
           },
           {
+            "argsRaw": "claim: \"C holds\"",
             "body": null,
             "closeStyle": "parens",
             "inline": true,

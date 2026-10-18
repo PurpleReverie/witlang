@@ -74,4 +74,5 @@ export { format, type FormatOptions } from './format.js';
 export { lex } from './lexer.js';
 export { parserTokens } from './parser.js';
 export { closelessNames } from './parser-closeless.js';
+export { splitArgs } from './parser-args.js';
 export type { Token, TokenKind } from './tokens.js';

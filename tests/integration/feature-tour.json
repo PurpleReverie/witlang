@@ -596,6 +596,7 @@
             "text": "Parens, space-separated — standalone self-closing."
           },
           {
+            "argsRaw": "author Smith, year 2024",
             "body": null,
             "closeStyle": "bare",
             "inline": true,
@@ -624,6 +625,7 @@
             "text": "Parens, colon-separated — standalone self-closing."
           },
           {
+            "argsRaw": "author: Smith, year: 2024",
             "body": null,
             "closeStyle": "bare",
             "inline": true,

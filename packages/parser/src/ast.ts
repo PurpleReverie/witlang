@@ -127,6 +127,9 @@ export interface NodeUse extends HasLoc {
   access?: string[];
   params: Param[];
   paramsSource: 'parens' | 'pipes' | 'mixed' | 'record' | 'form-fill' | 'none';
+  // The raw text inside `(…)` when params came from parens. The expander
+  // re-splits it once it knows the node's declared parameters.
+  argsRaw?: string;
   body: (Block | Inline)[] | null;
   inline: boolean;
   closeStyle: 'named' | 'parens' | 'bare';

@@ -2,6 +2,7 @@
   "ast": {
     "children": [
       {
+        "argsRaw": "background colour - dark slate",
         "body": null,
         "closeStyle": "parens",
         "inline": false,

@@ -5,8 +5,6 @@
 
 spec.md › Quick taste #1                                 # ::body:: slot
 spec.md › Parameters #4                                  # glued statement after a reference
-spec.md › Positional parameters #2                       # E_TOO_MANY_ARGUMENTS
-spec.md › Positional parameters #3                       # E_POSITIONAL_WITHOUT_HEADER
 spec.md › Attaching a node to a word #1                  # A14 glue to a word
 spec.md › Value-block use #1                             # @x(...): ... !! use form
 spec.md › Block definition #1                            # def header
@@ -36,13 +34,10 @@ tests/spec/defs/body-slot-multi-paragraph                # ::body:: slot
 tests/spec/params/capture-in-core-param                  # def header; captures in params (B11)
 tests/spec/params/closeless-then-text                    # def header; closeless no-slot def
 tests/spec/params/flag-is-true                           # def header; captures in conditions (B12)
-tests/spec/params/missing-param                          # def header; E_MISSING_PARAM
 tests/spec/params/params-then-body                       # def header; ::body::; captures in params
 tests/spec/params/pipe-capture-list-removed              # E_PIPE_SYNTAX_REMOVED
 tests/spec/params/record-arg-call-removed                # E_REMOVED_SYNTAX
 tests/spec/params/space-separated-removed                # E_REMOVED_SYNTAX
-tests/spec/params/undeclared-key-is-content              # def header; values run to the next declared param
-tests/spec/params/unknown-first-key                      # def header; E_UNKNOWN_PARAM
 
 # examples rewritten to 0.3 syntax
 examples/05-parameters                                   # header, positional, multi-line, values to next param, literal href, ::body::, value-block use, captures in conditions

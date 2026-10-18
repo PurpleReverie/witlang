@@ -48,6 +48,7 @@ import {
   type IterFrame,
 } from './expander-iteration.js';
 import { createLhBridge } from './lh-bridge.js';
+import { rebindArgs } from './expander-args.js';
 import { runScripts } from './script-runner.js';
 import { parse } from '@witlang/parser';
 import { resolve } from './resolver.js';
@@ -422,7 +423,8 @@ function flattenSpliceForInline(splice: Splice, loc: Loc): Splice {
   return out;
 }
 
-function expandWithDef(use: NodeUse, def: NodeDef, ctx: ExpandCtx): Splice {
+function expandWithDef(rawUse: NodeUse, def: NodeDef, ctx: ExpandCtx): Splice {
+  const use = rebindArgs(rawUse, def);
   guardDepth(ctx, use);
   ctx.depth++;
   // M-W16: when captured params carry typed values (collection / record /

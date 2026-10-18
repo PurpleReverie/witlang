@@ -4,6 +4,7 @@
       {
         "children": [
           {
+            "argsRaw": "tone good",
             "body": null,
             "closeStyle": "parens",
             "inline": true,

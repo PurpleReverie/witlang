@@ -54,6 +54,7 @@ export function parseNodeUse(
 ): NodeUse {
   const open = cursor.advance() as NodeOpen;
   const access = consumeAccessPath(cursor);
+  const argsTok = cursor.current();
   const parenParams = tryConsumeParens(cursor);
   const pipeParams = parsePipeRun(cursor);
   const recordArg = tryConsumeRecordArg(cursor);
@@ -64,7 +65,11 @@ export function parseNodeUse(
   }
   const params = mergeParams(parenParams, pipeParams);
   const paramsSource = computeParamsSource(parenParams, pipeParams);
-  return finalizeNodeUse(cursor, open, access, params, paramsSource, opts);
+  const use = finalizeNodeUse(cursor, open, access, params, paramsSource, opts);
+  // Keep the raw `(…)` text: the expander re-splits it against the
+  // node's declared parameters (parser-args.ts).
+  if (argsTok.kind === 'parenArgs') use.argsRaw = argsTok.raw;
+  return use;
 }
 
 function finalizeNodeUse(
