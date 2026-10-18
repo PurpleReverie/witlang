@@ -33,7 +33,6 @@ import type {
   Text,
 } from '@witlang/parser';
 import { walkAccess } from './canonical-key.js';
-import { ExpanderError, RuntimeErrorCode } from './errors.js';
 import {
   conditionKey, expandInterpolationValue, substituteAll, textNode,
 } from './expander-substitute.js';

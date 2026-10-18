@@ -23,8 +23,6 @@ import type {
   Block,
   Inline,
   Loc,
-  NodeUse,
-  Paragraph,
   ScriptBlock,
   ScriptCall,
   Text,
@@ -41,90 +39,42 @@ export function runScripts(
   bridge: LhBridge,
 ): ExpandedDocument {
   const env: ScriptEnv = {};
-  expanded.children = processBlocks(expanded.children, bridge, env);
+  processList(expanded.children as Node[], bridge, env);
   return expanded;
 }
 
 // ---------------------------------------------------------------------------
-// Block-level traversal: execute block ScriptBlocks, recurse otherwise.
+// Traversal — in place, in document order. Nodes keep their identity, so a
+// later script's lh.inject / lh.sort reaches content written before it
+// (copying each node as it was processed hid those changes).
 // ---------------------------------------------------------------------------
 
-function processBlocks(
-  blocks: readonly Block[],
-  bridge: LhBridge,
-  env: ScriptEnv,
-): Block[] {
-  const out: Block[] = [];
-  for (const block of blocks) {
-    if (block.kind === 'scriptBlock' && !block.inline) {
-      executeBlockScript(block, bridge, env);
-      continue;
-    }
-    out.push(processBlock(block, bridge, env));
+type Node = Block | Inline;
+
+function processList(items: Node[], bridge: LhBridge, env: ScriptEnv): void {
+  for (let i = 0; i < items.length; i += 1) {
+    const n = items[i]!;
+    if (n.kind === 'scriptBlock' && n.inline !== true) executeBlockScript(n, bridge, env);
+    else if (n.kind === 'scriptBlock') items[i] = textNode(stringifyResult(spliceInlineScript(n, bridge, env).value), n.loc);
+    else if (n.kind === 'scriptCall') items[i] = textNode(invokeScriptCall(n, env), n.loc);
+    else descend(n, bridge, env);
   }
-  return out;
+  removeBlockScripts(items);
 }
 
-function processBlock(block: Block, bridge: LhBridge, env: ScriptEnv): Block {
-  if (block.kind === 'paragraph') return processParagraph(block, bridge, env);
-  if (block.kind === 'nodeUse') return processUseBody(block, bridge, env);
-  return block;
-}
-
-// B14: scripts inside a node's body (`@section … <% … %> … section@`) run
-// like any other — they used to be skipped silently.
-function processUseBody(use: NodeUse, bridge: LhBridge, env: ScriptEnv): NodeUse {
-  if (use.body === null || use.raw === true) return use;
-  const body = use.body.map((n) => (isInline(n)
-    ? processInline(n as Inline, bridge, env)
-    : processBlocks([n as Block], bridge, env)
-  )).flat() as (Block | Inline)[];
-  return { ...use, body };
-}
-
-function isInline(n: Block | Inline): boolean {
-  return n.kind === 'text' || n.kind === 'italic' || n.kind === 'bold' ||
-    n.kind === 'scriptCall' || (n.kind === 'scriptBlock' && n.inline === true) ||
-    n.kind === 'interpolation' || (n.kind === 'nodeUse' && n.inline === true);
-}
-
-function processParagraph(
-  p: Paragraph,
-  bridge: LhBridge,
-  env: ScriptEnv,
-): Paragraph {
-  return { ...p, children: processInlines(p.children, bridge, env) };
-}
-
-function processInlines(
-  items: readonly Inline[],
-  bridge: LhBridge,
-  env: ScriptEnv,
-): Inline[] {
-  const out: Inline[] = [];
-  for (const item of items) {
-    for (const i of processInline(item, bridge, env)) out.push(i);
+function descend(n: Node, bridge: LhBridge, env: ScriptEnv): void {
+  if (n.kind === 'paragraph' || n.kind === 'italic' || n.kind === 'bold') {
+    processList(n.children as Node[], bridge, env);
+  } else if (n.kind === 'nodeUse' && n.body !== null && n.raw !== true) {
+    processList(n.body as Node[], bridge, env);
   }
-  return out;
 }
 
-function processInline(
-  item: Inline,
-  bridge: LhBridge,
-  env: ScriptEnv,
-): Inline[] {
-  if (item.kind === 'scriptBlock' && item.inline) {
-    const { value } = spliceInlineScript(item, bridge, env);
-    return [textNode(stringifyResult(value), item.loc)];
+function removeBlockScripts(items: Node[]): void {
+  for (let i = items.length - 1; i >= 0; i -= 1) {
+    const n = items[i]!;
+    if (n.kind === 'scriptBlock' && n.inline !== true) items.splice(i, 1);
   }
-  if (item.kind === 'scriptCall') {
-    return [textNode(invokeScriptCall(item, env), item.loc)];
-  }
-  if (item.kind === 'italic' || item.kind === 'bold') {
-    return [{ ...item, children: processInlines(item.children, bridge, env) }];
-  }
-  if (item.kind === 'nodeUse') return [processUseBody(item, bridge, env)];
-  return [item];
 }
 
 // ---------------------------------------------------------------------------

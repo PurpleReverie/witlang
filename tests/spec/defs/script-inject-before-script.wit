@@ -1,0 +1,5 @@
+@div(id: stats) x div@
+
+<% lh.inject("stats", "(p hi p)"); %>
+
+Words: <% 1 + 1 %>
