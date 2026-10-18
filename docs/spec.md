@@ -13,8 +13,9 @@ This is the normative description of Wit 0.3. It is also a test suite: every
 not yet implemented are listed in `tests/spec/pending.txt`; every other
 example passes. Edge cases that would clutter this text live in `tests/spec/`.
 
-Expected HTML is compared without the `<article class="wit-doc">` wrapper and
-ignoring whitespace between tags. Whitespace inside text is significant.
+Expected HTML is compared without the `<article class="wit-doc">` wrapper,
+ignoring whitespace between tags and just inside block-level tags. Whitespace
+inside text and between inline elements is significant.
 
 # Introduction
 
