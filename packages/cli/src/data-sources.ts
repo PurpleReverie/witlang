@@ -175,7 +175,7 @@ function parseOutput(stdout: string, format: Format): unknown {
 // Delimited text: the first row is the header, each later row a record
 // keyed by it. Fields may be quoted (RFC 4180): `"Smith, J."` is one
 // field, `""` inside quotes is a quote, and a quoted field may span lines.
-function parseDelimited(text: string, sep: string): Record<string, string>[] {
+export function parseDelimited(text: string, sep: string): Record<string, string>[] {
   const rows = delimitedRows(text, sep).filter((r) => r.some((c) => c.trim() !== ''));
   if (rows.length === 0) return [];
   const header = rows[0]!.map((h) => h.trim());
