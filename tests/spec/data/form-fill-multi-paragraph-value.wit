@@ -1,0 +1,9 @@
+#post:
+  title: Notes
+  text:
+    First paragraph.
+
+    Second paragraph.
+!!
+
+@post.text

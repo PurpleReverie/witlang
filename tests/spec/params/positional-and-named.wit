@@ -1,0 +1,5 @@
+#cite(author, year)
+::author:: (::year::)
+cite#
+
+@cite(Weil, year: 1952)

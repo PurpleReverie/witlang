@@ -1,0 +1,12 @@
+#framed(title)
+@section
+@h3 ::title:: h3@
+::body::
+section@
+framed#
+
+@framed(title: The Keeper)
+First paragraph.
+
+Second paragraph.
+framed@

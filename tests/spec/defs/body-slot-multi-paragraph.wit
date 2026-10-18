@@ -1,0 +1,11 @@
+#wrapper
+@aside
+::body::
+aside@
+wrapper#
+
+@wrapper
+First paragraph.
+
+Second paragraph.
+wrapper@

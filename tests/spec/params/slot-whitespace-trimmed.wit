@@ -1,0 +1,5 @@
+#pair(a, b)
+::a::/::b::
+pair#
+
+@pair( x , y )

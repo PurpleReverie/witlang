@@ -1,0 +1,6 @@
+#badge(tone)
+[::tone::]
+badge#
+
+@badge(tone: good)
+The keeper logged the lamp at dawn.

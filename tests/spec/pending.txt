@@ -2,7 +2,6 @@
 # passing, the suite fails until its line is removed from this file.
 # Ids: `tests/spec/<path without .wit>` or `spec.md › <heading> #<n>`.
 
-tests/spec/params/comma-in-value
 
 spec.md › Quick taste #1                                 # ::body:: slot
 spec.md › Comments #4                                    # C6 comment line glues words
@@ -44,3 +43,33 @@ spec.md › Tables #2                                      # record values in pa
 spec.md › Removed syntax #1                              # E_PIPE_SYNTAX_REMOVED
 spec.md › Removed syntax #2                              # E_REMOVED_SYNTAX
 spec.md › Worked example #1                              # header, positional, captures in conditions (B12)
+
+# 0.3 counterparts of the frozen old-syntax fixtures
+tests/spec/body/form-fill-use-is-prose                   # ::body:: slot; form-fill uses removed
+tests/spec/body/form-fill-use-without-slot               # E_BODY_WITHOUT_SLOT
+tests/spec/body/params-then-multi-paragraph-body         # def header; ::body::
+tests/spec/body/scatter-is-prose                         # ::body::; colon-scatter removed
+tests/spec/data/form-fill-label-first-line-is-prose      # N2 value-block leading whitespace; F16
+tests/spec/defs/body-is-reserved                         # E_RESERVED_PARAM
+tests/spec/defs/body-slot-in-header-def                  # def header + positional
+tests/spec/defs/body-slot-multi-paragraph                # ::body:: slot
+tests/spec/defs/header-on-single-line                    # header on single-line def
+tests/spec/params/capture-in-core-param                  # def header; captures in params (B11)
+tests/spec/params/closeless-then-text                    # def header; closeless no-slot def
+tests/spec/params/comments-in-multi-line                 # def header; multi-line params
+tests/spec/params/emphasis-in-value                      # def header
+tests/spec/params/flag-is-true                           # def header; captures in conditions (B12)
+tests/spec/params/missing-param                          # def header; E_MISSING_PARAM
+tests/spec/params/multi-word-value                       # def header
+tests/spec/params/named                                  # def header
+tests/spec/params/params-then-body                       # def header; ::body::; captures in params
+tests/spec/params/pipe-capture-list-removed              # E_PIPE_SYNTAX_REMOVED
+tests/spec/params/positional-and-named                   # def header + positional
+tests/spec/params/quotes-are-content                     # def header; quotes are content
+tests/spec/params/record-arg-call-removed                # E_REMOVED_SYNTAX
+tests/spec/params/reference-in-value                     # def header
+tests/spec/params/slot-whitespace-trimmed                # def header + positional
+tests/spec/params/space-separated-removed                # E_REMOVED_SYNTAX
+tests/spec/params/trailing-comma                         # def header + positional
+tests/spec/params/undeclared-key-is-content              # def header; values run to the next declared param
+tests/spec/params/unknown-first-key                      # def header; E_UNKNOWN_PARAM

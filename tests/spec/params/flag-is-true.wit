@@ -1,0 +1,5 @@
+#fig(caption, full)
+::caption::(if ::full::) [full width](end)
+fig#
+
+@fig(caption: The lens, full: true)

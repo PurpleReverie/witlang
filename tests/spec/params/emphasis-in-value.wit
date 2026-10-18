@@ -1,0 +1,5 @@
+#cite(author, journal)
+::author:: in ::journal::
+cite#
+
+@cite(author: A. Researcher, journal: _Journal of Things_)

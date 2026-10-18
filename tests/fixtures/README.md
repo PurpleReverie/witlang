@@ -88,3 +88,20 @@ explaining itself.
 3. Run `pnpm test`. Snapshots will be missing on first run — review the
    diff and `pnpm test --update` once intentional.
 4. Commit fixture + notes + snapshot together.
+
+## Frozen 0.2-syntax categories (2026-10)
+
+Wit 0.3 removes pipes, `{ }` call arguments, colon-scatter, space-separated
+parens, form-fill *uses* and the `...` body slot (see `docs/spec.md`, "Removed
+syntax"). These categories still use that syntax and are **frozen**: do not edit
+them. They are the input corpus for `wit migrate` (each must render the same
+after migration) and are deleted when the old syntax is removed.
+
+- `05-nodes-parens` (space-separated and positional-without-header cases)
+- `06-parameters-pipes`, `07-definitions` (capture lists, `...`),
+  `21-optional-captures`, `22-record-args`, `23-form-fill` (use side),
+  `24-colon-scatter`, `26-all-param-forms`
+
+Their 0.3 counterparts — the behaviour to implement — live in `tests/spec/`
+(`params/`, `body/`, `defs/`, `data/`), run by `tests/runner/spec.test.ts`.
+`25-content-in-captures` is already valid 0.3 syntax and stays live.

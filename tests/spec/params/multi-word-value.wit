@@ -1,0 +1,5 @@
+#badge(tone)
+[::tone::]
+badge#
+
+@badge(tone: the second-order Fresnel lens)

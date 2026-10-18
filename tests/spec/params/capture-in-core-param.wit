@@ -1,0 +1,5 @@
+#shot(src)
+@img(src: ::src::, alt: A shot)
+shot#
+
+@shot(src: lamp.png)

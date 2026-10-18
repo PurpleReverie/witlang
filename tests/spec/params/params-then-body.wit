@@ -1,0 +1,5 @@
+#wry(tone)
+@aside(class: ::tone::) ::body:: aside@
+wry#
+
+@wry(tone: dry) the keeper said nothing wry@

@@ -1,0 +1,6 @@
+#lens: the Fresnel lens !!
+#badge(tone)
+[::tone::]
+badge#
+
+@badge(tone: @lens)

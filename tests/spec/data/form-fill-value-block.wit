@@ -1,0 +1,6 @@
+#point:
+  x: 3
+  y: 7
+!!
+
+(@point.x, @point.y)
