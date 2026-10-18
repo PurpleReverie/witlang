@@ -1,99 +1,112 @@
-@h1 CLI reference h1@
+(h1 CLI reference h1)
 
-The complete command-line contract: five subcommands, every flag, exit codes,
-diagnostics, and environment variables. Source:
-@code packages/cli/src/*.ts code@.
+Every (code wit code) subcommand, flag, exit code and environment variable.
+Source: (code packages/cli/src/ code).
 
-@h2 Synopsis h2@
+(h2 Synopsis h2)
 
 @@@pre
 wit parse <file>
-wit check <file>
-wit fmt <file> [-w|--write]
+wit check <file>… [--sources wit.sources.json --allow-exec] [--env .env]
+wit fmt <file> [-w|--write | --check]
 wit build <file> [-o out.html|out.md|out.pdf] [--format html|md|pdf] [--raw | --fragment]
-                  [--sources wit.sources.json --allow-exec] [--env .env]
-wit tour <file>
+                 [--sources wit.sources.json --allow-exec] [--env .env]
+wit tour <file> [--report | --no-report]
+wit tokens [--parser] <file> | -e <source>
+wit migrate <file|dir>… [-w|--write]
 wit --version | --help
 pre@@@
 
-@h2 Global h2@
+@table(caption: Exit codes, rows: [[Exit, Meaning], [0, success], [1, a stage or file error], [2, bad usage — an unknown command or flag or a missing file]])
 
-@table(rows: [[Invocation, Result, Exit], [wit --help or -h, usage text, 0], [wit --version or -v, prints 0.2.0, 0], [unknown command, help on stderr, 2]], caption: Global flags) table@
+(h2 wit build h2)
 
-@h2 wit parse h2@
+The full pipeline: parse → load → resolve → expand → render. Definitions in
+every referenced file are scanned first, so a use of a definition from another
+file needs no close there either.
 
-Parse a file and print its AST as pretty JSON. @strong No flags. strong@
+@table(caption: build flags, rows: [[Flag, Meaning, Default], [-o or --out PATH, write to a file; format from the extension, stdout], [--format html|md|pdf, set the format explicitly, html], [--fragment, only the article element, off], [--raw, full page with a reset-only stylesheet, off], [--sources FILE, external-data source config, none], [--env FILE, dotenv merged into the env source and child processes, none], [--allow-exec, allow running configured source programs, off]])
 
-@table(rows: [[Outcome, Exit], [prints AST JSON, 0], [parse error — diagnostic on stderr, 1], [missing file argument, 2]], caption: parse) table@
+@table(caption: Format from the extension, rows: [[Extension, Format], [.html or .htm, html], [.md or .markdown, md], [.pdf, pdf], [anything else, E_UNKNOWN_OUTPUT_FORMAT — exit 1]])
 
-@h2 wit check h2@
+@ul
+(li Default HTML is a self-contained page with the bundled theme. With both
+@@@code --fragment code@@@ and @@@code --raw code@@@, @@@code --fragment code@@@
+wins. li)
+(li Relative asset paths (@@@code src code@@@, @@@code href code@@@) in a
+referenced file are rebased to the file you build, when the asset lives
+beside the referenced file. li)
+(li PDF needs @@@code -o file.pdf code@@@ and a system Chrome or Chromium
+(@@@code WIT_CHROME code@@@ overrides the search, with no fallback). Wit writes a
+temporary HTML with a @@@code <base href> code@@@ so assets resolve, prints with
+a 60-second timeout, and fails — rather than leave a stale PDF — if no PDF is
+written. li)
+ul@
 
-Parse @strong and strong@ resolve — a fast validity check. @strong No flags.
-strong@ Does @strong not strong@ expand or render; catches resolve-stage errors
-only.
+(h2 wit check h2)
 
-@table(rows: [[Outcome, Exit], [clean — prints ok and the path, 0], [any stage error, 1], [missing file argument, 2]], caption: check) table@
+Runs the same pipeline as (code build code) without rendering — a faithful dry
+run, including @@@code @load code@@@ when given the same data flags. Takes several
+files and reports the first error in each.
 
-@h2 wit fmt h2@
+@table(caption: check, rows: [[Outcome, Output, Exit], [all clean, ok: FILE per file, 0], [any file fails, the diagnostic on stderr, 1], [no file or unknown flag, usage on stderr, 2]])
 
-Structural re-indent. Prints to stdout by default.
+(h2 wit fmt h2)
 
-@table(rows: [[Flag, Meaning, Default], [-w or --write, write in place; prints formatted or unchanged, stdout], [parse error, nothing written; exit 1, —]], caption: fmt) table@
+Re-indents a file to match its nesting without changing what it renders. Prose,
+raw bodies, scripts and data values stay as written. One file at a time.
 
-Preserves prose exactly and leaves raw double-at bodies, scripts, record and
-data values, and form-fill bodies verbatim. Missing file argument → exit 2.
+@table(caption: fmt, rows: [[Flag, Effect, Exit], [none, formatted source to stdout, 0], [-w or --write, write in place; prints formatted FILE or unchanged FILE, 0], [--check, write nothing; exit 1 and name the file if it would change, 0 or 1], [parse error, nothing written, 1]])
 
-@h2 wit build h2@
+(h2 wit migrate h2)
 
-The full pipeline: parse → load → resolve → expand → render.
+Rewrites Wit 0.2 syntax as 0.3 — pipes, capture lists, @@@code { … } code@@@
+calls, space-separated params, colon-scatter, form-fill uses, @@@code ... code@@@,
+@@@code key - value code@@@ and @@@code equals code@@@. Directories are searched
+for @@@code .wit code@@@ files (skipping @@@code node_modules code@@@,
+@@@code dist code@@@ and dot-folders). Each file is migrated against the
+definitions in it and every file it references.
 
-@table(rows: [[Flag, Argument, Meaning, Default], [-o or --out, a path, output file; format inferred from extension, stdout], [--format, html or md or pdf, explicit format overriding inference, html], [--fragment, none, bare wit-doc article only, off], [--raw, none, full document with reset-only CSS, off], [--sources, a json file, external-data source config, none], [--env, a dotenv file, merged into the env source and child env, none], [--allow-exec, none, permit running configured source programs, off]], caption: build flags) table@
+@table(caption: migrate, rows: [[Call, Effect], [one file, print the migrated source], [several files or a directory, list each FILE: needs migrating], [-w or --write, rewrite changed files in place], [a construct it cannot rewrite, FILE:LINE:COL: warning: … on stderr]])
 
-@h3 Format inference h3@
+Exit 1 if any file fails to read or lex; 2 with no path.
 
-@table(rows: [[Extension, Format], [.html or .htm, html], [.md or .markdown, md], [.pdf, pdf], [anything else, E_UNKNOWN_OUTPUT_FORMAT — exit 1]], caption: Output format from extension) table@
+@@@pre
+wit migrate chapters/ -w
+wit check chapters/*.wit
+pre@@@
 
-@h3 --raw versus --fragment h3@
+(h2 wit parse h2)
 
-If both are given, @code --fragment code@ wins: the HTML options return early on
-@code fragment code@ before checking @code raw code@. @code --fragment code@
-emits @@@code <article class="wit-doc"> code@@@ only; @code --raw code@ emits a
-full document with a reset-only base for author-supplied styling; the default is
-a self-contained styled document (a Word-like house style).
+Prints the AST as JSON. Exactly one file, no flags. See
+(a(href: /docs/build/ast-reference/) AST reference a).
 
-@h3 PDF specifics h3@
+(h2 wit tokens h2)
 
-Requires @code -o <file.pdf> code@ (else an error, exit 1). Drives a headless
-system Chrome or Chromium (candidate list in the source, or a
-@code WIT_CHROME code@ override — the override wins with no fallback). Injects a
-@code base href code@ (the document directory) so relative assets resolve; runs
-with a 60-second timeout; writes a temporary HTML then unlinks it. No Chrome →
-a helpful error, exit 1. Success → prints the written path.
+Prints the token stream, one token per line: position, kind, payload, source
+text. @@@code --parser code@@@ shows the stream the parser walks, after stray
+markers are turned back into prose. @@@code -e code@@@ takes source inline;
+@@@code \n code@@@ in it is a newline. Use it to see why a piece of prose became
+structure, or did not.
 
-@h2 wit tour h2@
+@@@pre
+wit tokens --parser -e 'See (a(href: /x) the site a) and (a few notes).'
+pre@@@
 
-An indented AST tree plus an AST-coverage report.
+(h2 wit tour h2)
 
-@table(rows: [[Flag, Meaning], [--report, force report mode even on a non-TTY], [--no-report, tree only — for piping], [default, report on a TTY]], caption: tour) table@
+An indented AST tree plus a coverage footer: AST kinds seen out of 24, the
+@@@code paramsSource code@@@ variants (@@@code parens code@@@, @@@code none code@@@)
+and the definition shapes. The footer shows on a TTY;
+@@@code --report code@@@ / @@@code --no-report code@@@ force it on or off.
 
-The footer reports @code AST kinds seen: X/Y code@ against the 24 known kinds,
-plus the @code paramsSource code@ variants and @code NodeDef code@ shapes seen.
-Overridable by @code WIT_TOUR_REPORT=1 code@ / @code WIT_TOUR_NO_REPORT=1 code@.
-Unknown flag → exit 2. Checked output lives in
-@code tests/integration/feature-tour.tour.txt code@.
+(h2 Environment h2)
 
-@h2 Cross-cutting h2@
+@table(caption: Environment variables, rows: [[Variable, Effect], [WIT_CHROME, browser for PDF output — no fallback], [WIT_DEBUG_COMMENTS=1, keep comments in HTML output], [WIT_TOUR_REPORT=1 / WIT_TOUR_NO_REPORT=1, force the tour footer on or off]])
 
-@table(rows: [[Exit code, Meaning], [0, success], [1, stage or IO error], [2, usage error]], caption: Exit codes) table@
+(h2 See also h2)
 
-@table(rows: [[Env var, Effect], [WIT_CHROME, PDF browser override — no fallback], [WIT_DEBUG_COMMENTS=1, keep comments in the HTML render], [WIT_TOUR_REPORT / WIT_TOUR_NO_REPORT, force tour report mode]], caption: Environment variables) table@
-
-All diagnostics use @@@code file:line:col: E_CODE: message code@@@. See the
-@a(href: /docs/reference/errors/) error catalogue a@.
-
-@h2 See also h2@
-
-@a(href: /docs/reference/config/) Config a@ ·
-@a(href: /docs/reference/errors/) Errors a@ ·
-@a(href: /docs/reference/api/) API a@ ·
-@a(href: /docs/build/cli/) CLI guide a@.
+(a(href: /docs/reference/config/) Config a) ·
+(a(href: /docs/reference/errors/) Errors a) ·
+(a(href: /docs/reference/api/) API a) ·
+(a(href: /docs/build/cli-reference/) CLI guide a).

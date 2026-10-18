@@ -1,78 +1,84 @@
-@h1 How to add a node or renderer h1@
+(h1 How to add a node or renderer h1)
 
-A practical guide to extending Wit's vocabulary and emitting new output formats.
-For developers.
+Extending Wit's vocabulary and output formats. For developers.
 
-@h2 Three ways to get a new node h2@
-
-@ul
-@li @strong A user definition strong@ — no code. Write @@@code #name … name# code@@@
-and use it. This is the right answer for almost every "new node." li@
-@li @strong A core-vocabulary addition strong@ — code in the runtime and every
-renderer. Reserve this for shapes that belong to the language itself. li@
-@li @strong The opaque pass-through strong@ — @@@code @node(type …) code@@@ carries
-its parameters straight to the renderer, which dispatches on the @code type code@
-convention. This is the seam for renderer-specific widgets. li@
-ul@
-
-@h2 Adding to the core vocabulary h2@
-
-A core node is a commitment: every renderer must handle it. The cadence is
-test-first.
+(h2 Three ways to get a new node h2)
 
 @ul
-@li Register the name in @code core-vocab.ts code@ so the resolver stops requiring
-a definition for it. li@
-@li Add a handler in each renderer — the HTML and Markdown renderers both need a
-branch. li@
-@li Add a fixture under the core-vocab fixtures, with its snapshot, @strong before strong@
-the change — the fixtures are the executable spec, and a core node without one
-breaks that contract. li@
+(li (strong A definition strong) — no code. Write @@@code #name(…) … name# code@@@
+and use it. The right answer for almost every new node. li)
+(li (strong The opaque node strong) — @@@code @node(type: x, …) code@@@ passes
+every parameter to the renderer, which dispatches on @@@code type code@@@. The
+seam for renderer-specific widgets. li)
+(li (strong A core name strong) — code in the parser, runtime and every
+renderer. Only for shapes that belong to the language. li)
 ul@
 
-@h2 Writing a custom renderer h2@
+A definition can give the opaque node a friendly name, so writers type
+@@@code @chart(…) code@@@ and the renderer receives the raw payload:
 
-Walk the expanded AST and dispatch on each node's @code kind code@. The kinds form
-a stable, serializable, exhaustive union — you can enumerate them with
-@code wit tour code@. A minimal skeleton switches on @code kind code@, recurses
-into children, and handles a node use by its name.
+@@@pre
+#chart(literal src, kind)
+@node(type: chart, src: ::src::, kind: ::kind::) node@
+chart#
 
-@aside(class: note) 💡 The full walkthrough, with a verified plain-text renderer,
-is @a(href: /docs/recipes/custom-renderer/) Write a custom renderer a@. This page
-is the map; that recipe is the territory. aside@
+@chart(src: data/q3.csv, kind: bar)
+pre@@@
 
-@h2 The opaque escape valve h2@
+@@@pre
+<div data-type="chart" data-src="data/q3.csv" data-kind="bar"></div>
+pre@@@
 
-When you need a renderer-specific widget — a chart, a map, a game-state panel —
-@@@code @node(type …) code@@@ passes its parameters through untouched. The
-resolver skips binding lookup and the expander emits the node intact, so your
-renderer sees every parameter and can build whatever it likes. User-defined
-wrappers compose over it cleanly, so authors get a friendly name and the renderer
-gets the raw payload.
+(h2 Adding a core name h2)
 
-@h2 Wiring it in h2@
-
-Whether you drive the CLI or your own program, the shape is the same:
-@code parse code@, @code resolve code@, @code expand code@, then your renderer. A
-document that loads external data adds @code loadExternalData code@ before
-@code resolve code@.
-
-@h2 Common mistakes h2@
+A core name is a commitment every renderer must keep. Test first:
 
 @ul
-@li @strong A core node without a fixture. strong@ It breaks the executable-spec
-contract — add the fixture and snapshot first. li@
-@li @strong Lifting stale prose. strong@ Older reference files predate recent
-features; verify any snippet against current renderer code and a real build
-before copying it. li@
+(li Write the case in (code docs/spec.md code) or (code tests/spec/ code), and
+add it to (code tests/spec/pending.txt code). li)
+(li Add the name to @@@code CORE_VOCAB_NAMES code@@@, and any parameter it reads
+to @@@code CORE_PARAMS code@@@, in (code packages/parser/src/core-names.ts code).
+The parser splits a core use's parens against @@@code CORE_PARAMS code@@@. li)
+(li Add a handler to the HTML and Markdown renderers. li)
+(li Add prose-safety cases to
+(code packages/render-html/src/prose-safety.test.ts code) — a new name must not
+turn ordinary sentences into structure (a known name glues to a word, and opens
+the parenthesis form). li)
+(li Delete the pending line; refresh snapshots with
+@@@code WIT_SNAPSHOT_UPDATE=1 pnpm test code@@@ and read
+@@@code git diff tests/rendered code@@@. li)
 ul@
 
-@h2 See also h2@
+(h2 Writing a renderer h2)
 
-@a(href: /docs/build/architecture/) Architecture a@ maps the stages you hook
-into;
-@a(href: /docs/recipes/custom-renderer/) Write a custom renderer a@ and
-@a(href: /docs/recipes/embed-parser/) Embed the Wit parser a@ are the worked
-versions;
-@a(href: /docs/project/principles/) Design principles a@ explains why the core
-stays small.
+Walk the expanded AST and switch on each node's (code kind code); handle a
+(code nodeUse code) by its (code name code) and (code params code). The kinds
+are a closed, serialisable union — (code wit tour code) lists the 24 and shows
+which a document uses.
+
+(aside(class: note) 💡 A full walkthrough with a working plain-text renderer is
+(a(href: /docs/recipes/custom-renderer/) Custom renderer a). aside)
+
+(h2 Wiring it in h2)
+
+The CLI and your own program run the same steps: (code scanCloseless code),
+(code parse code), (code loadExternalData code) if the document loads data,
+(code resolve code), (code expand code), then your renderer. See
+(a(href: /docs/reference/api/) API a).
+
+(h2 Common mistakes h2)
+
+@ul
+(li (strong A core name without a spec case. strong) Write the case first. li)
+(li (strong A parameter missing from CORE_PARAMS. strong) Without it, the
+previous value does not stop at that key and swallows it. li)
+(li (strong Copying 0.2 snippets. strong) Pipes, @@@code { … } code@@@ calls and
+@@@code ... code@@@ are gone; run (code wit migrate code) on old examples. li)
+ul@
+
+(h2 See also h2)
+
+(a(href: /docs/build/architecture/) Architecture a) ·
+(a(href: /docs/recipes/custom-renderer/) Custom renderer a) ·
+(a(href: /docs/recipes/embed-parser/) Embed the parser a) ·
+(a(href: /docs/project/principles/) Design principles a).

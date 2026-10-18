@@ -1,14 +1,102 @@
-@h1 Changelog h1@
+(h1 Changelog h1)
 
 Release history for Wit. The format follows Keep a Changelog and is driven by
 Changesets; pre-1.0, the version stays in the 0.x range and breaking changes are
 allowed with notes.
 
-@h2 0.2.1 h2@
+(h2 0.3.0 — unreleased h2)
+
+A syntax redesign: one way to pass parameters, a real body slot, and prose that
+never turns into structure by accident. Breaking — run
+@@@code wit migrate <dir> -w code@@@ on 0.2 sources.
+
+(h3 Language h3)
+
+@ul
+(li Parameters live only in glued parens, @@@code @img(src: a.png, alt: A lamp) code@@@.
+A value runs to the next @@@code key: code@@@ the node declares, so commas and
+colons need no quoting; parentheses inside a value balance; parameters may span
+lines, and a blank line before @@@code ) code@@@ is @@@code E_UNCLOSED_PAREN code@@@. li)
+(li Definition headers @@@code #cite(author, year) code@@@: positional values
+@@@code @cite(Weil, 1952) code@@@, @@@code literal code@@@ parameters, and
+@@@code E_UNKNOWN_PARAM code@@@, @@@code E_MISSING_PARAM code@@@,
+@@@code E_TOO_MANY_ARGUMENTS code@@@, @@@code E_POSITIONAL_WITHOUT_HEADER code@@@. li)
+(li @@@code ::body:: code@@@ is the body slot; @@@code ... code@@@ is always prose.
+A use's body is always content. li)
+(li Closeless uses: a definition without @@@code ::body:: code@@@ takes no body
+and its uses need no close, across referenced files; closing one is
+@@@code E_BODY_WITHOUT_SLOT code@@@. A close pairs with the nearest open of its
+name. li)
+(li The parenthesis form @@@code (name … name) code@@@ for any known node. li)
+(li Value-block uses @@@code @name(…): code@@@ … @@@code !! code@@@. li)
+(li Loop positions @@@code @x.index code@@@, @@@code @x.count code@@@,
+@@@code @x.last code@@@; those field names are reserved
+(@@@code E_RESERVED_FIELD code@@@). li)
+(li @@@code +#name code@@@ entries form a list, collected once from every file
+and rendered with a loop. li)
+(li Conditions test simple definitions and parameters
+(@@@code (if ::met::) code@@@); quoted values compare their text; statements
+inside a line stay inline. A definition inside @@@code (if) code@@@ or
+@@@code (each) code@@@ is @@@code E_CONDITIONAL_DEFINITION code@@@. li)
+(li A known node may follow a word: @@@code H@sub 2 sub@O code@@@. li)
+(li Numbers render as written (@@@code 0.050 code@@@); quoted and loaded values
+are literal text. li)
+ul@
+
+(h3 Removed h3)
+
+Pipe parameters @@@code |k v| code@@@ and capture lists @@@code ||a, b|| code@@@
+(@@@code E_PIPE_SYNTAX_REMOVED code@@@); @@@code { … } code@@@ calls and
+space-separated parens (@@@code E_REMOVED_SYNTAX code@@@); colon-scatter and
+form-fill use bodies (now prose); the @@@code ... code@@@ body slot;
+@@@code key - value code@@@ (@@@code E_MALFORMED_RECORD code@@@);
+@@@code equals code@@@ (@@@code E_MALFORMED_STATEMENT code@@@); mid-body
+parameter switching. See the
+(a(href: /docs/reference/syntax/) removed-syntax table a).
+
+(h3 Tooling h3)
+
+@ul
+(li @@@code wit migrate <file|dir>… [-w] code@@@ rewrites 0.2 sources, reading the
+definitions of every referenced file. li)
+(li @@@code wit fmt --check code@@@; @@@code wit fmt code@@@ never changes what a
+document renders. li)
+(li @@@code wit check code@@@ runs the full build pipeline over several files;
+errors name the file they are in. li)
+(li @@@code wit tokens [--parser] code@@@ shows how a snippet lexes. li)
+(li Strict arguments for parse, tokens and fmt. CSV/TSV sources read quoted
+fields; a source's @@@code run code@@@ is relative to the sources file;
+@@@code @load code@@@ works in referenced files and node bodies; asset paths in
+referenced files are rebased; a PDF build fails rather than keep a stale PDF. li)
+(li VS Code: 0.3 highlighting, errors from referenced files, @@@code :: code@@@
+completion of the enclosing definition's parameters. li)
+ul@
+
+(h3 Fixed h3)
+
+@ul
+(li Ordinary prose keeps every character: @@@code (if any) code@@@,
+@@@code [...] code@@@, @@@code !! code@@@, @@@code P(A|B) code@@@, a line starting
+with "reference", @@@code Word: text code@@@ lines, emails and
+@@@code C# code@@@. li)
+(li Emphasis works next to non-ASCII letters; @@@code \ code@@@ escapes any
+punctuation; a leading byte-order mark is dropped. li)
+(li Scripts run inside node bodies; the @@@code lh code@@@ bridge's word count,
+@@@code lh.set code@@@ and @@@code lh.inject code@@@ work. li)
+(li Tables: sections, @@@code schema code@@@ labels, rows from a parameter;
+figure parameters, @@@code id code@@@ and @@@code class code@@@ render. li)
+(li Markdown: nested lists indent, prose is escaped, math is delimited. li)
+(li A one-line definition without @@@code !! code@@@ ends at its line;
+@@@code pre code@@@ and @@@code code code@@@ keep their lines; a flag set to
+@@@code false code@@@ is off; references in any letter case resolve; readable
+highlighting in dark mode. li)
+ul@
+
+(h2 0.2.1 h2)
 
 A bug-fix release. @code wit --version code@ reports @code 0.2.1 code@.
 
-@h3 Fixed h3@
+(h3 Fixed h3)
 
 @ul
 @li @strong Collection index access now resolves. strong@ Reaching into a
@@ -18,7 +106,7 @@ marker. Numeric indexing now works in prose, conditionals, and iteration access;
 an out-of-range or non-numeric index degrades gracefully instead of throwing. li@
 ul@
 
-@h3 Changed h3@
+(h3 Changed h3)
 
 @ul
 @li Package @code repository code@ / @code homepage code@ / @code bugs code@ URLs
@@ -26,12 +114,12 @@ now point at @code github.com/PurpleReverie/witlang code@ (repo renamed; the
 @@@code @witlang/* code@@@ npm names are unchanged). li@
 ul@
 
-@h2 0.2.0 h2@
+(h2 0.2.0 h2)
 
 @code wit --version code@ reports @code 0.2.0 code@, matching the published
 packages.
 
-@h3 Language features h3@
+(h3 Language features h3)
 
 @ul
 @li Literal and frozen raw nodes (@@@code @@name … @@ code@@@,
@@ -43,7 +131,7 @@ JSON/CSV/TSV/lines/text result from a configured program
 (@code wit.sources.json code@) into a def. li@
 @li @@@code @table |rows @data| code@@@ — build a table from a referenced data
 collection. li@
-@li Image sizing and placement (@code(size) code@, @code(align) code@) plus
+@li Image sizing and placement (@@@code size code@@@, @@@code align code@@@) plus
 invisible @@@code @row code@@@ / @@@code @col code@@@ layout containers. li@
 @li Core vocabulary grew to 52 names (adds @code div code@, @code span code@,
 @code cite code@, @code row code@, @code col code@). li@
@@ -52,7 +140,7 @@ backslash now escapes @@@code @ code@@@, @@@code # code@@@, @@@code | code@@@, a
 the emphasis marks in prose. li@
 ul@
 
-@h3 Tooling h3@
+(h3 Tooling h3)
 
 @ul
 @li @code wit fmt code@ — re-indents a document to match its nesting without
@@ -61,11 +149,11 @@ changing structure. li@
 relative assets resolve). li@
 ul@
 
-@h2 0.1.0 — initial public release h2@
+(h2 0.1.0 — initial public release h2)
 
 The first public release, which reported @code 0.1.0 code@.
 
-@h3 Packages h3@
+(h3 Packages h3)
 
 @ul
 @li @strong parser strong@ — lexer and parser producing a typed AST. li@
@@ -76,21 +164,21 @@ The first public release, which reported @code 0.1.0 code@.
 and tour. li@
 ul@
 
-@h3 Language features h3@
+(h3 Language features h3)
 
 @ul
 @li Nodes, definitions, additive partials, records, and collections. li@
 @li Data access, conditionals, iteration, and the script bridge. li@
 @li The reserved core vocabulary — headings, inline marks, lists, links and media,
 tables, blocks, and sectioning; see the
-@a(href: /docs/reference/core-vocabulary/) core vocabulary reference a@ for the
+(a(href: /docs/reference/core-vocabulary/) core vocabulary reference a) for the
 full list. li@
 @li Tables in inline, schema-array, and schema-record forms. li@
 @li The opaque @@@code @node code@@@ pass-through. li@
 @li The form-fill body shape and record-argument invocation. li@
 ul@
 
-@h2 See also h2@
+(h2 See also h2)
 
-@a(href: /docs/project/roadmap/) Roadmap a@ covers what is planned next;
-@a(href: /docs/start/install/) Install a@ includes the version smoke test.
+(a(href: /docs/project/roadmap/) Roadmap a) covers what is planned next;
+(a(href: /docs/start/install/) Install a) includes the version smoke test.

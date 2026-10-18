@@ -1,100 +1,124 @@
-@h1 Data model h1@
+(h1 Data model h1)
 
-The value system that data-defs, records, collections, captures, and
-@code load code@ all share: six value kinds, their JSON mapping, access paths,
-conditions, and text coercion. Source: @code packages/parser/src/ast.ts code@.
+The values records, collections, parameters and @@@code @load code@@@ share: six
+kinds, how to reach into them, how conditions test them, and how they map to
+JSON. Types: (code packages/parser/src/ast.ts code).
 
-@h2 The six DataValue kinds h2@
+(h2 Value kinds h2)
 
-@table(rows: [[Kind, Literal form, Standalone render], [stringValue, prose or a quoted string, escaped text], [numberValue, 42 or 3.14, the number as text], [booleanValue, true or false, true or false as text], [nullValue, null, empty in a table cell], [record, a brace map, a wit-record table], [collection, a bracket list, a wit-collection list]], caption: DataValue kinds) table@
+@table(caption: DataValue, rows: [[Kind, Written as, AST extras], [stringValue, any other text, literal — quoted or loaded; never read as markup], [numberValue, 42 or 0.050 or -3, raw — the number as written], [booleanValue, exactly true or false, —], [nullValue, exactly null, —], [record, a brace map of key and value pairs, fields — ordered key and value], [collection, a bracket list, items — ordered values]])
 
 @@@pre
-#title: Field notes          ~ stringValue
-#count: 42                    ~ numberValue
-#draft: true                  ~ booleanValue
-#note: null                   ~ nullValue
-#site: { name - Docs, year - 2026 }   ~ record
-#tags: [ ref, spec, wit ]     ~ collection
+#site: { name: Docs, founded: 2026, live: true, logo: null } !!
+#tags: [ ref, spec, wit ] !!
+#stats: { p: 0.050, isbn: 0262033844 } !!
+#cite: { title: "a _raw_ title", note: an _emphasised_ note } !!
+
+@site.name (@site.founded) · @tags.1 · p = @stats.p, ISBN @stats.isbn ·
+@cite.title · @cite.note
 pre@@@
 
-Records carry an ordered @code fields code@ list of key/value pairs; collections
-carry an ordered @code items code@ list. Data-def records need the
-@strong hyphen strong@ delimiter; the colon form is call-site only.
-
-@h2 Access paths h2@
-
-A dotted lookup selects a field. Access is @strong fuzzy strong@: camelCase,
-snake_case, and spaced keys all match.
-
-@@@pre
-#person: { firstName - Ada, role - Author }
-
-Name is @person.first_name → Name is Ada
-pre@@@
-
-@aside(class: note)
-@strong Numeric index access renders unresolved. strong@ Verified:
-@@@code @tags.0 code@@@ and @@@code @findings.0.claim code@@@ both emit
-@@@code <span class="wit-unresolved"> code@@@ in the current build. Reach into a
-collection with @@@code (each) code@@@ (below) or feed it to
-@@@code @table |rows @ref| code@@@ instead. See
-@a(href: /docs/reference/limitations/) limitations a@.
-
-aside@
-
-@h2 Iteration h2@
-
-@@@code (each @collection as item) … (end) code@@@ binds each element to
-@code item code@. Inside the loop, reference it with @@@code @item code@@@ (a
-bare reference), or @@@code @item.field code@@@ for a record field —
-@strong not strong@ @@@code ::item:: code@@@ (that is capture interpolation, a
-different mechanism).
-
-@@@pre
-#hands: [ { name - Marlow }, { name - Singleton } ]
+Renders @@@code Docs (2026) · spec · p = 0.050, ISBN 0262033844 · a _raw_ title · an <em>emphasised</em> note code@@@.
 
 @ul
-(each @hands as item) @li @item.name li@ (end)
+(li Numbers match @@@code -?[0-9]+(\.[0-9]+)? code@@@ and render as written. li)
+(li A quoted value is always text and is used exactly as written; so is every
+string loaded through @@@code @load code@@@. li)
+(li A record value runs until the next @@@code key: code@@@, so it may hold
+commas. Records and collections may span lines (commas then optional) and
+nest. li)
+(li @@@code index code@@@, @@@code count code@@@ and @@@code last code@@@ are
+reserved field names (@@@code E_RESERVED_FIELD code@@@). li)
+ul@
+
+(h2 Access paths h2)
+
+@@@code @name.field.0 code@@@ walks records by key and collections by index from
+0. Keys match loosely: @@@code first name code@@@, @@@code first_name code@@@ and
+@@@code firstName code@@@ are one key (two such keys in one record is
+@@@code E_AMBIGUOUS_RECORD_KEY code@@@). A missing field renders a marker:
+
+@@@pre
+#keeper: { first name: Aldous, posts: [ Dunmore, Carrick ] } !!
+
+@keeper.firstName kept @keeper.posts.1, not @keeper.nickname.
+pre@@@
+
+@@@pre
+<p>Aldous kept Carrick, not <span class="wit-unresolved">@keeper.nickname</span>.</p>
+pre@@@
+
+A bare @@@code @name code@@@ for a record or collection renders an empty
+@@@code <div class="wit-node"> code@@@ placeholder — read a field, loop, or pass
+it to @@@code @table(rows: @name) code@@@.
+
+(h2 Loops h2)
+
+@@@code (each @list as item) … (end) code@@@ binds each element. Read it as
+@@@code @item code@@@ or @@@code @item.field code@@@. Each item also carries
+@@@code @item.index code@@@ (from 0), @@@code @item.count code@@@ and
+@@@code @item.last code@@@. Looping a non-collection is
+@@@code E_NOT_ITERABLE code@@@.
+
+@@@pre
+#crew: [ { name: Marlow }, { name: Singleton } ] !!
+
+@ul
+(each @crew as c)
+@li @c.name (@c.index of @c.count) li@
+(end)
 ul@
 pre@@@
 
-Iterating a non-collection raises @code E_NOT_ITERABLE code@.
-@strong Fixture: strong@ @code 13-iteration/* code@.
+(h2 Conditions h2)
 
-@h2 Conditions h2@
+@table(caption: Condition forms, rows: [[Form, True when], [if @path, the value is truthy], [if @path is VALUE, the value equals VALUE — compared as written; a quoted VALUE compares its text], [if ::param::, inside a definition — the parameter's value is truthy]])
 
-The test in an @@@code (if …) code@@@ is either existence or a comparison.
-
-@table(rows: [[Form, True when], [if path, the path resolves to a value], [if path is X, the value equals X — identity], [if path equals X, the value equals X — comparison]], caption: Condition forms) table@
+Truthy: defined, non-empty, not @@@code false code@@@, not @@@code null code@@@,
+not @@@code 0 code@@@. A parameter whose value is a lone data reference
+(@@@code @m.met code@@@) is tested against that data, not the reference text.
 
 @@@pre
-(if @author) By @author.name (end)
-(if @status is shipped) Live (else) Draft (end)
+#site: { name: Docs, live: false, visits: 0 } !!
+
+(if @site.live)
+Live.
+(else)
+Offline.
+(end)
+
+(if @site.name is Docs)
+Named Docs; (if @site.visits)visited.(else)no visits yet.(end)
+(end)
 pre@@@
 
-@strong Fixture: strong@ @code 12-conditionals/* code@.
+(h2 JSON mapping h2)
 
-@h2 JSON to Wit mapping h2@
+What @@@code @load code@@@ and (code toDataValue code) produce.
 
-The only shape that crosses the @code load code@ seam.
+@table(caption: JSON to Wit, rows: [[JSON, Wit], [object, record], [array, collection], [string, stringValue — literal], [number, numberValue], [boolean, booleanValue], [null or undefined, nullValue]])
 
-@table(rows: [[JSON, Wit value], [object, record], [array, collection], [string, stringValue], [number, numberValue], [boolean, booleanValue], [null or undefined, nullValue]], caption: JSON to Wit) table@
+Numbers and booleans render as their text; in a table cell
+@@@code null code@@@ is empty.
 
-@h2 Text coercion h2@
+(h2 Parameters as data h2)
 
-When a value is placed in text (a table cell or inline), it is coerced:
-number and boolean → their string form; @code nullValue code@ → an empty string.
+A use's parameters are (code Param code) objects: @@@code { name, value, typedValue? } code@@@,
+with (code name: null code) for a positional value. (code typedValue code) is set
+when the value looks like a collection, record or scalar — that is how
+@@@code @table(rows: [[a, b], [1, 2]]) code@@@ gets a table. A value that names a
+record or collection (@@@code rows: @sites code@@@) carries that data, so a
+definition can loop over a parameter.
 
-@h2 typedValue h2@
+On the (code NodeUse code): (code paramsSource code) is
+@@@code 'parens' | 'none' code@@@, and (code argsRaw code) keeps the text inside
+@@@code (…) code@@@ so the expander can re-split it against the definition's
+declared parameters. A (code DataDef code) made by @@@code @load code@@@ records
+the alias in (code loadedFrom code).
 
-A capture param carries a shape-probed @code typedValue code@ when it
-@strong looks like strong@ a collection, record, or scalar literal; pure prose
-keeps only its string value. This is what lets @@@code |rows @ref| code@@@ and
-typed captures work — the table renderer reads @code typedValue code@.
+(h2 See also h2)
 
-@h2 See also h2@
-
-@a(href: /docs/reference/syntax/) Syntax a@ ·
-@a(href: /docs/write/tables/) Tables a@ ·
-@a(href: /docs/reference/config/) Config a@ ·
-@a(href: /docs/reference/limitations/) Limitations a@.
+(a(href: /docs/reference/syntax/) Syntax a) ·
+(a(href: /docs/guides/data/) Data guide a) ·
+(a(href: /docs/reference/config/) Config a) ·
+(a(href: /docs/reference/api/) API a).

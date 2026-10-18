@@ -1,76 +1,93 @@
-@h1 Design principles h1@
+(h1 Design principles h1)
 
-These are the ideas that shape every decision in Wit. Read them before proposing
-a change or building on the AST — most questions about why Wit is the way it is
-are answered here.
+The rules behind Wit's decisions. Read them before proposing a change or
+building on the AST.
 
-@h2 Prose comes first h2@
+(h2 Prose unless marked h2)
 
-Structure is opt-in. The constraint that governs the whole language is that the
-source stays readable as prose: plain sentences render as plain paragraphs, and a
-writer never has to leave the writing to satisfy the format.
+Nothing typed means anything special by accident. A sentence is a sentence; a
+character that only looks like markup — an email, @@@code C# code@@@,
+@@@code (see figure 2) code@@@, a closing @@@code !! code@@@ — stays prose.
+Structure is opt-in and visible.
 
-@h2 Content in bodies, parameters are metadata h2@
+(h2 Never lose text silently h2)
 
-A node's content goes in its @strong body strong@; anything that merely describes
-the node — a link's address, an image's size — rides in @strong parameters strong@.
-This one rule keeps documents clean as they grow, and it is elevated from an
-authoring tip to a project value.
+If Wit cannot use something, it stays prose or it is an error with a code and a
+location. Dropping a writer's words without saying so is a bug.
 
-@h2 A small reserved core h2@
+(h2 One way to do each thing h2)
 
-Wit ships a small core vocabulary that mirrors HTML's semantic shapes — headings,
-lists, links, images, tables, sections. Renderers commit to handling these
-faithfully. Everything beyond the core is either a writer's own definition
-(written @@@code #name code@@@) or the opaque pass-through
-(@@@code @node code@@@), which carries parameters straight to the renderer so it
-can dispatch on a @code type code@ convention.
+Parameters go in glued parens, keys end with @@@code : code@@@, and
+@@@code \ code@@@ escapes. 0.3 removed the other forms rather than keep
+several spellings of one idea; (code wit migrate code) carries old files
+across.
+
+(h2 Content in bodies, metadata in parameters h2)
+
+A node's content goes in its body; whatever describes the node — a link's
+address, an image's size — goes in its parameters. A body is always content and
+is never scanned for parameters.
+
+(h2 Name the meaning h2)
+
+@@@code @finding code@@@ reads as "this is a finding". Wit ships a small core
+vocabulary that mirrors HTML's semantic shapes; everything else is a writer's
+own definition, or the opaque @@@code @node code@@@, which carries its
+parameters straight to the renderer.
 
 @@@pre
-#highlight ||content||
-@node(type highlight) ::content:: node@
+#highlight
+@node(type: highlight) ::body:: node@
 highlight#
 
 @highlight Some text highlight@
 pre@@@
 
-The core stays small on purpose. If a definition can express something, it does
-not become a core node.
+If a definition can express something, it does not become a core name.
 
-@h2 Not Turing-complete h2@
+(h2 One source, many outputs h2)
 
-Wit is not a programming language. The script bridge, @code \<% %> code@, is the
-single explicit escape hatch for general computation — everything else is
-declarative. That boundary is deliberate: it keeps documents analysable and
-their output deterministic.
+The writer states intent; the renderer supplies meaning. A document parses into
+a plain, serialisable tree that HTML, Markdown, PDF or your own renderer
+consume.
 
-@h2 A file format, not a system h2@
+(h2 Cost scales with rarity h2)
 
-Wit is not a CMS, an editor, or a general templating engine. It is a
-@strong file format strong@ — a way to write a document that many different
-programs can then consume. It is not an inline rich-text editor language, and it
-does not do arbitrary string interpolation in prose.
+Sentences cost nothing; common structure is one light mark; rare power — data,
+logic, scripts — costs a little more syntax.
 
-@h2 Engineering constraints as principles h2@
+(h2 Not Turing-complete h2)
 
-The implementation constraints are principles too: zero runtime dependencies,
-deterministic output, source locations that survive every stage, small files and
-functions, and a corpus of fixtures that acts as the executable specification.
-Tests come first — a behaviour is not real until a fixture pins it.
+Logic is declarative: conditions, loops, data access. The script bridge,
+@@@code <% … %> code@@@, is the one explicit escape hatch for general
+computation, which keeps documents analysable and output deterministic.
 
-@h2 Common contributor mistakes h2@
+(h2 A file format, not a system h2)
+
+Wit is not a CMS, an editor or a general templating engine. It is a way to write
+a document many programs can read. Data reaches prose through
+@@@code @name.field code@@@, not template holes.
+
+(h2 Engineering h2)
+
+Zero runtime dependencies, deterministic output, source locations through every
+stage, small files and functions. The spec is executable: a behaviour is real
+when a case in (a(href: /docs/project/spec/) the spec a) pins it, and the case
+is written first.
+
+(h2 Common contributor mistakes h2)
 
 @ul
-@li @strong Reaching for a new core node. strong@ If a definition would do, add a
-definition, not a reserved name. li@
-@li @strong Adding interpolation to prose. strong@ String interpolation in ordinary
-prose is a non-goal — data reaches prose through dotted access, not template
-holes. li@
+(li (strong Reaching for a new core name. strong) If a definition would do, add
+a definition. li)
+(li (strong Adding a second spelling. strong) A new form for something Wit can
+already say breaks "one way". li)
+(li (strong Turning prose into structure. strong) Any new marker must leave
+ordinary sentences untouched; add prose-safety cases first. li)
 ul@
 
-@h2 See also h2@
+(h2 See also h2)
 
-@a(href: /docs/build/architecture/) Architecture a@ shows how these principles
-become a pipeline;
-@a(href: /docs/project/extending/) How to add a node or renderer a@ applies them
-in practice.
+(a(href: /docs/build/architecture/) Architecture a) ·
+(a(href: /docs/project/extending/) Extending a) ·
+(a(href: /docs/project/spec/) The spec a).

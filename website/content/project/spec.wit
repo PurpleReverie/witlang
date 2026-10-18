@@ -1,49 +1,50 @@
-@h1 The spec h1@
+(h1 The spec h1)
 
-A note on where the authoritative description of Wit lives, and where it is
-going.
+The normative description of Wit 0.3 is (code docs/spec.md code) in the
+repository. It is also a test suite: every example in it is built and compared
+with its expected output on every test run.
 
-@aside(class: note) 💡 The standalone spec document in the repository is
-@strong stale strong@ and is not authoritative. Do not treat it as the source of
-truth for current behaviour. aside@
-
-@h2 What is authoritative instead h2@
-
-When two descriptions of Wit disagree, believe them in this order:
+(h2 How it is checked h2)
 
 @ul
-@li @strong The code strong@ — the parser, runtime, and renderers as they build
-today. li@
-@li @strong The fixtures strong@ — verified input-and-snapshot pairs that pin every
-behaviour. li@
-@li @strong The examples strong@ — whole documents that build green. li@
-@li @strong The project docs strong@ — the README, plan, and changelog. li@
+(li Each @@@code wit code@@@ example followed by an @@@code html expected code@@@,
+@@@code md expected code@@@ or @@@code text expected-error code@@@ block is run by
+(code tests/runner/spec.test.ts code). An error block names a code, optionally
+with @@@code at L:C code@@@. li)
+(li Edge cases that would clutter the text live in
+(code tests/spec/ code) as @@@code case.wit code@@@ plus
+@@@code case.expected.html code@@@, @@@code .expected.md code@@@ or
+@@@code .expected-error code@@@; a folder with @@@code main.wit code@@@ is a
+multi-file case. li)
+(li (code tests/spec/pending.txt code) lists cases not implemented yet. They must
+still fail; one that starts passing fails the run until its line is deleted. li)
+(li Expected HTML is compared without the @@@code <article class="wit-doc"> code@@@
+wrapper, ignoring whitespace between tags and just inside block tags. li)
 ul@
 
-The old spec sits below all of these. Anything it claims must be confirmed
-against a fixture or a real build before you rely on it.
+The run prints @@@code N of M cases pass code@@@.
 
-@h2 Reference is the new spec h2@
+(h2 What it covers h2)
 
-The site's Reference section is built directly from code and fixtures and kept
-honest by live examples. As it fills out, it supersedes the standalone spec
-document: the plan is to deprecate and redirect the old spec once Reference is
-complete.
+Lexical structure, the prose layer, nodes and parameters, the parenthesis form,
+closing rules, definitions and headers, records, collections, data access,
+conditionals, iteration, scripting, composition, the core vocabulary, tables,
+scalars, the removed 0.2 forms, the error-code table, the AST kinds and the CLI.
 
-@h2 Interim guidance h2@
+(h2 Where to look h2)
 
-If you must consult the old spec in the meantime, cross-check every claim. A
-one-line @code wit build code@ or @code wit check code@ settles most questions
-faster than reading prose that may have drifted.
+@table(caption: Sources of truth, rows: [[Question, Look in], [what the language means, docs/spec.md], [one edge case, tests/spec/], [every page renders as before, tests/rendered/ snapshots], [AST types, packages/parser/src/ast.ts], [an error code, packages/parser/src/errors.ts and packages/runtime/src/errors.ts]])
 
-@h2 The spec PDF h2@
+These docs follow the spec. Where a page and the spec disagree, the spec wins —
+please report the page.
 
-A spec PDF also lives in the repository under its own version tag. Like the
-Markdown spec, it is pending regeneration and carries the same caveat — verify
-against the fixtures.
+(h2 Adding to it h2)
 
-@h2 See also h2@
+Write the spec case first, add it to (code pending.txt code), implement, then
+delete the pending line. See (a(href: /docs/project/extending/) Extending a).
 
-@a(href: /docs/build/architecture/) Architecture a@ describes the pipeline the
-fixtures test;
-@a(href: /docs/project/changelog/) Changelog a@ tracks released behaviour.
+(h2 See also h2)
+
+(a(href: /docs/reference/syntax/) Syntax reference a) ·
+(a(href: /docs/reference/errors/) Errors a) ·
+(a(href: /docs/project/changelog/) Changelog a).

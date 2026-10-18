@@ -1,139 +1,144 @@
-@h1 Cheatsheet h1@
+(h1 Cheatsheet h1)
 
-Every everyday form at a glance. Each snippet is a verified one-liner — copy,
-paste, adapt. For depth, follow the links at the foot.
+Wit 0.3 on one screen. Every block builds as written — copy, paste, adapt.
+Details: (a(href: /docs/reference/syntax/) syntax reference a).
 
-@h2 Call forms h2@
+(h2 Text and nodes h2)
 
 @@@pre
-@name                          bare reference
-@name … name@                  named body (block or inline)
-@name(k v, k2 v2)              parens
-@name(k: "a b")                colon key, quoted multi-word value
-@name |k v| … name@            pipes
-@name { k - v }                record-arg
-@name                          form-fill (then key: value ×2, then name@)
-key: value
-key2: value2
-name@
-@name k:v k2:v2 name@          colon-scatter
-@node(type X …)                opaque pass-through
-@@raw … raw@@                  raw literal ({{path}} still expands)
-@@@frozen … frozen@@@          frozen literal (nothing expands)
+_italic_  *bold*  \*literal\*  ~~ hidden note ~~/
+~ a line comment
+
+(h2 A heading h2)
+A (em one-line em) use, a (a(href: /docs/) link a), and @strong the same strong@.
+Water is H@sub 2 sub@O.
+
+@img(src: lamp.png, alt: A lamp, size: medium, align: center)
+
+@section
+Multi-line containers take @@@code @name code@@@ … @@@code name@ code@@@.
+section@
+
+(aside(class: note) 💡 A callout. aside)
 pre@@@
 
-@h2 Definitions h2@
+(h2 Definitions h2)
 
 @@@pre
-#name: value                   single-line def
-#name:                         value-block def
-…
+#year: 1923 !!
+#cite(author, year): ::author:: (::year::) !!
+#card(title)
+@section
+(h3 ::title:: h3)
+::body::
+section@
+card#
+#sig
+— M. Finch
+sig#
+
+In @year, as @cite(Weil, 1952) argued.
+
+@card(title: Delta)
+The beam swept the harbour.
+card@
+
+@card(title: Echo):
+A value-block use, closed by two bangs.
 !!
-#name … name#                  block def (… is the body slot)
-#name ||a, b||                 capture list
-+#name:                        additive partial
-#rec: { k - v }                record data-def (hyphen delimiter)
-#list: [ a, b ]                collection data-def
+
+@sig
 pre@@@
 
-@h2 Inside a def h2@
+(h2 Data and logic h2)
 
 @@@pre
-::capture::                    capture interpolation
-...                            body slot
-{{path}}                       raw-body hole (only inside @@ … @@)
+#keeper: { name: Aldous Vane, years at post: 31, lamp lit: true } !!
+#themes: [ attention, perception, failure ] !!
+
+@keeper.name, @keeper.years_at_post years. First: @themes.0.
+
+(if @keeper.lamp_lit)Lit.(else)Dark.(end)
+(if @keeper.name is Aldous Vane)Known keeper.(end)
+
+@ol
+(each @themes as t)
+@li @t (@t.index of @t.count)(if @t.last) — final.(end) li@
+(end)
+ol@
 pre@@@
 
-@h2 Data and access h2@
+(h2 Lists, tables, entries h2)
 
 @@@pre
-@rec.field                     field access (fuzzy: camel/snake/spaces)
-42   true   null               scalar values
-~ index access @list.0 currently renders unresolved — use (each)
+#sites: [
+  { name: Dunmore Head, status: operational }
+  { name: Carrick Point, status: maintenance }
+] !!
+
+@ul
+(li First li)
+(li Second li)
+ul@
+
+@table(caption: Hours, rows: [[Client, Total], [One to one, 104]])
+@table(schema: { name: Site, status: Status }, rows: @sites)
+
+@ol
+(each @refs as r)
+(li @r li)
+(end)
+ol@
+
++#refs: Weil, S. (1952). _Gravity and Grace_. !!
++#refs: Berger, J. (1972). _Ways of Seeing_. !!
 pre@@@
 
-@h2 Control flow h2@
+(h2 Raw, scripts, files h2)
 
 @@@pre
-(if @path) … (else) … (end)    existence
-(if @x is Y) … (end)           comparison — identity
-(if @x equals Y) … (end)       comparison
-(each @list as item) … (end)   iterate — reference the element as @item
+#theme: { accent: teal } !!
+
+@@style .lead { color: {{theme.accent}} } style@@
+@@code x < y, {{theme.accent}} filled code@@
+@@@code nothing {{expands}} here code@@@
+Two plus two is <% 2 + 2 %>.
+
+@load(as: e) env load@
+
+Built by @e.USER.
 pre@@@
 
-@h2 Inline h2@
+Pull in another file with @@@code reference ./chapters/one.wit code@@@ on its own
+line.
+
+(h2 CLI h2)
 
 @@@pre
-*bold*        → <strong>       marks wrap a token
-_italic_      → <em>
-@code x code@                  inline code (escapes its body)
-@a |href …| … a@               link
-\*                             escape a literal special char
+wit build doc.wit -o doc.html        # also .md, .pdf
+wit build doc.wit --fragment         # bare <article>
+wit check doc.wit other.wit          # full dry run
+wit fmt doc.wit -w                   # or --check
+wit migrate docs/ -w                 # rewrite 0.2 sources
+wit tokens -e '(em x em)'            # how a snippet lexes
 pre@@@
 
-@h2 Media and layout h2@
-
-@@@pre
-@img |src …| |alt …| |size medium| |align center|
-@figure … figure@
-@row @col |size 220| … col@ @col … col@ row@
-pre@@@
-
-@h2 Tables h2@
-
-@@@pre
-@table |rows [[H, …], [r, …]]| table@      inline CSV (row 0 = header)
-@table |schema [k1, k2]| |rows @ref|       schema-as-array
-@table |schema { k - Label }| |rows @ref|  schema-as-record
-@table |rows @ref|                         rows-by-ref (auto columns)
-|caption …|                                add a caption
-|header false|   |header N|   |header [a, b]|
-pre@@@
-
-@h2 External data h2@
-
-@@@pre
-@load env load@                → @env.HOME
-@load alias |as name| |key v| load@
-pre@@@
-
-@h2 Comments h2@
-
-@@@pre
-~ line comment                 (blank line after one inside a container)
-pre@@@
-
-@h2 CLI h2@
-
-@@@pre
-wit parse <file>
-wit check <file>
-wit fmt <file> -w
-wit build <file> -o out.html|out.md|out.pdf [--format …]
-wit build <file> --fragment | --raw
-wit build <file> --sources wit.sources.json --allow-exec --env .env
-wit tour <file>
-pre@@@
-
-@h2 Core vocabulary — 52 names h2@
+(h2 Core names h2)
 
 @@@pre
 headings    h1 h2 h3 h4 h5 h6
-marks       em strong code u s sub sup mark small br
+inline      em strong code u s sub sup mark small span cite br
 lists       ul ol li dl dt dd
 links/media a img figure figcaption audio video
 tables      table thead tbody tfoot tr th td caption
-blocks      p blockquote pre hr
+blocks      p blockquote pre hr div
 sectioning  section article aside header footer nav main
-generic     div span
 layout      row col
-cite        cite
 pre@@@
 
-@h2 See also h2@
+(h2 See also h2)
 
-@a(href: /docs/reference/syntax/) Syntax a@ ·
-@a(href: /docs/reference/core-vocabulary/) Core vocabulary a@ ·
-@a(href: /docs/write/tables/) Tables a@ ·
-@a(href: /docs/reference/cli/) CLI a@ ·
-@a(href: /docs/reference/glossary/) Glossary a@.
+(a(href: /docs/reference/syntax/) Syntax a) ·
+(a(href: /docs/reference/core-vocabulary/) Core vocabulary a) ·
+(a(href: /docs/reference/errors/) Errors a) ·
+(a(href: /docs/reference/cli/) CLI a).

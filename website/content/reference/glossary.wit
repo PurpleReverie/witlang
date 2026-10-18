@@ -1,225 +1,221 @@
-@h1 Glossary & cross-references h1@
+(h1 Glossary & cross-references h1)
 
-Every Wit term, defined once, grounded in the AST kinds and source symbols so
-guide and reference prose can link a word to its precise meaning. Below the
-terms: how to build a glossary or cross-reference set from your own data.
+Every Wit term, defined once and tied to its AST kind or source symbol. Below
+the terms: building a glossary or cross-references from your own data.
 
-@h2 Nodes and definitions h2@
-
-@dl
-@dt Node dt@
-@dd A reusable content unit invoked with @@@code @name code@@@; either a
-core-vocab built-in or an author definition. dd@
-
-@dt Node use dt@
-@dd An invocation of a node (AST @code nodeUse code@); carries a
-@code paramsSource code@, a @code closeStyle code@, an optional body, and an
-@code inline code@ flag. dd@
-
-@dt Definition dt@
-@dd A named template declared with @@@code #name code@@@ (AST
-@code nodeDef code@); three shapes — single-line, value-block, block. dd@
-
-@dt Data def dt@
-@dd A named value declared with @@@code #name: value code@@@ (AST
-@code dataDef code@); its value is a DataValue. dd@
-
-@dt Core vocabulary dt@
-@dd The 52 reserved node names that need no definition
-(@code CORE_VOCAB_NAMES code@) and ship built-in renderers. dd@
-
-@dt Reserved name dt@
-@dd A core-vocab name @strong or strong@ the opaque @code node code@
-(@code isReservedNodeName code@); the resolver skips binding lookup for these. dd@
-
-@dt Opaque node dt@
-@dd @@@code @node(type X …) code@@@ — a universal pass-through: dispatches to
-core vocab if @code type code@ is one, else a @@@code <div data-*> code@@@. dd@
-
-@dt Partial (additive) dt@
-@dd A @@@code +#name code@@@ definition that @strong contributes to strong@ a
-merged def across the file or project instead of redefining it. dd@
-dl@
-
-@h2 Parameters and calls h2@
+(h2 Nodes and definitions h2)
 
 @dl
-@dt Param dt@
-@dd A named or positional argument to a node use (AST @code Param code@);
-optionally carries a @code typedValue code@. dd@
+(dt Node dt)
+(dd A named structure used with @@@code @name code@@@: a core name or an author
+definition. dd)
 
-@dt paramsSource dt@
-@dd How a use's params were written: @code parens code@, @code pipes code@,
-@code record code@, @code form-fill code@, @code none code@, or
-@code mixed code@. dd@
+(dt Node use dt)
+(dd One use of a node (AST @@@code nodeUse code@@@), with its
+@@@code params code@@@, an optional @@@code body code@@@ (@@@code null code@@@
+when closeless) and an @@@code inline code@@@ flag. dd)
 
-@dt closeStyle dt@
-@dd How a use terminates: @code named code@ (a matching close),
-@code parens code@ (self-closing), or @code bare code@. dd@
+(dt Parenthesis form dt)
+(dd @@@code (name … name) code@@@ — the same use as
+@@@code @name … name@ code@@@, for any known node. dd)
 
-@dt Form-fill dt@
-@dd The bare-opener plus @@@code key: value code@@@ lines call form
-(@code paramsSource: form-fill code@); needs two or more content lines. dd@
+(dt Closeless use dt)
+(dd A use of a definition without @@@code ::body:: code@@@, or of
+@@@code br code@@@, @@@code hr code@@@ or @@@code img code@@@: it takes no
+body and needs no close. dd)
 
-@dt Colon-scatter dt@
-@dd A single-line @@@code @name k:v k2:v2 name@ code@@@ body form; classified
-internally as @code paramsSource: pipes code@. dd@
+(dt Value-block use dt)
+(dd @@@code @name(…): code@@@ … @@@code !! code@@@ — a use whose long body is
+closed by @@@code !! code@@@ alone on its line. dd)
 
-@dt Flag param dt@
-@dd A valueless param: a trailing bang in a pipe or a bare flag in parens. dd@
+(dt Definition dt)
+(dd A named template declared with @@@code #name code@@@ (AST
+@@@code nodeDef code@@@); shapes @@@code block code@@@,
+@@@code single-line code@@@, @@@code value-block code@@@. dd)
+
+(dt Header dt)
+(dd @@@code #name(a, literal b) code@@@ — the definition's parameters in order
+(AST @@@code HeaderParam code@@@). Optional; without it parameters are inferred
+from the placeholders. dd)
+
+(dt Data definition dt)
+(dd A definition whose value is a record, collection or scalar (AST
+@@@code dataDef code@@@). dd)
+
+(dt Core vocabulary dt)
+(dd The 52 names that need no definition (@@@code CORE_VOCAB_NAMES code@@@). dd)
+
+(dt Opaque node dt)
+(dd @@@code @node(type: x, …) code@@@ — passes every parameter to the renderer
+(@@@code RESERVED_OPAQUE code@@@). dd)
+
+(dt Entry list dt)
+(dd The list built by @@@code +#name: … !! code@@@ entries across every file,
+in the order met, each once; render it with a loop. dd)
 dl@
 
-@h2 Data and access h2@
+(h2 Parameters h2)
 
 @dl
-@dt Record dt@
-@dd An ordered key/value map, a brace literal (AST @code record code@); hyphen
-delimiter in data-defs, hyphen or colon at call sites. dd@
+(dt Parameter dt)
+(dd A @@@code key: value code@@@ in a use's glued parens (AST
+@@@code Param code@@@); @@@code name code@@@ is @@@code null code@@@ for a
+positional value. dd)
 
-@dt Collection dt@
-@dd An ordered list, a bracket literal (AST @code collection code@). dd@
+(dt Positional value dt)
+(dd A value without a key, bound in header order:
+@@@code @cite(Weil, 1952) code@@@. Cannot hold a comma. dd)
 
-@dt DataValue dt@
-@dd The six-kind value union — string, number, boolean, null, record,
-collection — shared by defs, captures, and @code load code@. dd@
+(dt Literal parameter dt)
+(dd A header parameter marked @@@code literal code@@@ — its value is used
+exactly as written. @@@code href code@@@ and @@@code src code@@@ are literal. dd)
 
-@dt Access path dt@
-@dd A dotted lookup @@@code @a.b.c code@@@ (AST @code AccessPath code@) with
-fuzzy key matching; numeric indexing currently renders unresolved. dd@
+(dt Placeholder dt)
+(dd @@@code ::name:: code@@@ (AST @@@code interpolation code@@@) — where a
+parameter's value goes in a definition body. dd)
 
-@dt Condition dt@
-@dd The test in @@@code (if …) code@@@: existence (a path) or a comparison
-(@code is code@ / @code equals code@). dd@
+(dt Body slot dt)
+(dd @@@code ::body:: code@@@ (AST @@@code bodySlot code@@@) — where a use's body
+goes. A definition without one takes no body. dd)
 
-@dt Iteration dt@
-@dd @@@code (each @collection as item) … (end) code@@@ (AST
-@code eachStatement code@); the element is referenced with @@@code @item code@@@. dd@
+(dt paramsSource dt)
+(dd How a use's parameters were written: @@@code parens code@@@ or
+@@@code none code@@@. dd)
+
+(dt argsRaw dt)
+(dd The text inside a use's @@@code (…) code@@@, kept so the expander can split
+it against the definition's declared parameters. dd)
 dl@
 
-@h2 Templating and holes h2@
+(h2 Data h2)
 
 @dl
-@dt Capture dt@
-@dd A named hole a def declares (@@@code #name ||a, b|| code@@@), filled by the
-caller's params and referenced with @@@code ::a:: code@@@. dd@
+(dt Record dt)
+(dd @@@code { key: value } code@@@ (AST @@@code record code@@@); a value runs to
+the next @@@code key: code@@@. dd)
 
-@dt Interpolation dt@
-@dd @@@code ::name:: code@@@ (AST @code interpolation code@), the substitution
-point for a capture. Distinct from the raw hole. dd@
+(dt Form-fill record dt)
+(dd A value-block definition whose lines are all @@@code key: value code@@@. dd)
 
-@dt Raw-body interpolation dt@
-@dd @@@code {{path}} code@@@ — an expand-time hole valid only inside
-@@@code @@ code@@@ raw bodies; supports dotted access; frozen
-@@@code @@@ code@@@ disables it. dd@
+(dt Collection dt)
+(dd @@@code [ a, b ] code@@@ (AST @@@code collection code@@@). dd)
 
-@dt Body slot dt@
-@dd @@@code ... code@@@ (AST @code bodySlot code@), the placeholder in a block
-def where the invocation's body is inserted. dd@
+(dt DataValue dt)
+(dd String, number, boolean, null, record or collection — shared by data
+definitions, parameters and @@@code @load code@@@. dd)
+
+(dt Access path dt)
+(dd @@@code @a.b.0 code@@@ (AST @@@code AccessPath code@@@); keys match loosely,
+numbers index from 0. dd)
+
+(dt Loop position dt)
+(dd @@@code @item.index code@@@, @@@code @item.count code@@@,
+@@@code @item.last code@@@ inside @@@code (each … as item) code@@@. dd)
+
+(dt Condition dt)
+(dd The test in @@@code (if …) code@@@: a truthy path, or
+@@@code @path is value code@@@. dd)
 dl@
 
-@h2 Raw and reference h2@
+(h2 Raw, files, scripts h2)
 
 @dl
-@dt Raw node dt@
-@dd @@@code @@name … name@@ code@@@ (@code raw code@): body is one verbatim Text
-node, re-interpolated only for @@@code {{…}} code@@@. dd@
+(dt Raw node dt)
+(dd @@@code @@name … name@@ code@@@ — a verbatim body; @@@code {{path}} code@@@
+holes still fill. dd)
 
-@dt Frozen node dt@
-@dd @@@code @@@name … name@@@ code@@@ (@code raw + frozen code@): even
-@@@code {{…}} code@@@ passes through untouched. dd@
+(dt Frozen node dt)
+(dd @@@code @@@name … name@@@ code@@@ — verbatim, nothing fills. dd)
 
-@dt Reference directive dt@
-@dd @@@code reference "path" code@@@ — pulls definitions from another file into
-the current one. dd@
+(dt Reference dt)
+(dd @@@code reference ./file.wit code@@@ (AST @@@code reference code@@@) — pull
+in another file's definitions and entries. dd)
 
-@dt Script dt@
-@dd A @@@code <% … %> code@@@ block or call; effects run at expand, output is
-omitted; @code lh code@ is the data bridge. dd@
+(dt Script dt)
+(dd @@@code <% … %> code@@@ or @@@code @scriptCall(fn, …) code@@@ — JavaScript run
+at expand time; inline, the value is inserted. @@@code lh code@@@ is the bridge
+to the document's data. dd)
 
-@dt load dt@
-@dd The external-data directive @@@code @load … load@ code@@@; rewritten into a
-data def by the load pass before resolve. dd@
+(dt load dt)
+(dd @@@code @load alias load@ code@@@ — external data, turned into a data
+definition before resolve. dd)
 
-@dt DataLoader / DataSource dt@
-@dd The host-supplied seam @code load code@ calls — a function or a plain
-@@@code { alias: value } code@@@ dictionary. dd@
+(dt DataLoader / DataSource dt)
+(dd The host function, or plain @@@code { alias: value } code@@@ object, that
+@@@code @load code@@@ reads from. dd)
+
+(dt Stray marker dt)
+(dd A structural character no open construct can use; it is turned back into
+prose (@@@code parser-stray.ts code@@@). dd)
 dl@
 
-@h2 Rendering and pipeline h2@
+(h2 Pipeline h2)
 
 @dl
-@dt Inline-context element dt@
-@dd A core element that strips a single leading paragraph from its body
-(@code flattenIfInline code@). dd@
+(dt Stages dt)
+(dd lex → parse → load → resolve → expand → render. dd)
 
-@dt Void element dt@
-@dd A core element with no body or close — @code br code@, @code hr code@,
-@code img code@. dd@
+(dt Closeless scan dt)
+(dd Before parsing, the definitions in every referenced file are scanned for
+names without @@@code ::body:: code@@@ (@@@code scanCloseless code@@@). dd)
 
-@dt Unresolved fallback dt@
-@dd The @@@code <span class="wit-unresolved"> code@@@ a renderer emits for a
-name or capture that bound to nothing. dd@
+(dt Unresolved marker dt)
+(dd @@@code <span class="wit-unresolved"> code@@@ for a missing field. dd)
 
-@dt Pipeline stages dt@
-@dd @code lex → parse → resolve → expand → render code@; the @code load code@
-pass sits between parse and resolve. dd@
-
-@dt Output pathways dt@
-@dd The three HTML shapes: @code --fragment code@ (bare article),
-@code --raw code@ (reset-only page), default (styled document). dd@
+(dt Output modes dt)
+(dd @@@code --fragment code@@@ (the article only), @@@code --raw code@@@
+(reset-only page), default (styled page). dd)
 dl@
 
-@h2 Build a glossary from data h2@
+(h2 Build a glossary from data h2)
 
-Define terms @strong once strong@ as data, then render the list from that source.
-Model the glossary as a collection of records and iterate it into a
-@code <dl> code@:
+Keep the terms as a collection of records and loop them into a
+@@@code dl code@@@:
 
 @@@pre
 #glossary: [
-  { term - Attention, gloss - A moral faculty of focus. },
-  { term - Fresnel, gloss - A stepped lens for lighthouses. }
-]
+  { term: Attention, gloss: A moral faculty of focus. }
+  { term: Fresnel, gloss: A stepped lens for lighthouses. }
+] !!
 
 @dl
-(each @glossary as g) @dt @g.term dt@ @dd @g.gloss dd@ (end)
+(each @glossary as g)
+(dt @g.term dt)
+(dd @g.gloss dd)
+(end)
 dl@
 pre@@@
 
-Read each field with data access — @@@code @g.term code@@@ — not a capture hole.
-Edit the data and every view that reads it updates.
+Edit the data and every view that reads it changes.
 
-@h2 Cross-references and a shared bibliography h2@
+(h2 Cross-references h2)
 
-Give each referenced thing a unique @code id code@ field and read it wherever you
-cite it. Keep the citation call shape uniform so every reference reads the same
-way. For a bibliography that assembles across chapter files, combine data with
-@a(href: /docs/guides/additive-partials/) additive partials a@: each chapter
-contributes with @@@code +#bibliography code@@@ and the master renders the merged
-node.
+Give each thing an @@@code id code@@@ field and link to it with
+@@@code (a(href: #fig-lamp) … a) code@@@. For a bibliography that collects across
+chapter files, each chapter adds @@@code +#sources: … !! code@@@ entries and the
+main file loops @@@code @sources code@@@ — see
+(a(href: /docs/guides/additive-partials/) additive partials a).
 
-@h2 What is not built in h2@
+@@@pre
+#figs: [ { id: fig-lamp, caption: The lamp } ] !!
 
-@strong Automatic numbering strong@ ("Figure 3") and @strong back-links strong@
-("see above") are @em not em@ core features. Either carry the numbers in your
-data, or compute them in a @@@code <% %> code@@@ script (see
-@a(href: /docs/guides/derived-content/) Derived content a@). The core language
-gives the single source of truth and the views; numbering is a renderer or
-script concern.
+(each @figs as f)
+@figure(id: @f.id)
+(figcaption @f.caption figcaption)
+figure@
+(end)
 
-@h2 Common mistakes h2@
+See (a(href: #fig-lamp) the lamp a).
+pre@@@
 
-@ul
-@li Mixing @@@code ::term:: code@@@ and @@@code @g.term code@@@ for the same read
-— use data access @@@code @g.term code@@@ outside a definition body. li@
-@li Assuming numbering and back-links are automatic — they are not. li@
-ul@
+Numbering ("Figure 3") and back-links are not automatic: carry numbers in the
+data, use loop positions, or compute them in a script (see
+(a(href: /docs/guides/derived-content/) derived content a)).
 
-@h2 See also h2@
+(h2 See also h2)
 
-@a(href: /docs/reference/syntax/) Syntax a@ ·
-@a(href: /docs/reference/core-vocabulary/) Core vocabulary a@ ·
-@a(href: /docs/reference/data-model/) Data model a@ ·
-@a(href: /docs/reference/cheatsheet/) Cheatsheet a@ ·
-@a(href: /docs/guides/self-organising/) Self-organising documents a@ ·
-@a(href: /docs/guides/iteration/) Iteration a@.
+(a(href: /docs/reference/syntax/) Syntax a) ·
+(a(href: /docs/reference/core-vocabulary/) Core vocabulary a) ·
+(a(href: /docs/reference/data-model/) Data model a) ·
+(a(href: /docs/reference/cheatsheet/) Cheatsheet a) ·
+(a(href: /docs/guides/iteration/) Iteration a).

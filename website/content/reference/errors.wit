@@ -1,71 +1,123 @@
-@h1 Error codes h1@
+(h1 Error codes h1)
 
-Every stable diagnostic Wit can raise: 12 parser codes plus 14 runtime codes,
-and the one non-coded @code wit build code@ message. Paste a code here to find
-its cause and fix.
+Every code Wit 0.3 raises, the smallest source that triggers it, and the fix.
+Each trigger below was built and gives the code shown.
 
-@aside(class: note)
-@strong Format everywhere: strong@ @@@code file:line:col: E_CODE: message code@@@.
-@strong Exit codes: strong@ @code 0 code@ ok · @code 1 code@ stage or IO error ·
-@code 2 code@ usage error. @strong Class hierarchy: strong@ @code WitError code@
-(parser); @code RuntimeError code@ → @code ResolverError code@ /
-@code ExpanderError code@ (runtime).
+(aside(class: note) 💡 Diagnostics read @@@code file:line:col: E_CODE: message code@@@,
+naming the file the error is in — a referenced chapter, not always the file you
+built. Exit codes: (code 0 code) ok, (code 1 code) an error, (code 2 code) bad
+usage. Parser errors are (code WitError code); runtime errors are
+(code ResolverError code) or (code ExpanderError code), both
+(code RuntimeError code). aside)
 
-aside@
+(h2 Unclosed and mismatched h2)
 
-@h2 Parser codes — 12 h2@
+@table
+@thead
+@tr (th Code th) (th Trigger th) (th Fix th) tr@
+thead@
+@tbody
+@tr (td (code E_UNCLOSED_NODE code) td) (td @@@code @section code@@@ on its own line, never closed td) (td add @@@code section@ code@@@ td) tr@
+@tr (td (code E_MISMATCHED_CLOSE code) td) (td @@@code @section code@@@ … @@@code aside@ code@@@ td) (td make the close name match the open td) tr@
+@tr (td (code E_UNCLOSED_PAREN code) td) (td @@@code @img(src: a.png, code@@@ then a blank line td) (td close the params before the blank line td) tr@
+@tr (td (code E_UNCLOSED_STATEMENT code) td) (td @@@code (if @x) code@@@ with no @@@code (end) code@@@ td) (td add @@@code (end) code@@@ td) tr@
+@tr (td (code E_UNCLOSED_COMMENT code) td) (td @@@code Text ~~ never closed code@@@ td) (td add @@@code ~~/ code@@@ td) tr@
+@tr (td (code E_UNCLOSED_COLLECTION code) td) (td @@@code #x: [ [ a, b ] !! code@@@ td) (td balance the brackets td) tr@
+@tr (td (code E_UNTERMINATED_STRING code) td) (td @@@code #x: { a: "open } !! code@@@ td) (td close the quote td) tr@
+@tr (td (code E_UNCLOSED_SCRIPT code) td) (td @@@code <% a = 1 code@@@ td) (td add @@@code %> code@@@ td) tr@
+@tr (td (code E_UNCLOSED_RAW_NODE code) td) (td @@@code @@pre hi code@@@ with no @@@code pre@@ code@@@ td) (td add the matching raw close td) tr@
+tbody@
+table@
 
-Raised during lex and parse, before any name is resolved. Source:
-@code packages/parser/src/errors.ts code@.
+(h2 Removed 0.2 syntax h2)
 
-@table(rows: [[Code, Cause, Fix], [E_UNCLOSED_NODE, a block opener with no matching close, add the close or use a self-closing form], [E_UNCLOSED_COMMENT, a block comment never terminated, close the comment], [E_UNCLOSED_DEFINITION, a def with no close or double-bang, add the close or the double-bang], [E_UNCLOSED_PAREN, a parens call not closed on its own line, close the paren on the same line], [E_MISMATCHED_CLOSE, close name differs from open name, make the close name match the open], [E_MALFORMED_RECORD, a bad record literal, use the hyphen delimiter in data-defs], [E_UNCLOSED_COLLECTION, a collection never closed, add the closing bracket], [E_UNCLOSED_SCRIPT, a script with no percent-close, close the script], [E_UNCLOSED_RAW_NODE, a raw node with no double-at close, add the matching close], [E_UNCLOSED_STATEMENT, an (if …) or (each …) with no (end), add the (end)], [E_MALFORMED_STATEMENT, a statement header that is not (if @path …) or (each @path as name), name a data path as the subject], [E_MIXED_PARAM_SOURCE, opened one param form then added another, the form you open with is the form that closes], [E_MALFORMED_FORM_FIELD, a malformed form-fill field line, fix the key colon value shape], [E_UNTERMINATED_STRING, a quoted string not closed, add the closing quote]], caption: Parser codes) table@
+Run @@@code wit migrate <file> -w code@@@ to rewrite all of these; see
+(a(href: /docs/reference/syntax/) Removed in 0.3 a).
 
-@h2 Runtime codes — 14 h2@
+@table
+@thead
+@tr (th Code th) (th Trigger th) (th Fix th) tr@
+thead@
+@tbody
+@tr (td (code E_PIPE_SYNTAX_REMOVED code) td) (td @@@code @cite |author Weil| code@@@, @@@code #cite ||author|| code@@@ td) (td @@@code @cite(author: Weil) code@@@, @@@code #cite(author) code@@@ td) tr@
+@tr (td (code E_REMOVED_SYNTAX code) td) (td @@@code @img { src: a.png } code@@@, @@@code @aside(class note) code@@@ td) (td @@@code @img(src: a.png) code@@@, @@@code @aside(class: note) code@@@ td) tr@
+@tr (td (code E_MALFORMED_RECORD code) td) (td @@@code #x: { location - Bag End } !! code@@@ td) (td @@@code { location: Bag End } code@@@ td) tr@
+@tr (td (code E_MALFORMED_STATEMENT code) td) (td @@@code (if @p.s equals d) code@@@ td) (td @@@code (if @p.s is d) code@@@; a statement is @@@code (if @path …) code@@@ or @@@code (each @path as name) code@@@ td) tr@
+tbody@
+table@
 
-Raised during resolve and expand. Source:
-@code packages/runtime/src/errors.ts code@.
+(h2 Definitions and parameters h2)
 
-@table(rows: [[Code, Cause, Fix], [E_UNRESOLVED_REFERENCE, a name binds to no definition, define it or fix the spelling], [E_CIRCULAR_REFERENCE, a reference or def cycle, break the cycle], [E_MISSING_REFERENCE_FILE, a reference path does not exist, correct the path], [E_MISSING_FIELD, dotted access to an absent field, check the field name — access is fuzzy], [E_PARTIAL_SHAPE_MISMATCH, an additive partial conflicts with the base, match the base shape], [E_TYPE_MISMATCH, a value-type mismatch in a comparison or use, compare like with like], [E_DUPLICATE_DEFINITION, two non-additive defs share a name, rename or make it additive], [E_EXPANSION_DEPTH_LIMIT, expansion recursion cap hit, remove the runaway self-reference], [E_NOT_ITERABLE, each over a non-collection, iterate a collection def], [E_AMBIGUOUS_RECORD_KEY, a fuzzy key match tie, disambiguate the key], [E_SCRIPT_ERROR, a script threw, fix the script body], [E_MISSING_RECORD_FIELD, a record-arg omits a required capture, supply the missing field], [E_EXTRA_RECORD_FIELD, a record-arg supplies an unexpected field, drop the extra field], [E_LOAD_FAILED, load has no alias or exec is disabled or the program errored, configure the source and pass --allow-exec]], caption: Runtime codes) table@
+Triggers below assume @@@code #cite(author, year): ::author:: (::year::) !! code@@@.
 
-@h2 Non-coded message h2@
+@table
+@thead
+@tr (th Code th) (th Trigger th) (th Fix th) tr@
+thead@
+@tbody
+@tr (td (code E_MISSING_PARAM code) td) (td @@@code @cite(author: Weil) code@@@ td) (td pass every header parameter td) tr@
+@tr (td (code E_UNKNOWN_PARAM code) td) (td @@@code @cite(Weil, 1952, place: Paris) code@@@ td) (td use a declared name, or add it to the header td) tr@
+@tr (td (code E_TOO_MANY_ARGUMENTS code) td) (td @@@code @cite(Weil, S., 1952) code@@@ td) (td a value with a comma goes by name: @@@code @cite(author: Weil, S., year: 1952) code@@@ td) tr@
+@tr (td (code E_POSITIONAL_WITHOUT_HEADER code) td) (td @@@code @cite(Weil, 1952) code@@@ when the definition is @@@code #cite: … !! code@@@ td) (td declare a header @@@code #cite(author, year) code@@@, or pass by name td) tr@
+@tr (td (code E_BODY_WITHOUT_SLOT code) td) (td @@@code @sig With thanks. sig@ code@@@ when @@@code #sig code@@@ has no @@@code ::body:: code@@@ td) (td drop the close and the body, or add @@@code ::body:: code@@@ td) tr@
+@tr (td (code E_RESERVED_PARAM code) td) (td @@@code #card(body) code@@@ td) (td rename it; @@@code ::body:: code@@@ is the body slot td) tr@
+@tr (td (code E_MALFORMED_HEADER code) td) (td @@@code #card(a b) code@@@ td) (td a header entry is @@@code name code@@@ or @@@code literal name code@@@ td) tr@
+@tr (td (code E_CONDITIONAL_DEFINITION code) td) (td @@@code #s: DRAFT !! code@@@ inside @@@code (if @p) code@@@ … @@@code (end) code@@@ td) (td move the definition out; put the condition inside it td) tr@
+@tr (td (code E_DUPLICATE_DEFINITION code) td) (td @@@code #x: 1 !! code@@@ then @@@code #x: 2 !! code@@@ td) (td rename one, or make it an entry with @@@code +#x code@@@ td) tr@
+@tr (td (code E_PARTIAL_SHAPE_MISMATCH code) td) (td @@@code #b: one !! code@@@ then @@@code +#b(who): ::who:: !! code@@@ td) (td give every entry the same shape and parameters td) tr@
+@tr (td (code E_MALFORMED_FORM_FIELD code) td) (td a non-@@@code key: value code@@@ line in @@@code #w: code@@@ … @@@code !! code@@@ whose other lines are fields td) (td make every line a field, or write a record @@@code { … } code@@@ td) tr@
+tbody@
+table@
 
-@code E_UNKNOWN_OUTPUT_FORMAT code@ — a @code wit build code@ message (not a
-@code WitError code@) when the @code -o code@ extension is unrecognised and no
-@code --format code@ is given. Exit 1.
+(h2 Data, references, runtime h2)
 
-@h2 Verified repros h2@
+@table
+@thead
+@tr (th Code th) (th Trigger th) (th Fix th) tr@
+thead@
+@tbody
+@tr (td (code E_UNRESOLVED_REFERENCE code) td) (td @@@code See @nothing here. code@@@ td) (td define it, fix the spelling, or escape it: @@@code \@nothing code@@@ td) tr@
+@tr (td (code E_RESERVED_FIELD code) td) (td @@@code #a: [ { first: S, last: W } ] !! code@@@ td) (td rename the field; @@@code index code@@@, @@@code count code@@@ and @@@code last code@@@ are loop positions td) tr@
+@tr (td (code E_NOT_ITERABLE code) td) (td @@@code (each @x as i) code@@@ where @@@code @x code@@@ is a record td) (td loop over a collection td) tr@
+@tr (td (code E_AMBIGUOUS_RECORD_KEY code) td) (td @@@code { first name: A, first_name: B } code@@@, then @@@code @r.firstName code@@@ td) (td keys match loosely — keep them distinct td) tr@
+@tr (td (code E_MISSING_REFERENCE_FILE code) td) (td @@@code reference ./nope.wit code@@@ td) (td fix the path; it is relative to the referencing file td) tr@
+@tr (td (code E_CIRCULAR_REFERENCE code) td) (td @@@code a.wit code@@@ references @@@code b.wit code@@@, which references @@@code a.wit code@@@ td) (td move shared definitions into a third file td) tr@
+@tr (td (code E_EXPANSION_DEPTH_LIMIT code) td) (td @@@code #a: @a !! code@@@ then @@@code @a code@@@ td) (td remove the self-reference (limit 256) td) tr@
+@tr (td (code E_SCRIPT_ERROR code) td) (td @@@code <% throw new Error("boom") %> code@@@ td) (td fix the script; the message is the JavaScript error td) tr@
+@tr (td (code E_LOAD_FAILED code) td) (td @@@code @load nothing load@ code@@@ with no source for @@@code nothing code@@@ td) (td add the alias to @@@code wit.sources.json code@@@ and pass @@@code --allow-exec code@@@ td) tr@
+tbody@
+table@
 
-Each snippet below produced exactly the diagnostic shown.
+(h2 Declared, not raised h2)
+
+@@@code E_UNCLOSED_DEFINITION code@@@, @@@code E_MISSING_FIELD code@@@ and
+@@@code E_TYPE_MISMATCH code@@@ exist in the code tables but the current build
+does not raise them. A missing field renders
+@@@code <span class="wit-unresolved">@x.field</span> code@@@; a definition missing
+its @@@code name# code@@@ ends at the next blank line (see
+(a(href: /docs/reference/limitations/) limitations a)).
+
+@@@code E_UNKNOWN_OUTPUT_FORMAT code@@@ is a (code wit build code) message, not a
+code: an @@@code -o code@@@ extension it cannot map, with no
+@@@code --format code@@@. Exit 1.
+
+(h2 Example h2)
 
 @@@pre
-@blockquote
-hi
-                 → E_UNCLOSED_NODE: unclosed @blockquote
+#cite(author, year)
+::author:: (::year::)
+cite#
 
-@blockquote
-hi
-quote@           → E_MISMATCHED_CLOSE: expected blockquote@ but got quote@
-
-@@pre
-hi
-                 → E_UNCLOSED_RAW_NODE: unclosed @@pre (expected pre@@)
-
-<% a = 1         → E_UNCLOSED_SCRIPT: unclosed <% script block
-
-@undefined       → E_UNRESOLVED_REFERENCE: Unresolved reference @undefined
-
-#x: 1
-#x: 2
-@x               → E_DUPLICATE_DEFINITION: Duplicate definition #x
+@cite(Weil, S., 1952)
 pre@@@
 
-The greedy-bind trap (a pipes form before a later block use of the same node)
-surfaces as @code E_UNCLOSED_NODE code@ — see
-@a(href: /docs/guides/gotchas/) gotchas a@.
+@@@pre
+doc.wit:5:1: E_TOO_MANY_ARGUMENTS: @cite takes 2 positional values, got 3 — a value with a comma must be passed by name
+pre@@@
 
-@h2 See also h2@
+(h2 See also h2)
 
-@a(href: /docs/reference/syntax/) Syntax a@ ·
-@a(href: /docs/guides/gotchas/) Gotchas a@ ·
-@a(href: /docs/reference/cli/) CLI a@ ·
-@a(href: /docs/reference/config/) Config a@.
+(a(href: /docs/reference/syntax/) Syntax a) ·
+(a(href: /docs/guides/gotchas/) Gotchas a) ·
+(a(href: /docs/reference/cli/) CLI a) ·
+(a(href: /docs/reference/limitations/) Limitations a).
