@@ -597,6 +597,35 @@ section)
 <section><p>The beam swept the harbour.</p></section>
 ```
 
+A `(name` alone on its line closes at a `name)` alone on a later line, so the
+body can run over several paragraphs.
+
+```wit
+(section
+The beam swept the harbour.
+
+The keeper slept.
+section)
+```
+
+```html expected
+<section><p>The beam swept the harbour.</p><p>The keeper slept.</p></section>
+```
+
+Across a blank line, both ends must stand alone; otherwise it is prose.
+
+```wit
+(section
+The beam swept the harbour.
+
+The keeper slept, section) and woke.
+```
+
+```html expected
+<p>(section
+The beam swept the harbour.</p><p>The keeper slept, section) and woke.</p>
+```
+
 It opens only when a known node name and a space, line break or its params
 follow `(`, and the matching `name)` closes it in the same paragraph. Other
 parentheses are prose.

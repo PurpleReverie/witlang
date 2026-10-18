@@ -12,6 +12,7 @@
 // segments (`.0` valid).
 
 import { isAsciiLetter, isHandleChar } from './char.js';
+import { closesParenForm, openName, parenFormAt } from './lexer-paren.js';
 import { lexParamState } from './lexer-params.js';
 import { findArgsEnd, isGluedStatement, lexParenArgs } from './lexer-args.js';
 import {
@@ -40,8 +41,8 @@ import type {
 
 export function tryNodeOpen(state: LexState, buf: RunBuf): boolean {
   const { src, cur } = state;
-  const paren = src.charAt(cur.offset) === '(';
-  if (paren ? !parenFormOpens(state) : src.charAt(cur.offset) !== '@') return false;
+  const paren = src.charAt(cur.offset) === '(' ? parenFormAt(state) : null;
+  if (paren === null && src.charAt(cur.offset) !== '@') return false;
   if (!isAsciiLetter(src.charAt(cur.offset + 1))) return false;
   // Peek-ahead: the char immediately after the full @-construct tells
   // us inline-form (prose follows) vs block-form (newline ⇒ body).
@@ -55,7 +56,7 @@ export function tryNodeOpen(state: LexState, buf: RunBuf): boolean {
   if (inline && bufHasAnyContent(buf)) flushTextRunBeforeInline(state, buf);
   else flushTextRun(state, buf);
   emitNodeOpen(state);
-  if (paren) (state.tokens[state.tokens.length - 1] as NodeOpen).parenForm = true;
+  if (paren !== null) (state.tokens[state.tokens.length - 1] as NodeOpen).parenForm = paren;
   consumeAccessPath(state);
   tryAttachParens(state);
   tryAttachRecordArg(state);
@@ -237,56 +238,6 @@ function gluedOpenFollows(state: LexState, at: number): boolean {
   const name = openName(state.src, at);
   if (name === '' || !isAsciiLetter(name.charAt(0))) return false;
   return state.known.has(name) && state.src.charAt(at + 1 + name.length) !== '.';
-}
-
-// ---------------------------------------------------------------------------
-// Parenthesis form `(name … name)` — `@name … name@` for a known node.
-// ---------------------------------------------------------------------------
-
-const STATEMENT_WORDS = new Set(['if', 'each', 'else', 'end']);
-
-// `(name` opens when: not glued to a word, `name` is a known node, a space,
-// line break or its `(params)` follows, and `name)` closes it in the same paragraph.
-// Anything else — `(see figure 2)`, `(a) first`, `(a few notes)` — is prose.
-function parenFormOpens(state: LexState): boolean {
-  const { src, cur } = state;
-  // Glued to a word or `@x` it is a call's params; after `)` it may follow
-  // a statement or another use: `(each @xs as x)(em @x em)(end)`.
-  if (cur.offset > state.paragraphStart && /[\w@\]]/.test(src.charAt(cur.offset - 1))) return false;
-  const name = openName(src, cur.offset);
-  if (name === '' || STATEMENT_WORDS.has(name) || !state.known.has(name)) return false;
-  const after = src.charAt(cur.offset + 1 + name.length);
-  if (after !== ' ' && after !== '\t' && after !== '\n' && after !== '(') return false;
-  return closeInParagraph(src, cur.offset + 1 + name.length, name);
-}
-
-function closeInParagraph(src: string, from: number, name: string): boolean {
-  const blank = /\n[ \t]*\n/g;
-  blank.lastIndex = from;
-  const end = blank.exec(src)?.index ?? src.length;
-  const close = new RegExp(`(^|[^A-Za-z0-9_-])${name.replace(/-/g, '\\-')}\\)`);
-  return close.test(src.slice(from, end));
-}
-
-// `name)` closes only an open `(name` of this paragraph.
-function closesParenForm(state: LexState, name: string): boolean {
-  let depth = 0;
-  for (let k = state.tokens.length - 1; k >= 0; k -= 1) {
-    const t = state.tokens[k]!;
-    if (t.kind === 'paragraphBreak') return false;
-    if (t.kind === 'nodeClose' && t.name === name) depth += 1;
-    if (t.kind === 'nodeOpen' && t.name === name && t.parenForm === true) {
-      if (depth === 0) return true;
-      depth -= 1;
-    }
-  }
-  return false;
-}
-
-function openName(src: string, atOffset: number): string {
-  let i = atOffset + 1;
-  while (isHandleChar(src.charAt(i))) i += 1;
-  return src.slice(atOffset + 1, i);
 }
 
 // True when a `name@` close appears later in the source.
