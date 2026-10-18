@@ -23,7 +23,6 @@ spec.md › Conditionals #2                                # conditions on scala
 spec.md › Conditionals #4                                # equals removed
 spec.md › Iteration #1                                   # inline loops + @a.last (B7)
 spec.md › Iteration #2                                   # @a.index / @a.count
-spec.md › Iteration #3                                   # glued statement after a reference
 spec.md › Scripting #1                                   # scripts inside node bodies (B14)
 spec.md › Tables #2                                      # record values in params (B4)
 spec.md › Removed syntax #1                              # E_PIPE_SYNTAX_REMOVED
