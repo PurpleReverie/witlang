@@ -6,7 +6,7 @@
 import * as fs from 'node:fs';
 import type { CliIo } from './bin.js';
 import { compile, formatStageError, formatWarnings, type DataOptions } from './pipeline.js';
-import { templateList, templateName, withTemplate } from './template.js';
+import { TEMPLATE_USAGE, templateName, withTemplate } from './template.js';
 
 interface CheckArgs extends DataOptions {
   files: string[];
@@ -46,7 +46,7 @@ function parseArgs(args: readonly string[], io: CliIo): CheckArgs | null {
 
 function setTemplate(out: CheckArgs, value: string | undefined, io: CliIo): boolean {
   const name = templateName(value);
-  if (name === null) return usage(io, `--template takes one of ${templateList()}`) ?? false;
+  if (name === null) return usage(io, TEMPLATE_USAGE) ?? false;
   out.template = name;
   return true;
 }

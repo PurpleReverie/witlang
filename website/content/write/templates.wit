@@ -97,13 +97,21 @@ pre@@@
 
 (h2 Your own template h2)
 
-A template is a Wit file of definitions plus a top-level @@@code @@style code@@@. Put it
-in a folder with its fonts and images, and reference the folder — it stands for
-its (code main.wit code):
+A template is a Wit file of definitions plus a top-level @@@code @@style code@@@,
+or a folder with a (code main.wit code) and its fonts and images. Put it in
+(code .wit/templates/ code) at the top of your project (or in
+(code ~/.wit/templates/ code) for all your documents) and reference it by name:
 
 @@@pre
-reference ./templates/acme
+my-thesis/
+  .wit/templates/acme/main.wit
+  chapters/one.wit          ~ reference wit/acme
 pre@@@
 
-Start from a bundled one: (code reference wit/document code) inside your template gives you
-all the pieces to restyle.
+(code wit/<name> code) looks in the nearest (code .wit/templates code) above the
+document, then (code ~/.wit/templates code), then each folder in
+(code WIT_TEMPLATES_PATH code), then the bundled ones — so a project template
+named (code paper code) replaces the bundled one.
+
+Start from a bundled one: (code reference wit/document code) inside your template
+gives you all the pieces to restyle.

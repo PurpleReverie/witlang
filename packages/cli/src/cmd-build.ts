@@ -17,7 +17,7 @@ import { renderHtml, rawThemeCss, type RenderHtmlOptions } from '@witlang/render
 import { renderMarkdown } from '@witlang/render-markdown';
 import { compile, formatStageError, formatWarnings } from './pipeline.js';
 import { PAPER_NAMES, paperSize, withPaper } from './paper.js';
-import { templateList, templateName, withTemplate } from './template.js';
+import { TEMPLATE_USAGE, templateName, withTemplate } from './template.js';
 import type { CliIo } from './bin.js';
 
 export type OutputFormat = 'html' | 'md' | 'pdf';
@@ -32,7 +32,7 @@ export interface BuildArgs {
   envPath: string | undefined;
   allowExec: boolean;
   paper?: string; // a CSS page size (`A4`), from --paper
-  template?: string; // a bundled template, from --template
+  template?: string; // a template name, from --template
 }
 
 export function runBuild(args: readonly string[], io: CliIo): number {
@@ -127,7 +127,7 @@ function applyArg(args: readonly string[], i: number, raw: RawArgs, io: CliIo): 
   }
   if (a === '--template') {
     const name = templateName(args[i + 1]);
-    if (name === null) { io.stderr(`wit build: --template takes one of ${templateList()}\n`); return null; }
+    if (name === null) { io.stderr(`wit build: ${TEMPLATE_USAGE}\n`); return null; }
     raw.template = name;
     return i + 1;
   }

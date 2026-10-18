@@ -18,7 +18,8 @@ reference ./templates/acme
 reference wit/paper
 ```
 
-A folder stands for its `main.wit`; `wit/<name>` is a bundled template.
+A folder stands for its `main.wit`; `wit/<name>` is a template — the project's
+`.wit/templates/<name>` first, then `~/.wit/templates`, then the bundled ones.
 
 - Definitions from every file of the graph are visible everywhere: a
   chapter may use `(note …)` from the template the root references, or a

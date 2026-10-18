@@ -125,12 +125,25 @@ describe('runBuild', () => {
     expect(cap.out).toContain('<h1 class="wit-chapter">One</h1>');
   });
 
-  it('--template refuses an unknown name and lists the bundled ones', () => {
+  it('--template refuses an unknown name and lists the reachable ones', () => {
     const file = path.join(tmpDir, 'a.wit');
     fs.writeFileSync(file, 'Hi.\n');
     const { io, cap } = mkIo();
-    expect(runBuild([file, '--template', 'nope'], io)).toBe(2);
-    expect(cap.err).toMatch(/--template takes one of .*paper.*thesis/);
+    expect(runBuild([file, '--template', 'nope'], io)).toBe(1);
+    expect(cap.err).toMatch(/No template wit\/nope — available: .*paper.*thesis/);
+    expect(runBuild([file, '--template', '../x'], io)).toBe(2);
+  });
+
+  it('--template finds a project template in .wit/templates', () => {
+    fs.mkdirSync(path.join(tmpDir, '.wit', 'templates', 'acme'), { recursive: true });
+    fs.writeFileSync(path.join(tmpDir, '.wit', 'templates', 'acme', 'main.wit'),
+      '#title\n@h1(class: acme) ::body:: h1@\ntitle#\n');
+    fs.mkdirSync(path.join(tmpDir, 'docs'));
+    const file = path.join(tmpDir, 'docs', 'a.wit');
+    fs.writeFileSync(file, '(title Hi title)\n');
+    const { io, cap } = mkIo();
+    expect(runBuild([file, '--fragment', '--template', 'acme'], io)).toBe(0);
+    expect(cap.out).toContain('<h1 class="acme">Hi</h1>');
   });
 
   it('--raw emits a full document with a reset only, no default theme', () => {

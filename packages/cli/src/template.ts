@@ -1,19 +1,16 @@
-// `--template <name>` — build a manuscript with a bundled template without
+// `--template <name>` — build a manuscript with another template without
 // editing it: the manuscript's own `reference wit/<x>` line is swapped for
 // the named one, or one is added when it has none. Line numbers are kept,
-// so errors still point at the right place.
-
-import { templateNames } from '@witlang/runtime';
+// so errors still point at the right place. An unknown name is reported by
+// the resolver, which lists the templates the document can reach.
 
 const TEMPLATE_LINE = /^([ \t]*reference[ \t]+)wit\/[A-Za-z][\w-]*([ \t]*)$/gm;
 
 export function templateName(value: string | undefined): string | null {
-  return value !== undefined && templateNames().includes(value) ? value : null;
+  return value !== undefined && /^[A-Za-z][\w-]*$/.test(value) ? value : null;
 }
 
-export function templateList(): string {
-  return templateNames().join(', ');
-}
+export const TEMPLATE_USAGE = '--template takes a template name, as in --template thesis';
 
 export function withTemplate(source: string, name: string | undefined): string {
   if (name === undefined) return source;

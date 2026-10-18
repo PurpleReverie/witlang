@@ -64,12 +64,16 @@ title#</pre>
 .wit-doc .wit-title { color: #2b6a4f; }
 style@@</pre>
 <h2>Your own template</h2>
-<p>A template is a Wit file of definitions plus a top-level <code>@@style</code>. Put it
-in a folder with its fonts and images, and reference the folder — it stands for
-its <code>main.wit</code>:</p>
-<pre>reference ./templates/acme</pre>
-<p>Start from a bundled one: <code>reference wit/document</code> inside your template gives you
-all the pieces to restyle.</p>
+<p>A template is a Wit file of definitions plus a top-level <code>@@style</code>,
+or a folder with a <code>main.wit</code> and its fonts and images. Put it in <code>.wit/templates/</code> at the top of your project (or in <code>~/.wit/templates/</code> for all your documents) and reference it by name:</p>
+<pre>my-thesis/
+  .wit/templates/acme/main.wit
+  chapters/one.wit          ~ reference wit/acme</pre>
+<p><code>wit/&lt;name&gt;</code> looks in the nearest <code>.wit/templates</code> above the
+document, then <code>~/.wit/templates</code>, then each folder in <code>WIT_TEMPLATES_PATH</code>, then the bundled ones — so a project template
+named <code>paper</code> replaces the bundled one.</p>
+<p>Start from a bundled one: <code>reference wit/document</code> inside your template
+gives you all the pieces to restyle.</p>
 </article>
 
 === md (exit 0) ===
@@ -164,10 +168,14 @@ style@@
 
 ## Your own template
 
-A template is a Wit file of definitions plus a top-level `@@style`. Put it in a folder with its fonts and images, and reference the folder — it stands for its `main.wit`:
+A template is a Wit file of definitions plus a top-level `@@style`, or a folder with a `main.wit` and its fonts and images. Put it in `.wit/templates/` at the top of your project (or in `~/.wit/templates/` for all your documents) and reference it by name:
 
 ```
-reference ./templates/acme
+my-thesis/
+  .wit/templates/acme/main.wit
+  chapters/one.wit          ~ reference wit/acme
 ```
+
+`wit/<name>` looks in the nearest `.wit/templates` above the document, then `~/.wit/templates`, then each folder in `WIT_TEMPLATES_PATH`, then the bundled ones — so a project template named `paper` replaces the bundled one.
 
 Start from a bundled one: `reference wit/document` inside your template gives you all the pieces to restyle.

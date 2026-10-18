@@ -24,7 +24,7 @@ import { parse } from '@witlang/parser';
 
 import type { ResolvedDocument } from './resolved-ast.js';
 import { ResolverError, RuntimeErrorCode } from './errors.js';
-import { bundledTemplate, folderMain, templateNames } from './template-paths.js';
+import { findTemplate, folderMain, templateName, templateNames } from './template-paths.js';
 
 export type FileReader = (absPath: string) => string;
 
@@ -65,8 +65,8 @@ class MissingFile extends Error {
 // The file's true path, so `./Shared.wit` and `./shared.wit` on a
 // case-insensitive disk are one file, not a spurious duplicate.
 export function computeAbsPath(rootPath: string, refPath: string): string {
-  const bundled = bundledTemplate(refPath);
-  if (bundled !== null) return truePath(bundled);
+  const template = findTemplate(refPath, rootPath);
+  if (template !== null) return truePath(template);
   const path = isAbsolute(refPath) ? refPath : resolvePath(dirname(rootPath), refPath);
   return truePath(folderMain(path));
 }
@@ -167,15 +167,16 @@ function readSource(
     const path = err instanceof MissingFile ? err.path : absPath;
     throw new ResolverError(
       RuntimeErrorCode.E_MISSING_REFERENCE_FILE,
-      missingMessage(directive.path, path),
+      missingMessage(directive, path),
       directive.loc,
     );
   }
 }
 
-function missingMessage(written: string, path: string): string {
-  if (bundledTemplate(written) === null) return `Referenced file not found: ${path}`;
-  return `No bundled template ${written} — available: ${templateNames().join(', ')}`;
+function missingMessage(directive: ReferenceDirective, path: string): string {
+  if (templateName(directive.path) === null) return `Referenced file not found: ${path}`;
+  const names = templateNames(directive.loc.file ?? path).join(', ');
+  return `No template ${directive.path} — available: ${names}`;
 }
 
 function mergeInto(
