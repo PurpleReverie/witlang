@@ -92,23 +92,25 @@ function completeCaptures(
   }));
 }
 
+// The definition in this file whose span holds the cursor (innermost when
+// nested). It used to take the nearest definition above the cursor from
+// any file, offering another definition's captures.
 function findEnclosingNodeDef(
   state: DocumentState,
   line: number,
-  col: number,
+  _col: number,
 ): { captures: string[] } | null {
-  if (!state.resolved) return null;
-  // Naive: pick any NodeDef whose loc.line <= line and stretches past it
-  // by inspecting body locs. Cheap and good enough for v1.
+  const defs = (state.parsed?.children ?? []).filter((b) => b.kind === 'nodeDef');
   let best: { captures: string[]; line: number } | null = null;
-  for (const def of state.resolved.definitions.values()) {
-    if (def.loc.line > line) continue;
-    if (best === null || def.loc.line > best.line) {
-      best = { captures: def.captures, line: def.loc.line };
-    }
+  for (const def of defs) {
+    if (def.loc.line > line || lastLine(state.source, def.loc) < line) continue;
+    if (best === null || def.loc.line > best.line) best = { captures: def.captures, line: def.loc.line };
   }
-  void col;
   return best ? { captures: best.captures } : null;
+}
+
+function lastLine(source: string, loc: { offset: number; length: number }): number {
+  return source.slice(0, loc.offset + loc.length).split('\n').length;
 }
 
 function completeAccessFields(

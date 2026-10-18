@@ -58,3 +58,16 @@ describe('buildCompletion — outside trigger', () => {
     expect(buildCompletion(state, 1, 5)).toEqual([]);
   });
 });
+
+describe('buildCompletion — :: inside a definition', () => {
+  it('offers only the enclosing definition\'s captures', () => {
+    const src = '#a(x)\n[::x::]\na#\n\n#b(y)\nHi ::\nb#\n';
+    const state = stateFromSource(src);
+    expect(buildCompletion(state, 6, 6).map((i) => i.label)).toEqual(['y']);
+  });
+
+  it('offers nothing outside any definition', () => {
+    const src = '#a(x)\n[::x::]\na#\n\nText ::\n';
+    expect(buildCompletion(stateFromSource(src), 5, 8)).toEqual([]);
+  });
+});
