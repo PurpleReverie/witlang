@@ -1,1 +1,1 @@
-@thing mode:a name:Tauraj some text thing@
+@thing(mode: a, name: Tauraj) some text thing@

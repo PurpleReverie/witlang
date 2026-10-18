@@ -21,8 +21,9 @@
         "shape": "single-line"
       },
       {
+        "argsRaw": "name: world",
         "body": null,
-        "closeStyle": "parens",
+        "closeStyle": "bare",
         "inline": false,
         "kind": "nodeUse",
         "name": "tpl",
@@ -32,7 +33,7 @@
             "value": "world"
           }
         ],
-        "paramsSource": "record"
+        "paramsSource": "parens"
       }
     ],
     "kind": "document"

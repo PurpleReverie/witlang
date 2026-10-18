@@ -67,13 +67,13 @@ The @strong shared-anchor strong@ pattern: define full citations once in
 idea in prose, and list the full entries at the end. This gives you in-text
 citations and a bibliography from one source of truth.
 
-@aside(class note) 💡 The self-registering additive-partial example shipped in
+@aside(class: note) 💡 The self-registering additive-partial example shipped in
 the repo is the aspirational shape but currently fails to build. Ground your work
 on @code examples/thesis code@, which merges and renders green. aside@
 
 @h2 See also h2@
 
-@a |href /docs/recipes/manuscript-chapters/| A manuscript in chapters a@ is the
+@a(href: /docs/recipes/manuscript-chapters/) A manuscript in chapters a@ is the
 multi-file spine this builds on;
-@a |href /docs/recipes/thesis/| A thesis to a print-ready PDF a@ covers a
+@a(href: /docs/recipes/thesis/) A thesis to a print-ready PDF a@ covers a
 single-file Works Cited list.

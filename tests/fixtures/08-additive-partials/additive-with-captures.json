@@ -25,11 +25,22 @@
           "author",
           "work"
         ],
+        "header": [
+          {
+            "literal": false,
+            "name": "author"
+          },
+          {
+            "literal": false,
+            "name": "work"
+          }
+        ],
         "kind": "nodeDef",
         "name": "bibliography",
         "shape": "single-line"
       },
       {
+        "argsRaw": "author: Simone Weil, work: Gravity and Grace",
         "body": null,
         "closeStyle": "bare",
         "inline": false,
@@ -45,7 +56,7 @@
             "value": "Gravity and Grace"
           }
         ],
-        "paramsSource": "pipes"
+        "paramsSource": "parens"
       }
     ],
     "kind": "document"

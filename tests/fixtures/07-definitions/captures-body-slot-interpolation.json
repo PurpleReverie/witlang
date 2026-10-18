@@ -53,11 +53,18 @@
         "captures": [
           "title"
         ],
+        "header": [
+          {
+            "literal": false,
+            "name": "title"
+          }
+        ],
         "kind": "nodeDef",
         "name": "framed",
         "shape": "block"
       },
       {
+        "argsRaw": "title: The Keeper",
         "body": [
           {
             "children": [
@@ -79,7 +86,7 @@
             "value": "The Keeper"
           }
         ],
-        "paramsSource": "pipes"
+        "paramsSource": "parens"
       }
     ],
     "kind": "document"

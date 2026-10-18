@@ -102,7 +102,7 @@ ul@
 
 @h2 See also h2@
 
-@a |href /docs/guides/interpolation-captures/| Interpolation & captures a@ ·
-@a |href /docs/guides/parameters/| Parameters (how uses feed defs) a@ ·
-@a |href /docs/guides/additive-partials/| Additive partials a@ ·
-@a |href /docs/guides/escapes/| Escapes a@
+@a(href: /docs/guides/interpolation-captures/) Interpolation & captures a@ ·
+@a(href: /docs/guides/parameters/) Parameters (how uses feed defs) a@ ·
+@a(href: /docs/guides/additive-partials/) Additive partials a@ ·
+@a(href: /docs/guides/escapes/) Escapes a@

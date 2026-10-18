@@ -30,11 +30,22 @@
           "number",
           "title"
         ],
+        "header": [
+          {
+            "literal": false,
+            "name": "number"
+          },
+          {
+            "literal": false,
+            "name": "title"
+          }
+        ],
         "kind": "nodeDef",
         "name": "chapterhead",
         "shape": "block"
       },
       {
+        "argsRaw": "number: I, title: The Keeper",
         "body": [],
         "closeStyle": "named",
         "inline": false,
@@ -50,7 +61,7 @@
             "value": "The Keeper"
           }
         ],
-        "paramsSource": "pipes"
+        "paramsSource": "parens"
       }
     ],
     "kind": "document"

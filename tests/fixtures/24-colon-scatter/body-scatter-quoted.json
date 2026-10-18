@@ -2,12 +2,13 @@
   "ast": {
     "children": [
       {
+        "argsRaw": "mode: complex value",
         "body": [
           {
             "children": [
               {
                 "kind": "text",
-                "value": "  "
+                "value": " "
               }
             ],
             "kind": "paragraph"
@@ -23,7 +24,7 @@
             "value": "complex value"
           }
         ],
-        "paramsSource": "pipes"
+        "paramsSource": "parens"
       }
     ],
     "kind": "document"

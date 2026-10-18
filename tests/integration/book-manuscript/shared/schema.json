@@ -10,10 +10,6 @@
         "additive": false,
         "body": [
           {
-            "kind": "text",
-            "value": " "
-          },
-          {
             "kind": "interpolation",
             "name": "author"
           },
@@ -56,6 +52,24 @@
           "title",
           "year",
           "publisher"
+        ],
+        "header": [
+          {
+            "literal": false,
+            "name": "author"
+          },
+          {
+            "literal": false,
+            "name": "title"
+          },
+          {
+            "literal": false,
+            "name": "year"
+          },
+          {
+            "literal": false,
+            "name": "publisher"
+          }
         ],
         "kind": "nodeDef",
         "name": "cite",
@@ -104,6 +118,16 @@
           "number",
           "title"
         ],
+        "header": [
+          {
+            "literal": false,
+            "name": "number"
+          },
+          {
+            "literal": false,
+            "name": "title"
+          }
+        ],
         "kind": "nodeDef",
         "name": "chapter",
         "shape": "block"
@@ -144,6 +168,12 @@
         ],
         "captures": [
           "source"
+        ],
+        "header": [
+          {
+            "literal": false,
+            "name": "source"
+          }
         ],
         "kind": "nodeDef",
         "name": "epigraph",

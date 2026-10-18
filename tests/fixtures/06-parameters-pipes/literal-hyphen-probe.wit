@@ -1,4 +1,2 @@
-@x
-|well-known|
-|key - value|
+@x(well-known, key: value)
 x@

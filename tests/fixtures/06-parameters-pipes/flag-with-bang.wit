@@ -1,3 +1,2 @@
-@figure
-|full width!|
+@figure(full width: true)
 figure@

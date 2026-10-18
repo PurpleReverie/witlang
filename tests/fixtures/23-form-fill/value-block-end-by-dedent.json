@@ -34,13 +34,24 @@
           "a",
           "other"
         ],
+        "header": [
+          {
+            "literal": false,
+            "name": "a"
+          },
+          {
+            "literal": false,
+            "name": "other"
+          }
+        ],
         "kind": "nodeDef",
         "name": "post",
         "shape": "block"
       },
       {
-        "body": [],
-        "closeStyle": "named",
+        "argsRaw": "\n  a:\n    indented\n  other: tail\n",
+        "body": null,
+        "closeStyle": "bare",
         "inline": false,
         "kind": "nodeUse",
         "name": "post",
@@ -54,7 +65,7 @@
             "value": "tail"
           }
         ],
-        "paramsSource": "form-fill"
+        "paramsSource": "parens"
       }
     ],
     "kind": "document"

@@ -6,7 +6,7 @@ one entry per node, each with the HTML it emits, the parameters it honours, and
 its context. Also here: the @code node code@ opaque container and the two
 special-cased renderers (@code table code@, @code bibliography code@).
 
-@aside(class note)
+@aside(class: note)
 @strong Two rules cover every generic node. strong@ (1) @strong Attribute
 allowlist: strong@ generic core elements accept only @code id code@ and
 @code class code@; other params are ignored. The typed renderers below
@@ -24,9 +24,9 @@ aside@
 When a name binds to nothing, the renderer emits a marker span rather than
 failing silently.
 
-@table |rows [[Input, Emits], [@name binds nothing, <span class="wit-unresolved">@name</span>], [dotted @a.b unresolved, <span class="wit-unresolved">@a.b</span>], [stray capture, <span class="wit-unresolved">::name::</span>], [bare data-def reference, <span class="wit-node" data-wit-name="name"></span>]]| |caption Unresolved and placeholder output| table@
+@table(rows: [[Input, Emits], [@name binds nothing, <span class="wit-unresolved">@name</span>], [dotted @a.b unresolved, <span class="wit-unresolved">@a.b</span>], [stray capture, <span class="wit-unresolved">::name::</span>], [bare data-def reference, <span class="wit-node" data-wit-name="name"></span>]], caption: Unresolved and placeholder output) table@
 
-@aside(class note)
+@aside(class: note)
 A data def is for @strong access strong@ (@@@code @author.name code@@@) or
 @strong iteration strong@, not bare rendering: writing @@@code @author code@@@
 where @code author code@ is a record emits an empty
@@ -36,7 +36,7 @@ aside@
 
 @h2 Headings — 6 h2@
 
-@table |rows [[Node, Emits, Context, Params], [h1, <h1>…</h1>, inline-context, id / class], [h2, <h2>…</h2>, inline-context, id / class], [h3, <h3>…</h3>, inline-context, id / class], [h4, <h4>…</h4>, inline-context, id / class], [h5, <h5>…</h5>, inline-context, id / class], [h6, <h6>…</h6>, inline-context, id / class]]| |caption Headings| table@
+@table(rows: [[Node, Emits, Context, Params], [h1, <h1>…</h1>, inline-context, id / class], [h2, <h2>…</h2>, inline-context, id / class], [h3, <h3>…</h3>, inline-context, id / class], [h4, <h4>…</h4>, inline-context, id / class], [h5, <h5>…</h5>, inline-context, id / class], [h6, <h6>…</h6>, inline-context, id / class]], caption: Headings) table@
 
 @@@pre
 @h1 Title h1@            → <h1>Title</h1>
@@ -52,7 +52,7 @@ Each wraps its body in the same-named tag. All are inline-context and take
 @code id code@ / @code class code@ only — except @code br code@, which is void
 (no body, no params).
 
-@table |rows [[Node, Emits, Context], [em, <em>…</em>, inline-context], [strong, <strong>…</strong>, inline-context], [code, <code>…</code>, inline-context], [u, <u>…</u>, inline-context], [s, <s>…</s>, inline-context], [sub, <sub>…</sub>, inline-context], [sup, <sup>…</sup>, inline-context], [mark, <mark>…</mark>, inline-context], [small, <small>…</small>, inline-context], [br, <br>, void]]| |caption Inline marks| table@
+@table(rows: [[Node, Emits, Context], [em, <em>…</em>, inline-context], [strong, <strong>…</strong>, inline-context], [code, <code>…</code>, inline-context], [u, <u>…</u>, inline-context], [s, <s>…</s>, inline-context], [sub, <sub>…</sub>, inline-context], [sup, <sup>…</sup>, inline-context], [mark, <mark>…</mark>, inline-context], [small, <small>…</small>, inline-context], [br, <br>, void]], caption: Inline marks) table@
 
 @@@pre
 @strong Bold strong@       → <strong>Bold</strong>
@@ -69,7 +69,7 @@ verbatim text use @@@code @@code … code@@ code@@@. @strong Fixture: strong@
 
 @h2 Lists — 6 h2@
 
-@table |rows [[Node, Emits, Context], [ul, <ul>…</ul>, block], [ol, <ol>…</ol>, block], [li, <li>…</li>, inline-context], [dl, <dl>…</dl>, block], [dt, <dt>…</dt>, inline-context], [dd, <dd>…</dd>, inline-context]]| |caption Lists| table@
+@table(rows: [[Node, Emits, Context], [ul, <ul>…</ul>, block], [ol, <ol>…</ol>, block], [li, <li>…</li>, inline-context], [dl, <dl>…</dl>, block], [dt, <dt>…</dt>, inline-context], [dd, <dd>…</dd>, inline-context]], caption: Lists) table@
 
 @@@pre
 @ul
@@ -84,7 +84,7 @@ dl@
 pre@@@
 
 These are hand-authored lists. For data-driven lists prefer a collection def
-plus @@@code (each) code@@@ — see @a |href /docs/reference/data-model/| data
+plus @@@code (each) code@@@ — see @a(href: /docs/reference/data-model/) data
 model a@. @strong Fixture: strong@ @code 18-core-vocab/lists.wit code@.
 
 @h2 Links and media — 6 h2@
@@ -99,7 +99,7 @@ allowlist.
 @a |href /x| |target _blank| Go a@ → <a href="/x" target="_blank">Go</a>
 pre@@@
 
-@table |rows [[Param, Meaning, Default], [href, link address, #], [target, browsing context, none]]| |caption a params| table@
+@table(rows: [[Param, Meaning, Default], [href, link address, #], [target, browsing context, none]], caption: a params) table@
 
 Only @code href code@ and @code target code@ survive; @code id code@ /
 @code class code@ are @strong not strong@ emitted for anchors. Inline-context.
@@ -110,9 +110,9 @@ Void. @code src code@ / @code alt code@ / @code width code@ /
 @code height code@ are raw attributes; @code size code@ and @code align code@
 compile to an inline @code style code@.
 
-@table |rows [[Param, Effect], [src, image URL — escaped], [alt, alt text — escaped], [width, width attribute], [height, height attribute], [size, sizing style — see below], [align, block alignment — center / left / right]]| |caption img params| table@
+@table(rows: [[Param, Effect], [src, image URL — escaped], [alt, alt text — escaped], [width, width attribute], [height, height attribute], [size, sizing style — see below], [align, block alignment — center / left / right]], caption: img params) table@
 
-@table |rows [[size value, Compiles to], [full, width:100%], [a percent, width:N%], [small, max-width:220px], [medium, max-width:380px], [large, max-width:600px], [a bare number, max-width:Npx], [Npx, max-width:Npx]]| |caption img size (caps — never upscales)| table@
+@table(rows: [[size value, Compiles to], [full, width:100%], [a percent, width:N%], [small, max-width:220px], [medium, max-width:380px], [large, max-width:600px], [a bare number, max-width:Npx], [Npx, max-width:Npx]], caption: img size (caps — never upscales)) table@
 
 @@@pre
 @img |src p.jpg| |alt A| |size medium| |align center|
@@ -151,7 +151,7 @@ pre@@@
 
 @h3 figcaption / audio / video h3@
 
-@table |rows [[Node, Emits, Context, Params], [figcaption, <figcaption>…</figcaption>, inline-context, id / class], [audio, <audio>…</audio>, block, src / controls flag], [video, <video>…</video>, block, src / controls flag]]| |caption Caption and media| table@
+@table(rows: [[Node, Emits, Context, Params], [figcaption, <figcaption>…</figcaption>, inline-context, id / class], [audio, <audio>…</audio>, block, src / controls flag], [video, <video>…</video>, block, src / controls flag]], caption: Caption and media) table@
 
 @@@pre
 @audio |src clip.mp3| |controls!| audio@
@@ -165,17 +165,17 @@ text or source elements. @strong Fixture: strong@
 @h2 Tables — 8 h2@
 
 @code table code@ is dispatched to the complex renderer (see the
-@a |href /docs/write/tables/| tables reference a@); the core-vocab branch is
+@a(href: /docs/write/tables/) tables reference a@); the core-vocab branch is
 only a fallback. The other seven are hand-authored table parts.
 
-@table |rows [[Node, Emits, Context], [table, <table>…</table>, block — special renderer], [thead, <thead>…</thead>, block], [tbody, <tbody>…</tbody>, block], [tfoot, <tfoot>…</tfoot>, block], [tr, <tr>…</tr>, block], [th, <th>…</th>, inline-context], [td, <td>…</td>, inline-context], [caption, <caption>…</caption>, inline-context]]| |caption Table parts| table@
+@table(rows: [[Node, Emits, Context], [table, <table>…</table>, block — special renderer], [thead, <thead>…</thead>, block], [tbody, <tbody>…</tbody>, block], [tfoot, <tfoot>…</tfoot>, block], [tr, <tr>…</tr>, block], [th, <th>…</th>, inline-context], [td, <td>…</td>, inline-context], [caption, <caption>…</caption>, inline-context]], caption: Table parts) table@
 
 Most authors use @@@code @table |rows …| code@@@ rather than assembling parts by
 hand. @strong Fixture: strong@ @code 19-tables/* code@.
 
 @h2 Blocks — 4 h2@
 
-@table |rows [[Node, Emits, Context, Params], [p, <p>…</p>, block, id / class], [blockquote, <blockquote>…</blockquote>, block, id / class], [pre, <pre>…</pre>, block, id / class], [hr, <hr>, void, none]]| |caption Blocks| table@
+@table(rows: [[Node, Emits, Context, Params], [p, <p>…</p>, block, id / class], [blockquote, <blockquote>…</blockquote>, block, id / class], [pre, <pre>…</pre>, block, id / class], [hr, <hr>, void, none]], caption: Blocks) table@
 
 @@@pre
 @blockquote A quote blockquote@ → <blockquote><p>A quote</p></blockquote>
@@ -192,23 +192,23 @@ Each emits its same-named HTML element (block; @code id code@ / @code class code
 Pure semantic containers — the theme adds no styling beyond block flow. Good
 targets for @@@code @@style code@@@.
 
-@table |rows [[Node, Emits], [section, <section>…</section>], [article, <article>…</article>], [aside, <aside>…</aside>], [header, <header>…</header>], [footer, <footer>…</footer>], [nav, <nav>…</nav>], [main, <main>…</main>]]| |caption Sectioning| table@
+@table(rows: [[Node, Emits], [section, <section>…</section>], [article, <article>…</article>], [aside, <aside>…</aside>], [header, <header>…</header>], [footer, <footer>…</footer>], [nav, <nav>…</nav>], [main, <main>…</main>]], caption: Sectioning) table@
 
 @@@pre
 @nav(class toc) … nav@ → <nav class="toc">…</nav>
 pre@@@
 
-@aside(class note)
+@aside(class: note)
 Gotcha: a @code ~comment code@ as the @strong first strong@ child of a container
 body collapses following blocks into one paragraph. Put a blank line after it.
-See @a |href /docs/guides/gotchas/| gotchas a@. @strong Fixture: strong@
+See @a(href: /docs/guides/gotchas/) gotchas a@. @strong Fixture: strong@
 @code 18-core-vocab/sectioning.wit code@.
 
 aside@
 
 @h2 Generic containers — 2 h2@
 
-@table |rows [[Node, Emits, Context, Params], [div, <div>…</div>, block, id / class], [span, <span>…</span>, inline, id / class]]| |caption Generic| table@
+@table(rows: [[Node, Emits, Context, Params], [div, <div>…</div>, block, id / class], [span, <span>…</span>, inline, id / class]], caption: Generic) table@
 
 @@@pre
 @div(class card) Body div@ → <div class="card"><p>Body</p></div>
@@ -235,7 +235,7 @@ pre@@@
 A flex child. @code size code@ sets its width; no @code size code@ fills the
 remaining space.
 
-@table |rows [[size value, Basis], [small, flex:0 0 220px], [medium, flex:0 0 380px], [large, flex:0 0 600px], [a bare number, flex:0 0 Npx], [Npx, flex:0 0 Npx], [a percent, flex:0 0 N%], [no size, flex:1 1 0 — fills]]| |caption col size| table@
+@table(rows: [[size value, Basis], [small, flex:0 0 220px], [medium, flex:0 0 380px], [large, flex:0 0 600px], [a bare number, flex:0 0 Npx], [Npx, flex:0 0 Npx], [a percent, flex:0 0 N%], [no size, flex:1 1 0 — fills]], caption: col size) table@
 
 @@@pre
 @row
@@ -255,7 +255,7 @@ prose in another for a side-by-side. @strong Fixture: strong@ built snippet.
 
 @h2 Other — 1 h2@
 
-@table |rows [[Node, Emits, Context, Params], [cite, <cite>…</cite>, inline-context, id / class]]| |caption cite| table@
+@table(rows: [[Node, Emits, Context, Params], [cite, <cite>…</cite>, inline-context, id / class]], caption: cite) table@
 
 @@@pre
 @cite The Book cite@ → <cite>The Book</cite>
@@ -324,8 +324,8 @@ legacy path.
 
 @h2 See also h2@
 
-@a |href /docs/reference/syntax/| Syntax a@ ·
-@a |href /docs/write/tables/| Tables a@ ·
-@a |href /docs/reference/data-model/| Data model a@ ·
-@a |href /docs/reference/errors/| Errors a@ ·
-@a |href /docs/reference/limitations/| Limitations a@.
+@a(href: /docs/reference/syntax/) Syntax a@ ·
+@a(href: /docs/write/tables/) Tables a@ ·
+@a(href: /docs/reference/data-model/) Data model a@ ·
+@a(href: /docs/reference/errors/) Errors a@ ·
+@a(href: /docs/reference/limitations/) Limitations a@.

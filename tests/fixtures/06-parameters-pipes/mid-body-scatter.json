@@ -2,52 +2,13 @@
   "ast": {
     "children": [
       {
+        "argsRaw": "p: third",
         "body": [
           {
             "children": [
               {
                 "kind": "text",
-                "value": "The harbour was still."
-              },
-              {
-                "kind": "text",
-                "value": " "
-              },
-              {
-                "kind": "text",
-                "value": ""
-              },
-              {
-                "kind": "text",
-                "value": "p second"
-              },
-              {
-                "kind": "text",
-                "value": ""
-              },
-              {
-                "kind": "text",
-                "value": " "
-              },
-              {
-                "kind": "text",
-                "value": "Then the bell began to ring."
-              },
-              {
-                "kind": "text",
-                "value": " "
-              },
-              {
-                "kind": "text",
-                "value": ""
-              },
-              {
-                "kind": "text",
-                "value": "p third"
-              },
-              {
-                "kind": "text",
-                "value": ""
+                "value": "The harbour was still.\nThen the bell began to ring."
               }
             ],
             "kind": "paragraph"
@@ -60,10 +21,10 @@
         "params": [
           {
             "name": "p",
-            "value": "first"
+            "value": "third"
           }
         ],
-        "paramsSource": "pipes"
+        "paramsSource": "parens"
       }
     ],
     "kind": "document"

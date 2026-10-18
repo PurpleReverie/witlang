@@ -62,7 +62,7 @@ the 52 core-vocab names @strong plus strong@ @@@code node code@@@ (53 in all);
 @ul
 @li @@@code use.name === RESERVED_OPAQUE code@@@ (the string @code 'node' code@) —
 the opaque container. Dispatch on its @code type code@ param (see
-@a |href /docs/build/custom-nodes/| Custom nodes a@). li@
+@a(href: /docs/build/custom-nodes/) Custom nodes a@). li@
 @li @code isReservedNodeName(use.name) code@ — core vocab. Map it to your target's
 element in a lookup table of your own. li@
 @li Otherwise — a bound user definition. Its body was @strong already inlined strong@
@@ -113,7 +113,7 @@ ul@
 
 @h2 See also h2@
 
-@a |href /docs/build/ast-reference/| AST reference a@ ·
-@a |href /docs/build/rendering/| Rendering a@ ·
-@a |href /docs/build/custom-nodes/| Custom nodes a@ ·
-@a |href /docs/build/resolve-expand/| Resolve & expand a@.
+@a(href: /docs/build/ast-reference/) AST reference a@ ·
+@a(href: /docs/build/rendering/) Rendering a@ ·
+@a(href: /docs/build/custom-nodes/) Custom nodes a@ ·
+@a(href: /docs/build/resolve-expand/) Resolve & expand a@.

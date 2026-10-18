@@ -101,11 +101,26 @@
           "value",
           "target"
         ],
+        "header": [
+          {
+            "literal": false,
+            "name": "label"
+          },
+          {
+            "literal": false,
+            "name": "value"
+          },
+          {
+            "literal": false,
+            "name": "target"
+          }
+        ],
         "kind": "nodeDef",
         "name": "metric",
         "shape": "block"
       },
       {
+        "argsRaw": "label: Uptime, value: 99.2%, target: 99.5%",
         "body": [
           {
             "kind": "text",
@@ -130,7 +145,7 @@
             "value": "99.5%"
           }
         ],
-        "paramsSource": "pipes"
+        "paramsSource": "parens"
       }
     ],
     "kind": "document"

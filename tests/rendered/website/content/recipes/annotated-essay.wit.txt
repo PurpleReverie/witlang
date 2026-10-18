@@ -4,7 +4,7 @@
 it. This is the payoff page that ties the thesis, table, and creative-writing
 recipes together — a real 53-line essay that builds to a three-page PDF, walked
 block by block.</p>
-<aside><p> 💡 The whole file is core vocabulary. Nothing here needs a
+<aside class="note"><p> 💡 The whole file is core vocabulary. Nothing here needs a
 definition, because every construct — headings, emphasis, a table, a figure, a
 list — is a built-in node. This is the smallest realistic document that exercises
 a writer&#39;s whole toolkit. </p>

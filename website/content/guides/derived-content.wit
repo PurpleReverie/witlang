@@ -6,7 +6,7 @@ time, findings sorted by strength, a "3 of 7 done" badge. Wit's script bridge,
 code@ object. This page is a cookbook; the full @code lh code@ API lives in the
 Build track.
 
-@aside(class note) 💡 Reach for a script last. If @@@code (each) code@@@ over a data collection can produce the view, prefer that — it is declarative, verifiable, and needs no renderer support. Scripts are for genuinely @strong derived strong@ values. aside@
+@aside(class: note) 💡 Reach for a script last. If @@@code (each) code@@@ over a data collection can produce the view, prefer that — it is declarative, verifiable, and needs no renderer support. Scripts are for genuinely @strong derived strong@ values. aside@
 
 @h2 The surface to rely on h2@
 
@@ -71,7 +71,7 @@ ul@
 
 @h2 See also h2@
 
-@a |href /docs/guides/composing/| Composing constructs a@ ·
-@a |href /docs/guides/literal-raw-css/| Literal & raw nodes a@ ·
-@a |href /docs/guides/self-organising/| Self-organising documents a@ ·
-@a |href /docs/guides/faceted/| Faceted content a@
+@a(href: /docs/guides/composing/) Composing constructs a@ ·
+@a(href: /docs/guides/literal-raw-css/) Literal & raw nodes a@ ·
+@a(href: /docs/guides/self-organising/) Self-organising documents a@ ·
+@a(href: /docs/guides/faceted/) Faceted content a@

@@ -35,13 +35,13 @@ Everything here is a construct you already know, combined:
 @ul
 @li @strong Data as the source of truth strong@ — a
 @@@code #chapters: [ … ] code@@@ collection (see
-@a |href /docs/guides/data/| Data a@). li@
+@a(href: /docs/guides/data/) Data a@). li@
 @li @strong Iteration strong@ — @@@code (each … as …) code@@@ over it (see
-@a |href /docs/guides/iteration/| Iteration a@). li@
+@a(href: /docs/guides/iteration/) Iteration a@). li@
 @li @strong Definitions with captures strong@ — a row template filled per item
-(see @a |href /docs/guides/defining-nodes/| Defining nodes a@). li@
+(see @a(href: /docs/guides/defining-nodes/) Defining nodes a@). li@
 @li @strong Additive partials strong@ — for structure that grows across files
-(see @a |href /docs/guides/additive-partials/| Additive partials a@). li@
+(see @a(href: /docs/guides/additive-partials/) Additive partials a@). li@
 ul@
 
 Note the two ways data reaches a template: inside a loop, read a field with
@@ -54,7 +54,7 @@ pass it by pipes — @@@code @tocrow |title @ch.title| code@@@ — then read it 
 Automatic @strong numbering strong@ and @strong back-references strong@ — "Figure
 3", "as shown above" — are not core language features. Supply the numbers in the
 data, or compute them in a @@@code <% %> code@@@ script (see
-@a |href /docs/guides/derived-content/| Derived content a@). A custom node type
+@a(href: /docs/guides/derived-content/) Derived content a@). A custom node type
 like a numbered figure box is a @strong renderer extension strong@, not core
 behaviour.
 
@@ -70,9 +70,9 @@ ul@
 
 @h2 See also h2@
 
-@a |href /docs/guides/iteration/| Iteration a@ ·
-@a |href /docs/guides/data/| Data a@ ·
-@a |href /docs/guides/additive-partials/| Additive partials a@ ·
-@a |href /docs/guides/multi-file/| Multi-file references a@ ·
-@a |href /docs/reference/glossary/| Glossary & cross-references a@ ·
-@a |href /docs/guides/derived-content/| Derived content a@
+@a(href: /docs/guides/iteration/) Iteration a@ ·
+@a(href: /docs/guides/data/) Data a@ ·
+@a(href: /docs/guides/additive-partials/) Additive partials a@ ·
+@a(href: /docs/guides/multi-file/) Multi-file references a@ ·
+@a(href: /docs/reference/glossary/) Glossary & cross-references a@ ·
+@a(href: /docs/guides/derived-content/) Derived content a@

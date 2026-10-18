@@ -1,32 +1,30 @@
-#card ||title, status||
+#card(title, status)
 ::title:: [::status::]
 card#
 
-@card |title Alpha| |status draft| card@
+@card(title: Alpha, status: draft) card@
 
-@card
-|title Alpha|
+@card(title: Alpha, status: draft)
 prose between scatters keeps the body alive
-|status draft|
 card@
 
-@card(title Beta, status draft)
+@card(title: Beta, status: draft)
 
-@card(title Gamma, status: draft)
+@card(title: Gamma, status: draft)
 
-@card { title - Delta, status - draft }
+@card(title: Delta, status: draft)
 
-@card { title: Epsilon, status: draft }
+@card(title: Epsilon, status: draft)
 
-@card {
-  title - Zeta
-  status - draft
-}
+@card(
+  title: Zeta
+  status: draft
+)
 
-@card
+@card(
   title: Eta
   status: draft
-card@
+)
 
 ~ PENDING — proposed @name: ... !! shape; parser support not yet implemented.
 ~ See memory/wit-form-fill-unification-plan.md to resume.
@@ -41,17 +39,17 @@ card@
 ~ Happy Birthday !
 ~ !!
 
-@card
+@card(
   title: Theta
   status:
     a long
     multi-line draft
-card@
+)
 
-@card title:Iota status:draft card@
+@card(title: Iota, status: draft) card@
 
-@card title:"Kappa Two" status:draft card@
+@card(title: Kappa Two, status: draft) card@
 
-@card |title Lambda| |featured!| card@
+@card(title: Lambda, featured: true) card@
 
-@card |title Mu| |status draft|
+@card(title: Mu, status: draft)

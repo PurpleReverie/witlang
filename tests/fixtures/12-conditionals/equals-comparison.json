@@ -28,7 +28,7 @@
                   "status"
                 ]
               },
-              "op": "equals",
+              "op": "is",
               "right": {
                 "kind": "stringValue",
                 "value": "draft"

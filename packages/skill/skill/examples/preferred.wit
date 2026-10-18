@@ -18,34 +18,34 @@ Weil, _Gravity and Grace_ (1952), p. 117.
 
 #section
 @h2 ::title:: h2@
-...
+::body::
 section#
 
 ~ Wait — that def uses captures. Block-form with captures looks like:
 
-#section_titled ||title||
+#section_titled(title)
 @h2 ::title:: h2@
-...
+::body::
 section_titled#
 
 ~ ─── record-arg with colon delimiter (preferred for structured calls).
 
-#card ||title, status||
+#card(title, status)
 ::title:: [::status::]
 card#
 
-@card { title: Beta, status: draft }
+@card(title: Beta, status: draft)
 
 ~ Multi-line variant for complex calls:
 
-@card {
+@card(
   title: Delta
   status: draft
-}
+)
 
 ~ ─── colon scatter (preferred for terse inline calls with a body).
 
-@card title:Kappa status:draft card@
+@card(title: Kappa, status: draft) card@
 
 ~ ─── bare reference in prose (preferred for in-text citations).
 
@@ -56,6 +56,6 @@ A lighthouse keeper trims a wick before the dusk turns absolute.
 Attention, as @weil_attention argued, is a moral act — not a service
 the world is owed.
 
-@section_titled |title Findings|
+@section_titled(title: Findings)
 The watch logs show three patterns worth naming.
 section_titled@

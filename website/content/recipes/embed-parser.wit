@@ -54,7 +54,7 @@ form is simplest; a function of the shape
 @@@code (req) => value code@@@ — where @code req code@ carries the alias, its
 arguments, and a source location — fetches lazily per alias.
 
-@aside(class note) 💡 @code loadExternalData code@ @strong only rewrites
+@aside(class: note) 💡 @code loadExternalData code@ @strong only rewrites
 @@@code @load code@@@ uses. strong@ The document must contain the
 @@@code @load code@@@ lines, and the dictionary keys must match those aliases.
 Omit the @@@code @load meta load@ code@@@ line and
@@ -67,7 +67,7 @@ If the source uses @code reference code@, pass resolve options with a
 takes an absolute path and returns the file's text. A single-file document needs
 no options.
 
-@aside(class note) 💡 Older reference prose shows an async @code readFile code@
+@aside(class: note) 💡 Older reference prose shows an async @code readFile code@
 option — the current signature is a @strong sync strong@ @code fileReader code@.
 Use the current one. aside@
 
@@ -80,8 +80,8 @@ ul@
 
 @h2 See also h2@
 
-@a |href /docs/recipes/custom-renderer/| Write a custom renderer a@ shares this
+@a(href: /docs/recipes/custom-renderer/) Write a custom renderer a@ shares this
 front half of the pipeline;
-@a |href /docs/recipes/report-live-data/| A report with live data a@ crosses the
+@a(href: /docs/recipes/report-live-data/) A report with live data a@ crosses the
 same seam through the CLI;
-@a |href /docs/build/architecture/| Architecture a@ diagrams every stage.
+@a(href: /docs/build/architecture/) Architecture a@ diagrams every stage.

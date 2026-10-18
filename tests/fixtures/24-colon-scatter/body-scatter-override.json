@@ -2,12 +2,13 @@
   "ast": {
     "children": [
       {
+        "argsRaw": "mode: a, mode: b",
         "body": [
           {
             "children": [
               {
                 "kind": "text",
-                "value": "  prose  "
+                "value": " prose "
               }
             ],
             "kind": "paragraph"
@@ -20,10 +21,14 @@
         "params": [
           {
             "name": "mode",
+            "value": "a"
+          },
+          {
+            "name": "mode",
             "value": "b"
           }
         ],
-        "paramsSource": "pipes"
+        "paramsSource": "parens"
       }
     ],
     "kind": "document"

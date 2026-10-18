@@ -19,7 +19,7 @@ reference and the @code wit.sources.json code@ schema.
 @li @code wit --version code@ / @code wit --help code@. li@
 ul@
 
-@aside(class note) 💡 @code wit --version code@ prints @code 0.2.0 code@, the
+@aside(class: note) 💡 @code wit --version code@ prints @code 0.2.0 code@, the
 @code VERSION code@ constant in @code bin.ts code@, matching the published
 packages. aside@
 
@@ -50,8 +50,8 @@ discovered headless Chrome. @code WIT_CHROME code@ overrides the binary;
 @code --no-pdf-header-footer code@ drops the running header and footer. li@
 ul@
 
-@aside(class note) ⚠️ The CLI defaults to document mode; the
-@a |href /docs/build/rendering/| library a@ defaults to @code fragment code@. The
+@aside(class: note) ⚠️ The CLI defaults to document mode; the
+@a(href: /docs/build/rendering/) library a@ defaults to @code fragment code@. The
 two surfaces disagree on purpose — a CLI user wants a file, a library caller
 usually wants a fragment to inject. aside@
 
@@ -102,7 +102,7 @@ ul@
 
 @h2 See also h2@
 
-@a |href /docs/build/external-data/| External data a@ ·
-@a |href /docs/build/embed/| Embed Wit in an app a@ ·
-@a |href /docs/build/rendering/| Rendering a@ ·
-@a |href /docs/build/errors-reference/| Errors reference a@.
+@a(href: /docs/build/external-data/) External data a@ ·
+@a(href: /docs/build/embed/) Embed Wit in an app a@ ·
+@a(href: /docs/build/rendering/) Rendering a@ ·
+@a(href: /docs/build/errors-reference/) Errors reference a@.

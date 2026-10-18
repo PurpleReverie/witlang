@@ -25,11 +25,18 @@
         "captures": [
           "name"
         ],
+        "header": [
+          {
+            "literal": false,
+            "name": "name"
+          }
+        ],
         "kind": "nodeDef",
         "name": "greeting",
         "shape": "block"
       },
       {
+        "argsRaw": "name: reader",
         "body": [
           {
             "kind": "text",
@@ -46,7 +53,7 @@
             "value": "reader"
           }
         ],
-        "paramsSource": "pipes"
+        "paramsSource": "parens"
       }
     ],
     "kind": "document"

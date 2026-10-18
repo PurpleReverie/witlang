@@ -2,6 +2,7 @@
   "ast": {
     "children": [
       {
+        "argsRaw": "full",
         "body": [],
         "closeStyle": "named",
         "inline": false,
@@ -13,7 +14,7 @@
             "value": "full"
           }
         ],
-        "paramsSource": "pipes"
+        "paramsSource": "parens"
       }
     ],
     "kind": "document"

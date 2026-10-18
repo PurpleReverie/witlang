@@ -54,7 +54,7 @@ A self-reference is a no-op via the already-visited set;
 a circular pair is handled by cycle detection (circular-references); a missing
 path is a resolver error (missing-file).
 
-@aside(class note) 💡 The @code 14-composition code@ fixtures snapshot the @em parse em@ stage — they record the @@@code reference code@@@ node without flattening. Circular and missing-file handling are @strong resolver-stage strong@ behaviours, seen at build time, not parse errors. aside@
+@aside(class: note) 💡 The @code 14-composition code@ fixtures snapshot the @em parse em@ stage — they record the @@@code reference code@@@ node without flattening. Circular and missing-file handling are @strong resolver-stage strong@ behaviours, seen at build time, not parse errors. aside@
 
 @h2 Common mistakes h2@
 
@@ -70,7 +70,7 @@ ul@
 
 @h2 See also h2@
 
-@a |href /docs/guides/additive-partials/| Additive partials a@ ·
-@a |href /docs/guides/defining-nodes/| Defining nodes (hoisting) a@ ·
-@a |href /docs/guides/self-organising/| Self-organising documents a@ ·
-@a |href /docs/guides/faceted/| Faceted content (build roots) a@
+@a(href: /docs/guides/additive-partials/) Additive partials a@ ·
+@a(href: /docs/guides/defining-nodes/) Defining nodes (hoisting) a@ ·
+@a(href: /docs/guides/self-organising/) Self-organising documents a@ ·
+@a(href: /docs/guides/faceted/) Faceted content (build roots) a@

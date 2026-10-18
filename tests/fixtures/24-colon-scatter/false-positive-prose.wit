@@ -1,1 +1,1 @@
-@thing the variable name:Tauraj is bad thing@
+@thing(name: Tauraj) the variable is bad thing@

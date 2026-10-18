@@ -43,7 +43,7 @@ class ends the handle</strong>. A leading dot instead opens a data-access path
 <p>These are fixtures 04-nodes-use/hyphenated-name, underscored-name,
 numeric-suffix, and bare-reference. A following space or comma simply ends the
 name and returns to prose (bare-reference-adjacent-prose).</p>
-<aside><p> 💡 Handles are matched <strong>exactly and case-sensitively</strong>. <code>@Weil</code> does not resolve <code>#weil</code>. Only data-access segments fuzzy-match — see the Data access guide. </p>
+<aside class="note"><p> 💡 Handles are matched <strong>exactly and case-sensitively</strong>. <code>@Weil</code> does not resolve <code>#weil</code>. Only data-access segments fuzzy-match — see the Data access guide. </p>
 </aside>
 <h2>Access paths in prose</h2>
 <p>Wherever a bare reference is legal, so is a <strong>data-access path</strong>: <code>@name.field</code> reaches into a record or collection and drops the

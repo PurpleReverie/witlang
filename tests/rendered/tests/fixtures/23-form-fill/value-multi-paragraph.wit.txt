@@ -1,5 +1,9 @@
 === html (exit 0) ===
-<article class="wit-doc"></article>
+<article class="wit-doc"><p>First paragraph.</p>
+<p>Second paragraph.</p>
+</article>
 
 === md (exit 0) ===
+First paragraph.
 
+Second paragraph.

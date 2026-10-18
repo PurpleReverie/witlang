@@ -3,7 +3,7 @@
 Render a real @code .csv code@ file as a table without hand-typing a single
 row — the header line becomes the columns automatically. This is a focused
 excerpt of
-@a |href /docs/recipes/report-live-data/| A report with live data a@.
+@a(href: /docs/recipes/report-live-data/) A report with live data a@.
 
 @h2 Step 1 — Point a source at the file h2@
 
@@ -82,7 +82,7 @@ ul@
 
 @h2 See also h2@
 
-@a |href /docs/recipes/report-live-data/| A report with live data a@ shows the
+@a(href: /docs/recipes/report-live-data/) A report with live data a@ shows the
 full data flow;
-@a |href /docs/reference/core-vocabulary/| Core vocabulary a@ lists the table
+@a(href: /docs/reference/core-vocabulary/) Core vocabulary a@ lists the table
 nodes.

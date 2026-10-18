@@ -70,7 +70,7 @@ resolve(loaded, {
 });
 pre@@@
 
-@aside(class note) 💡 @strong Build-time beats request-time. strong@ Prefer
+@aside(class: note) 💡 @strong Build-time beats request-time. strong@ Prefer
 compiling each @code .wit code@ once at build and shipping static HTML — the docs
 site does exactly this. Request-time compilation is fine too, but cache the
 result; the pipeline is pure, so the output is stable for a given input. aside@
@@ -98,8 +98,8 @@ ul@
 
 @h2 See also h2@
 
-@a |href /docs/build/external-data/| External data a@ ·
-@a |href /docs/build/resolve-expand/| Resolve & expand a@ ·
-@a |href /docs/build/rendering/| Rendering a@ ·
-@a |href /docs/build/cli-reference/| CLI reference a@ (the host wiring to
+@a(href: /docs/build/external-data/) External data a@ ·
+@a(href: /docs/build/resolve-expand/) Resolve & expand a@ ·
+@a(href: /docs/build/rendering/) Rendering a@ ·
+@a(href: /docs/build/cli-reference/) CLI reference a@ (the host wiring to
 contrast).

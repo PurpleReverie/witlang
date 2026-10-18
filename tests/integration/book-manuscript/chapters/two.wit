@@ -1,10 +1,10 @@
 ~ chapters/two.wit — also registers itself; cites @berger.
 
-+#toc: @tocrow |number II| |title The Voice| tocrow@
++#toc: @tocrow(number: II, title: The Voice) tocrow@
 +#bibliography: @berger John Berger, Ways of Seeing, 1972, Penguin !!
 
 #chapter_two
-@chapter |number II| |title The Voice|
+@chapter(number: II, title: The Voice)
 
 Attention, as @weil argued, is the rarest form of generosity.
 

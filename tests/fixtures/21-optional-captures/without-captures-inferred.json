@@ -30,6 +30,7 @@
         "shape": "single-line"
       },
       {
+        "argsRaw": "author: Simone Weil, year: 1947",
         "body": [
           {
             "kind": "text",
@@ -55,7 +56,7 @@
             "value": "1947"
           }
         ],
-        "paramsSource": "pipes"
+        "paramsSource": "parens"
       }
     ],
     "kind": "document"

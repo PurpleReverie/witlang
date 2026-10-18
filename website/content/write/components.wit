@@ -48,7 +48,7 @@ Deliveries pause for the harvest week.
 note@
 pre@@@
 
-@aside(class note) 💡 Definitions are hoisted, so a use may come before its
+@aside(class: note) 💡 Definitions are hoisted, so a use may come before its
 definition, and a definition body may reference another definition. aside@
 
 @h2 Captures: parameters for your own node h2@
@@ -81,7 +81,7 @@ name instead.
 
 The same definition can be filled several ways. The governing rule:
 @strong content goes in the body, metadata in parameters strong@. Pick by shape —
-the full grammar is in the @a |href /docs/reference/syntax/| syntax reference a@.
+the full grammar is in the @a(href: /docs/reference/syntax/) syntax reference a@.
 
 @ul
 @li @strong Pipes strong@ — @@@code |key value| code@@@; the only form that also
@@ -113,7 +113,7 @@ pre@@@
 Everything defined in those files is now available here, as if typed in place. The
 namespace is flat and definitions hoist, so import order does not matter.
 
-@aside(class note) 💡 @code reference code@ is only special at the very start of a
+@aside(class: note) 💡 @code reference code@ is only special at the very start of a
 line, followed by a path — which is why you only ever see it in a code block. In
 running prose the same word is just a word. aside@
 
@@ -153,12 +153,12 @@ sanity check.
 @h2 See also h2@
 
 @ul
-@li @a |href /docs/guides/data/| Data a@ — records and collections behind
+@li @a(href: /docs/guides/data/) Data a@ — records and collections behind
 @@@code @name.field code@@@. li@
-@li @a |href /docs/guides/logic/| Logic & assembly a@ — @@@code (if …) code@@@ and
+@li @a(href: /docs/guides/logic/) Logic & assembly a@ — @@@code (if …) code@@@ and
 @@@code (each …) code@@@ inside a template. li@
-@li @a |href /docs/recipes/manuscript/| Manuscript recipe a@ — a full multi-file
+@li @a(href: /docs/recipes/manuscript/) Manuscript recipe a@ — a full multi-file
 book assembled end to end. li@
-@li @a |href /docs/reference/syntax/| Syntax reference a@ — every parameter form
+@li @a(href: /docs/reference/syntax/) Syntax reference a@ — every parameter form
 and the full grammar. li@
 ul@

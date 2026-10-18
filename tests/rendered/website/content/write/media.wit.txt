@@ -60,7 +60,7 @@ the player controls:</p>
 @video |src ./tour.mp4| |controls true| video@</pre>
 <p>Each renders the matching HTML media element with controls shown — a play
 button, a scrubber, a volume control in the browser.</p>
-<aside><p> 💡 The controls flag needs a value. A bare <code>|controls|</code> is read as a positional parameter and emits <em>no</em> controls; write <code>|controls true|</code> (any value works) to get the player. </p>
+<aside class="note"><p> 💡 The controls flag needs a value. A bare <code>|controls|</code> is read as a positional parameter and emits <em>no</em> controls; write <code>|controls true|</code> (any value works) to get the player. </p>
 </aside>
 <h2>Where media degrades</h2>
 <p>Links survive every output format. Audio and video are HTML-only: Markdown has

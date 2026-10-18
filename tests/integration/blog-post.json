@@ -65,6 +65,7 @@
         }
       },
       {
+        "argsRaw": "title: @post.title",
         "body": [
           {
             "body": [
@@ -198,6 +199,7 @@
             "kind": "paragraph"
           },
           {
+            "argsRaw": "tone: aside",
             "body": [
               {
                 "children": [
@@ -219,7 +221,7 @@
                 "value": "aside"
               }
             ],
-            "paramsSource": "pipes"
+            "paramsSource": "parens"
           },
           {
             "children": [
@@ -244,6 +246,7 @@
             "kind": "paragraph"
           },
           {
+            "argsRaw": "language: wit",
             "body": [
               {
                 "additive": false,
@@ -300,7 +303,7 @@
                 "value": "wit"
               }
             ],
-            "paramsSource": "pipes"
+            "paramsSource": "parens"
           },
           {
             "body": [
@@ -322,6 +325,7 @@
             "paramsSource": "none"
           },
           {
+            "argsRaw": "src: desk.jpg, caption: My actual desk, mid-draft.",
             "body": [],
             "closeStyle": "named",
             "inline": false,
@@ -337,7 +341,7 @@
                 "value": "My actual desk, mid-draft."
               }
             ],
-            "paramsSource": "pipes"
+            "paramsSource": "parens"
           },
           {
             "body": [
@@ -391,7 +395,7 @@
             "value": "@post.title"
           }
         ],
-        "paramsSource": "pipes"
+        "paramsSource": "parens"
       }
     ],
     "kind": "document"

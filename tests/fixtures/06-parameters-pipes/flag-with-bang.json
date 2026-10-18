@@ -2,6 +2,7 @@
   "ast": {
     "children": [
       {
+        "argsRaw": "full width: true",
         "body": [],
         "closeStyle": "named",
         "inline": false,
@@ -9,11 +10,11 @@
         "name": "figure",
         "params": [
           {
-            "name": "full width",
-            "value": ""
+            "name": null,
+            "value": "full width: true"
           }
         ],
-        "paramsSource": "pipes"
+        "paramsSource": "parens"
       }
     ],
     "kind": "document"

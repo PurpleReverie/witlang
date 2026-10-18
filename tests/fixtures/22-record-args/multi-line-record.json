@@ -2,6 +2,7 @@
   "ast": {
     "children": [
       {
+        "argsRaw": "\n  author: Boud\n  year: 2001\n  title: Using journal writing to enhance reflective practice\n  publisher: _New Directions for Adult and Continuing Education_\n",
         "body": null,
         "closeStyle": "parens",
         "inline": false,
@@ -14,6 +15,11 @@
           },
           {
             "name": "year",
+            "typedValue": {
+              "kind": "numberValue",
+              "raw": "2001",
+              "value": 2001
+            },
             "value": "2001"
           },
           {
@@ -25,7 +31,7 @@
             "value": "_New Directions for Adult and Continuing Education_"
           }
         ],
-        "paramsSource": "record"
+        "paramsSource": "parens"
       }
     ],
     "kind": "document"

@@ -361,6 +361,7 @@
                 },
                 "else": [
                   {
+                    "argsRaw": "tone: warn",
                     "body": [
                       {
                         "children": [
@@ -390,12 +391,13 @@
                         "value": "warn"
                       }
                     ],
-                    "paramsSource": "pipes"
+                    "paramsSource": "parens"
                   }
                 ],
                 "kind": "ifStatement",
                 "then": [
                   {
+                    "argsRaw": "tone: good",
                     "body": [
                       {
                         "children": [
@@ -417,7 +419,7 @@
                         "value": "good"
                       }
                     ],
-                    "paramsSource": "pipes"
+                    "paramsSource": "parens"
                   }
                 ]
               }
@@ -436,11 +438,30 @@
           "target",
           "met"
         ],
+        "header": [
+          {
+            "literal": false,
+            "name": "label"
+          },
+          {
+            "literal": false,
+            "name": "value"
+          },
+          {
+            "literal": false,
+            "name": "target"
+          },
+          {
+            "literal": false,
+            "name": "met"
+          }
+        ],
         "kind": "nodeDef",
         "name": "metric",
         "shape": "block"
       },
       {
+        "argsRaw": "title: @report.title",
         "body": [
           {
             "cond": {
@@ -601,6 +622,7 @@
           {
             "body": [
               {
+                "argsRaw": "label: @m.label, value: @m.value, target: @m.target, met: @m.met",
                 "body": [
                   {
                     "kind": "text",
@@ -629,7 +651,7 @@
                     "value": "@m.met"
                   }
                 ],
-                "paramsSource": "pipes"
+                "paramsSource": "parens"
               }
             ],
             "collection": {
@@ -686,6 +708,7 @@
                     "paramsSource": "none"
                   },
                   {
+                    "argsRaw": "state: @site.status",
                     "body": [
                       {
                         "access": [
@@ -710,7 +733,7 @@
                         "value": "@site.status"
                       }
                     ],
-                    "paramsSource": "pipes"
+                    "paramsSource": "parens"
                   },
                   {
                     "children": [
@@ -770,6 +793,7 @@
             "paramsSource": "none"
           },
           {
+            "argsRaw": "priority: high",
             "body": [
               {
                 "children": [
@@ -791,9 +815,10 @@
                 "value": "high"
               }
             ],
-            "paramsSource": "pipes"
+            "paramsSource": "parens"
           },
           {
+            "argsRaw": "priority: medium",
             "body": [
               {
                 "children": [
@@ -815,7 +840,7 @@
                 "value": "medium"
               }
             ],
-            "paramsSource": "pipes"
+            "paramsSource": "parens"
           }
         ],
         "closeStyle": "named",
@@ -828,7 +853,7 @@
             "value": "@report.title"
           }
         ],
-        "paramsSource": "pipes"
+        "paramsSource": "parens"
       }
     ],
     "kind": "document"

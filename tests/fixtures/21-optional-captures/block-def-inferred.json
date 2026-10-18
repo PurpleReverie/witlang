@@ -39,6 +39,7 @@
         "shape": "block"
       },
       {
+        "argsRaw": "source: Iris Murdoch, topic: attention",
         "body": [
           {
             "kind": "text",
@@ -59,7 +60,7 @@
             "value": "attention"
           }
         ],
-        "paramsSource": "pipes"
+        "paramsSource": "parens"
       }
     ],
     "kind": "document"

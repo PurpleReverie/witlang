@@ -40,7 +40,7 @@ evaluates logic, and a renderer turns the expanded AST into an output string.
 
 @h2 The stages h2@
 
-@table |schema [Stage, Input, Output, Package, May throw]| |rows [[parse, string, Document, parser, WitError], [loadExternalData, Document + source, Document, runtime, E_LOAD_FAILED], [resolve, Document, ResolvedDocument, runtime, ResolverError], [expand, ResolvedDocument, ExpandedDocument, runtime, ExpanderError], [render, ExpandedDocument, string, render-html/-markdown, none]]|
+@table(schema: [Stage, Input, Output, Package, May throw], rows: [[parse, string, Document, parser, WitError], [loadExternalData, Document + source, Document, runtime, E_LOAD_FAILED], [resolve, Document, ResolvedDocument, runtime, ResolverError], [expand, ResolvedDocument, ExpandedDocument, runtime, ExpanderError], [render, ExpandedDocument, string, render-html/-markdown, none]])
 
 Order is @strong parse → loadExternalData → resolve → expand → render strong@,
 exactly as the CLI does it. @@@code loadExternalData code@@@ is optional: skip
@@ -169,8 +169,8 @@ ul@
 
 @h2 See also h2@
 
-@a |href /docs/build/parsing-ast/| Parsing → the AST a@ ·
-@a |href /docs/build/ast-reference/| AST reference a@ ·
-@a |href /docs/build/resolve-expand/| Resolve & expand a@ ·
-@a |href /docs/build/rendering/| Rendering a@ ·
-@a |href /docs/build/errors-reference/| Errors reference a@.
+@a(href: /docs/build/parsing-ast/) Parsing → the AST a@ ·
+@a(href: /docs/build/ast-reference/) AST reference a@ ·
+@a(href: /docs/build/resolve-expand/) Resolve & expand a@ ·
+@a(href: /docs/build/rendering/) Rendering a@ ·
+@a(href: /docs/build/errors-reference/) Errors reference a@.

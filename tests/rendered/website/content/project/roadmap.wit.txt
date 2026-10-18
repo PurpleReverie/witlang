@@ -48,7 +48,7 @@ explicitly deferred. Two writer-delight candidates surfaced by onboarding are
 worth naming honestly as <strong>not yet shipped</strong>: a build watch mode and
 comma escaping inside record values.</p>
 <h2>What is not shipped</h2>
-<aside><p> 💡 Do not treat these as available: the component definition
+<aside class="note"><p> 💡 Do not treat these as available: the component definition
 (<code>##name … name##</code>), interpolation in ordinary prose, the <code>@name: … !!</code> form-fill invocation, a <code>--watch</code> flag, and a <code>contains</code> conditional operator. They are planned, designed, or out of
 scope — not present in the current release. </p>
 </aside>

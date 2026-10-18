@@ -39,7 +39,7 @@ list of sources, keep a separate collection literal alongside it.</li>
 <p>The <strong>shared-anchor</strong> pattern: define full citations once in <code>shared/sources.wit</code>, reference it from every chapter, cite short by
 idea in prose, and list the full entries at the end. This gives you in-text
 citations and a bibliography from one source of truth.</p>
-<aside><p> 💡 The self-registering additive-partial example shipped in
+<aside class="note"><p> 💡 The self-registering additive-partial example shipped in
 the repo is the aspirational shape but currently fails to build. Ground your work
 on <code>examples/thesis</code>, which merges and renders green. </p>
 </aside>

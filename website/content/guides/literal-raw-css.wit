@@ -71,7 +71,7 @@ two-marker raw node. Triple it and the hole stays literal:
 @@@code {{x}} code@@@   ~ renders the literal text {{x}}
 pre@@@
 
-@aside(class note) 💡 Freezing has a cost: a frozen @@@code @@table code@@@ will @strong not strong@ resolve @@@code @ref code@@@ rows from data. When a table reads from your data, use a plain @@@code @table code@@@ instead. aside@
+@aside(class: note) 💡 Freezing has a cost: a frozen @@@code @@table code@@@ will @strong not strong@ resolve @@@code @ref code@@@ rows from data. When a table reads from your data, use a plain @@@code @table code@@@ instead. aside@
 
 @h2 Not shipped: component defs h2@
 
@@ -90,6 +90,6 @@ ul@
 
 @h2 See also h2@
 
-@a |href /docs/guides/interpolation-captures/| Interpolation & captures a@ ·
-@a |href /docs/guides/derived-content/| Derived content a@ ·
-@a |href /docs/guides/escapes/| Escapes a@
+@a(href: /docs/guides/interpolation-captures/) Interpolation & captures a@ ·
+@a(href: /docs/guides/derived-content/) Derived content a@ ·
+@a(href: /docs/guides/escapes/) Escapes a@

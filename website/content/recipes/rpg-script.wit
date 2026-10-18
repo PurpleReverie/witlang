@@ -108,17 +108,17 @@ ul@
 @h2 Variations h2@
 
 Use an existence-flag conditional; emit several scenes from a master file, as in
-@a |href /docs/recipes/manuscript-chapters/| A manuscript in chapters a@; group
+@a(href: /docs/recipes/manuscript-chapters/) A manuscript in chapters a@; group
 the choices in a wrapper definition.
 
-@aside(class note) 💡 The shipped conditional and iteration examples are the
+@aside(class: note) 💡 The shipped conditional and iteration examples are the
 intended canonical grounding but currently fail to build, so treat them as
 concept illustrations until repaired. Everything on this page was built from
 first principles and is green. aside@
 
 @h2 See also h2@
 
-@a |href /docs/recipes/creative-writing/| Creative writing a@ covers flat scenes
+@a(href: /docs/recipes/creative-writing/) Creative writing a@ covers flat scenes
 without logic;
-@a |href /docs/reference/core-vocabulary/| Core vocabulary a@ lists the nodes
+@a(href: /docs/reference/core-vocabulary/) Core vocabulary a@ lists the nodes
 used here.

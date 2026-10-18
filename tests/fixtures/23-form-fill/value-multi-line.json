@@ -11,7 +11,8 @@
                 "value": " "
               },
               {
-                "kind": "bodySlot"
+                "kind": "interpolation",
+                "name": "body_text"
               },
               {
                 "kind": "text",
@@ -22,25 +23,32 @@
           }
         ],
         "captures": [
-          "body"
+          "body_text"
+        ],
+        "header": [
+          {
+            "literal": false,
+            "name": "body_text"
+          }
         ],
         "kind": "nodeDef",
         "name": "post",
         "shape": "block"
       },
       {
-        "body": [],
-        "closeStyle": "named",
+        "argsRaw": "\n  body_text:\n    First line.\n    Second line.\n",
+        "body": null,
+        "closeStyle": "bare",
         "inline": false,
         "kind": "nodeUse",
         "name": "post",
         "params": [
           {
-            "name": "body",
-            "value": "First line.\nSecond line."
+            "name": "body_text",
+            "value": "First line.\n    Second line."
           }
         ],
-        "paramsSource": "form-fill"
+        "paramsSource": "parens"
       }
     ],
     "kind": "document"

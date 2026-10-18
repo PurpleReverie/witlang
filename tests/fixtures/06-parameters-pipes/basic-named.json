@@ -2,6 +2,7 @@
   "ast": {
     "children": [
       {
+        "argsRaw": "mood: calm",
         "body": [
           {
             "children": [
@@ -23,7 +24,7 @@
             "value": "calm"
           }
         ],
-        "paramsSource": "pipes"
+        "paramsSource": "parens"
       }
     ],
     "kind": "document"

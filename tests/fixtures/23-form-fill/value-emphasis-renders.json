@@ -26,13 +26,24 @@
           "author",
           "journal"
         ],
+        "header": [
+          {
+            "literal": false,
+            "name": "author"
+          },
+          {
+            "literal": false,
+            "name": "journal"
+          }
+        ],
         "kind": "nodeDef",
         "name": "cite",
         "shape": "block"
       },
       {
-        "body": [],
-        "closeStyle": "named",
+        "argsRaw": "\n  author: A. Researcher\n  journal: _Journal of Studies_ and *important findings*\n",
+        "body": null,
+        "closeStyle": "bare",
         "inline": false,
         "kind": "nodeUse",
         "name": "cite",
@@ -46,7 +57,7 @@
             "value": "_Journal of Studies_ and *important findings*"
           }
         ],
-        "paramsSource": "form-fill"
+        "paramsSource": "parens"
       }
     ],
     "kind": "document"

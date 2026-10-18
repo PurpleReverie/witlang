@@ -2,6 +2,7 @@
   "ast": {
     "children": [
       {
+        "argsRaw": "rows: [[a, b], [c, d]], header: false",
         "body": null,
         "closeStyle": "parens",
         "inline": false,
@@ -52,7 +53,7 @@
             "value": "false"
           }
         ],
-        "paramsSource": "pipes"
+        "paramsSource": "parens"
       }
     ],
     "kind": "document"

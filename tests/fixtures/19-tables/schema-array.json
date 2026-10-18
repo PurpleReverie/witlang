@@ -49,6 +49,7 @@
         }
       },
       {
+        "argsRaw": "schema: [name, status], rows: @sites",
         "body": null,
         "closeStyle": "parens",
         "inline": false,
@@ -77,7 +78,7 @@
             "value": "@sites"
           }
         ],
-        "paramsSource": "pipes"
+        "paramsSource": "parens"
       }
     ],
     "kind": "document"

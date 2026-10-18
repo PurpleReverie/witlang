@@ -101,6 +101,7 @@
         "additive": false,
         "body": [
           {
+            "argsRaw": "speaker: :who::, mood: :mood::",
             "body": [
               {
                 "children": [
@@ -125,20 +126,32 @@
                 "value": ":mood::"
               }
             ],
-            "paramsSource": "pipes"
+            "paramsSource": "parens"
           }
         ],
         "captures": [
           "who",
           "mood"
         ],
+        "header": [
+          {
+            "literal": false,
+            "name": "who"
+          },
+          {
+            "literal": false,
+            "name": "mood"
+          }
+        ],
         "kind": "nodeDef",
         "name": "say",
         "shape": "block"
       },
       {
+        "argsRaw": "id: bag-end-revelation",
         "body": [
           {
+            "argsRaw": "who: Gandalf, mood: grave",
             "body": [
               {
                 "children": [
@@ -164,7 +177,7 @@
                 "value": "grave"
               }
             ],
-            "paramsSource": "pipes"
+            "paramsSource": "parens"
           },
           {
             "body": [
@@ -176,6 +189,7 @@
               {
                 "body": [
                   {
+                    "argsRaw": "who: Frodo, mood: afraid",
                     "body": [
                       {
                         "children": [
@@ -201,9 +215,10 @@
                         "value": "afraid"
                       }
                     ],
-                    "paramsSource": "pipes"
+                    "paramsSource": "parens"
                   },
                   {
+                    "argsRaw": "who: Gandalf, mood: urgent",
                     "body": [
                       {
                         "children": [
@@ -229,9 +244,10 @@
                         "value": "urgent"
                       }
                     ],
-                    "paramsSource": "pipes"
+                    "paramsSource": "parens"
                   },
                   {
+                    "argsRaw": "scene: what-must-be-done",
                     "body": null,
                     "closeStyle": "parens",
                     "inline": false,
@@ -243,7 +259,7 @@
                         "value": "what-must-be-done"
                       }
                     ],
-                    "paramsSource": "pipes"
+                    "paramsSource": "parens"
                   }
                 ],
                 "closeStyle": "named",
@@ -261,6 +277,7 @@
               {
                 "body": [
                   {
+                    "argsRaw": "who: Frodo, mood: lost",
                     "body": [
                       {
                         "children": [
@@ -286,9 +303,10 @@
                         "value": "lost"
                       }
                     ],
-                    "paramsSource": "pipes"
+                    "paramsSource": "parens"
                   },
                   {
+                    "argsRaw": "who: Gandalf, mood: gentle",
                     "body": [
                       {
                         "children": [
@@ -314,13 +332,14 @@
                         "value": "gentle"
                       }
                     ],
-                    "paramsSource": "pipes"
+                    "paramsSource": "parens"
                   },
                   {
                     "body": [
                       {
                         "body": [
                           {
+                            "argsRaw": "who: Frodo, mood: resolved",
                             "body": [
                               {
                                 "children": [
@@ -346,9 +365,10 @@
                                 "value": "resolved"
                               }
                             ],
-                            "paramsSource": "pipes"
+                            "paramsSource": "parens"
                           },
                           {
+                            "argsRaw": "scene: the-road-begins",
                             "body": null,
                             "closeStyle": "parens",
                             "inline": false,
@@ -360,7 +380,7 @@
                                 "value": "the-road-begins"
                               }
                             ],
-                            "paramsSource": "pipes"
+                            "paramsSource": "parens"
                           }
                         ],
                         "closeStyle": "named",
@@ -395,6 +415,7 @@
                           {
                             "body": [
                               {
+                                "argsRaw": "who: Frodo, mood: knowing",
                                 "body": [
                                   {
                                     "children": [
@@ -420,9 +441,10 @@
                                     "value": "knowing"
                                   }
                                 ],
-                                "paramsSource": "pipes"
+                                "paramsSource": "parens"
                               },
                               {
+                                "argsRaw": "who: Gandalf, mood: impressed",
                                 "body": [
                                   {
                                     "children": [
@@ -448,7 +470,7 @@
                                     "value": "impressed"
                                   }
                                 ],
-                                "paramsSource": "pipes"
+                                "paramsSource": "parens"
                               }
                             ],
                             "closeStyle": "named",
@@ -501,6 +523,7 @@
                   {
                     "body": [
                       {
+                        "argsRaw": "who: Frodo, mood: panicked",
                         "body": [
                           {
                             "children": [
@@ -526,9 +549,10 @@
                             "value": "panicked"
                           }
                         ],
-                        "paramsSource": "pipes"
+                        "paramsSource": "parens"
                       },
                       {
+                        "argsRaw": "who: Gandalf, mood: dark",
                         "body": [
                           {
                             "children": [
@@ -554,9 +578,10 @@
                             "value": "dark"
                           }
                         ],
-                        "paramsSource": "pipes"
+                        "paramsSource": "parens"
                       },
                       {
+                        "argsRaw": "scene: flee-the-shire",
                         "body": null,
                         "closeStyle": "parens",
                         "inline": false,
@@ -568,7 +593,7 @@
                             "value": "flee-the-shire"
                           }
                         ],
-                        "paramsSource": "pipes"
+                        "paramsSource": "parens"
                       }
                     ],
                     "closeStyle": "named",
@@ -599,7 +624,7 @@
             "value": "bag-end-revelation"
           }
         ],
-        "paramsSource": "pipes"
+        "paramsSource": "parens"
       }
     ],
     "kind": "document"

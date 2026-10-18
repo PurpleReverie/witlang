@@ -1,6 +1,6 @@
 ~ academic article — citation schema, argument map, footnote, figure, theorem, bibliography.
 
-#cite: ||author, title, year, page|| ::author:: (::year::, p. ::page::). _::title::_. !!
+#cite(author, title, year, page): ::author:: (::year::, p. ::page::). _::title::_. !!
 
 #weil:   Simone Weil, Gravity and Grace, 1952 !!
 #berger: John Berger, Ways of Seeing, 1972 !!
@@ -13,15 +13,12 @@
 #berger_looking:  @berger p. 9 !!
 #arendt_labour:   @arendt p. 79 !!
 
-#theorem ||label, title||
+#theorem(label, title)
 @theoremheader ::label:: — ::title:: theoremheader@
-...
+::body::
 theorem#
 
-@article
-|title On Attention and the Act of Looking|
-|author Aldous Vane|
-|institution University of the Coast|
+@article(title: On Attention and the Act of Looking, author: Aldous Vane, institution: University of the Coast)
 
 @abstract
 This paper argues that the act of looking is never neutral, and
@@ -41,7 +38,7 @@ note@
 
 @h1 Attention as labour h1@
 
-@theorem |label Theorem 1| |title The Asymmetry of Attention|
+@theorem(label: Theorem 1, title: The Asymmetry of Attention)
 If attention is a form of power, then its distribution is always
 already political @arendt_labour
 theorem@
@@ -49,7 +46,7 @@ theorem@
 Weil's corrective @weil_generosity is to insist that genuine
 attention requires the suspension of the self.
 
-@figure |id fig-model| |caption The dual structure of attentive labour.|
+@figure(id: fig-model, caption: The dual structure of attentive labour.)
 figure@
 
 As @fig-model shows, the structure holds across both accounts.

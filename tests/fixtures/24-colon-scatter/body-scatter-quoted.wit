@@ -1,1 +1,1 @@
-@thing mode:"complex value" thing@
+@thing(mode: complex value) thing@

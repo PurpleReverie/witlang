@@ -15,6 +15,7 @@
         "additive": true,
         "body": [
           {
+            "argsRaw": "number: I, title: The Lamp",
             "body": [
               {
                 "kind": "text",
@@ -35,7 +36,7 @@
                 "value": "The Lamp"
               }
             ],
-            "paramsSource": "pipes"
+            "paramsSource": "parens"
           }
         ],
         "captures": [],
@@ -69,8 +70,10 @@
         "additive": false,
         "body": [
           {
+            "argsRaw": "number: I, title: The Lamp",
             "body": [
               {
+                "argsRaw": "source: coastal proverb",
                 "body": [
                   {
                     "children": [
@@ -92,7 +95,7 @@
                     "value": "coastal proverb"
                   }
                 ],
-                "paramsSource": "pipes"
+                "paramsSource": "parens"
               },
               {
                 "children": [
@@ -159,7 +162,7 @@
                 "value": "The Lamp"
               }
             ],
-            "paramsSource": "pipes"
+            "paramsSource": "parens"
           }
         ],
         "captures": [],

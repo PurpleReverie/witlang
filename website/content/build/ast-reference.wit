@@ -13,7 +13,7 @@ unions — @code Block code@, @code Inline code@, and @code DataValue code@ — 
 the helpers @code Param code@, @code AccessPath code@, and @code Condition code@.
 @code AstNode code@ is the umbrella union of all of them.
 
-@aside(class note) 💡 @code Comment code@ and @code NodeUse code@ appear in
+@aside(class: note) 💡 @code Comment code@ and @code NodeUse code@ appear in
 @strong both strong@ the @code Block code@ and @code Inline code@ unions — a
 comment or a node can be a block on its own line or inline in prose. Don't assume
 a @code kind code@ tells you which context you are in; @code inline code@ does. aside@
@@ -23,7 +23,7 @@ a @code kind code@ tells you which context you are in; @code inline code@ does. 
 @ul
 @li @code Document code@ — @@@code children: Block[] code@@@. The root
 @code parse code@ returns. (After expansion the root is a distinct
-@code ExpandedDocument code@ — see @a |href /docs/build/resolve-expand/| Resolve & expand a@.) li@
+@code ExpandedDocument code@ — see @a(href: /docs/build/resolve-expand/) Resolve & expand a@.) li@
 ul@
 
 @h2 The Block union h2@
@@ -79,7 +79,7 @@ unions. That collapse case is the one time @code body code@ holds a
 
 @code name: string code@ · @code value: DataValue code@. A @@@code #name: … code@@@
 data definition. @@@code @load code@@@ nodes become @code DataDef code@s during
-@a |href /docs/build/external-data/| loadExternalData a@.
+@a(href: /docs/build/external-data/) loadExternalData a@.
 
 @h3 ReferenceDirective h3@
 
@@ -99,7 +99,7 @@ Evaluated to one branch by @code expand code@.
 
 @code content: string code@ (the JS text) · @code inline: boolean code@.
 
-@aside(class note) ⚠️ @code ScriptBlock code@ is the @strong one strong@ node
+@aside(class: note) ⚠️ @code ScriptBlock code@ is the @strong one strong@ node
 whose text lives in @code content code@, not @code body code@. Every other node
 uses @code body code@. Do not conflate them. aside@
 
@@ -117,7 +117,7 @@ uses @code body code@. Do not conflate them. aside@
 body. li@
 @li @code ScriptCall code@ — @code fnName: string code@ ·
 @@@code args: string[] code@@@. Args are @strong raw source tokens strong@ — a
-quoted arg keeps its quotes (see @a |href /docs/build/scripting/| Scripting a@). li@
+quoted arg keeps its quotes (see @a(href: /docs/build/scripting/) Scripting a@). li@
 ul@
 
 @h2 The DataValue union h2@
@@ -134,7 +134,7 @@ An @strong ordered array, strong@ not a JS object. li@
 @li @code Collection code@ — @code items: DataValue[] code@. li@
 ul@
 
-@aside(class note) ⚠️ @code Record code@ is an @strong ordered array of key/value
+@aside(class: note) ⚠️ @code Record code@ is an @strong ordered array of key/value
 pairs, strong@ not a plain object. Two same-named keys can coexist, and order is
 preserved — renderers and @code lh.data code@ rely on it. Never treat
 @code record.fields code@ as a dictionary. aside@
@@ -236,7 +236,7 @@ ul@
 
 @h2 See also h2@
 
-@a |href /docs/build/parsing-ast/| Parsing → the AST a@ ·
-@a |href /docs/build/resolve-expand/| Resolve & expand a@ (what is gone
+@a(href: /docs/build/parsing-ast/) Parsing → the AST a@ ·
+@a(href: /docs/build/resolve-expand/) Resolve & expand a@ (what is gone
 post-expand) ·
-@a |href /docs/build/custom-renderer/| Build your own renderer a@.
+@a(href: /docs/build/custom-renderer/) Build your own renderer a@.

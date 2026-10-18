@@ -25,6 +25,12 @@
         "captures": [
           "description"
         ],
+        "header": [
+          {
+            "literal": false,
+            "name": "description"
+          }
+        ],
         "kind": "nodeDef",
         "name": "entry",
         "shape": "block"

@@ -73,7 +73,7 @@ and @code \\ code@ recognised. Every non-flag value is then @strong type-probed
 strong@ — run through the scalar classifier — so a number, record, or
 collection passed through @em any em@ form becomes a real typed value you can
 iterate, compare, or reach into. See
-@a |href /docs/guides/data/| Type-classified scalars a@.
+@a(href: /docs/guides/data/) Type-classified scalars a@.
 
 @h2 Record-arg h2@
 
@@ -133,7 +133,7 @@ pre@@@
 
 @h2 Colon-scatter h2@
 
-In a @strong single-line strong@ body, tokens shaped @code id:value code@ with
+In a @strong single-line strong@ body, tokens shaped @code(id: value) code@ with
 @strong zero whitespace strong@ are lifted out as parameters; the rest of the
 line stays prose. It is the lightest way to tag a node mid-sentence:
 
@@ -181,11 +181,11 @@ Add a space after the colon and the token is prose again — @@@code @thing key:
 value thing@ code@@@ lifts nothing. A real inline node on that line stays a node; only the
 scatter-lift is suppressed.
 
-To keep a literal @code id:value code@ in prose, escape the colon —
+To keep a literal @code(id: value) code@ in prose, escape the colon —
 @code name\:Tauraj code@ suppresses the lift and the backslash is stripped from
 the output (body-scatter-escape).
 
-@aside(class note) 💡 The strict contract has one honest downside — a space-free @code id:value code@ buried in real prose still lifts. @@@code @thing the variable name:Tauraj is bad thing@ code@@@ lifts @code name code@ even though you meant prose. Escape the colon or add a space. The same pattern bites URLs, ratios, and times written mid-sentence. aside@
+@aside(class: note) 💡 The strict contract has one honest downside — a space-free @code(id: value) code@ buried in real prose still lifts. @@@code @thing the variable name:Tauraj is bad thing@ code@@@ lifts @code name code@ even though you meant prose. Escape the colon or add a space. The same pattern bites URLs, ratios, and times written mid-sentence. aside@
 
 @h2 Form-fill body h2@
 
@@ -368,7 +368,7 @@ X } |status Y| card@ code@@@ does not merge either: the record self-closes at
 surfaces as @code E_MISSING_RECORD_FIELD code@ — verified. li@
 ul@
 
-@aside(class note) 💡 The instinct "record-arg can't combine" is right, but the error only fires when the extra source is parsed @em before em@ the brace. A record-arg followed by more params silently drops them instead. aside@
+@aside(class: note) 💡 The instinct "record-arg can't combine" is right, but the error only fires when the extra source is parsed @em before em@ the brace. A record-arg followed by more params silently drops them instead. aside@
 
 @h2 The greedy-bind hazard h2@
 
@@ -405,9 +405,9 @@ the noisiest form and why the other forms self-close.
 @li Adding a body when a parens template has no body slot — it is dropped; use pipes. li@
 @li Wrapping a parens call, or a single pipe value, across lines. li@
 @li Expecting a @strong one-line strong@ body to be form-fill — it is
-colon-scatter (needs a space-free @code key:value code@). li@
+colon-scatter (needs a space-free @code(key: value) code@). li@
 @li Forgetting that emphasis markers are literal inside form-fill values. li@
-@li An accidental @code foo:bar code@ mid-prose lifting a stray param — escape or
+@li An accidental @code(foo: bar) code@ mid-prose lifting a stray param — escape or
 space it. li@
 @li Writing @@@code |full| code@@@ expecting a flag — it is a positional value; a
 flag needs the trailing @code ! code@. li@
@@ -415,9 +415,9 @@ ul@
 
 @h2 See also h2@
 
-@a |href /docs/guides/node-use/| Node use & the bare reference a@ ·
-@a |href /docs/guides/data/| Type-classified scalars a@ ·
-@a |href /docs/guides/data/| Data: records a@ ·
-@a |href /docs/guides/escapes/| Escapes & quoting a@ ·
-@a |href /docs/guides/defining-nodes/| Defining nodes a@ ·
-@a |href /docs/guides/gotchas/| Gotchas & ambiguity a@
+@a(href: /docs/guides/node-use/) Node use & the bare reference a@ ·
+@a(href: /docs/guides/data/) Type-classified scalars a@ ·
+@a(href: /docs/guides/data/) Data: records a@ ·
+@a(href: /docs/guides/escapes/) Escapes & quoting a@ ·
+@a(href: /docs/guides/defining-nodes/) Defining nodes a@ ·
+@a(href: /docs/guides/gotchas/) Gotchas & ambiguity a@

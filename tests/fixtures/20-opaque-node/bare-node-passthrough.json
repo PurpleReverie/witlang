@@ -2,6 +2,7 @@
   "ast": {
     "children": [
       {
+        "argsRaw": "type: img, src: ./lamp.png, alt: The keeper's lamp",
         "body": null,
         "closeStyle": "parens",
         "inline": false,
@@ -21,7 +22,7 @@
             "value": "The keeper's lamp"
           }
         ],
-        "paramsSource": "pipes"
+        "paramsSource": "parens"
       }
     ],
     "kind": "document"

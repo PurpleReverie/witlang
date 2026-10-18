@@ -1,5 +1,5 @@
 === html (exit 0) ===
-<article class="wit-doc"><p> Simone Weil</p>
+<article class="wit-doc"><p>Simone Weil</p>
 </article>
 
 === md (exit 0) ===

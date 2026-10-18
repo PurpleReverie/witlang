@@ -132,11 +132,11 @@ Any program in any language that emits JSON, CSV, or lines works — a Python
 script, a SQL client, a compiled binary. Only the value model (records,
 collections, scalars) crosses the seam. To embed this same data flow in your own
 app without the CLI, see
-@a |href /docs/recipes/embed-parser/| Embed the Wit parser a@.
+@a(href: /docs/recipes/embed-parser/) Embed the Wit parser a@.
 
 @h2 See also h2@
 
-@a |href /docs/recipes/csv-table/| Load a CSV into a table a@ is a focused
+@a(href: /docs/recipes/csv-table/) Load a CSV into a table a@ is a focused
 excerpt of this recipe;
-@a |href /docs/recipes/embed-parser/| Embed the Wit parser a@ crosses the same
+@a(href: /docs/recipes/embed-parser/) Embed the Wit parser a@ crosses the same
 data seam in-process.

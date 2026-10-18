@@ -76,7 +76,7 @@ data:
 style@@
 pre@@@
 
-@aside(class note) 💡 @@@code {{path}} code@@@ is live _only_ inside a raw
+@aside(class: note) 💡 @@@code {{path}} code@@@ is live _only_ inside a raw
 @code @@ code@@ block's body or string — never in ordinary prose, where it stays
 literal. To put a value into running text, define it and reference it by name. aside@
 
@@ -96,7 +96,7 @@ Without one, the build stops and names the fix. HTML and Markdown need no browse
 @h2 See also h2@
 
 @ul
-@li @a |href /docs/start/install/| Install a@ — set up @code wit code@ and build your first document. li@
-@li @a |href /docs/reference/cli/| CLI reference a@ — every @code build code@ flag in full. li@
-@li @a |href /docs/write/components/| Components a@ — the wrapping nodes you hang classes on. li@
+@li @a(href: /docs/start/install/) Install a@ — set up @code wit code@ and build your first document. li@
+@li @a(href: /docs/reference/cli/) CLI reference a@ — every @code build code@ flag in full. li@
+@li @a(href: /docs/write/components/) Components a@ — the wrapping nodes you hang classes on. li@
 ul@

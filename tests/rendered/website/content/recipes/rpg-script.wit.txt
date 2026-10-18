@@ -69,7 +69,7 @@ splice fragments it into paragraphs inside your list items — a <code>|text …
 <h2>Variations</h2>
 <p>Use an existence-flag conditional; emit several scenes from a master file, as in <a href="/docs/recipes/manuscript-chapters/">A manuscript in chapters</a>; group
 the choices in a wrapper definition.</p>
-<aside><p> 💡 The shipped conditional and iteration examples are the
+<aside class="note"><p> 💡 The shipped conditional and iteration examples are the
 intended canonical grounding but currently fail to build, so treat them as
 concept illustrations until repaired. Everything on this page was built from
 first principles and is green. </p>

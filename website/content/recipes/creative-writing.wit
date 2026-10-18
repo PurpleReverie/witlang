@@ -72,6 +72,6 @@ title, as above.
 
 @h2 See also h2@
 
-@a |href /docs/write/emphasis/| Emphasis a@ covers the token-wrap rule in full;
-@a |href /docs/recipes/rpg-script/| An interactive script a@ adds data and logic
+@a(href: /docs/write/emphasis/) Emphasis a@ covers the token-wrap rule in full;
+@a(href: /docs/recipes/rpg-script/) An interactive script a@ adds data and logic
 to a scene.

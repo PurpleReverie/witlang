@@ -8,6 +8,7 @@
             "value": "Visit "
           },
           {
+            "argsRaw": "href: https://example.org",
             "body": [
               {
                 "kind": "text",
@@ -24,7 +25,7 @@
                 "value": "https://example.org"
               }
             ],
-            "paramsSource": "pipes"
+            "paramsSource": "parens"
           },
           {
             "kind": "text",
@@ -34,6 +35,7 @@
         "kind": "paragraph"
       },
       {
+        "argsRaw": "src: ./lamp.png, alt: The keeper's lamp",
         "body": null,
         "closeStyle": "bare",
         "inline": false,
@@ -49,16 +51,17 @@
             "value": "The keeper's lamp"
           }
         ],
-        "paramsSource": "pipes"
+        "paramsSource": "parens"
       },
       {
         "body": [
           {
             "children": [
               {
+                "argsRaw": "src: ./figure.png, alt: A figure",
                 "body": null,
                 "closeStyle": "bare",
-                "inline": true,
+                "inline": false,
                 "kind": "nodeUse",
                 "name": "img",
                 "params": [
@@ -71,7 +74,11 @@
                     "value": "A figure"
                   }
                 ],
-                "paramsSource": "pipes"
+                "paramsSource": "parens"
+              },
+              {
+                "kind": "text",
+                "value": " "
               },
               {
                 "body": [
@@ -81,7 +88,7 @@
                   }
                 ],
                 "closeStyle": "named",
-                "inline": true,
+                "inline": false,
                 "kind": "nodeUse",
                 "name": "figcaption",
                 "params": [],

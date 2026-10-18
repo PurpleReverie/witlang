@@ -1,4 +1,4 @@
-#cite ||author, year|| ::author:: (::year::) cite#
+#cite(author, year) ::author:: (::year::) cite#
 
 @cite
   ~ first field

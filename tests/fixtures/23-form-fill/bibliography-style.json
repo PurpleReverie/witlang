@@ -44,6 +44,24 @@
           "title",
           "publisher"
         ],
+        "header": [
+          {
+            "literal": false,
+            "name": "author"
+          },
+          {
+            "literal": false,
+            "name": "year"
+          },
+          {
+            "literal": false,
+            "name": "title"
+          },
+          {
+            "literal": false,
+            "name": "publisher"
+          }
+        ],
         "kind": "nodeDef",
         "name": "reference_entry",
         "shape": "block"
@@ -52,8 +70,9 @@
         "additive": true,
         "body": [
           {
-            "body": [],
-            "closeStyle": "named",
+            "argsRaw": "\n    author: Boud, D.\n    year: 2001\n    title: Using journal writing\n    publisher: New Directions, 9-18\n  ",
+            "body": null,
+            "closeStyle": "bare",
             "inline": true,
             "kind": "nodeUse",
             "name": "reference_entry",
@@ -80,13 +99,13 @@
                 "value": "New Directions, 9-18"
               }
             ],
-            "paramsSource": "form-fill"
+            "paramsSource": "parens"
           }
         ],
         "captures": [],
         "kind": "nodeDef",
         "name": "bibliography",
-        "shape": "value-block"
+        "shape": "single-line"
       }
     ],
     "kind": "document"

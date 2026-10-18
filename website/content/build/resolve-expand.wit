@@ -27,7 +27,7 @@ instead of throwing when a referenced file is missing. Return @code null code@ t
 skip it, or throw to restore strict behaviour. For in-progress documents. li@
 ul@
 
-@aside(class note) ⚠️ @code fileReader code@ is @strong synchronous. strong@ An
+@aside(class: note) ⚠️ @code fileReader code@ is @strong synchronous. strong@ An
 @code async code@ reader returns a @code Promise code@ that resolve treats as the
 file contents — silently wrong. If your source is async (network, database),
 pre-read every referenced file into a map and hand resolve a synchronous lookup. aside@
@@ -204,7 +204,7 @@ access mismatches. Fixtures @code 11-data-access code@ and @code 16-ambiguity co
 @li An unknown @@@code @name code@@@ (no definition, no data, not core vocab) →
 @code E_UNRESOLVED_REFERENCE code@ at @strong resolve, strong@ before render.
 Contrast a @em surviving em@ unresolved access path, which the renderer shows
-as a visible span (see @a |href /docs/build/rendering/| Rendering a@). li@
+as a visible span (see @a(href: /docs/build/rendering/) Rendering a@). li@
 ul@
 
 @h2 Common mistakes h2@
@@ -222,8 +222,8 @@ ul@
 
 @h2 See also h2@
 
-@a |href /docs/build/ast-reference/| AST reference a@ ·
-@a |href /docs/build/external-data/| External data a@ (runs before resolve) ·
-@a |href /docs/build/rendering/| Rendering a@ ·
-@a |href /docs/build/scripting/| Scripting a@ (the tail of expand) ·
-@a |href /docs/build/errors-reference/| Errors reference a@.
+@a(href: /docs/build/ast-reference/) AST reference a@ ·
+@a(href: /docs/build/external-data/) External data a@ (runs before resolve) ·
+@a(href: /docs/build/rendering/) Rendering a@ ·
+@a(href: /docs/build/scripting/) Scripting a@ (the tail of expand) ·
+@a(href: /docs/build/errors-reference/) Errors reference a@.

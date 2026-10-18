@@ -1,8 +1,7 @@
-#post ||body|| ::body:: post#
+#post ::body:: post#
 
 @post
-  body:
-    First paragraph.
+First paragraph.
 
-    Second paragraph.
+Second paragraph.
 post@

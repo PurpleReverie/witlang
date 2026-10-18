@@ -75,7 +75,7 @@ These are fixtures 04-nodes-use/hyphenated-name, underscored-name,
 numeric-suffix, and bare-reference. A following space or comma simply ends the
 name and returns to prose (bare-reference-adjacent-prose).
 
-@aside(class note) 💡 Handles are matched @strong exactly and case-sensitively strong@. @@@code @Weil code@@@ does not resolve @@@code #weil code@@@. Only data-access segments fuzzy-match — see the Data access guide. aside@
+@aside(class: note) 💡 Handles are matched @strong exactly and case-sensitively strong@. @@@code @Weil code@@@ does not resolve @@@code #weil code@@@. Only data-access segments fuzzy-match — see the Data access guide. aside@
 
 @h2 Access paths in prose h2@
 
@@ -115,8 +115,8 @@ ul@
 
 @h2 See also h2@
 
-@a |href /docs/guides/parameters/| Parameters: choosing a form a@ ·
-@a |href /docs/guides/defining-nodes/| Defining nodes a@ ·
-@a |href /docs/guides/data/| Data access a@ ·
-@a |href /docs/guides/gotchas/| Gotchas & ambiguity a@ ·
-@a |href /docs/reference/core-vocabulary/| Core vocabulary a@
+@a(href: /docs/guides/parameters/) Parameters: choosing a form a@ ·
+@a(href: /docs/guides/defining-nodes/) Defining nodes a@ ·
+@a(href: /docs/guides/data/) Data access a@ ·
+@a(href: /docs/guides/gotchas/) Gotchas & ambiguity a@ ·
+@a(href: /docs/reference/core-vocabulary/) Core vocabulary a@

@@ -2,8 +2,10 @@
   "ast": {
     "children": [
       {
+        "argsRaw": "title: The Lamp",
         "body": [
           {
+            "argsRaw": "tone: wry",
             "body": [
               {
                 "children": [
@@ -34,7 +36,7 @@
                 "value": "wry"
               }
             ],
-            "paramsSource": "pipes"
+            "paramsSource": "parens"
           }
         ],
         "closeStyle": "named",
@@ -47,7 +49,7 @@
             "value": "The Lamp"
           }
         ],
-        "paramsSource": "pipes"
+        "paramsSource": "parens"
       }
     ],
     "kind": "document"

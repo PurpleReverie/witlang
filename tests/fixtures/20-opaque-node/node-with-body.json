@@ -2,6 +2,7 @@
   "ast": {
     "children": [
       {
+        "argsRaw": "type: figure",
         "body": [
           {
             "children": [
@@ -23,7 +24,7 @@
             "value": "figure"
           }
         ],
-        "paramsSource": "pipes"
+        "paramsSource": "parens"
       }
     ],
     "kind": "document"

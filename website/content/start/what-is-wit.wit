@@ -32,7 +32,7 @@ A @strong node strong@ is a named structure, written @@@code @name … name@ cod
 Headings, lists, tables, figures, asides, and sectioning are built in — you use
 them with no setup, and the renderer decides whether each is a block or an inline
 span. Everything outside a node stays prose. The full set is in
-@a |href /docs/start/nodes/| Nodes and core vocabulary a@.
+@a(href: /docs/start/nodes/) Nodes and core vocabulary a@.
 
 @h2 Data, when a document repeats itself h2@
 
@@ -50,7 +50,7 @@ That renders @strong Readings this week come from Ledbury Point, logged by
 A. Vane. strong@ Write the fact once and reference it wherever it belongs. When a
 document has to assemble itself from a list of records — a table of readings, a
 bibliography, a cast of characters — collections and iteration handle that too;
-@a |href /docs/start/mental-model/| the mental model a@ shows how prose, nodes,
+@a(href: /docs/start/mental-model/) the mental model a@ shows how prose, nodes,
 data, and logic stack up.
 
 @h2 What ships h2@
@@ -74,7 +74,7 @@ plain text and add structure only where you need it, reach for Wit.
 @h2 See also h2@
 
 @ul
-@li @a |href /docs/start/install/| Install & your first document a@ — set up @code wit code@ and build a document from scratch. li@
-@li @a |href /docs/start/mental-model/| Nodes & the mental model a@ — the one shape behind every structure, and the five layers it stacks into. li@
-@li @a |href /docs/write/prose/| Writing prose a@ — where the Writing walkthrough begins. li@
+@li @a(href: /docs/start/install/) Install & your first document a@ — set up @code wit code@ and build a document from scratch. li@
+@li @a(href: /docs/start/mental-model/) Nodes & the mental model a@ — the one shape behind every structure, and the five layers it stacks into. li@
+@li @a(href: /docs/write/prose/) Writing prose a@ — where the Writing walkthrough begins. li@
 ul@

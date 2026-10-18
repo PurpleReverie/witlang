@@ -4,7 +4,7 @@ The exact public surface for embedders. Only the @code index.ts code@ re-exports
 listed here are public; everything else is package-private. Pipeline for an
 embed: @code parse → loadExternalData → resolve → expand → renderHtml code@.
 
-@aside(class note)
+@aside(class: note)
 @@@code @witlang/cli code@@@ ships @strong no library API strong@ — it has no
 @code src/index.ts code@, only @code dist/bin.js code@. Point embedders at the
 parser, runtime, and render packages below.
@@ -104,7 +104,7 @@ pre@@@
 
 @h2 See also h2@
 
-@a |href /docs/reference/cli/| CLI a@ ·
-@a |href /docs/reference/data-model/| Data model a@ ·
-@a |href /docs/reference/errors/| Errors a@ ·
-@a |href /docs/build/embedding/| Embedding guide a@.
+@a(href: /docs/reference/cli/) CLI a@ ·
+@a(href: /docs/reference/data-model/) Data model a@ ·
+@a(href: /docs/reference/errors/) Errors a@ ·
+@a(href: /docs/build/embedding/) Embedding guide a@.

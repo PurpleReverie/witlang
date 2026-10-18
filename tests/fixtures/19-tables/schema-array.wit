@@ -1,3 +1,3 @@
-#sites: [{ name - Dunmore Head, status - operational }, { name - Carrick Point, status - maintenance }] !!
+#sites: [{ name: Dunmore Head, status: operational }, { name: Carrick Point, status: maintenance }] !!
 
-@table |schema [name, status]| |rows @sites|
+@table(schema: [name, status], rows: @sites)

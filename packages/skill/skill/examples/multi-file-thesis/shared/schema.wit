@@ -2,6 +2,6 @@
 ~ from a chapter. Define here once; rendering style changes by
 ~ editing this single def.
 
-#cite ||author, title, year, page||
+#cite(author, title, year, page)
 ::author:: (::year::, p. ::page::). _::title::_.
 cite#

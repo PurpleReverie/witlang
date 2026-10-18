@@ -106,12 +106,12 @@ report.wit:12:5: E_UNRESOLVED_REFERENCE: Unresolved reference @author
 pre@@@
 
 That is @code file:line:col: CODE: message code@ — the same shape the
-@a |href /docs/build/embed/| embed helper a@ produces.
+@a(href: /docs/build/embed/) embed helper a@ produces.
 
 @h2 See also h2@
 
-@a |href /docs/build/parsing-ast/| Parsing → the AST a@ ·
-@a |href /docs/build/resolve-expand/| Resolve & expand a@ ·
-@a |href /docs/build/external-data/| External data a@ ·
-@a |href /docs/build/scripting/| Scripting a@ ·
-@a |href /docs/build/cli-reference/| CLI reference a@.
+@a(href: /docs/build/parsing-ast/) Parsing → the AST a@ ·
+@a(href: /docs/build/resolve-expand/) Resolve & expand a@ ·
+@a(href: /docs/build/external-data/) External data a@ ·
+@a(href: /docs/build/scripting/) Scripting a@ ·
+@a(href: /docs/build/cli-reference/) CLI reference a@.

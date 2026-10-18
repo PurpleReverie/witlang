@@ -43,7 +43,7 @@ data:</p>
 <pre>@@style
 .wit-doc { --wit-accent: {{theme.accent}}; }
 style@@</pre>
-<aside><p> 💡 <code>{{path}}</code> is live <em>only</em> inside a raw <code>@@</code>@ block&#39;s body or string — never in ordinary prose, where it stays
+<aside class="note"><p> 💡 <code>{{path}}</code> is live <em>only</em> inside a raw <code>@@</code>@ block&#39;s body or string — never in ordinary prose, where it stays
 literal. To put a value into running text, define it and reference it by name. </p>
 </aside>
 <h2>Markdown, briefly</h2>

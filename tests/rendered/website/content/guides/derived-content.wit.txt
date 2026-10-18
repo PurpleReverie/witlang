@@ -3,7 +3,7 @@
 <p>Some content is computed from the document itself — a word count, a reading
 time, findings sorted by strength, a &quot;3 of 7 done&quot; badge. Wit&#39;s script bridge, <code>&lt;% %&gt;</code>, post-processes a rendered document through an <code>lh</code> object. This page is a cookbook; the full <code>lh</code> API lives in the
 Build track.</p>
-<aside><p> 💡 Reach for a script last. If <code>(each)</code> over a data collection can produce the view, prefer that — it is declarative, verifiable, and needs no renderer support. Scripts are for genuinely <strong>derived</strong> values. </p>
+<aside class="note"><p> 💡 Reach for a script last. If <code>(each)</code> over a data collection can produce the view, prefer that — it is declarative, verifiable, and needs no renderer support. Scripts are for genuinely <strong>derived</strong> values. </p>
 </aside>
 <h2>The surface to rely on</h2>
 <p>These members are stable enough to build on:</p>

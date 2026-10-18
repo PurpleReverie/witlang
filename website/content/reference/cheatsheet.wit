@@ -132,8 +132,8 @@ pre@@@
 
 @h2 See also h2@
 
-@a |href /docs/reference/syntax/| Syntax a@ ·
-@a |href /docs/reference/core-vocabulary/| Core vocabulary a@ ·
-@a |href /docs/write/tables/| Tables a@ ·
-@a |href /docs/reference/cli/| CLI a@ ·
-@a |href /docs/reference/glossary/| Glossary a@.
+@a(href: /docs/reference/syntax/) Syntax a@ ·
+@a(href: /docs/reference/core-vocabulary/) Core vocabulary a@ ·
+@a(href: /docs/write/tables/) Tables a@ ·
+@a(href: /docs/reference/cli/) CLI a@ ·
+@a(href: /docs/reference/glossary/) Glossary a@.

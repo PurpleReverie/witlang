@@ -21,26 +21,38 @@
             "kind": "paragraph"
           }
         ],
-        "captures": [
-          "body"
-        ],
+        "captures": [],
         "kind": "nodeDef",
         "name": "post",
         "shape": "block"
       },
       {
-        "body": [],
+        "body": [
+          {
+            "children": [
+              {
+                "kind": "text",
+                "value": "First paragraph."
+              }
+            ],
+            "kind": "paragraph"
+          },
+          {
+            "children": [
+              {
+                "kind": "text",
+                "value": "Second paragraph."
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ],
         "closeStyle": "named",
         "inline": false,
         "kind": "nodeUse",
         "name": "post",
-        "params": [
-          {
-            "name": "body",
-            "value": "First paragraph.\n\nSecond paragraph."
-          }
-        ],
-        "paramsSource": "form-fill"
+        "params": [],
+        "paramsSource": "none"
       }
     ],
     "kind": "document"

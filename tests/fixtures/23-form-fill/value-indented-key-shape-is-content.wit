@@ -1,4 +1,4 @@
-#entry ||description|| ::description:: entry#
+#entry(description) ::description:: entry#
 
 @entry
   description:

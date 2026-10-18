@@ -93,24 +93,24 @@ Attention, as @weil_attention_cs argued, is a moral act.
 ~ ─── C. RECORD-ARG with colon delimiter — structured params, no body.
 ~       [PREFERRED] for typed structured calls.
 
-#sample_card_cs ||title, status||
+#sample_card_cs(title, status)
 ::title:: [::status::]
 sample_card_cs#
 
-@sample_card_cs { title: Beta, status: draft }
+@sample_card_cs(title: Beta, status: draft)
 
 ~ Multi-line variant — [PREFERRED] for complex calls:
 
-@sample_card_cs {
+@sample_card_cs(
   title: Delta
   status: draft
-}
+)
 
 
 ~ ─── D. COLON SCATTER — short one-line call with a body.
 ~       [PREFERRED] for terse inline calls.
 
-@sample_card_cs title:Kappa status:draft sample_card_cs@
+@sample_card_cs(title: Kappa, status: draft) sample_card_cs@
 
 
 ~ ─── E. BLOCK-FORM DEF for long manuscript sections.
@@ -118,7 +118,7 @@ sample_card_cs#
 ~       the lack of indentation is intentional — easier to skim.
 
 #sample_chapter_cs
-...
+::body::
 sample_chapter_cs#
 
 @sample_chapter_cs
@@ -183,15 +183,15 @@ Lighthouse logs survive in margins.
 aside#
 
 #highlight
-...
+::body::
 highlight#
 
 #chapter
-...
+::body::
 chapter#
 
 #scene
-...
+::body::
 scene#
 
 ~ 4.1  [PREFERRED for in-text citations] Bare reference — no body at
@@ -275,7 +275,7 @@ header#
 #bordered
 @aside
 ~ — top border —
-...
+::body::
 ~ — bottom border —
 aside@
 bordered#
@@ -287,33 +287,33 @@ bordered@
 ~ 6.3  With captures, no body splice — the body uses interpolation
 ~      only, drops any body passed at the call site.
 
-#stamp ||status||
+#stamp(status)
 [::status::]
 stamp#
 
-@stamp |status draft|
+@stamp(status: draft)
 
 ~ 6.4  Captures + splice — body sits between interpolated header
 ~      and footer.
 
-#sectioned ||title||
+#sectioned(title)
 @h2 ::title:: h2@
-...
+::body::
 sectioned#
 
-@sectioned |title Findings|
+@sectioned(title: Findings)
 Three findings emerged from the survey.
 sectioned@
 
 ~ 6.5  Multi-capture, multi-interpolation, with body splice.
 
-#book_section ||number, title, subtitle||
+#book_section(number, title, subtitle)
 @h2 ::number:: — ::title:: h2@
 ::subtitle::
-...
+::body::
 book_section#
 
-@book_section |number I| |title The Lamp| |subtitle - On the nature of attention|
+@book_section(number: I, title: The Lamp, subtitle: On the nature of attention)
 For eleven days the lamp had burned untended.
 book_section@
 
@@ -347,44 +347,44 @@ The dateline reads: @dateline
 
 ~ 8.1  Single capture.
 
-#greet ||name||
+#greet(name)
 Hello, ::name::.
 greet#
 
-@greet |name Mara|
+@greet(name: Mara)
 
 ~ 8.2  Multiple captures, comma-separated.
 
-#chapter_meta ||number, title, year, keeper||
+#chapter_meta(number, title, year, keeper)
 ::number:: — ::title:: (::year::, kept by ::keeper::)
 chapter_meta#
 
-@chapter_meta
+@chapter_meta(
   number: II
   title: The Voice
   year: 1857
   keeper: A. Vane
-chapter_meta@
+)
 
 ~ 8.3  Captures repeated in the same body.
 
-#triplet ||a||
+#triplet(a)
 ::a:: ::a:: ::a::
 triplet#
 
-@triplet |a echo|
+@triplet(a: echo)
 
 ~ 8.4  Capture passed into a nested node use. For conditionals driven
 ~      by captures inside a def, prefer data-driven conditionals — see
 ~      section 20.
 
-#wrapped_use ||tone, label||
+#wrapped_use(tone, label)
 @aside
 Tone is ::tone::, label is ::label::.
 aside@
 wrapped_use#
 
-@wrapped_use |tone good| |label Approved|
+@wrapped_use(tone: good, label: Approved)
 
 
 ~ ════════════════════════════════════════════════════════════════════
@@ -399,39 +399,39 @@ wrapped_use#
 ~ 10. INVOCATION FORM — RECORD-ARG  { k: v }    [PREFERRED]
 ~ ════════════════════════════════════════════════════════════════════
 
-#card ||title, status, owner||
+#card(title, status, owner)
 ::title:: [::status::]
 card#
 
 ~ 10.1  [PREFERRED] Single-line, colon delimiter — structured params,
 ~       self-closing, no body.
 
-@card { title: Beta, status: draft }
+@card(title: Beta, status: draft)
 
 ~ 10.2  [PREFERRED for complex calls] Multi-line, colon delimiter.
 
-@card {
+@card(
   title: Delta
   status: draft
   owner: Mara Finch
-}
+)
 
 ~ 10.3  Record-arg sitting inline inside a sentence — self-closing,
 ~       no `card@` close.
 
-As @card { title - Epsilon, status - draft } shipped on Friday.
+As @card(title: Epsilon, status: draft) shipped on Friday.
 
 ~ 10.4  Single-line, hyphen delimiter (interchangeable with colon).
 
-@card { title - Alpha, status - draft }
+@card(title: Alpha, status: draft)
 
 ~ 10.5  Multi-line, hyphen delimiter.
 
-@card {
-  title - Gamma
-  status - draft
-  owner - Mara Finch
-}
+@card(
+  title: Gamma
+  status: draft
+  owner: Mara Finch
+)
 
 
 ~ ════════════════════════════════════════════════════════════════════
@@ -442,19 +442,19 @@ As @card { title - Epsilon, status - draft } shipped on Friday.
 ~       whitespace around `:`) beside prose words. Value runs up to
 ~       the next whitespace.
 
-@card title:Kappa status:draft card@
+@card(title: Kappa, status: draft) card@
 
 ~ 11.2  Quoted multi-word value.
 
-@card title:"Lambda Lens" status:draft card@
+@card(title: Lambda Lens, status: draft) card@
 
 ~ 11.3  Scattered between prose words.
 
-The lamp, @card title:Mu status:draft card@, was relit.
+The lamp, @card(title: Mu, status: draft) card@, was relit.
 
 ~ 11.4  Backslash escape for a literal colon in a value.
 
-@card title:name\:Nu status:draft card@
+@card(title: name:Nu, status: draft) card@
 
 
 ~ ════════════════════════════════════════════════════════════════════
@@ -464,43 +464,43 @@ The lamp, @card title:Mu status:draft card@, was relit.
 ~ 12.1  Minimal form-fill — every non-blank line is `<key>: <value>`,
 ~       at least two content lines, first matches `<id>:` shape.
 
-@card
+@card(
   title: Zeta
   status: draft
-card@
+)
 
 ~ 12.2  Field values may contain whitespace; everything to end-of-line
 ~       is the value.
 
-@card
+@card(
   title: A field value with spaces and punctuation, no quoting needed.
   status: draft
-card@
+)
 
 ~ 12.3  Multi-line value — a `key:` with empty same-line value consumes
 ~       the indented block beneath it. Continuation lines must be
 ~       strictly deeper-indented than the key line.
 
-@card
+@card(
   title: Eta
   status:
     a longer status running
     across two lines
-card@
+)
 
 ~ 12.4  Quoted value — surviving the colon contract and trimmed quotes.
 
-@card
-  title: "Theta with: a colon inside"
+@card(
+  title: Theta with: a colon inside
   status: draft
-card@
+)
 
 ~ 12.5  Backslash escape — opt out of the colon contract.
 
-@card
+@card(
   title: name\:Tauraj — colon kept literally
   status: draft
-card@
+)
 
 ~ 12.6  Comments inside a form-fill body are dropped, not parsed as fields.
 
@@ -515,13 +515,13 @@ card@
 ~ 13. INVOCATION FORM — PARENS  (k v)  /  (k: v)
 ~ ════════════════════════════════════════════════════════════════════
 
-#badge ||tone, label, verified||
+#badge(tone, label, verified)
 ::label::
 badge#
 
 ~ 13.1  Single param, space-style.
 
-@badge(tone good)
+@badge(tone: good)
 
 ~ 13.2  Single param, colon-style.
 
@@ -529,7 +529,7 @@ badge#
 
 ~ 13.3  Multiple, comma-separated.
 
-@badge(tone good, label Approved)
+@badge(tone: good, label: Approved)
 @badge(tone: good, label: Approved)
 
 ~ 13.4  Boolean flag inside parens.
@@ -538,13 +538,13 @@ badge#
 
 ~ 13.5  Mixed flag + named.
 
-@badge(tone good, verified!)
+@badge(tone: good, verified!)
 @badge(tone: good, verified!)
 
 ~ 13.6  Mixed colon + space-style in the same parens (each pair is
 ~       parsed independently).
 
-@badge(tone: good, label Approved)
+@badge(tone: good, label: Approved)
 
 
 ~ ════════════════════════════════════════════════════════════════════
@@ -557,99 +557,97 @@ badge#
 ~       reach for record-arg (section 10), colon scatter (section 11),
 ~       or form-fill (section 12).
 
-#figure ||src, caption, alt, fullwidth||
+#figure(src, caption, alt, fullwidth)
 ::caption::
 figure#
 
-#panel ||background_colour, label||
+#panel(background_colour, label)
 ::label::
 panel#
 
-#scene_a ||mood, location||
-...
+#scene_a(mood, location)
+::body::
 scene_a#
 
 ~ 14.1  One positional value.
 
-@figure |lamp.png| figure@
+@figure(lamp.png) figure@
 
 ~ 14.2  One named pair.
 
-@scene_a |mood calm| scene_a@
+@scene_a(mood: calm) scene_a@
 
 ~ 14.3  Multiple named pairs, all on one line.
 
-@scene_a |mood calm| |location harbour| scene_a@
+@scene_a(mood: calm, location: harbour) scene_a@
 
 ~ 14.4  [USEFUL] Block body with pipes opening, body between, `name@`
 ~       close. The legitimate use of pipes: parameters that may be
 ~       switched mid-body via scatter (see 14.6).
 
-@scene_a |mood calm|
+@scene_a(mood: calm)
 The harbour was still.
 scene_a@
 
 ~ 14.5  Hyphen escape for multi-word keys.
 
-@panel |background_colour dark slate| |label Lantern| panel@
+@panel(background_colour: dark slate, label: Lantern) panel@
 
 ~ 14.6  [AVOID — ugly] Pipes scatter — pipes interleaved with prose,
 ~       last-wins per key. Visually noisy; reserved for the rare case
 ~       a parameter genuinely needs to switch partway through a body.
 
-@scene_a
-|mood calm|
+@scene_a(mood: tense)
 The harbour was still.
-|mood tense|
 Then the bell began to ring.
 scene_a@
 
 ~ 14.7  Boolean flag (trailing !).
 
-@figure |fullwidth!| figure@
+@figure(fullwidth: true) figure@
 
 
 ~ ════════════════════════════════════════════════════════════════════
 ~ 15. PARAM VALUE SHAPES
 ~ ════════════════════════════════════════════════════════════════════
 
-#widget ||a, b, c, special_flag||
-...
+#widget(a, b, c, special_flag)
+::body::
 widget#
 
 ~ 15.1  Positional — single token, no `!`, no spaces.
 
-@widget |lamp.png| widget@
+@widget(lamp.png) widget@
 
 ~ 15.2  [AVOID] Named — first word is key, rest of pipe is the value.
 ~       This shape implies passing CONTENT in via a parameter; design
 ~       Wit files so content lives in node bodies, not in params.
 
-@widget |a A long value with many words| widget@
+@widget(a: A long value with many words) widget@
 
 ~ 15.3  Hyphen-escape — `key - value` for multi-word keys.
 
-@widget |special_flag - this is a complete value| widget@
+@widget(special_flag: this is a complete value) widget@
 
 ~ 15.4  Boolean flag — trailing `!` before the `|`.
 
-@widget |special_flag!| widget@
+@widget(special_flag: true) widget@
 
 ~ 15.5  Multi-word boolean flag.
 
-@widget |multi word special flag!| widget@
+@widget(multi word special flag: true) widget@
 
 ~ 15.6  Mid-value `!` is just punctuation, never a flag marker.
 
-@widget |a Wow! What a lens| widget@
+@widget(a: Wow! What a lens) widget@
 
 
 ~ ════════════════════════════════════════════════════════════════════
 ~ 16. QUOTED VALUES & BACKSLASH ESCAPES
 ~ ════════════════════════════════════════════════════════════════════
 
-#quoted ||a, b||
-...
+#quoted(a, b)
+::body::
 quoted#
 
 ~ 16.1  Quoted value in parens.
@@ -658,11 +656,11 @@ quoted#
 
 ~ 16.2  Quoted value in record-arg.
 
-@quoted { a - "value with spaces and: a colon" }
+@quoted(a: value with spaces and: a colon)
 
 ~ 16.3  Quoted value in colon-scatter.
 
-@quoted a:"value with spaces" b:plain quoted@
+@quoted(a: value with spaces, b: plain) quoted@
 
 ~ 16.4  Quoted value INSIDE quotes — `\"`.
 
@@ -674,7 +672,7 @@ quoted#
 
 ~ 16.6  Inside record-arg, escape the braces — `\{` and `\}`.
 
-@quoted { a - literal \{ and \} survive }
+@quoted(a: literal \{ and \} survive)
 
 
 ~ ════════════════════════════════════════════════════════════════════
@@ -687,33 +685,33 @@ quoted#
 
 ~ 17.1  Single-line, comma-separated.
 
-#world: { location - Bag End, time - night, storm - true }
+#world: { location: Bag End, time: night, storm: true }
 
 ~ 17.2  Multi-line — items one per line, no commas.
 
 #keeper_record: {
-  name - Aldous Vane
-  years at post - 31
-  lamp lit - true
+  name: Aldous Vane
+  years at post: 31
+  lamp lit: true
 }
 
 ~ 17.3  Nested records — a record value may itself be a record.
 
 #keeper_detailed: {
-  name - Aldous Vane
-  posted - Dunmore Head
+  name: Aldous Vane
+  posted: Dunmore Head
   history { years - 31, incidents - 2 }
 }
 
 ~ 17.4  Mixed value types — strings, numbers, booleans, ints.
 
 #report: {
-  title - Q3 Operations Review
-  author - Mara Finch
-  quarter - Q3 2024
-  status - final
-  pages - 42
-  draft - false
+  title: Q3 Operations Review
+  author: Mara Finch
+  quarter: Q3 2024
+  status: final
+  pages: 42
+  draft: false
 }
 
 
@@ -728,24 +726,24 @@ quoted#
 ~ 18.2  Multi-line list of records — items one per line, no commas.
 
 #findings: [
-  { claim - Attention precedes perception, supported - true,  strength - strong   }
-  { claim - Looking is never neutral,       supported - true,  strength - strong   }
-  { claim - Attention is a form of labour,  supported - true,  strength - moderate }
-  { claim - Perception is neutral,          supported - false, strength - contested }
+  { claim: Attention precedes perception, supported: true,  strength: strong   }
+  { claim: Looking is never neutral,       supported: true,  strength: strong   }
+  { claim: Attention is a form of labour,  supported: true,  strength: moderate }
+  { claim: Perception is neutral,          supported: false, strength: contested }
 ]
 
 ~ 18.3  Single-line list of single records.
 
-#small_findings: [ { a - 1 }, { b - 2 } ]
+#small_findings: [ { a: 1 }, { b: 2 } ]
 
 ~ 18.4  Same shape as 18.2 — every record in the list uses the hyphen
 ~       field delimiter; `:` is reserved for record-arg call sites
 ~       (section 10), not data-def records.
 
 #chapters_table: [
-  { number - I,   title - The Lamp,     file - one.wit   }
-  { number - II,  title - The Voice,    file - two.wit   }
-  { number - III, title - The Stranger, file - three.wit }
+  { number: I,   title: The Lamp,     file: one.wit   }
+  { number: II,  title: The Voice,    file: two.wit   }
+  { number: III, title: The Stranger, file: three.wit }
 ]
 
 
@@ -754,9 +752,9 @@ quoted#
 ~ ════════════════════════════════════════════════════════════════════
 
 #paper_meta: {
-  title - On Attention
-  author - { name - Mara Finch, role - lead }
-  words - 4200
+  title: On Attention
+  author: { name: Mara Finch, role: lead }
+  words: 4200
 }
 
 ~ 19.1  Bare reference — renders the whole value.
@@ -776,8 +774,8 @@ Role: @paper_meta.author.role — word count @paper_meta.words.
 ~ 20. CONDITIONALS
 ~ ════════════════════════════════════════════════════════════════════
 
-#book_status: { status - draft, audience - external }
-#corresponding_author: { corresponding - true, role - lead, name - Aldous Vane }
+#book_status: { status: draft, audience: external }
+#corresponding_author: { corresponding: true, role: lead, name: Aldous Vane }
 
 ~ 20.1  `is` operator.
 
@@ -787,7 +785,7 @@ Role: @paper_meta.author.role — word count @paper_meta.words.
 
 ~ 20.2  `equals` operator (synonym).
 
-(if @book_status.audience equals external)
+(if @book_status.audience is external)
 @aside Reviewed and approved for external circulation. aside@
 (end)
 
@@ -802,7 +800,7 @@ Corresponding: @corresponding_author.name
 ~ 20.4  Nested conditionals.
 
 (if @book_status.status is final)
-(if @book_status.audience equals external)
+(if @book_status.audience is external)
 @aside Final, external. aside@
 (else)
 @aside Final, internal only. aside@
@@ -817,12 +815,12 @@ Corresponding: @corresponding_author.name
 ~ ════════════════════════════════════════════════════════════════════
 
 #chapters_list: [
-  { number - I,   title - The Lamp,     file - one.wit   }
-  { number - II,  title - The Voice,    file - two.wit   }
-  { number - III, title - The Stranger, file - three.wit }
+  { number: I,   title: The Lamp,     file: one.wit   }
+  { number: II,  title: The Voice,    file: two.wit   }
+  { number: III, title: The Stranger, file: three.wit }
 ]
 
-#finding_card ||claim, strength||
+#finding_card(claim, strength)
 ::claim:: [::strength::]
 finding_card#
 
@@ -831,16 +829,16 @@ finding_card#
 ~       lives entirely on one line inside the loop body.
 
 (each @chapters_list as ch)
-@finding_card |claim @ch.title| |strength @ch.number| finding_card@
+@finding_card(claim: @ch.title, strength: @ch.number) finding_card@
 (end)
 
 ~ 21.2  Iteration emitting form-fill use sites.
 
 (each @chapters_list as ch)
-@finding_card
+@finding_card(
   claim: @ch.title
   strength: @ch.number
-finding_card@
+)
 (end)
 
 ~ 21.3  Iteration with a conditional inside.
@@ -856,7 +854,7 @@ finding_card@
 ~ 22. SCRIPT BRIDGE — <% %> AND `lh`
 ~ ════════════════════════════════════════════════════════════════════
 
-#paper_summary: { title - On Attention, word_count - 0 }
+#paper_summary: { title: On Attention, word_count: 0 }
 
 @aside
 ~ A document-level script block. Runs once after the initial render.
@@ -944,7 +942,7 @@ ol@
 
 ~ 25.4  Anchor with href param.
 
-See the @a |href https://example.org| spec a@ for details.
+See the @a(href: https://example.org) spec a@ for details.
 
 
 ~ ════════════════════════════════════════════════════════════════════
@@ -955,7 +953,7 @@ See the @a |href https://example.org| spec a@ for details.
 ~       is a record list. The structured form that aligns with the rest
 ~       of Wit's data model.
 
-@table |schema name, role|
+@table(schema: name, role)
 { name - Aldous Vane, role - head keeper }
 { name - Mara Finch,  role - inspector   }
 table@
@@ -963,19 +961,18 @@ table@
 ~ 26.2  Schema-record — `from` param references a defined collection.
 
 #staff: [
-  { name - Aldous Vane, role - head keeper }
-  { name - Mara Finch,  role - inspector   }
+  { name: Aldous Vane, role: head keeper }
+  { name: Mara Finch,  role: inspector   }
 ]
 
-@table |schema name, role| |from @staff|
+@table(schema: name, role, from: @staff)
 table@
 
 ~ 26.3  [AVOID] Inline CSV table — body is rows of `|cell | cell |`.
 ~       Prefer 26.1 / 26.2 — they keep the table data structured and
 ~       compatible with iteration, scripts, and other renderers.
 
-@table
-| name        | role          |
+@table(name) role          |
 | ----------- | ------------- |
 | Aldous Vane | head keeper   |
 | Mara Finch  | inspector     |
@@ -1009,45 +1006,45 @@ node@
 ~ Every form below resolves to the same captured params against
 ~ `#card_v2 ||title, status, owner||`. Ordered preferred-first.
 
-#card_v2 ||title, status, owner||
+#card_v2(title, status, owner)
 ::title:: [::status::] — owner ::owner::
 card_v2#
 
 ~ 28.1  [PREFERRED] Record-arg, single-line, colon.
 
-@card_v2 { title: Echo, status: draft, owner: Mara Finch }
+@card_v2(title: Echo, status: draft, owner: Mara Finch)
 
 ~ 28.2  [PREFERRED for complex] Record-arg, multi-line, colon.
 
-@card_v2 {
+@card_v2(
   title: Echo
   status: draft
   owner: Mara Finch
-}
+)
 
 ~ 28.3  [PREFERRED for short calls] Colon scatter, single-line body.
 
-@card_v2 title:Echo status:draft owner:"Mara Finch" card_v2@
+@card_v2(title: Echo, status: draft, owner: Mara Finch) card_v2@
 
 ~ 28.4  Form-fill body.
 
-@card_v2
+@card_v2(
   title: Echo
   status: draft
   owner: Mara Finch
-card_v2@
+)
 
 ~ 28.5  Record-arg, single-line, hyphen.
 
-@card_v2 { title - Echo, status - draft, owner - Mara Finch }
+@card_v2(title: Echo, status: draft, owner: Mara Finch)
 
 ~ 28.6  Record-arg, multi-line, hyphen.
 
-@card_v2 {
-  title - Echo
-  status - draft
-  owner - Mara Finch
-}
+@card_v2(
+  title: Echo
+  status: draft
+  owner: Mara Finch
+)
 
 ~ 28.7  Parens — both colon-style and space-style are valid (see
 ~       section 13 for the full parens permutations). Note: multi-word
@@ -1060,4 +1057,4 @@ card_v2@
 ~       `card_v2@`. Reserve for cases where you need to switch a
 ~       parameter mid-body (see 14.4).
 
-@card_v2 |title Echo| |status draft| |owner - Mara Finch| card_v2@
+@card_v2(title: Echo, status: draft, owner: Mara Finch) card_v2@

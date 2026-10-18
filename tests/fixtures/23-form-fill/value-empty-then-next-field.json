@@ -19,7 +19,8 @@
                 "value": " "
               },
               {
-                "kind": "bodySlot"
+                "kind": "interpolation",
+                "name": "body_text"
               },
               {
                 "kind": "text",
@@ -31,15 +32,26 @@
         ],
         "captures": [
           "title",
-          "body"
+          "body_text"
+        ],
+        "header": [
+          {
+            "literal": false,
+            "name": "title"
+          },
+          {
+            "literal": false,
+            "name": "body_text"
+          }
         ],
         "kind": "nodeDef",
         "name": "post",
         "shape": "block"
       },
       {
-        "body": [],
-        "closeStyle": "named",
+        "argsRaw": "\n  title:\n  body_text: hello\n",
+        "body": null,
+        "closeStyle": "bare",
         "inline": false,
         "kind": "nodeUse",
         "name": "post",
@@ -49,11 +61,11 @@
             "value": ""
           },
           {
-            "name": "body",
+            "name": "body_text",
             "value": "hello"
           }
         ],
-        "paramsSource": "form-fill"
+        "paramsSource": "parens"
       }
     ],
     "kind": "document"

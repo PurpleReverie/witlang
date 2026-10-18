@@ -1,5 +1,5 @@
-@chapter |title - The Lamp|
-@aside |tone - wry|
+@chapter(title: The Lamp)
+@aside(tone: wry)
 @em the lens kept its vigil !!
 aside@
 chapter@

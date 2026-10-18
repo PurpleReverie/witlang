@@ -5,7 +5,7 @@ it. This is the payoff page that ties the thesis, table, and creative-writing
 recipes together — a real 53-line essay that builds to a three-page PDF, walked
 block by block.
 
-@aside(class note) 💡 The whole file is core vocabulary. Nothing here needs a
+@aside(class: note) 💡 The whole file is core vocabulary. Nothing here needs a
 definition, because every construct — headings, emphasis, a table, a figure, a
 list — is a built-in node. This is the smallest realistic document that exercises
 a writer's whole toolkit. aside@
@@ -128,8 +128,8 @@ is core vocabulary — and that is the whole point.
 
 @h2 See also h2@
 
-@a |href /docs/recipes/thesis/| A thesis to a print-ready PDF a@ is the how-to
+@a(href: /docs/recipes/thesis/) A thesis to a print-ready PDF a@ is the how-to
 version of this walk;
-@a |href /docs/recipes/csv-table/| Load a CSV into a table a@ deepens the table;
-@a |href /docs/recipes/creative-writing/| Creative writing a@ deepens the flat
+@a(href: /docs/recipes/csv-table/) Load a CSV into a table a@ deepens the table;
+@a(href: /docs/recipes/creative-writing/) Creative writing a@ deepens the flat
 prose.

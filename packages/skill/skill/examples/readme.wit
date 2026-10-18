@@ -2,27 +2,27 @@
 ~ wrapped code-block custom nodes, callouts, and core vocab lists.
 
 #project: {
-  name - WidgetKit
-  tagline - A tiny library for building widgets.
-  version - 1.2.0
-  homepage - https://example.org/widgetkit
-  license - MIT
-  node_version - 20+
+  name: WidgetKit
+  tagline: A tiny library for building widgets.
+  version: 1.2.0
+  homepage: https://example.org/widgetkit
+  license: MIT
+  node_version: 20+
 }
 
-#author: { name - Mara Finch, github - mfinch }
+#author: { name: Mara Finch, github: mfinch }
 
 ~ Wrapper defs — `shared/types.wit` material.
 
 #info
 @node(type callout, tone info)
-...
+::body::
 node@
 info#
 
-#code ||lang||
+#code(lang)
 @node(type code, lang ::lang::)
-...
+::body::
 node@
 code#
 
@@ -41,15 +41,15 @@ info@
 
 Pick a package manager:
 
-@code |lang shell|
+@code(lang: shell)
 npm install widgetkit
 code@
 
-@code |lang shell|
+@code(lang: shell)
 pnpm add widgetkit
 code@
 
-@code |lang shell|
+@code(lang: shell)
 yarn add widgetkit
 code@
 
@@ -57,7 +57,7 @@ code@
 
 A minimal widget:
 
-@code |lang typescript|
+@code(lang: typescript)
 import { createWidget } from 'widgetkit';
 
 const button = createWidget({
@@ -71,7 +71,7 @@ code@
 
 @h2 Documentation h2@
 
-Full docs live at @a |href @project.homepage| @project.homepage a@.
+Full docs live at @a(href: @project.homepage) @project.homepage a@.
 
 @h2 Status h2@
 

@@ -2,36 +2,13 @@
   "ast": {
     "children": [
       {
+        "argsRaw": "mood: tense",
         "body": [
           {
             "children": [
               {
                 "kind": "text",
-                "value": "The harbour was still."
-              },
-              {
-                "kind": "text",
-                "value": " "
-              },
-              {
-                "kind": "text",
-                "value": ""
-              },
-              {
-                "kind": "text",
-                "value": "mood tense"
-              },
-              {
-                "kind": "text",
-                "value": ""
-              },
-              {
-                "kind": "text",
-                "value": " "
-              },
-              {
-                "kind": "text",
-                "value": "Then the bell began to ring."
+                "value": "The harbour was still.\nThen the bell began to ring."
               }
             ],
             "kind": "paragraph"
@@ -44,10 +21,10 @@
         "params": [
           {
             "name": "mood",
-            "value": "calm"
+            "value": "tense"
           }
         ],
-        "paramsSource": "pipes"
+        "paramsSource": "parens"
       }
     ],
     "kind": "document"

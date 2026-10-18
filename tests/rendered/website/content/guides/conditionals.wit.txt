@@ -3,7 +3,7 @@
 <p>A conditional shows content only when the data agrees. <code>(if @path is
 value) … (end)</code> compares; <code>(if @path) … (end)</code> tests
 truthiness. Use them for status banners, draft asides, and gated variants.</p>
-<aside><p> 💡 Statements are whitespace-delimited: <code>(if …)</code>, <code>(each …)</code>, and <code>(end)</code> are recognised only when the <code>(</code> follows whitespace or the start of a line. Keep a space or newline between adjacent statements — see the last section. </p>
+<aside class="note"><p> 💡 Statements are whitespace-delimited: <code>(if …)</code>, <code>(each …)</code>, and <code>(end)</code> are recognised only when the <code>(</code> follows whitespace or the start of a line. Keep a space or newline between adjacent statements — see the last section. </p>
 </aside>
 <h2>Comparison</h2>
 <pre>#book: { status - draft }

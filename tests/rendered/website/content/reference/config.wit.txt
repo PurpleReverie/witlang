@@ -36,7 +36,7 @@ capture value (missing → empty string). Output cap: 16 MB.</p>
 <tr><td>html</td><td>the raw string</td></tr>
 </tbody>
 </table>
-<aside><p><strong>CSV/TSV have no quoted-field handling:</strong> a comma or tab inside a
+<aside class="note"><p><strong>CSV/TSV have no quoted-field handling:</strong> a comma or tab inside a
 field breaks the row. Pre-clean the data or emit JSON. See <a href="/docs/reference/limitations/">limitations</a>.</p>
 </aside>
 <h2>The built-in env source</h2>
@@ -72,7 +72,7 @@ The <code>env</code> source needs <strong>no</strong> <code>--allow-exec</code>.
 <tr><td>non-zero exit or spawn error</td><td>surfaces as E_LOAD_FAILED at the load site</td></tr>
 </tbody>
 </table>
-<aside><p>Programs run <strong>only</strong> with <code>--allow-exec</code>; without it any
+<aside class="note"><p>Programs run <strong>only</strong> with <code>--allow-exec</code>; without it any
 non-env <code>@load</code> throws
 (<code>running programs is disabled; pass --allow-exec</code>). The <code>env</code> source is exempt. Config is JSON-only for now; TOML is a possible
 future swap.</p>

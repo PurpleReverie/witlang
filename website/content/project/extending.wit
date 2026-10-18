@@ -37,8 +37,8 @@ a stable, serializable, exhaustive union — you can enumerate them with
 @code wit tour code@. A minimal skeleton switches on @code kind code@, recurses
 into children, and handles a node use by its name.
 
-@aside(class note) 💡 The full walkthrough, with a verified plain-text renderer,
-is @a |href /docs/recipes/custom-renderer/| Write a custom renderer a@. This page
+@aside(class: note) 💡 The full walkthrough, with a verified plain-text renderer,
+is @a(href: /docs/recipes/custom-renderer/) Write a custom renderer a@. This page
 is the map; that recipe is the territory. aside@
 
 @h2 The opaque escape valve h2@
@@ -69,10 +69,10 @@ ul@
 
 @h2 See also h2@
 
-@a |href /docs/build/architecture/| Architecture a@ maps the stages you hook
+@a(href: /docs/build/architecture/) Architecture a@ maps the stages you hook
 into;
-@a |href /docs/recipes/custom-renderer/| Write a custom renderer a@ and
-@a |href /docs/recipes/embed-parser/| Embed the Wit parser a@ are the worked
+@a(href: /docs/recipes/custom-renderer/) Write a custom renderer a@ and
+@a(href: /docs/recipes/embed-parser/) Embed the Wit parser a@ are the worked
 versions;
-@a |href /docs/project/principles/| Design principles a@ explains why the core
+@a(href: /docs/project/principles/) Design principles a@ explains why the core
 stays small.

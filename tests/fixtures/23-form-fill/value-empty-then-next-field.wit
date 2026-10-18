@@ -1,6 +1,6 @@
-#post ||title, body|| ::title:: ::body:: post#
+#post(title, body_text) ::title:: ::body_text:: post#
 
-@post
+@post(
   title:
-  body: hello
-post@
+  body_text: hello
+)

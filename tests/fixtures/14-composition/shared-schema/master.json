@@ -10,6 +10,7 @@
         "path": "./chapters/two.wit"
       },
       {
+        "argsRaw": "number: I, title: The Keeper",
         "body": null,
         "closeStyle": "parens",
         "inline": false,
@@ -25,9 +26,10 @@
             "value": "The Keeper"
           }
         ],
-        "paramsSource": "pipes"
+        "paramsSource": "parens"
       },
       {
+        "argsRaw": "number: II, title: The Lamp",
         "body": null,
         "closeStyle": "parens",
         "inline": false,
@@ -43,7 +45,7 @@
             "value": "The Lamp"
           }
         ],
-        "paramsSource": "pipes"
+        "paramsSource": "parens"
       }
     ],
     "kind": "document"

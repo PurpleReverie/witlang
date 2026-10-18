@@ -62,6 +62,16 @@
           "location",
           "time"
         ],
+        "header": [
+          {
+            "literal": false,
+            "name": "location"
+          },
+          {
+            "literal": false,
+            "name": "time"
+          }
+        ],
         "kind": "nodeDef",
         "name": "scene",
         "shape": "block"
@@ -108,6 +118,12 @@
         "captures": [
           "who"
         ],
+        "header": [
+          {
+            "literal": false,
+            "name": "who"
+          }
+        ],
         "kind": "nodeDef",
         "name": "cue",
         "shape": "block"
@@ -118,6 +134,7 @@
         "text": "the scene"
       },
       {
+        "argsRaw": "location: INT. LIGHTHOUSE — LANTERN ROOM, time: NIGHT",
         "body": [
           {
             "body": [
@@ -139,6 +156,7 @@
             "paramsSource": "none"
           },
           {
+            "argsRaw": "who: ALDOUS",
             "body": [
               {
                 "body": [
@@ -179,7 +197,7 @@
                 "value": "ALDOUS"
               }
             ],
-            "paramsSource": "pipes"
+            "paramsSource": "parens"
           },
           {
             "body": [
@@ -201,6 +219,7 @@
             "paramsSource": "none"
           },
           {
+            "argsRaw": "who: STRANGER",
             "body": [
               {
                 "children": [
@@ -222,7 +241,7 @@
                 "value": "STRANGER"
               }
             ],
-            "paramsSource": "pipes"
+            "paramsSource": "parens"
           },
           {
             "body": [
@@ -244,6 +263,7 @@
             "paramsSource": "none"
           },
           {
+            "argsRaw": "who: ALDOUS",
             "body": [
               {
                 "body": [
@@ -284,7 +304,7 @@
                 "value": "ALDOUS"
               }
             ],
-            "paramsSource": "pipes"
+            "paramsSource": "parens"
           },
           {
             "body": [
@@ -320,7 +340,7 @@
             "value": "NIGHT"
           }
         ],
-        "paramsSource": "pipes"
+        "paramsSource": "parens"
       }
     ],
     "kind": "document"

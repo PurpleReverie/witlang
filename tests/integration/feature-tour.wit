@@ -19,12 +19,12 @@ A second paragraph keeps the blank-line rule honest.
 
 #one: 1 !!
 #name: Robert !!
-#meta: { a - 1, b - 2 } !!
+#meta: { a: 1, b: 2 } !!
 #nums: [ 1, 2, 3 ] !!
 
 ~ Typed scalars — number / boolean / null inside record + collection
 ~ literals and the conditional RHS (v0.1.0 wires up these producers).
-#flags: { total - 42, enabled - true, optional - null } !!
+#flags: { total: 42, enabled: true, optional: null } !!
 #values: [ 42, true, null ] !!
 
 #person
@@ -54,7 +54,7 @@ card_b#
 ~ Captures: explicit list and implicit derivation.
 ~ ---------------------------------------------------------------------
 
-#greeting ||name||
+#greeting(name)
 Hello, ::name::.
 greeting#
 
@@ -68,17 +68,17 @@ farewell#
 
 ~ Body-slot def (value-block shape).
 #aside:
-  An aside wraps ... and emits the wrapped body verbatim.
+  An aside wraps ::body:: and emits the wrapped body verbatim.
 !!
 
 ~ Additive prefix — contributions accumulate under one name.
-+#bibliography: @cite |author Smith| |year 2024| !!
++#bibliography: @cite(author: Smith, year: 2024) !!
 
 +#bibliography:
-  @cite
-    author: "Came, H."
+  @cite(
+    author: Came, H.
     year: 2024
-  cite@
+  )
 !!
 
 ~ ---------------------------------------------------------------------
@@ -93,28 +93,28 @@ body content for the aside.
 aside@
 
 ~ Parens, space-separated — standalone self-closing.
-@cite(author Smith, year 2024)
+@cite(author: Smith, year: 2024)
 
 ~ Parens, colon-separated — standalone self-closing.
 @cite(author: Smith, year: 2024)
 
 ~ Pipes form on its own line — self-closing without `cite@`.
-@cite |author Smith| |year 2024|
+@cite(author: Smith, year: 2024)
 
-Record arg with hyphen @cite { author - Smith, year - 2024 } inline.
+Record arg with hyphen @cite(author: Smith, year: 2024) inline.
 
-Record arg with colon @cite { author: Smith, year: 2024 } inline.
+Record arg with colon @cite(author: Smith, year: 2024) inline.
 
-@cite
+@cite(
   author: Smith
   year: 2024
-cite@
+)
 
-@cite author:Smith year:2024 cite@
+@cite(author: Smith, year: 2024) cite@
 
-Quoted-string record arg @cite { author: "Came, H.", year: 2024 } inline.
+Quoted-string record arg @cite(author: Came, H., year: 2024) inline.
 
-@cite author:@strong Smith strong@ year:2024 cite@
+@cite(year: 2024) author:@strong Smith strong@ cite@
 
 The variable name\:Tauraj is bad — backslash escape demo.
 

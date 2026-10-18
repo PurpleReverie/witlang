@@ -101,13 +101,15 @@ document
 ├── paragraph
 │   └── comment (inline, "Additive prefix — contributions accumula…")
 ├── nodeDef +#bibliography [shape: single-line]
-│   └── nodeUse @cite [paramsSource: pipes, params: 2]
+│   └── nodeUse @cite [paramsSource: parens, params: 2]
 │       ├── param name="author" value="Smith"
 │       └── param name="year" value="2024"
-├── nodeDef +#bibliography [shape: value-block]
-│   └── nodeUse @cite [paramsSource: form-fill, params: 2]
-│       ├── param name="author" value="Came, H."
-│       └── param name="year" value="2024"
+├── nodeDef +#bibliography [shape: single-line]
+│   ├── nodeUse @cite [paramsSource: parens, params: 2]
+│   │   ├── param name="author" value="Came, H."
+│   │   └── param name="year" value="2024"
+│   ├── text " "
+│   └── text "!!"
 ├── comment (line, "----------------------------------------…")
 ├── comment (line, "Node uses — every call shape against @ci…")
 ├── comment (line, "----------------------------------------…")
@@ -122,8 +124,8 @@ document
 ├── paragraph
 │   ├── comment (inline, "Parens, space-separated — standalone sel…")
 │   └── nodeUse @cite [paramsSource: parens, params: 2]
-│       ├── param positional value="author Smith"
-│       └── param positional value="year 2024"
+│       ├── param name="author" value="Smith"
+│       └── param name="year" value="2024"
 ├── paragraph
 │   ├── comment (inline, "Parens, colon-separated — standalone sel…")
 │   └── nodeUse @cite [paramsSource: parens, params: 2]
@@ -131,39 +133,39 @@ document
 │       └── param name="year" value="2024"
 ├── paragraph
 │   ├── comment (inline, "Pipes form on its own line — self-closin…")
-│   └── nodeUse @cite [paramsSource: pipes, params: 2]
+│   └── nodeUse @cite [paramsSource: parens, params: 2]
 │       ├── param name="author" value="Smith"
 │       └── param name="year" value="2024"
 ├── paragraph
 │   ├── text "Record arg with hyphen "
-│   ├── nodeUse @cite [paramsSource: record, params: 2]
+│   ├── nodeUse @cite [paramsSource: parens, params: 2]
 │   │   ├── param name="author" value="Smith"
 │   │   └── param name="year" value="2024"
 │   └── text " inline."
 ├── paragraph
 │   ├── text "Record arg with colon "
-│   ├── nodeUse @cite [paramsSource: record, params: 2]
+│   ├── nodeUse @cite [paramsSource: parens, params: 2]
 │   │   ├── param name="author" value="Smith"
 │   │   └── param name="year" value="2024"
 │   └── text " inline."
-├── nodeUse @cite [paramsSource: form-fill, params: 2]
+├── nodeUse @cite [paramsSource: parens, params: 2]
 │   ├── param name="author" value="Smith"
 │   └── param name="year" value="2024"
-├── nodeUse @cite [paramsSource: pipes, params: 2]
+├── nodeUse @cite [paramsSource: parens, params: 2]
 │   ├── param name="author" value="Smith"
 │   ├── param name="year" value="2024"
-│   └── text "   "
+│   └── text " "
 ├── paragraph
 │   ├── text "Quoted-string record arg "
-│   ├── nodeUse @cite [paramsSource: record, params: 2]
+│   ├── nodeUse @cite [paramsSource: parens, params: 2]
 │   │   ├── param name="author" value="Came, H."
 │   │   └── param name="year" value="2024"
 │   └── text " inline."
-├── nodeUse @cite [paramsSource: pipes, params: 2]
-│   ├── param name="author" value="@strong Smith strong@"
+├── nodeUse @cite [paramsSource: parens, params: 2]
 │   ├── param name="year" value="2024"
+│   ├── param name="author" value="@strong Smith strong@"
 │   ├── text " "
-│   └── text "  "
+│   └── text " "
 ├── paragraph
 │   └── text "The variable name\\:Tauraj is bad — backs…"
 ├── comment (line, "----------------------------------------…")

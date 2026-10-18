@@ -5,6 +5,7 @@
         "additive": true,
         "body": [
           {
+            "argsRaw": "number: I, title: The Lamp",
             "body": null,
             "closeStyle": "parens",
             "inline": false,
@@ -20,7 +21,7 @@
                 "value": "The Lamp"
               }
             ],
-            "paramsSource": "pipes"
+            "paramsSource": "parens"
           }
         ],
         "captures": [],

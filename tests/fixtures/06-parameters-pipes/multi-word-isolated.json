@@ -2,6 +2,7 @@
   "ast": {
     "children": [
       {
+        "argsRaw": "multi: word value with space",
         "body": [],
         "closeStyle": "named",
         "inline": false,
@@ -13,7 +14,7 @@
             "value": "word value with space"
           }
         ],
-        "paramsSource": "pipes"
+        "paramsSource": "parens"
       }
     ],
     "kind": "document"

@@ -26,7 +26,7 @@ into @code <head> code@. li@
 for an unstyled page, or your own string. li@
 ul@
 
-@aside(class note) ⚠️ @code mode code@ defaults to @code 'fragment' code@, not
+@aside(class: note) ⚠️ @code mode code@ defaults to @code 'fragment' code@, not
 @code 'document' code@. If you want a standalone HTML file, pass
 @@@code { mode: 'document' } code@@@ explicitly. The CLI's default is the
 opposite — @code wit build code@ emits a document — so the two surfaces disagree
@@ -73,7 +73,7 @@ call forms). li@
 @li @@@code @bibliography code@@@ → @@@code <div class="wit-bibliography"> code@@@
 with one @code <p> code@ per entry. li@
 @li An opaque @@@code @node code@@@ → dispatched on its @code type code@ param
-(see @a |href /docs/build/custom-nodes/| Custom nodes a@). li@
+(see @a(href: /docs/build/custom-nodes/) Custom nodes a@). li@
 @li A definition body that collapsed to a literal @code Record code@ →
 @@@code <table class="wit-record"> code@@@; a @code Collection code@ →
 @@@code <ul class="wit-collection"> code@@@. li@
@@ -100,7 +100,7 @@ must not be escaped — but the renderer guards the closing tag
 // → <style>.x { color: red; }</style>
 pre@@@
 
-@aside(class note) 💡 @code WIT_DEBUG_COMMENTS=1 code@ keeps @code Comment code@
+@aside(class: note) 💡 @code WIT_DEBUG_COMMENTS=1 code@ keeps @code Comment code@
 nodes as HTML comment markers (default: dropped). @code ScriptBlock code@ and
 @code ScriptCall code@ are @strong always strong@ dropped — their effects
 already ran during @code expand code@. aside@
@@ -176,7 +176,7 @@ ul@
 
 @h2 See also h2@
 
-@a |href /docs/build/custom-nodes/| Custom nodes a@ (opaque dispatch) ·
-@a |href /docs/build/custom-renderer/| Build your own renderer a@ ·
-@a |href /docs/build/architecture/| Architecture a@ (render is a pure walk) ·
-@a |href /docs/build/resolve-expand/| Resolve & expand a@.
+@a(href: /docs/build/custom-nodes/) Custom nodes a@ (opaque dispatch) ·
+@a(href: /docs/build/custom-renderer/) Build your own renderer a@ ·
+@a(href: /docs/build/architecture/) Architecture a@ (render is a pure walk) ·
+@a(href: /docs/build/resolve-expand/) Resolve & expand a@.

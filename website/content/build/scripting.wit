@@ -65,7 +65,7 @@ pre@@@
 
 → @@@code <p>The paper has 1200 words.</p><p>The system says: hello, &quot;world&quot;</p> code@@@.
 
-@aside(class note) ⚠️ @@@code @scriptCall(greet, "world") code@@@ passes the arg as
+@aside(class: note) ⚠️ @@@code @scriptCall(greet, "world") code@@@ passes the arg as
 the @strong raw source token strong@ @code "world" code@ — quotes included — so
 the output is @code hello, "world" code@. @code args: string[] code@ are literal
 tokens, never JS-parsed values. aside@
@@ -105,7 +105,7 @@ Scripts are compiled with @code new Function('lh', '__env', …args, src) code@ 
 captured @code __env code@ functions, and the host's global scope. Authoring
 input is trusted by design in v1.
 
-@aside(class note) ⚠️ @strong Never run scripts from untrusted input. strong@
+@aside(class: note) ⚠️ @strong Never run scripts from untrusted input. strong@
 There is no sandbox — a @@@code <% %> code@@@ block can reach anything the host
 process can. If you embed documents from users you don't trust, do not enable
 scripting on them. aside@
@@ -119,7 +119,7 @@ scripting on them. aside@
 (@code references unknown function code@). li@
 ul@
 
-@aside(class note) 💡 The bundled @code examples/17-scripting.wit code@ is
+@aside(class: note) 💡 The bundled @code examples/17-scripting.wit code@ is
 @strong illustrative, not runnable standalone strong@ — it references undefined
 nodes (@@@code @paper-stats code@@@, @@@code @finding code@@@) so
 @code resolve code@ throws @code E_UNRESOLVED_REFERENCE code@. Read it for the
@@ -140,8 +140,8 @@ ul@
 
 @h2 See also h2@
 
-@a |href /docs/build/resolve-expand/| Resolve & expand a@ (scripts are its tail) ·
-@a |href /docs/build/ast-reference/| AST reference a@ (@code ScriptBlock code@,
+@a(href: /docs/build/resolve-expand/) Resolve & expand a@ (scripts are its tail) ·
+@a(href: /docs/build/ast-reference/) AST reference a@ (@code ScriptBlock code@,
 @code ScriptCall code@) ·
-@a |href /docs/build/rendering/| Rendering a@ (script nodes dropped) ·
-@a |href /docs/build/errors-reference/| Errors reference a@.
+@a(href: /docs/build/rendering/) Rendering a@ (script nodes dropped) ·
+@a(href: /docs/build/errors-reference/) Errors reference a@.

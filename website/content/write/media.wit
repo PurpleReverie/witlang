@@ -36,7 +36,7 @@ The @code size code@ parameter takes a named preset, a raw pixel number, or a
 percentage. Presets and pixel values _cap_ the width and never enlarge a small
 source; @code full code@ or a percentage _fills_ the available width:
 
-@table |rows [[You write, Emitted style, Behaviour], [size small, max-width 220px, caps the width], [size medium, max-width 380px, caps the width], [size large, max-width 600px, caps the width], [size full, width 100%, fills the column], [size 240, max-width 240px, caps at that many pixels], [size 50%, width 50%, fills that fraction]]|
+@table(rows: [[You write, Emitted style, Behaviour], [size small, max-width 220px, caps the width], [size medium, max-width 380px, caps the width], [size large, max-width 600px, caps the width], [size full, width 100%, fills the column], [size 240, max-width 240px, caps at that many pixels], [size 50%, width 50%, fills that fraction]])
 
 So a preset guarantees an image never balloons past a comfortable width, while
 @code full code@ or a percentage lets a chart stretch to the column. A source
@@ -94,7 +94,7 @@ pre@@@
 Each renders the matching HTML media element with controls shown — a play
 button, a scrubber, a volume control in the browser.
 
-@aside(class note) 💡 The controls flag needs a value. A bare @@@code |controls| code@@@
+@aside(class: note) 💡 The controls flag needs a value. A bare @@@code |controls| code@@@
 is read as a positional parameter and emits _no_ controls; write
 @@@code |controls true| code@@@ (any value works) to get the player. aside@
 
@@ -115,7 +115,7 @@ resolves. Either way, relative paths are the safe habit.
 @h2 See also h2@
 
 @ul
-@li @a |href /docs/write/structure/| Structure a@ — an image beside text with rows and columns. li@
-@li @a |href /docs/write/tables/| Tables a@ — the other construct that carries data in a parameter. li@
-@li @a |href /docs/write/rendering/| Rendering a@ — how each output format handles media. li@
+@li @a(href: /docs/write/structure/) Structure a@ — an image beside text with rows and columns. li@
+@li @a(href: /docs/write/tables/) Tables a@ — the other construct that carries data in a parameter. li@
+@li @a(href: /docs/write/rendering/) Rendering a@ — how each output format handles media. li@
 ul@

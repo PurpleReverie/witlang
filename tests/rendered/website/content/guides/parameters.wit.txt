@@ -105,7 +105,7 @@ value thing@</code> lifts nothing. A real inline node on that line stays a node;
 scatter-lift is suppressed.</p>
 <p>To keep a literal <code id="value"></code> in prose, escape the colon — <code>name:Tauraj</code> suppresses the lift and the backslash is stripped from
 the output (body-scatter-escape).</p>
-<aside><p> 💡 The strict contract has one honest downside — a space-free <code id="value"></code> buried in real prose still lifts. <code>@thing the variable name:Tauraj is bad thing@</code> lifts <code>name</code> even though you meant prose. Escape the colon or add a space. The same pattern bites URLs, ratios, and times written mid-sentence. </p>
+<aside class="note"><p> 💡 The strict contract has one honest downside — a space-free <code id="value"></code> buried in real prose still lifts. <code>@thing the variable name:Tauraj is bad thing@</code> lifts <code>name</code> even though you meant prose. Escape the colon or add a space. The same pattern bites URLs, ratios, and times written mid-sentence. </p>
 </aside>
 <h2>Form-fill body</h2>
 <p>When a node&#39;s body reads like a form — every line a <code>key: value</code> pair
@@ -220,7 +220,7 @@ title X }</code> and <code>@card(status Y) { title X }</code>.</li>
 X } |status Y| card@</code> does not merge either: the record self-closes at <code>}</code>, the trailing pipes are discarded, and the now-unfilled capture
 surfaces as <code>E_MISSING_RECORD_FIELD</code> — verified.</li>
 </ul>
-<aside><p> 💡 The instinct &quot;record-arg can&#39;t combine&quot; is right, but the error only fires when the extra source is parsed <em>before</em> the brace. A record-arg followed by more params silently drops them instead. </p>
+<aside class="note"><p> 💡 The instinct &quot;record-arg can&#39;t combine&quot; is right, but the error only fires when the extra source is parsed <em>before</em> the brace. A record-arg followed by more params silently drops them instead. </p>
 </aside>
 <h2>The greedy-bind hazard</h2>
 <p>A <strong>bodyless pipes call</strong> — pipes with no <code>name@</code> closer

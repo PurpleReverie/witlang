@@ -1,5 +1,5 @@
 === html (exit 0) ===
-<article class="wit-doc"><p> 1 + 2</p>
+<article class="wit-doc"><p>1 + 2</p>
 </article>
 
 === md (exit 0) ===

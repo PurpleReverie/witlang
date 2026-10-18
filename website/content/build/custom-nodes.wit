@@ -37,7 +37,7 @@ Verified:
 @@@code <div data-type="chart" data-layout="horizontal"><p> A body </p></div> code@@@. li@
 ul@
 
-@aside(class note) ⚠️ It is @code data-type code@, not @code data-wit-type code@
+@aside(class: note) ⚠️ It is @code data-type code@, not @code data-wit-type code@
 — the source comment is loose. @strong Every strong@ named param, @code type code@
 included, becomes a @code data-* code@ attribute. Markdown has no opaque
 container, so it emits just the body. aside@
@@ -83,8 +83,8 @@ ul@
 
 @h2 See also h2@
 
-@a |href /docs/build/custom-renderer/| Build your own renderer a@ ·
-@a |href /docs/build/rendering/| Rendering a@ ·
-@a |href /docs/build/ast-reference/| AST reference a@ (@code NodeUse code@,
+@a(href: /docs/build/custom-renderer/) Build your own renderer a@ ·
+@a(href: /docs/build/rendering/) Rendering a@ ·
+@a(href: /docs/build/ast-reference/) AST reference a@ (@code NodeUse code@,
 @code raw code@ / @code frozen code@) ·
-@a |href /docs/build/resolve-expand/| Resolve & expand a@.
+@a(href: /docs/build/resolve-expand/) Resolve & expand a@.

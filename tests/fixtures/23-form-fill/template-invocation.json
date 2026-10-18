@@ -34,13 +34,24 @@
           "author",
           "year"
         ],
+        "header": [
+          {
+            "literal": false,
+            "name": "author"
+          },
+          {
+            "literal": false,
+            "name": "year"
+          }
+        ],
         "kind": "nodeDef",
         "name": "cite",
         "shape": "block"
       },
       {
-        "body": [],
-        "closeStyle": "named",
+        "argsRaw": "\n  author: Smith\n  year: 2024\n",
+        "body": null,
+        "closeStyle": "bare",
         "inline": false,
         "kind": "nodeUse",
         "name": "cite",
@@ -59,7 +70,7 @@
             "value": "2024"
           }
         ],
-        "paramsSource": "form-fill"
+        "paramsSource": "parens"
       }
     ],
     "kind": "document"

@@ -6,7 +6,7 @@ conditions, and text coercion. Source: @code packages/parser/src/ast.ts code@.
 
 @h2 The six DataValue kinds h2@
 
-@table |rows [[Kind, Literal form, Standalone render], [stringValue, prose or a quoted string, escaped text], [numberValue, 42 or 3.14, the number as text], [booleanValue, true or false, true or false as text], [nullValue, null, empty in a table cell], [record, a brace map, a wit-record table], [collection, a bracket list, a wit-collection list]]| |caption DataValue kinds| table@
+@table(rows: [[Kind, Literal form, Standalone render], [stringValue, prose or a quoted string, escaped text], [numberValue, 42 or 3.14, the number as text], [booleanValue, true or false, true or false as text], [nullValue, null, empty in a table cell], [record, a brace map, a wit-record table], [collection, a bracket list, a wit-collection list]], caption: DataValue kinds) table@
 
 @@@pre
 #title: Field notes          ~ stringValue
@@ -32,13 +32,13 @@ snake_case, and spaced keys all match.
 Name is @person.first_name → Name is Ada
 pre@@@
 
-@aside(class note)
+@aside(class: note)
 @strong Numeric index access renders unresolved. strong@ Verified:
 @@@code @tags.0 code@@@ and @@@code @findings.0.claim code@@@ both emit
 @@@code <span class="wit-unresolved"> code@@@ in the current build. Reach into a
 collection with @@@code (each) code@@@ (below) or feed it to
 @@@code @table |rows @ref| code@@@ instead. See
-@a |href /docs/reference/limitations/| limitations a@.
+@a(href: /docs/reference/limitations/) limitations a@.
 
 aside@
 
@@ -65,7 +65,7 @@ Iterating a non-collection raises @code E_NOT_ITERABLE code@.
 
 The test in an @@@code (if …) code@@@ is either existence or a comparison.
 
-@table |rows [[Form, True when], [if path, the path resolves to a value], [if path is X, the value equals X — identity], [if path equals X, the value equals X — comparison]]| |caption Condition forms| table@
+@table(rows: [[Form, True when], [if path, the path resolves to a value], [if path is X, the value equals X — identity], [if path equals X, the value equals X — comparison]], caption: Condition forms) table@
 
 @@@pre
 (if @author) By @author.name (end)
@@ -78,7 +78,7 @@ pre@@@
 
 The only shape that crosses the @code load code@ seam.
 
-@table |rows [[JSON, Wit value], [object, record], [array, collection], [string, stringValue], [number, numberValue], [boolean, booleanValue], [null or undefined, nullValue]]| |caption JSON to Wit| table@
+@table(rows: [[JSON, Wit value], [object, record], [array, collection], [string, stringValue], [number, numberValue], [boolean, booleanValue], [null or undefined, nullValue]], caption: JSON to Wit) table@
 
 @h2 Text coercion h2@
 
@@ -94,7 +94,7 @@ typed captures work — the table renderer reads @code typedValue code@.
 
 @h2 See also h2@
 
-@a |href /docs/reference/syntax/| Syntax a@ ·
-@a |href /docs/write/tables/| Tables a@ ·
-@a |href /docs/reference/config/| Config a@ ·
-@a |href /docs/reference/limitations/| Limitations a@.
+@a(href: /docs/reference/syntax/) Syntax a@ ·
+@a(href: /docs/write/tables/) Tables a@ ·
+@a(href: /docs/reference/config/) Config a@ ·
+@a(href: /docs/reference/limitations/) Limitations a@.

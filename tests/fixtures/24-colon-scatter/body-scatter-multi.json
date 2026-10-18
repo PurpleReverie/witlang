@@ -2,12 +2,13 @@
   "ast": {
     "children": [
       {
+        "argsRaw": "mode: a, name: Tauraj",
         "body": [
           {
             "children": [
               {
                 "kind": "text",
-                "value": "   some text "
+                "value": " some text "
               }
             ],
             "kind": "paragraph"
@@ -27,7 +28,7 @@
             "value": "Tauraj"
           }
         ],
-        "paramsSource": "pipes"
+        "paramsSource": "parens"
       }
     ],
     "kind": "document"

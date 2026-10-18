@@ -96,7 +96,7 @@ blockquote@</pre>
 <p>A <code>@pre</code> block renders monospaced — a code sample, a data
 fragment, anything shown in a fixed-width face:</p>
 <pre>@pre gauge.read() -&gt; 2.41 m pre@</pre>
-<aside><p> 💡 An honest limit: <code>@pre</code> renders monospaced,
+<aside class="note"><p> 💡 An honest limit: <code>@pre</code> renders monospaced,
 but its body still passes through normal paragraph-wrapping, so it is not a
 strict significant-whitespace block. Where exact indentation and line breaks <em>must</em> survive, build the file and check the output. </p>
 </aside>

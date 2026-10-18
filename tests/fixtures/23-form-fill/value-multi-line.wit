@@ -1,7 +1,7 @@
-#post ||body|| ::body:: post#
+#post(body_text) ::body_text:: post#
 
-@post
-  body:
+@post(
+  body_text:
     First line.
     Second line.
-post@
+)

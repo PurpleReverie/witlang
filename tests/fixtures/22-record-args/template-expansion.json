@@ -5,10 +5,6 @@
         "additive": false,
         "body": [
           {
-            "kind": "text",
-            "value": " "
-          },
-          {
             "kind": "interpolation",
             "name": "a"
           },
@@ -25,27 +21,48 @@
           "a",
           "b"
         ],
+        "header": [
+          {
+            "literal": false,
+            "name": "a"
+          },
+          {
+            "literal": false,
+            "name": "b"
+          }
+        ],
         "kind": "nodeDef",
         "name": "tpl",
         "shape": "single-line"
       },
       {
+        "argsRaw": "a: 1, b: 2",
         "body": null,
-        "closeStyle": "parens",
+        "closeStyle": "bare",
         "inline": false,
         "kind": "nodeUse",
         "name": "tpl",
         "params": [
           {
             "name": "a",
+            "typedValue": {
+              "kind": "numberValue",
+              "raw": "1",
+              "value": 1
+            },
             "value": "1"
           },
           {
             "name": "b",
+            "typedValue": {
+              "kind": "numberValue",
+              "raw": "2",
+              "value": 2
+            },
             "value": "2"
           }
         ],
-        "paramsSource": "record"
+        "paramsSource": "parens"
       }
     ],
     "kind": "document"

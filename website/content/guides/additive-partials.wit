@@ -47,7 +47,7 @@ Contributions merge in @strong document order strong@, and across files in
 reference (depth-first) order. A non-additive @strong base strong@ can
 seed the node and additives extend it (mix-normal-and-additive).
 
-@aside(class note) 💡 All contributions to one name must agree on @strong body shape strong@ — you cannot mix a block contribution with a single-line one. A mismatch is @code E_PARTIAL_SHAPE_MISMATCH code@. aside@
+@aside(class: note) 💡 All contributions to one name must agree on @strong body shape strong@ — you cannot mix a block contribution with a single-line one. A mismatch is @code E_PARTIAL_SHAPE_MISMATCH code@. aside@
 
 @h2 Across files h2@
 
@@ -83,7 +83,7 @@ ul@
 
 @h2 See also h2@
 
-@a |href /docs/guides/defining-nodes/| Defining nodes a@ ·
-@a |href /docs/guides/multi-file/| Multi-file references a@ ·
-@a |href /docs/guides/self-organising/| Self-organising documents a@ ·
-@a |href /docs/reference/glossary/| Glossary & cross-references a@
+@a(href: /docs/guides/defining-nodes/) Defining nodes a@ ·
+@a(href: /docs/guides/multi-file/) Multi-file references a@ ·
+@a(href: /docs/guides/self-organising/) Self-organising documents a@ ·
+@a(href: /docs/reference/glossary/) Glossary & cross-references a@

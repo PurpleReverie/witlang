@@ -30,7 +30,7 @@ can also iterate over annotated sections and gate each, and use <code>~</code> l
 files that edition includes. What you <strong>cannot</strong> do is wrap a <code>reference</code> in an <code>(if)</code>: conditional references are
 not supported (see <a href="/docs/guides/multi-file/">Multi-file references</a>).
 Choose the build root instead.</p>
-<aside><p> 💡 Per-target dispatch — rendering differently for HTML vs slides — lives in a <code>&lt;% %&gt;</code> script through a renderer-provided target value, not in the core language. Cross-link <a href="/docs/guides/derived-content/">Derived content</a>. </p>
+<aside class="note"><p> 💡 Per-target dispatch — rendering differently for HTML vs slides — lives in a <code>&lt;% %&gt;</code> script through a renderer-provided target value, not in the core language. Cross-link <a href="/docs/guides/derived-content/">Derived content</a>. </p>
 </aside>
 <h2>Common mistakes</h2>
 <ul><li>Reaching for <code>contains</code> — model membership as a flag compared with <code>is</code> / <code>equals</code>.</li>

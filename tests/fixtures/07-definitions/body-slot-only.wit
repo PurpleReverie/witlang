@@ -1,6 +1,6 @@
 #wrapper
 @panel
-...
+::body::
 panel@
 wrapper#
 

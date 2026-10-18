@@ -66,7 +66,7 @@ comma escaping inside record values.
 
 @h2 What is not shipped h2@
 
-@aside(class note) 💡 Do not treat these as available: the component definition
+@aside(class: note) 💡 Do not treat these as available: the component definition
 (@@@code ##name … name## code@@@), interpolation in ordinary prose, the
 @@@code @name: … !! code@@@ form-fill invocation, a @code --watch code@ flag, and a
 @code contains code@ conditional operator. They are planned, designed, or out of
@@ -74,7 +74,7 @@ scope — not present in the current release. aside@
 
 @h2 See also h2@
 
-@a |href /docs/project/changelog/| Changelog a@ records what has actually
+@a(href: /docs/project/changelog/) Changelog a@ records what has actually
 shipped;
-@a |href /docs/start/install/| Install a@ covers the VS Code extension's current
+@a(href: /docs/start/install/) Install a@ covers the VS Code extension's current
 dev-install path.

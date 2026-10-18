@@ -30,7 +30,7 @@ plain body row:</p>
 <pre>@table |rows [[Web page, .html], [Markdown, .md]]| |header false|
 → &lt;table&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;Web page&lt;/td&gt;&lt;td&gt;.html&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Markdown&lt;/td&gt;&lt;td&gt;.md&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;</pre>
 <p><strong>Fixture:</strong> <code>19-tables/no-header.wit</code>.</p>
-<aside><p> 💡 Inline cells split on commas, and a comma inside a cell
+<aside class="note"><p> 💡 Inline cells split on commas, and a comma inside a cell
 can&#39;t be escaped — a stray comma makes an extra cell. Surrounding quotes render
 literally. Keep inline cell text comma-free, or use the body form below where each
 cell is its own node. </p>
@@ -48,7 +48,7 @@ example, with the full emit:</p>
 
 @table |rows @sales| table@
 → &lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;region&lt;/th&gt;&lt;th&gt;total&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;West&lt;/td&gt;&lt;td&gt;100&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;East&lt;/td&gt;&lt;td&gt;90&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;</pre>
-<aside><p>A <strong>raw</strong> <code>@@table</code> cannot resolve <code>|rows @sales|</code> — a raw body is a verbatim Text node, so
+<aside class="note"><p>A <strong>raw</strong> <code>@@table</code> cannot resolve <code>|rows @sales|</code> — a raw body is a verbatim Text node, so
 resolve and expand never run on it and there is no typed collection to derive
 columns from. Use the ordinary <code>@table</code>. See <a href="/docs/reference/limitations/">limitations</a>.</p>
 </aside>
@@ -134,7 +134,7 @@ table@</pre>
 </tbody>
 </table>
 <pre>@table table@ → &lt;table&gt;&lt;/table&gt;</pre>
-<aside><p>Two boundaries worth knowing. <strong>Inline cells cannot be quoted or
+<aside class="note"><p>Two boundaries worth knowing. <strong>Inline cells cannot be quoted or
 comma-escaped:</strong> a comma inside a cell splits it, and surrounding quotes
 render literally. <strong>CSV/TSV sources have no quoted-field handling</strong> (the delimited-source parser), so commas or tabs inside a field break
 rows there too; inline <code>|rows [...]|</code> uses the real collection

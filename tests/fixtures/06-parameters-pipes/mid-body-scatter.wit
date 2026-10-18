@@ -1,7 +1,4 @@
-@scene
-|p first|
+@scene(p: third)
 The harbour was still.
-|p second|
 Then the bell began to ring.
-|p third|
 scene@

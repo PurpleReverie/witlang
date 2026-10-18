@@ -51,7 +51,7 @@ bold-and-italic. The reverse, @@@code _*x*_ code@@@, leaves the inner asterisks
 literal — the parser resolves the outer mark first, and italic-outside consumes
 its span before the inner bold is seen.
 
-@aside(class note) 💡 A mark refuses to touch a token containing its own
+@aside(class: note) 💡 A mark refuses to touch a token containing its own
 character — the underscore mark will not italicise @code snake_case code@. For
 that, use the node form: @@@code @em snake_case em@ code@@@ (italic) or
 @@@code @strong … strong@ code@@@ (bold). An empty pair like @code __ code@ also
@@ -120,7 +120,7 @@ pre@@@
 Only the exact closing fence ends a block, so a home path like
 @code ~/Documents code@ or a lone doubled tilde inside the block is safe content.
 
-@aside(class note) 💡 Put a blank line on each side of a standalone comment.
+@aside(class: note) 💡 Put a blank line on each side of a standalone comment.
 A line comment wedged between two prose lines eats the newlines around it and
 runs the paragraphs together; a comment as the first line of a container body can
 fold the next block into a paragraph. A blank line each side prevents both. aside@
@@ -144,7 +144,7 @@ is already safe: "Meet me @ home", "in @2024", "it took ~6 hours", and
 "x ~ y" all render as typed, no backslash required. Most prose needs no escapes
 at all.
 
-@aside(class note) 💡 An email won't survive inside an inline
+@aside(class: note) 💡 An email won't survive inside an inline
 @@@code @code … code@ code@@@ node — the @code @ code@ reads as the node's close.
 Escape it in prose (@@@code ada\@example.org code@@@), or open a frozen code
 node with @@@code @@@code code@@@ and close it with the matching triple-fence: it
@@ -153,7 +153,7 @@ renders its body verbatim, at-signs and all. aside@
 @h2 See also h2@
 
 @ul
-@li @a |href /docs/write/structure/| Structure a@ — headings, lists, blocks, and how nodes nest. li@
-@li @a |href /docs/write/components/| Components a@ — the node form behind every mark, and defining your own. li@
-@li @a |href /docs/start/mental-model/| Mental model a@ — the one node shape and the five layers above prose. li@
+@li @a(href: /docs/write/structure/) Structure a@ — headings, lists, blocks, and how nodes nest. li@
+@li @a(href: /docs/write/components/) Components a@ — the node form behind every mark, and defining your own. li@
+@li @a(href: /docs/start/mental-model/) Mental model a@ — the one node shape and the five layers above prose. li@
 ul@

@@ -99,11 +99,11 @@ ul@
 Split the CSS across several literal @code style code@ definitions; add a section
 by writing one file, one @code reference code@ line, and one emit line — the same
 additive shape as
-@a |href /docs/recipes/manuscript-chapters/| a multi-file manuscript a@.
+@a(href: /docs/recipes/manuscript-chapters/) a multi-file manuscript a@.
 
 @h2 See also h2@
 
-@a |href /docs/build/architecture/| Architecture a@ explains the pipeline the
+@a(href: /docs/build/architecture/) Architecture a@ explains the pipeline the
 literal nodes ride through;
-@a |href /docs/recipes/custom-renderer/| Write a custom renderer a@ goes further
+@a(href: /docs/recipes/custom-renderer/) Write a custom renderer a@ goes further
 down the stack.

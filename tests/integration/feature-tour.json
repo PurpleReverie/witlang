@@ -352,6 +352,12 @@
         "captures": [
           "name"
         ],
+        "header": [
+          {
+            "literal": false,
+            "name": "name"
+          }
+        ],
         "kind": "nodeDef",
         "name": "greeting",
         "shape": "block"
@@ -476,6 +482,7 @@
         "additive": true,
         "body": [
           {
+            "argsRaw": "author: Smith, year: 2024",
             "body": null,
             "closeStyle": "bare",
             "inline": true,
@@ -496,7 +503,7 @@
                 "value": "2024"
               }
             ],
-            "paramsSource": "pipes"
+            "paramsSource": "parens"
           }
         ],
         "captures": [],
@@ -508,8 +515,9 @@
         "additive": true,
         "body": [
           {
-            "body": [],
-            "closeStyle": "named",
+            "argsRaw": "\n    author: Came, H.\n    year: 2024\n  ",
+            "body": null,
+            "closeStyle": "bare",
             "inline": true,
             "kind": "nodeUse",
             "name": "cite",
@@ -528,13 +536,21 @@
                 "value": "2024"
               }
             ],
-            "paramsSource": "form-fill"
+            "paramsSource": "parens"
+          },
+          {
+            "kind": "text",
+            "value": " "
+          },
+          {
+            "kind": "text",
+            "value": "!!"
           }
         ],
         "captures": [],
         "kind": "nodeDef",
         "name": "bibliography",
-        "shape": "value-block"
+        "shape": "single-line"
       },
       {
         "inline": false,
@@ -605,7 +621,7 @@
             "text": "Parens, space-separated — standalone self-closing."
           },
           {
-            "argsRaw": "author Smith, year 2024",
+            "argsRaw": "author: Smith, year: 2024",
             "body": null,
             "closeStyle": "bare",
             "inline": true,
@@ -613,12 +629,17 @@
             "name": "cite",
             "params": [
               {
-                "name": null,
-                "value": "author Smith"
+                "name": "author",
+                "value": "Smith"
               },
               {
-                "name": null,
-                "value": "year 2024"
+                "name": "year",
+                "typedValue": {
+                  "kind": "numberValue",
+                  "raw": "2024",
+                  "value": 2024
+                },
+                "value": "2024"
               }
             ],
             "paramsSource": "parens"
@@ -668,6 +689,7 @@
             "text": "Pipes form on its own line — self-closing without `cite@`."
           },
           {
+            "argsRaw": "author: Smith, year: 2024",
             "body": null,
             "closeStyle": "bare",
             "inline": true,
@@ -688,7 +710,7 @@
                 "value": "2024"
               }
             ],
-            "paramsSource": "pipes"
+            "paramsSource": "parens"
           }
         ],
         "kind": "paragraph"
@@ -700,9 +722,10 @@
             "value": "Record arg with hyphen "
           },
           {
+            "argsRaw": "author: Smith, year: 2024",
             "body": null,
-            "closeStyle": "parens",
-            "inline": false,
+            "closeStyle": "bare",
+            "inline": true,
             "kind": "nodeUse",
             "name": "cite",
             "params": [
@@ -712,10 +735,15 @@
               },
               {
                 "name": "year",
+                "typedValue": {
+                  "kind": "numberValue",
+                  "raw": "2024",
+                  "value": 2024
+                },
                 "value": "2024"
               }
             ],
-            "paramsSource": "record"
+            "paramsSource": "parens"
           },
           {
             "kind": "text",
@@ -731,9 +759,10 @@
             "value": "Record arg with colon "
           },
           {
+            "argsRaw": "author: Smith, year: 2024",
             "body": null,
-            "closeStyle": "parens",
-            "inline": false,
+            "closeStyle": "bare",
+            "inline": true,
             "kind": "nodeUse",
             "name": "cite",
             "params": [
@@ -743,10 +772,15 @@
               },
               {
                 "name": "year",
+                "typedValue": {
+                  "kind": "numberValue",
+                  "raw": "2024",
+                  "value": 2024
+                },
                 "value": "2024"
               }
             ],
-            "paramsSource": "record"
+            "paramsSource": "parens"
           },
           {
             "kind": "text",
@@ -756,7 +790,37 @@
         "kind": "paragraph"
       },
       {
-        "body": [],
+        "argsRaw": "\n  author: Smith\n  year: 2024\n",
+        "body": null,
+        "closeStyle": "bare",
+        "inline": false,
+        "kind": "nodeUse",
+        "name": "cite",
+        "params": [
+          {
+            "name": "author",
+            "value": "Smith"
+          },
+          {
+            "name": "year",
+            "typedValue": {
+              "kind": "numberValue",
+              "raw": "2024",
+              "value": 2024
+            },
+            "value": "2024"
+          }
+        ],
+        "paramsSource": "parens"
+      },
+      {
+        "argsRaw": "author: Smith, year: 2024",
+        "body": [
+          {
+            "kind": "text",
+            "value": " "
+          }
+        ],
         "closeStyle": "named",
         "inline": false,
         "kind": "nodeUse",
@@ -776,30 +840,7 @@
             "value": "2024"
           }
         ],
-        "paramsSource": "form-fill"
-      },
-      {
-        "body": [
-          {
-            "kind": "text",
-            "value": "   "
-          }
-        ],
-        "closeStyle": "named",
-        "inline": false,
-        "kind": "nodeUse",
-        "name": "cite",
-        "params": [
-          {
-            "name": "author",
-            "value": "Smith"
-          },
-          {
-            "name": "year",
-            "value": "2024"
-          }
-        ],
-        "paramsSource": "pipes"
+        "paramsSource": "parens"
       },
       {
         "children": [
@@ -808,9 +849,10 @@
             "value": "Quoted-string record arg "
           },
           {
+            "argsRaw": "author: Came, H., year: 2024",
             "body": null,
-            "closeStyle": "parens",
-            "inline": false,
+            "closeStyle": "bare",
+            "inline": true,
             "kind": "nodeUse",
             "name": "cite",
             "params": [
@@ -820,10 +862,15 @@
               },
               {
                 "name": "year",
+                "typedValue": {
+                  "kind": "numberValue",
+                  "raw": "2024",
+                  "value": 2024
+                },
                 "value": "2024"
               }
             ],
-            "paramsSource": "record"
+            "paramsSource": "parens"
           },
           {
             "kind": "text",
@@ -833,6 +880,7 @@
         "kind": "paragraph"
       },
       {
+        "argsRaw": "year: 2024",
         "body": [
           {
             "kind": "text",
@@ -840,7 +888,7 @@
           },
           {
             "kind": "text",
-            "value": "  "
+            "value": " "
           }
         ],
         "closeStyle": "named",
@@ -849,15 +897,20 @@
         "name": "cite",
         "params": [
           {
-            "name": "author",
-            "value": "@strong Smith strong@"
+            "name": "year",
+            "typedValue": {
+              "kind": "numberValue",
+              "raw": "2024",
+              "value": 2024
+            },
+            "value": "2024"
           },
           {
-            "name": "year",
-            "value": "2024"
+            "name": "author",
+            "value": "@strong Smith strong@"
           }
         ],
-        "paramsSource": "pipes"
+        "paramsSource": "parens"
       },
       {
         "children": [

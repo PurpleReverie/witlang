@@ -116,15 +116,15 @@ ul@
 @ul
 @li @strong In-text citations. strong@ Define a short cite template and named-idea
 definitions once, then cite by idea in prose — see
-@a |href /docs/recipes/bibliography/| A bibliography across files a@. li@
+@a(href: /docs/recipes/bibliography/) A bibliography across files a@. li@
 @li @strong Web instead of print. strong@ @code -o essay.html code@ gives the
 styled document; @code --raw code@ gives a reset-only page you style yourself. li@
 ul@
 
 @h2 See also h2@
 
-@a |href /docs/recipes/annotated-essay/| The annotated essay a@ walks this exact
+@a(href: /docs/recipes/annotated-essay/) The annotated essay a@ walks this exact
 file line by line;
-@a |href /docs/recipes/creative-writing/| Creative writing a@ covers flat prose;
-the @a |href /docs/reference/core-vocabulary/| core vocabulary reference a@ lists
+@a(href: /docs/recipes/creative-writing/) Creative writing a@ covers flat prose;
+the @a(href: /docs/reference/core-vocabulary/) core vocabulary reference a@ lists
 every built-in node used here.

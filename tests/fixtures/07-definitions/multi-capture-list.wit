@@ -1,4 +1,4 @@
-#metric ||label, value, target||
+#metric(label, value, target)
 @metriccard
 @metriclabel ::label:: metriclabel@
 @metricvalue ::value:: metricvalue@
@@ -6,4 +6,4 @@
 metriccard@
 metric#
 
-@metric |label Uptime| |value 99.2%| |target 99.5%| metric@
+@metric(label: Uptime, value: 99.2%, target: 99.5%) metric@

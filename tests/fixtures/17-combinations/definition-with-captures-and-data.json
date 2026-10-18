@@ -28,10 +28,6 @@
         "additive": false,
         "body": [
           {
-            "kind": "text",
-            "value": " "
-          },
-          {
             "kind": "interpolation",
             "name": "author"
           },
@@ -48,11 +44,22 @@
           "author",
           "work"
         ],
+        "header": [
+          {
+            "literal": false,
+            "name": "author"
+          },
+          {
+            "literal": false,
+            "name": "work"
+          }
+        ],
         "kind": "nodeDef",
         "name": "cite",
         "shape": "single-line"
       },
       {
+        "argsRaw": "author: @weil.author, work: @weil.work",
         "body": null,
         "closeStyle": "bare",
         "inline": false,
@@ -68,7 +75,7 @@
             "value": "@weil.work"
           }
         ],
-        "paramsSource": "pipes"
+        "paramsSource": "parens"
       }
     ],
     "kind": "document"

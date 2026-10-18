@@ -11,7 +11,7 @@ from prose with @@@code @name.field code@@@.
 pre@@@
 
 For the underlying value system — the six DataValue kinds, JSON mapping,
-conditions, and coercion — see @a |href /docs/reference/data-model/| Data model a@.
+conditions, and coercion — see @a(href: /docs/reference/data-model/) Data model a@.
 
 @h2 Records h2@
 
@@ -129,7 +129,7 @@ Conditionals compare by stringifying both sides, so a quoted @code "2024" code@
 and a bare @code 2024 code@ @strong do strong@ compare equal — both stringify to
 @code 2024 code@. But @code "2024" code@ is not a @em number em@: the distinction
 matters wherever a real numeric type is expected, not for equality. See
-@a |href /docs/guides/conditionals/| Conditionals a@ for the comparison model.
+@a(href: /docs/guides/conditionals/) Conditionals a@ for the comparison model.
 
 @h2 Access: fields and indices h2@
 
@@ -222,9 +222,9 @@ ul@
 
 @h2 See also h2@
 
-@a |href /docs/reference/data-model/| Data model a@ ·
-@a |href /docs/guides/conditionals/| Conditionals a@ ·
-@a |href /docs/guides/iteration/| Iteration a@ ·
-@a |href /docs/guides/parameters/| Record-arg (same grammar) a@ ·
-@a |href /docs/guides/interpolation-captures/| Interpolation & captures a@ ·
-@a |href /docs/guides/escapes/| Escapes & quoting a@
+@a(href: /docs/reference/data-model/) Data model a@ ·
+@a(href: /docs/guides/conditionals/) Conditionals a@ ·
+@a(href: /docs/guides/iteration/) Iteration a@ ·
+@a(href: /docs/guides/parameters/) Record-arg (same grammar) a@ ·
+@a(href: /docs/guides/interpolation-captures/) Interpolation & captures a@ ·
+@a(href: /docs/guides/escapes/) Escapes & quoting a@

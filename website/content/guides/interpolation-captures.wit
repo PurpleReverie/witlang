@@ -68,7 +68,7 @@ pre@@@
 That outputs the literal text @@@code {{book.title}} code@@@ next to the
 resolved @code The Keeper code@. A frozen @@@code @@@ code@@@ body
 makes @@@code {{…}} code@@@ inert too — see
-@a |href /docs/guides/literal-raw-css/| Literal & raw nodes a@.
+@a(href: /docs/guides/literal-raw-css/) Literal & raw nodes a@.
 
 @h2 Two outputs, one lookup h2@
 
@@ -94,7 +94,7 @@ ul@
 
 @h2 See also h2@
 
-@a |href /docs/guides/defining-nodes/| Defining nodes a@ ·
-@a |href /docs/guides/data/| Data access a@ ·
-@a |href /docs/guides/literal-raw-css/| Literal & raw nodes a@ ·
-@a |href /docs/guides/parameters/| Form-fill (rich values) a@
+@a(href: /docs/guides/defining-nodes/) Defining nodes a@ ·
+@a(href: /docs/guides/data/) Data access a@ ·
+@a(href: /docs/guides/literal-raw-css/) Literal & raw nodes a@ ·
+@a(href: /docs/guides/parameters/) Form-fill (rich values) a@

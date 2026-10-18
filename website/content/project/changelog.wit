@@ -43,7 +43,7 @@ JSON/CSV/TSV/lines/text result from a configured program
 (@code wit.sources.json code@) into a def. li@
 @li @@@code @table |rows @data| code@@@ — build a table from a referenced data
 collection. li@
-@li Image sizing and placement (@code |size| code@, @code |align| code@) plus
+@li Image sizing and placement (@code(size) code@, @code(align) code@) plus
 invisible @@@code @row code@@@ / @@@code @col code@@@ layout containers. li@
 @li Core vocabulary grew to 52 names (adds @code div code@, @code span code@,
 @code cite code@, @code row code@, @code col code@). li@
@@ -83,7 +83,7 @@ ul@
 @li Data access, conditionals, iteration, and the script bridge. li@
 @li The reserved core vocabulary — headings, inline marks, lists, links and media,
 tables, blocks, and sectioning; see the
-@a |href /docs/reference/core-vocabulary/| core vocabulary reference a@ for the
+@a(href: /docs/reference/core-vocabulary/) core vocabulary reference a@ for the
 full list. li@
 @li Tables in inline, schema-array, and schema-record forms. li@
 @li The opaque @@@code @node code@@@ pass-through. li@
@@ -92,5 +92,5 @@ ul@
 
 @h2 See also h2@
 
-@a |href /docs/project/roadmap/| Roadmap a@ covers what is planned next;
-@a |href /docs/start/install/| Install a@ includes the version smoke test.
+@a(href: /docs/project/roadmap/) Roadmap a@ covers what is planned next;
+@a(href: /docs/start/install/) Install a@ includes the version smoke test.

@@ -1,5 +1,5 @@
-#greeting ||name||
+#greeting(name)
 Hello, ::name::.
 greeting#
 
-@greeting |name reader| greeting@
+@greeting(name: reader) greeting@

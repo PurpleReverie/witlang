@@ -53,7 +53,7 @@ npm i -g @witlang/cli     # global `wit` on your PATH
 npm i -D @witlang/cli     # or per-project, run via npx wit
 pre@@@
 
-@aside(class note) 💡 @code wit --version code@ prints @code 0.2.0 code@, the
+@aside(class: note) 💡 @code wit --version code@ prints @code 0.2.0 code@, the
 @code VERSION code@ constant in the CLI, matching the published packages. aside@
 
 @h2 Smoke test h2@
@@ -103,6 +103,6 @@ ul@
 
 @h2 See also h2@
 
-@a |href /docs/build/architecture/| Architecture a@ ·
-@a |href /docs/build/embed/| Embed Wit in an app a@ ·
-@a |href /docs/build/cli-reference/| CLI reference a@.
+@a(href: /docs/build/architecture/) Architecture a@ ·
+@a(href: /docs/build/embed/) Embed Wit in an app a@ ·
+@a(href: /docs/build/cli-reference/) CLI reference a@.

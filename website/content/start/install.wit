@@ -87,9 +87,9 @@ Wit builds a full @@@code <table> code@@@: a @@@code <caption> code@@@, a
 @@@code <thead> code@@@ from the first row, and a @@@code <tbody> code@@@ from the
 rest. The rows ride in a parameter because they're structured metadata.
 
-@aside(class note) 💡 Cells in @@@code |rows [[…]]| code@@@ split on commas, and a
+@aside(class: note) 💡 Cells in @@@code |rows [[…]]| code@@@ split on commas, and a
 comma inside a cell can't be escaped — keep cell text comma-free, or build the
-table from a @a |href /docs/guides/data/| data collection a@ instead. aside@
+table from a @a(href: /docs/guides/data/) data collection a@ instead. aside@
 
 @h2 Add a figure h2@
 
@@ -144,7 +144,7 @@ Editing Wit is three beats: @strong edit strong@ the file, run @strong build str
 @li @code wit fmt hike.wit code@ — tidy indentation without changing meaning (@code -w code@ writes it back). li@
 ul@
 
-@aside(class note) 💡 There's no @code --watch code@ flag yet. Builds are fast
+@aside(class: note) 💡 There's no @code --watch code@ flag yet. Builds are fast
 enough to re-run on save, or wrap one in a loop:
 @code while true; do wit build hike.wit -o hike.html; sleep 1; done code@. aside@
 
@@ -177,7 +177,7 @@ HTML and Markdown never need a browser; only PDF does.
 @h2 See also h2@
 
 @ul
-@li @a |href /docs/start/mental-model/| Nodes & the mental model a@ — the one shape behind every structure, and how the pieces layer up. li@
-@li @a |href /docs/write/prose/| Writing prose a@ — text, emphasis, comments, and escapes in depth. li@
-@li @a |href /docs/write/tables/| Tables a@ and @a |href /docs/write/media/| Images & media a@ — the constructs you just used, in full. li@
+@li @a(href: /docs/start/mental-model/) Nodes & the mental model a@ — the one shape behind every structure, and how the pieces layer up. li@
+@li @a(href: /docs/write/prose/) Writing prose a@ — text, emphasis, comments, and escapes in depth. li@
+@li @a(href: /docs/write/tables/) Tables a@ and @a(href: /docs/write/media/) Images & media a@ — the constructs you just used, in full. li@
 ul@

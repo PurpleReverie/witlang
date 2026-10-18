@@ -2,6 +2,7 @@
   "ast": {
     "children": [
       {
+        "argsRaw": "mode: fast",
         "body": [
           {
             "children": [
@@ -11,7 +12,7 @@
               },
               {
                 "kind": "text",
-                "value": "  "
+                "value": " "
               }
             ],
             "kind": "paragraph"
@@ -23,15 +24,15 @@
         "name": "thing",
         "params": [
           {
-            "name": "key",
-            "value": "@a body-a a@"
-          },
-          {
             "name": "mode",
             "value": "fast"
+          },
+          {
+            "name": "key",
+            "value": "@a body-a a@"
           }
         ],
-        "paramsSource": "pipes"
+        "paramsSource": "parens"
       }
     ],
     "kind": "document"

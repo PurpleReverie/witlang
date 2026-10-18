@@ -48,7 +48,7 @@ token. To show an address literally, wrap it in frozen inline code.
 
 @h2 The colon-scatter false positive h2@
 
-A space-free @code id:value code@ token buried in real prose still lifts as a
+A space-free @code(id: value) code@ token buried in real prose still lifts as a
 parameter:
 
 @@@pre
@@ -91,7 +91,7 @@ A bodyless pipes call greedily swallows forward to the next matching close —
 line after it, or place it last. And record-arg is exclusive: combining
 @@@code { … } code@@@ with parens or pipes collected before it is
 @code E_MIXED_PARAM_SOURCE code@. Both are covered in
-@a |href /docs/guides/parameters/| Parameters a@.
+@a(href: /docs/guides/parameters/) Parameters a@.
 
 @h2 A comment as a container's first line h2@
 
@@ -110,7 +110,7 @@ Emits the heading wrongly nested in a paragraph —
 @@@code <section><p><h2>T</h2>Body</p></section> code@@@. @strong Fix: strong@ a
 blank line after the comment →
 @@@code <section><h2>T</h2><p>Body</p></section> code@@@ (see
-@a |href /docs/write/comments/| Comments a@; block comments close with the exact
+@a(href: /docs/write/comments/) Comments a@; block comments close with the exact
 @code ~~/ code@ fence).
 
 @h2 Multi-word key access via spaces fails h2@
@@ -118,7 +118,7 @@ blank line after the comment →
 A data-access segment ends at a space, so a multi-word key written with spaces
 does not resolve — @@@code @keeper.years at post code@@@ reads only
 @@@code @keeper.years code@@@. Reach multi-word keys through the space-free camel
-or snake spelling (see @a |href /docs/guides/data/| Data access a@).
+or snake spelling (see @a(href: /docs/guides/data/) Data access a@).
 
 @h2 Index access renders unresolved h2@
 
@@ -164,13 +164,13 @@ ul@
 
 @h2 Delimiter and param traps h2@
 
-@table |rows [[Trap, What happens, Fix], [colon delimiter in a data-def record, LSP rejects it as E_MALFORMED_RECORD, use the hyphen delimiter], [multi-word colon value in parens, breaks the call, quote it or use space style], [a dotted path inside parens or record values, confuses close detection, use pipes or form-fill for path values], [an at-sign inside record values like an email, breaks parsing, keep at-strings out of record values]]| |caption Delimiter and param traps| table@
+@table(rows: [[Trap, What happens, Fix], [colon delimiter in a data-def record, LSP rejects it as E_MALFORMED_RECORD, use the hyphen delimiter], [multi-word colon value in parens, breaks the call, quote it or use space style], [a dotted path inside parens or record values, confuses close detection, use pipes or form-fill for path values], [an at-sign inside record values like an email, breaks parsing, keep at-strings out of record values]], caption: Delimiter and param traps) table@
 
 @h2 Anti-patterns h2@
 
-@table |rows [[Do, Avoid], [content in the body — metadata in params, stuffing content into params], [lift duplicated lists into data plus each, hand-repeating list items], [wrap opaque nodes in named defs, scattering raw node type X calls], [name citations by idea, numbering citations by hand], [hyphen delimiter in data-defs, colon delimiter in data-defs], [conditionals and each over scripts, reaching for scripts first], [place pipes-form calls last, leaving an open pipes call before a body use], [schema-array tables, inline CSV for structured data]]| |caption Do / avoid| table@
+@table(rows: [[Do, Avoid], [content in the body — metadata in params, stuffing content into params], [lift duplicated lists into data plus each, hand-repeating list items], [wrap opaque nodes in named defs, scattering raw node type X calls], [name citations by idea, numbering citations by hand], [hyphen delimiter in data-defs, colon delimiter in data-defs], [conditionals and each over scripts, reaching for scripts first], [place pipes-form calls last, leaving an open pipes call before a body use], [schema-array tables, inline CSV for structured data]], caption: Do / avoid) table@
 
-@aside(class note)
+@aside(class: note)
 The LSP is @strong stricter strong@ than the CLI in spots — a file can
 @code wit check code@ clean yet show IDE squiggles (notably the colon-delimiter
 record). Prefer the portable form so both agree.
@@ -196,10 +196,10 @@ ul@
 
 @h2 See also h2@
 
-@a |href /docs/guides/parameters/| Parameters a@ ·
-@a |href /docs/guides/parameters/| Colon-scatter a@ ·
-@a |href /docs/guides/escapes/| Escapes a@ ·
-@a |href /docs/guides/data/| Data access a@ ·
-@a |href /docs/guides/conditionals/| Conditionals a@ ·
-@a |href /docs/guides/iteration/| Iteration a@ ·
-@a |href /docs/reference/errors/| Errors a@
+@a(href: /docs/guides/parameters/) Parameters a@ ·
+@a(href: /docs/guides/parameters/) Colon-scatter a@ ·
+@a(href: /docs/guides/escapes/) Escapes a@ ·
+@a(href: /docs/guides/data/) Data access a@ ·
+@a(href: /docs/guides/conditionals/) Conditionals a@ ·
+@a(href: /docs/guides/iteration/) Iteration a@ ·
+@a(href: /docs/reference/errors/) Errors a@

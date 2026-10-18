@@ -59,6 +59,7 @@
                     "value": " "
                   },
                   {
+                    "argsRaw": "keeper: @item.name, station @item.post",
                     "body": [
                       {
                         "kind": "text",
@@ -75,7 +76,7 @@
                         "value": "@item.name, station @item.post"
                       }
                     ],
-                    "paramsSource": "pipes"
+                    "paramsSource": "parens"
                   },
                   {
                     "kind": "text",

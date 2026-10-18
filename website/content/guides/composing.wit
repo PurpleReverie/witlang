@@ -70,9 +70,9 @@ ul@
 
 @h2 See also h2@
 
-@a |href /docs/guides/iteration/| Iteration a@ ·
-@a |href /docs/guides/conditionals/| Conditionals a@ ·
-@a |href /docs/guides/interpolation-captures/| Interpolation & captures a@ ·
-@a |href /docs/guides/multi-file/| Multi-file references a@ ·
-@a |href /docs/guides/derived-content/| Derived content a@ ·
-@a |href /docs/guides/gotchas/| Gotchas a@
+@a(href: /docs/guides/iteration/) Iteration a@ ·
+@a(href: /docs/guides/conditionals/) Conditionals a@ ·
+@a(href: /docs/guides/interpolation-captures/) Interpolation & captures a@ ·
+@a(href: /docs/guides/multi-file/) Multi-file references a@ ·
+@a(href: /docs/guides/derived-content/) Derived content a@ ·
+@a(href: /docs/guides/gotchas/) Gotchas a@

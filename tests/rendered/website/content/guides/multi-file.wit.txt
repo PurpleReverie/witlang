@@ -35,7 +35,7 @@ set of card, citation, and figure templates used across every chapter.</p>
 <p>A self-reference is a no-op via the already-visited set;
 a circular pair is handled by cycle detection (circular-references); a missing
 path is a resolver error (missing-file).</p>
-<aside><p> 💡 The <code>14-composition</code> fixtures snapshot the <em>parse</em> stage — they record the <code>reference</code> node without flattening. Circular and missing-file handling are <strong>resolver-stage</strong> behaviours, seen at build time, not parse errors. </p>
+<aside class="note"><p> 💡 The <code>14-composition</code> fixtures snapshot the <em>parse</em> stage — they record the <code>reference</code> node without flattening. Circular and missing-file handling are <strong>resolver-stage</strong> behaviours, seen at build time, not parse errors. </p>
 </aside>
 <h2>Common mistakes</h2>
 <ul><li>Expecting a <strong>conditional</strong> reference — wrapping <code>reference</code> in an <code>(if)</code> is not supported. To include

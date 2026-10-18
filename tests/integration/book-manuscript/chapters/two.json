@@ -10,6 +10,7 @@
         "additive": true,
         "body": [
           {
+            "argsRaw": "number: II, title: The Voice",
             "body": [
               {
                 "kind": "text",
@@ -30,7 +31,7 @@
                 "value": "The Voice"
               }
             ],
-            "paramsSource": "pipes"
+            "paramsSource": "parens"
           }
         ],
         "captures": [],
@@ -64,6 +65,7 @@
         "additive": false,
         "body": [
           {
+            "argsRaw": "number: II, title: The Voice",
             "body": [
               {
                 "children": [
@@ -137,7 +139,7 @@
                 "value": "The Voice"
               }
             ],
-            "paramsSource": "pipes"
+            "paramsSource": "parens"
           }
         ],
         "captures": [],

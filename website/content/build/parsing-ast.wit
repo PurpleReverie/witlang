@@ -36,7 +36,7 @@ Every node is a tagged-union member: a @code kind code@ string plus a
 into the source string. There are three top-level unions —
 @code Block code@, @code Inline code@, and @code DataValue code@ — plus helpers
 (@code Param code@, @code AccessPath code@, @code Condition code@). The
-@a |href /docs/build/ast-reference/| AST reference a@ documents every field; this
+@a(href: /docs/build/ast-reference/) AST reference a@ documents every field; this
 page is the map.
 
 @h2 Basic — prose parses to inline children h2@
@@ -183,7 +183,7 @@ ul@
 
 @h2 See also h2@
 
-@a |href /docs/build/ast-reference/| AST reference a@ (the field tables) ·
-@a |href /docs/build/resolve-expand/| Resolve & expand a@ ·
-@a |href /docs/build/errors-reference/| Errors reference a@ ·
-@a |href /docs/build/scripting/| Scripting a@.
+@a(href: /docs/build/ast-reference/) AST reference a@ (the field tables) ·
+@a(href: /docs/build/resolve-expand/) Resolve & expand a@ ·
+@a(href: /docs/build/errors-reference/) Errors reference a@ ·
+@a(href: /docs/build/scripting/) Scripting a@.

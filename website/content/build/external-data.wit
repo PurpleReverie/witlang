@@ -60,7 +60,7 @@ const loaded = loadExternalData(doc, (req) => {
 });
 pre@@@
 
-@aside(class note) ⚠️ The loader is called @strong synchronously. strong@ There
+@aside(class: note) ⚠️ The loader is called @strong synchronously. strong@ There
 is no @code await code@ in the pipeline. If your data source is async, fetch it
 into a map first and have the loader return from that map. aside@
 
@@ -97,7 +97,7 @@ treated as a load (the guard checks @code raw !== true code@). li@
 @code makeDataLoader code@ reads @code wit.sources.json code@, runs the aliased
 program (gated by @code --allow-exec code@), and parses stdout by declared
 format; @code env code@ is a built-in source returning the process environment.
-See @a |href /docs/build/cli-reference/| CLI reference a@. li@
+See @a(href: /docs/build/cli-reference/) CLI reference a@. li@
 ul@
 
 @h2 Common mistakes h2@
@@ -113,8 +113,8 @@ ul@
 
 @h2 See also h2@
 
-@a |href /docs/build/resolve-expand/| Resolve & expand a@ ·
-@a |href /docs/build/embed/| Embed Wit in an app a@ ·
-@a |href /docs/build/cli-reference/| CLI reference a@ (the
+@a(href: /docs/build/resolve-expand/) Resolve & expand a@ ·
+@a(href: /docs/build/embed/) Embed Wit in an app a@ ·
+@a(href: /docs/build/cli-reference/) CLI reference a@ (the
 @code wit.sources.json code@ schema) ·
-@a |href /docs/build/ast-reference/| AST reference a@ (@code DataValue code@).
+@a(href: /docs/build/ast-reference/) AST reference a@ (@code DataValue code@).

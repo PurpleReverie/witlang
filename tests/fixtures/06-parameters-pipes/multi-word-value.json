@@ -2,6 +2,7 @@
   "ast": {
     "children": [
       {
+        "argsRaw": "caption: The second-order Fresnel lens",
         "body": [],
         "closeStyle": "named",
         "inline": false,
@@ -13,7 +14,7 @@
             "value": "The second-order Fresnel lens"
           }
         ],
-        "paramsSource": "pipes"
+        "paramsSource": "parens"
       }
     ],
     "kind": "document"

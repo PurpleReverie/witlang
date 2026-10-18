@@ -1,8 +1,6 @@
-#chapterhead ||number, title||
+#chapterhead(number, title)
 Chapter ::number:: — ::title::
 chapterhead#
 
-@chapterhead
-|number I|
-|title The Keeper|
+@chapterhead(number: I, title: The Keeper)
 chapterhead@

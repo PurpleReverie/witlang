@@ -22,7 +22,7 @@ the @code ... code@ point.
 section#
 pre@@@
 
-@aside(class note) 💡 Put a blank line after any comment that is the first line
+@aside(class: note) 💡 Put a blank line after any comment that is the first line
 inside a definition body — without it, the following block collapses into a stray
 paragraph. aside@
 
@@ -102,11 +102,11 @@ ul@
 
 Gate a draft with a conditional on @code status code@; share citations across
 every chapter by referencing @code shared/sources.wit code@ — see
-@a |href /docs/recipes/bibliography/| A bibliography across files a@.
+@a(href: /docs/recipes/bibliography/) A bibliography across files a@.
 
 @h2 See also h2@
 
-@a |href /docs/recipes/bibliography/| A bibliography across files a@ builds a
+@a(href: /docs/recipes/bibliography/) A bibliography across files a@ builds a
 self-gathering reference list across these same chapters;
-@a |href /docs/recipes/thesis/| A thesis to a print-ready PDF a@ covers the
+@a(href: /docs/recipes/thesis/) A thesis to a print-ready PDF a@ covers the
 single-file case.

@@ -10,10 +10,6 @@
         "additive": false,
         "body": [
           {
-            "kind": "text",
-            "value": " "
-          },
-          {
             "kind": "interpolation",
             "name": "author"
           },
@@ -56,6 +52,24 @@
           "title",
           "year",
           "page"
+        ],
+        "header": [
+          {
+            "literal": false,
+            "name": "author"
+          },
+          {
+            "literal": false,
+            "name": "title"
+          },
+          {
+            "literal": false,
+            "name": "year"
+          },
+          {
+            "literal": false,
+            "name": "page"
+          }
         ],
         "kind": "nodeDef",
         "name": "cite",
@@ -244,11 +258,22 @@
           "label",
           "title"
         ],
+        "header": [
+          {
+            "literal": false,
+            "name": "label"
+          },
+          {
+            "literal": false,
+            "name": "title"
+          }
+        ],
         "kind": "nodeDef",
         "name": "theorem",
         "shape": "block"
       },
       {
+        "argsRaw": "title: On Attention and the Act of Looking, author: Aldous Vane, institution: University of the Coast",
         "body": [
           {
             "body": [
@@ -357,6 +382,7 @@
             "paramsSource": "none"
           },
           {
+            "argsRaw": "label: Theorem 1, title: The Asymmetry of Attention",
             "body": [
               {
                 "children": [
@@ -391,7 +417,7 @@
                 "value": "The Asymmetry of Attention"
               }
             ],
-            "paramsSource": "pipes"
+            "paramsSource": "parens"
           },
           {
             "children": [
@@ -416,6 +442,7 @@
             "kind": "paragraph"
           },
           {
+            "argsRaw": "id: fig-model, caption: The dual structure of attentive labour.",
             "body": [],
             "closeStyle": "named",
             "inline": false,
@@ -431,7 +458,7 @@
                 "value": "The dual structure of attentive labour."
               }
             ],
-            "paramsSource": "pipes"
+            "paramsSource": "parens"
           },
           {
             "children": [
@@ -521,7 +548,7 @@
             "value": "University of the Coast"
           }
         ],
-        "paramsSource": "pipes"
+        "paramsSource": "parens"
       }
     ],
     "kind": "document"

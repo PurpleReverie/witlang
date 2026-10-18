@@ -2,6 +2,7 @@
   "ast": {
     "children": [
       {
+        "argsRaw": "rows: [[Article, Note], [Kāwanatanga, ! The practice of good governance, spanning multiple lines. !], [Tino rangatiratanga, Self-determination.]]",
         "body": null,
         "closeStyle": "parens",
         "inline": false,
@@ -57,7 +58,7 @@
             "value": "[[Article, Note], [Kāwanatanga, ! The practice of good governance, spanning multiple lines. !], [Tino rangatiratanga, Self-determination.]]"
           }
         ],
-        "paramsSource": "pipes"
+        "paramsSource": "parens"
       }
     ],
     "kind": "document"

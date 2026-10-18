@@ -3,39 +3,39 @@
 ~ structure (context / options / decision / consequences).
 
 #adr: {
-  number - 0014
-  title - Adopt Wit for project documentation
-  status - accepted
-  date - 2026-03-14
-  authors - Mara Finch and Aldous Vane
+  number: 0014
+  title: Adopt Wit for project documentation
+  status: accepted
+  date: 2026-03-14
+  authors: Mara Finch and Aldous Vane
 }
 
 #options: [
-  { name - Markdown,
-    pros - Familiar and ubiquitous tooling,
-    cons - Weak structure — breaks on tables and citations }
-  { name - AsciiDoc,
-    pros - Powerful and well-structured,
-    cons - Heavyweight syntax — smaller ecosystem }
-  { name - reStructuredText,
-    pros - Strong directives in the Python ecosystem,
-    cons - Awkward syntax — sparse tooling outside Sphinx }
-  { name - Wit,
-    pros - Prose-first and data-driven with a custom-renderer hook,
-    cons - New language with a smaller community }
+  { name: Markdown,
+    pros: Familiar and ubiquitous tooling,
+    cons: Weak structure — breaks on tables and citations }
+  { name: AsciiDoc,
+    pros: Powerful and well-structured,
+    cons: Heavyweight syntax — smaller ecosystem }
+  { name: reStructuredText,
+    pros: Strong directives in the Python ecosystem,
+    cons: Awkward syntax — sparse tooling outside Sphinx }
+  { name: Wit,
+    pros: Prose-first and data-driven with a custom-renderer hook,
+    cons: New language with a smaller community }
 ]
 
 ~ Wrapper defs.
 
 #info
 @node(type callout, tone info)
-...
+::body::
 node@
 info#
 
 #warn
 @node(type callout, tone warn)
-...
+::body::
 node@
 warn#
 
@@ -59,7 +59,7 @@ without forcing every reference into a footnote.
 
 @h2 Options considered h2@
 
-@table |schema name, pros, cons| |from @options|
+@table(schema: name, pros, cons, from: @options)
 table@
 
 @h2 Decision h2@

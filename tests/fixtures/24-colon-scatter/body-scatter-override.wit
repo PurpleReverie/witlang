@@ -1,1 +1,1 @@
-@thing mode:a prose mode:b thing@
+@thing(mode: a, mode: b) prose thing@

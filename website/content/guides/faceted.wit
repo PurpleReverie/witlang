@@ -46,10 +46,10 @@ To ship genuinely different @strong subsets of files strong@, use @strong
 multiple build roots strong@ — a small master per edition, each referencing the
 files that edition includes. What you @strong cannot strong@ do is wrap a
 @@@code reference code@@@ in an @@@code (if) code@@@: conditional references are
-not supported (see @a |href /docs/guides/multi-file/| Multi-file references a@).
+not supported (see @a(href: /docs/guides/multi-file/) Multi-file references a@).
 Choose the build root instead.
 
-@aside(class note) 💡 Per-target dispatch — rendering differently for HTML vs slides — lives in a @@@code <% %> code@@@ script through a renderer-provided target value, not in the core language. Cross-link @a |href /docs/guides/derived-content/| Derived content a@. aside@
+@aside(class: note) 💡 Per-target dispatch — rendering differently for HTML vs slides — lives in a @@@code <% %> code@@@ script through a renderer-provided target value, not in the core language. Cross-link @a(href: /docs/guides/derived-content/) Derived content a@. aside@
 
 @h2 Common mistakes h2@
 
@@ -62,7 +62,7 @@ ul@
 
 @h2 See also h2@
 
-@a |href /docs/guides/conditionals/| Conditionals a@ ·
-@a |href /docs/guides/multi-file/| Multi-file references a@ ·
-@a |href /docs/guides/derived-content/| Derived content a@ ·
-@a |href /docs/guides/self-organising/| Self-organising documents a@
+@a(href: /docs/guides/conditionals/) Conditionals a@ ·
+@a(href: /docs/guides/multi-file/) Multi-file references a@ ·
+@a(href: /docs/guides/derived-content/) Derived content a@ ·
+@a(href: /docs/guides/self-organising/) Self-organising documents a@

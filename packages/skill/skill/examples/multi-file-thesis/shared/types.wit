@@ -3,18 +3,18 @@
 
 #info
 @node(type callout, tone info)
-...
+::body::
 node@
 info#
 
 #warn
 @node(type callout, tone warn)
-...
+::body::
 node@
 warn#
 
 #aside
 @node(type aside)
-...
+::body::
 node@
 aside#

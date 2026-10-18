@@ -1,11 +1,10 @@
-#framed ||title||
+#framed(title)
 @panel
 @header ::title:: header@
-...
+::body::
 panel@
 framed#
 
-@framed
-|title The Keeper|
+@framed(title: The Keeper)
 For eleven days the lamp had burned untended.
 framed@

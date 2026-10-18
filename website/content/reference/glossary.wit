@@ -194,7 +194,7 @@ Edit the data and every view that reads it updates.
 Give each referenced thing a unique @code id code@ field and read it wherever you
 cite it. Keep the citation call shape uniform so every reference reads the same
 way. For a bibliography that assembles across chapter files, combine data with
-@a |href /docs/guides/additive-partials/| additive partials a@: each chapter
+@a(href: /docs/guides/additive-partials/) additive partials a@: each chapter
 contributes with @@@code +#bibliography code@@@ and the master renders the merged
 node.
 
@@ -203,7 +203,7 @@ node.
 @strong Automatic numbering strong@ ("Figure 3") and @strong back-links strong@
 ("see above") are @em not em@ core features. Either carry the numbers in your
 data, or compute them in a @@@code <% %> code@@@ script (see
-@a |href /docs/guides/derived-content/| Derived content a@). The core language
+@a(href: /docs/guides/derived-content/) Derived content a@). The core language
 gives the single source of truth and the views; numbering is a renderer or
 script concern.
 
@@ -217,9 +217,9 @@ ul@
 
 @h2 See also h2@
 
-@a |href /docs/reference/syntax/| Syntax a@ ·
-@a |href /docs/reference/core-vocabulary/| Core vocabulary a@ ·
-@a |href /docs/reference/data-model/| Data model a@ ·
-@a |href /docs/reference/cheatsheet/| Cheatsheet a@ ·
-@a |href /docs/guides/self-organising/| Self-organising documents a@ ·
-@a |href /docs/guides/iteration/| Iteration a@.
+@a(href: /docs/reference/syntax/) Syntax a@ ·
+@a(href: /docs/reference/core-vocabulary/) Core vocabulary a@ ·
+@a(href: /docs/reference/data-model/) Data model a@ ·
+@a(href: /docs/reference/cheatsheet/) Cheatsheet a@ ·
+@a(href: /docs/guides/self-organising/) Self-organising documents a@ ·
+@a(href: /docs/guides/iteration/) Iteration a@.

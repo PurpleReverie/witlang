@@ -5,10 +5,6 @@
         "additive": false,
         "body": [
           {
-            "kind": "text",
-            "value": " "
-          },
-          {
             "kind": "interpolation",
             "name": "author"
           }
@@ -16,11 +12,18 @@
         "captures": [
           "author"
         ],
+        "header": [
+          {
+            "literal": false,
+            "name": "author"
+          }
+        ],
         "kind": "nodeDef",
         "name": "cite",
         "shape": "single-line"
       },
       {
+        "argsRaw": "author: Simone Weil",
         "body": [
           {
             "kind": "text",
@@ -37,7 +40,7 @@
             "value": "Simone Weil"
           }
         ],
-        "paramsSource": "pipes"
+        "paramsSource": "parens"
       }
     ],
     "kind": "document"
