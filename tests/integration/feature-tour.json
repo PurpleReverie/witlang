@@ -453,7 +453,7 @@
         "body": [
           {
             "kind": "text",
-            "value": "\n  An aside wraps "
+            "value": "  An aside wraps "
           },
           {
             "kind": "bodySlot"

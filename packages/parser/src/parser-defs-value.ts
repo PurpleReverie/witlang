@@ -74,7 +74,8 @@ function parseBangBangDef(
     ? probeRawDataValue(rawForData, open.loc) : null;
   const raw = shape === 'single-line'
     ? collectSingleLineValue(cursor, opts) : collectValueBlock(cursor, opts);
-  const trimmed = shape === 'single-line' ? trimTrailingTextWs(raw) : raw;
+  // A value block's first line break (after `#x:`) is not content.
+  const trimmed = shape === 'single-line' ? trimTrailingTextWs(raw) : trimLeadingBreak(raw);
   // The raw probe read the value from source (escapes intact); the token
   // body has `\,` / `\:` already unescaped, so don't re-read it as data.
   const body: (Block | Inline | RecordNode | CollectionNode)[] =
@@ -161,6 +162,14 @@ function extractPureDataValue(
 
 // Trim trailing whitespace from the last Text node in a single-line def
 // body (M7.fix-whitespace) so `@year` splices `1923` not `1923 `.
+function trimLeadingBreak(body: (Block | Inline)[]): (Block | Inline)[] {
+  const first = body[0];
+  if (first === undefined || first.kind !== 'text') return body;
+  const value = first.value.replace(/^[ \t]*\n+/, '');
+  if (value === first.value) return body;
+  return value === '' ? body.slice(1) : [{ ...first, value }, ...body.slice(1)];
+}
+
 function trimTrailingTextWs(body: (Block | Inline)[]): (Block | Inline)[] {
   if (body.length === 0) return body;
   const last = body[body.length - 1];

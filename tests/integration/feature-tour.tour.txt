@@ -95,7 +95,7 @@ document
 ├── paragraph
 │   └── comment (inline, "Body-slot def (value-block shape).")
 ├── nodeDef #aside [shape: value-block]
-│   ├── text "\n  An aside wraps "
+│   ├── text "  An aside wraps "
 │   ├── bodySlot
 │   └── text " and emits the wrapped body verbatim."
 ├── paragraph
