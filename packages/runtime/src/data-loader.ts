@@ -80,7 +80,17 @@ function transformBlock(block: Block, loader: DataLoader): Block {
   if (block.kind === 'eachStatement') {
     return { ...block, body: transformBlocks(block.body, loader) };
   }
+  // C16: a load inside a node or definition body (`@section @load x …`).
+  const b = block as Block;
+  if ((b.kind === 'nodeUse' && b.raw !== true) || b.kind === 'nodeDef') {
+    if (b.body === null) return b;
+    return { ...b, body: b.body.map((c) => (isBlockItem(c) ? transformBlock(c as Block, loader) : c)) } as Block;
+  }
   return block;
+}
+
+function isBlockItem(n: { kind: string }): boolean {
+  return n.kind === 'nodeUse' || n.kind === 'nodeDef' || n.kind === 'ifStatement' || n.kind === 'eachStatement';
 }
 
 function transformIf(block: IfStatement, loader: DataLoader): IfStatement {
@@ -123,6 +133,7 @@ function loadToDataDef(use: NodeUse, loader: DataLoader): DataDef {
     name: bindName,
     value: toDataValue(value, use.loc),
     loc: structuredClone(use.loc),
+    loadedFrom: alias,
   };
 }
 

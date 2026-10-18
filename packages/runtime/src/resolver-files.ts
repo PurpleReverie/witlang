@@ -43,6 +43,7 @@ export interface FileCtx {
   // Closeless names from the whole reference graph (closeless-scan.ts),
   // passed to every child parse.
   closeless?: ReadonlySet<string>;
+  prepare?: (doc: Document) => Document;
 }
 
 export function defaultFileReader(absPath: string): string {
@@ -129,7 +130,8 @@ function resolveChild(
 ): ResolvedDocument {
   ctx.resolving.add(absPath);
   try {
-    const childDoc = parse(source, absPath, { closeless: ctx.closeless });
+    const parsed = parse(source, absPath, { closeless: ctx.closeless });
+    const childDoc = ctx.prepare === undefined ? parsed : ctx.prepare(parsed);
     const resolvedChild = ctx.resolveDocument(childDoc, ctx, absPath);
     ctx.resolved.set(absPath, resolvedChild);
     return resolvedChild;
@@ -207,6 +209,10 @@ function rejectIfDuplicate(
   );
 }
 
+export function sameLoad(a: DataDef | undefined, b: DataDef): boolean {
+  return a?.loadedFrom !== undefined && a.loadedFrom === b.loadedFrom;
+}
+
 function mergeDataDefs(
   src: Map<string, DataDef>,
   dst: Map<string, DataDef>,
@@ -214,7 +220,7 @@ function mergeDataDefs(
 ): void {
   for (const [name, def] of src) {
     const prior = dst.get(name);
-    if (prior === def) continue;
+    if (prior === def || sameLoad(prior, def)) continue;
     if (prior !== undefined) {
       throw new ResolverError(
         RuntimeErrorCode.E_DUPLICATE_DEFINITION,

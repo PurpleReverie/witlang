@@ -4,7 +4,7 @@
 // passed files that `build` then rejected.
 
 import * as path from 'node:path';
-import { parse, WitError } from '@witlang/parser';
+import { parse, WitError, type Document } from '@witlang/parser';
 import {
   expand, loadExternalData, resolve, RuntimeError, scanCloseless,
   type ExpandedDocument,
@@ -28,7 +28,8 @@ export function compile(file: string, source: string, data: DataOptions): Expand
   // resolution, so loaded data behaves like any other data def downstream.
   const loader = makeDataLoader({ ...data, cwd: path.dirname(path.resolve(file)) });
   const doc = loadExternalData(parsed, loader);
-  const resolved = resolve(doc, { rootPath, closeless });
+  const prepare = (d: Document): Document => loadExternalData(d, loader);
+  const resolved = resolve(doc, { rootPath, closeless, prepare });
   const expanded = expand(resolved);
   rebaseAssetPaths(expanded, file);
   return expanded;

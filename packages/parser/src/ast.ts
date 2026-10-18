@@ -179,6 +179,9 @@ export interface DataDef extends HasLoc {
   kind: 'dataDef';
   name: string;
   value: DataValue;
+  // Set by `@load`: the alias whose data this is. Several files may load
+  // the same alias; that is one definition, not a duplicate.
+  loadedFrom?: string;
 }
 
 export interface Record extends HasLoc {

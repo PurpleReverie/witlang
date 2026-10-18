@@ -26,6 +26,7 @@ import { ResolverError, RuntimeErrorCode } from './errors.js';
 import {
   collectReferences,
   computeAbsPath,
+  sameLoad,
   defaultFileReader,
   mergeReferences,
   type FileCtx,
@@ -47,6 +48,9 @@ export interface ResolveOptions {
   onMissingReference?: (path: string) => null | void;
   // Closeless names of the reference graph, for parsing referenced files.
   closeless?: ReadonlySet<string>;
+  // Applied to each referenced file after it is parsed — the CLI loads its
+  // `@load` data here, as it does for the root file (C16).
+  prepare?: (doc: Document) => Document;
 }
 
 export function resolve(
@@ -60,6 +64,7 @@ export function resolve(
     resolveDocument: resolveDocument,
     onMissingReference: options.onMissingReference,
     closeless: options.closeless,
+    prepare: options.prepare,
   };
   const rootPath = options.rootPath;
   guardReferences(doc, rootPath);
@@ -183,6 +188,7 @@ function recordNodeDef(def: NodeDef, ctx: CollectCtx): void {
 }
 
 function recordDataDef(def: DataDef, data: Map<string, DataDef>): void {
+  if (sameLoad(data.get(def.name), def)) return;
   if (data.has(def.name)) {
     throw new ResolverError(
       RuntimeErrorCode.E_DUPLICATE_DEFINITION,

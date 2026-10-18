@@ -124,3 +124,28 @@ describe('toDataValue — JSON → Wit value model', () => {
     }
   });
 });
+
+describe('loadExternalData — placement (C16)', () => {
+  it('loads inside a node body', () => {
+    const doc = loadExternalData(parse('@section\n@load refs load@\nx\nsection@\n', 't'), { refs: [1, 2] });
+    const resolved = resolve(doc);
+    expect(resolved.dataDefs.has('refs')).toBe(true);
+  });
+
+  it('treats two loads of one alias as one definition', () => {
+    const src = '@load refs load@\n\n@section\n@load refs load@\nsection@\n';
+    const doc = loadExternalData(parse(src, 't'), { refs: [1] });
+    expect(() => resolve(doc)).not.toThrow();
+  });
+
+  it('runs on referenced files through the resolver hook', () => {
+    const files: Record<string, string> = { '/p/ch.wit': '@load refs load@\n' };
+    const doc = parse('reference ./ch.wit\n\n@refs.0\n', '/p/main.wit');
+    const resolved = resolve(doc, {
+      rootPath: '/p/main.wit',
+      fileReader: (p) => files[p]!,
+      prepare: (d) => loadExternalData(d, { refs: ['A'] }),
+    });
+    expect(resolved.dataDefs.has('refs')).toBe(true);
+  });
+});
