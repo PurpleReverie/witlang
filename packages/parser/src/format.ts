@@ -13,25 +13,32 @@
 // Functions ≤ 20 lines (RULES 2). File ≤ 350 lines (RULES 1).
 
 import { parse } from './parser.js';
+import { normalizeNewlines } from './lexer.js';
 import type { Block, Inline } from './ast.js';
 import type { Loc } from './loc.js';
 
 export interface FormatOptions {
   indent: string;
+  // Closeless names from referenced files (as `wit build` scans them), so
+  // a multi-file document parses the same way it builds.
+  closeless?: Iterable<string>;
 }
 
 type Node = Block | Inline;
 
 interface Ctx {
+  lines: string[];
   lineStarts: number[];
   depth: number[];
   verbatim: boolean[];
 }
 
-export function format(source: string, opts: FormatOptions = { indent: '  ' }): string {
-  const doc = parse(source);
+export function format(raw: string, opts: FormatOptions = { indent: '  ' }): string {
+  const source = normalizeNewlines(raw);
+  const doc = parse(source, '<inline>', { closeless: opts.closeless });
   const lines = source.split('\n');
   const ctx: Ctx = {
+    lines,
     lineStarts: computeLineStarts(lines),
     depth: new Array<number>(lines.length).fill(0),
     verbatim: new Array<boolean>(lines.length).fill(false),
@@ -45,9 +52,15 @@ export function format(source: string, opts: FormatOptions = { indent: '  ' }): 
 function layout(children: readonly Node[], d: number, ctx: Ctx): void {
   for (const child of children) {
     const start = child.loc.line - 1;
-    const end = endLine(child.loc, ctx.lineStarts);
+    const end = nodeEnd(child, ctx.lineStarts);
     if (isVerbatim(child)) {
       for (let i = start; i <= end; i++) mark(ctx.verbatim, i, true);
+      continue;
+    }
+    if (isPreformatted(child)) {
+      setDepth(ctx.depth, start, d);
+      setDepth(ctx.depth, end, d);
+      for (let i = start + 1; i < end; i++) mark(ctx.verbatim, i, true);
       continue;
     }
     const body = bodyOf(child);
@@ -55,6 +68,7 @@ function layout(children: readonly Node[], d: number, ctx: Ctx): void {
       layout(body, indentsBody(child) ? d + 1 : d, ctx);
       setDepth(ctx.depth, start, d);
       setDepth(ctx.depth, end, d);
+      if (child.kind === 'ifStatement') setElseDepth(child, d, ctx);
     } else {
       for (let i = start; i <= end; i++) setDepth(ctx.depth, i, d);
     }
@@ -89,6 +103,29 @@ function isVerbatim(node: Node): boolean {
     return node.raw === true;
   }
   return false;
+}
+
+// The `(else)` of an `(if)` sits at the statement's own depth (T3: a
+// nested one went to the margin).
+function setElseDepth(node: Node & { kind: 'ifStatement' }, d: number, ctx: Ctx): void {
+  const first = node.else?.[0];
+  if (first === undefined) return;
+  for (let i = first.loc.line - 2; i >= node.loc.line - 1; i -= 1) {
+    if (/^\s*\(else\)/.test(ctx.lines[i] ?? '')) { setDepth(ctx.depth, i, d); return; }
+  }
+}
+
+// A data definition without `!!` ends where its value does.
+function nodeEnd(node: Node, lineStarts: number[]): number {
+  const end = endLine(node.loc, lineStarts);
+  if (node.kind !== 'dataDef') return end;
+  return Math.max(end, endLine(node.value.loc, lineStarts));
+}
+
+// `@pre` / `@code` bodies keep their own indentation (T3: re-indenting
+// them changed code — Python broke).
+function isPreformatted(node: Node): boolean {
+  return node.kind === 'nodeUse' && (node.name === 'pre' || node.name === 'code');
 }
 
 function reindent(line: string, d: number, verbatim: boolean, unit: string): string {

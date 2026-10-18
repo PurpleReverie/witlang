@@ -5,7 +5,9 @@
 // nothing is written.
 
 import * as fs from 'node:fs';
+import * as path from 'node:path';
 import { WitError, format } from '@witlang/parser';
+import { scanCloseless } from '@witlang/runtime';
 import type { CliIo } from './bin.js';
 
 export function runFmt(args: readonly string[], io: CliIo): number {
@@ -15,7 +17,9 @@ export function runFmt(args: readonly string[], io: CliIo): number {
   if (source === null) return 1;
   let out: string;
   try {
-    out = format(source);
+    // A use's shape can depend on definitions in referenced files.
+    const closeless = scanCloseless(path.resolve(parsed.file), source);
+    out = format(source, { indent: '  ', closeless });
   } catch (err) {
     io.stderr(formatStageError(err, parsed.file));
     return 1;

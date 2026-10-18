@@ -40,3 +40,29 @@ describe('format — structural re-indent', () => {
     expect(format(once)).toBe(once);
   });
 });
+
+describe('format — keeps meaning (T3)', () => {
+  it('leaves the lines inside @pre / @code as written', () => {
+    const src = '@section\n@pre\ndef f():\n    return 1\npre@\nsection@\n';
+    expect(format(src)).toBe('@section\n  @pre\ndef f():\n    return 1\n  pre@\nsection@\n');
+  });
+
+  it('leaves a multi-line record without !! untouched', () => {
+    const src = '#x: { a:\n  multi\n  line\n, b: 2 }\n';
+    expect(format(src)).toBe(src);
+  });
+
+  it('puts a nested (else) at its (if)', () => {
+    const src = '(if @a)\n(if @b)\nx\n(else)\ny\n(end)\n(end)\n';
+    expect(format(src)).toBe('(if @a)\n  (if @b)\n    x\n  (else)\n    y\n  (end)\n(end)\n');
+  });
+
+  it('reads CRLF sources', () => {
+    expect(format('@section\r\nx\r\nsection@\r\n')).toBe('@section\n  x\nsection@\n');
+  });
+
+  it('is idempotent', () => {
+    const src = '(if @a)\n(if @b)\n@aside x aside@\n(else)\ny\n(end)\n(end)\n';
+    expect(format(format(src))).toBe(format(src));
+  });
+});
