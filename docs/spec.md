@@ -562,6 +562,53 @@ Line one<br>
 line two.</p>
 ```
 
+## Parenthesis form
+
+`(name … name)` is `@name … name@`, for any known node — easier to type.
+Params glue to the name as usual.
+
+```wit
+#tip
+Tip: ::body::
+tip#
+
+(h1 The Keeper h1)
+
+See (em really em) and (a(href: https://x.org) the site a).
+
+(tip Keep the wick trimmed. tip)
+```
+
+```html expected
+<h1>The Keeper</h1>
+<p>See <em>really</em> and <a href="https://x.org">the site</a>.</p>
+<p>Tip: Keep the wick trimmed.</p>
+```
+
+Blocks work the same way:
+
+```wit
+(section
+The beam swept the harbour.
+section)
+```
+
+```html expected
+<section><p>The beam swept the harbour.</p></section>
+```
+
+It opens only when a known node name and a space, line break or its params
+follow `(`, and the matching `name)` closes it in the same paragraph. Other
+parentheses are prose.
+
+```wit
+(see figure 2) — (a) first item, (a few notes), and (em dash).
+```
+
+```html expected
+<p>(see figure 2) — (a) first item, (a few notes), and (em dash).</p>
+```
+
 ## Value-block use
 
 `@name(…):` opens a block that `!!`, alone on its line, closes — handy when the

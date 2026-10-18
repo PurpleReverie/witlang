@@ -71,6 +71,8 @@ export interface NodeOpen extends HasLoc {
   // The use can never take a body: a void core name (`br`, `hr`, `img`) or
   // a definition without a body slot.
   closeless?: boolean;
+  // Written `(name` — the parenthesis form, closed by `name)`.
+  parenForm?: boolean;
 }
 
 export interface NodeClose extends HasLoc {
