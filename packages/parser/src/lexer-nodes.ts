@@ -302,7 +302,8 @@ function hasCloseAhead(src: string, from: number, name: string): boolean {
 function lineOpensWith(src: string, offset: number, name: string): boolean {
   const lineStart = src.lastIndexOf('\n', offset - 1) + 1;
   const line = src.slice(lineStart, offset).trimStart();
-  return line.startsWith(`@${name}`) && !isHandleChar(line.charAt(name.length + 1));
+  const opens = line.startsWith(`@${name}`) || line.startsWith(`(${name}`);
+  return opens && !isHandleChar(line.charAt(name.length + 1));
 }
 
 function isCloseStart(state: LexState): boolean {

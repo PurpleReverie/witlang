@@ -165,13 +165,14 @@ function skipStructuralIndent(state: LexState): void {
   let i = state.cur.offset;
   while (i < src.length && (src.charAt(i) === ' ' || src.charAt(i) === '\t')) i += 1;
   if (i === state.cur.offset) return;         // no indentation to consider
-  if (!lineStartsStructural(src, i)) return;  // prose / value indent — keep it
+  if (!lineStartsStructural(src, i, state.known)) return;  // prose / value indent — keep it
   while (state.cur.offset < i) advance(state);
 }
 
-function lineStartsStructural(src: string, i: number): boolean {
+function lineStartsStructural(src: string, i: number, known: ReadonlySet<string>): boolean {
   const c = src.charAt(i);
   if (c === '@' || c === '#' || c === '+') return true; // opener / additive
+  if (c === '(' && known.has(/^\(([A-Za-z][\w-]*)/.exec(src.slice(i))?.[1] ?? '')) return true; // (name …
   let j = i;                                            // close: handle+ then @ or #
   while (isHandleChar(src.charAt(j))) j += 1;
   return j > i && (src.charAt(j) === '@' || src.charAt(j) === '#');
