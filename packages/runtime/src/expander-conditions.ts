@@ -107,10 +107,23 @@ function lookupIterFrame(
 // (e.g. `#x: { a - 1 }`) doubles as data. Treat that body as the root
 // DataValue for access-path traversal. Otherwise the def has no data face.
 function nodeDefAsDataValue(def: NodeDef): DataValue | null {
-  if (def.body.length !== 1) return null;
-  const only = def.body[0]!;
-  if (only.kind === 'record' || only.kind === 'collection') return only;
-  return null;
+  if (def.body.length === 1) {
+    const only = def.body[0]!;
+    if (only.kind === 'record' || only.kind === 'collection') return only;
+  }
+  return textDefAsScalar(def);
+}
+
+// B13: a definition whose body is plain text (`#draft: true !!`,
+// `#year: 1923 !!`) is a scalar for conditions, typed like a record value.
+function textDefAsScalar(def: NodeDef): DataValue | null {
+  if (!def.body.every((n) => n.kind === 'text')) return null;
+  const text = def.body.map((n) => (n as { value: string }).value).join('').trim();
+  const loc = def.loc;
+  if (text === 'true' || text === 'false') return { kind: 'booleanValue', value: text === 'true', loc };
+  if (text === 'null') return { kind: 'nullValue', loc };
+  if (/^-?\d+(\.\d+)?$/.test(text)) return { kind: 'numberValue', value: Number(text), loc };
+  return { kind: 'stringValue', value: text, loc };
 }
 
 
