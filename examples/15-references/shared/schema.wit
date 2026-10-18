@@ -5,7 +5,7 @@
 ~ flows into ::body::.
 
 #chapter(number, title)
-@h2 ::number:: — ::title:: h2@
+(h2 ::number:: — ::title:: h2)
 ::body::
 chapter#
 

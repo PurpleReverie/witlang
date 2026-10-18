@@ -4,7 +4,7 @@
 #book: { status: draft } !!
 
 (if @book.status is draft)
-@aside Draft — do not distribute. aside@
+(aside Draft — do not distribute. aside)
 (end)
 
 ~ with else
@@ -23,9 +23,9 @@ Corresponding author: @author.name (@author.email).
 
 (if @report.status is final)
 (if @report.audience is external)
-@aside Reviewed and approved for external circulation. aside@
+(aside Reviewed and approved for external circulation. aside)
 (else)
-@aside Final — internal only. aside@
+(aside Final — internal only. aside)
 (end)
 (end)
 
@@ -38,10 +38,10 @@ Corresponding author: @author.name (@author.email).
 ] !!
 
 @table(caption: Operational stations)
-  @row @col Site col@ @col Status col@ row@
+  (row (col Site col) (col Status col) row)
   (each @network as s)
   (if @s.status is operational)
-  @row @col @s.name col@ @col @s.status col@ row@
+  (row (col @s.name col) (col @s.status col) row)
   (end)
   (end)
 table@

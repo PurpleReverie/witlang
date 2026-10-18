@@ -15,10 +15,10 @@ reference ./chapters/two.wit
 
 @article
 @header
-@h1 @book.title h1@
-@p @em @book.subtitle em@ p@
-@p @book.author p@
-@p @small Status — @book.status small@ p@
+(h1 @book.title h1)
+(p (em @book.subtitle em) p)
+(p @book.author p)
+(p (small Status — @book.status small) p)
 header@
 
 @chapter_one

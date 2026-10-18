@@ -11,11 +11,11 @@
 ~ chapter and section headings. neither has ::body::, so a use is
 ~ closeless: @chapter(1, Introduction).
 #chapter(number, title)
-@h2 Chapter ::number:: — ::title:: h2@
+(h2 Chapter ::number:: — ::title:: h2)
 chapter#
 
 #heading(title)
-@h3 ::title:: h3@
+(h3 ::title:: h3)
 heading#
 
 ~ draft watermark — used from a conditional in master.wit.

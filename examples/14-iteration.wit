@@ -9,7 +9,7 @@
 
 @ul
 (each @findings as finding)
-@li @finding.claim — @em @finding.strength em@ li@
+(li @finding.claim — (em @finding.strength em) li)
 (end)
 ul@
 
@@ -26,13 +26,13 @@ ul@
 @nav
 @ul
 (each @chapters as ch)
-@li @ch.number — @ch.title li@
+(li @ch.number — @ch.title li)
 (end)
 ul@
 nav@
 
 (each @chapters as ch)
-@h3 @ch.number — @ch.title h3@
+(h3 @ch.number — @ch.title h3)
 (end)
 
 ~ written inside a sentence, a loop stays inline. each item knows its
@@ -49,8 +49,8 @@ The chapters are (each @chapters as ch)@ch.title(if @ch.last)(else), (end)(end).
 ] !!
 
 @table(caption: Stations)
-  @row @col Site col@ @col Status col@ @col Keeper col@ row@
+  (row (col Site col) (col Status col) (col Keeper col) row)
   (each @stations as s)
-  @row @col @s.name col@ @col @em @s.status em@ col@ @col @s.keeper col@ row@
+  (row (col @s.name col) (col (em @s.status em) col) (col @s.keeper col) row)
   (end)
 table@

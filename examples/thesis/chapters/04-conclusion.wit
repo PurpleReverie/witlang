@@ -31,7 +31,7 @@ not, in any robust sense, a moral agent at all.
 
 @ul
 (each @source_list as src)
-@li @src li@
+(li @src li)
 (end)
 ul@
 
@@ -39,7 +39,7 @@ ul@
 
 @ol
 (each @bibliography as entry)
-@li @entry li@
+(li @entry li)
 (end)
 ol@
 

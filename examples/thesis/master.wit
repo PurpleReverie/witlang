@@ -13,7 +13,7 @@ reference ./chapters/04-conclusion.wit
 
 #thesis: { title: Attention as a Moral Practice, author: T Greig, status: draft } !!
 
-@h1 @thesis.title h1@
+(h1 @thesis.title h1)
 
 By @thesis.author
 

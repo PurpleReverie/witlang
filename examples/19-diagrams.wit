@@ -4,7 +4,7 @@
 ~ SVG; a headless-browser build step can inline the SVG for self-contained
 ~ output.
 
-@h2 A flowchart h2@
+(h2 A flowchart h2)
 
 @@diagram
 graph TD
@@ -14,7 +14,7 @@ graph TD
   C -->|pdf| E[Paginated print]
 diagram@@
 
-@h2 A sequence diagram h2@
+(h2 A sequence diagram h2)
 
 @@diagram
 sequenceDiagram

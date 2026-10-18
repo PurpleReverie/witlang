@@ -8,6 +8,10 @@ aside@
 
 She crossed the @mark last threshold mark@ alone.
 
+~ (name … name) is the same thing, easier to type
+
+She crossed the (mark last threshold mark) alone.
+
 ~ whether @aside renders as a block and @mark renders inline
 ~ is a renderer decision, never a writer decision.
 

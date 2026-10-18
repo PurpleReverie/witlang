@@ -4,14 +4,14 @@
 ~ flat
 
 @section
-@aside Keepers do. aside@
+(aside Keepers do. aside)
 He read the letter twice.
 section@
 
 ~ indented — parses identically to the above
 
 @section
-    @aside Keepers do. aside@
+    (aside Keepers do. aside)
     He read the letter twice.
 section@
 

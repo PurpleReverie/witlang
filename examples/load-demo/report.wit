@@ -14,16 +14,16 @@
 @load downloads load@
 @load env load@
 
-@h1 Release @meta.version h1@
+(h1 Release @meta.version h1)
 
 Cut @meta.date on branch @env.WIT_BRANCH.
 
-@h2 Contributors h2@
+(h2 Contributors h2)
 @ul
-(each @team as person) @li @person.name — @person.commits commits li@ (end)
+(each @team as person) (li @person.name — @person.commits commits li) (end)
 ul@
 
-@h2 Downloads by platform h2@
+(h2 Downloads by platform h2)
 ~ a real CSV file (data/downloads.csv), read at build time and handed
 ~ straight to a table node — columns come from the header row, no schema.
 @table(rows: @downloads)
@@ -32,25 +32,25 @@ ul@
 ~ and size is small / medium / large / full (or a number / percent).
 @figure
   @img(src: assets/downloads.svg, alt: Chart, small, size: small)
-  @figcaption size small — 220px figcaption@
+  (figcaption size small — 220px figcaption)
 figure@
 
 @figure
   @img(src: assets/downloads.svg, alt: Chart, medium, size: medium)
-  @figcaption size medium — 380px figcaption@
+  (figcaption size medium — 380px figcaption)
 figure@
 
 @figure
   @img(src: assets/downloads.svg, alt: Chart, large, size: large)
-  @figcaption size large — 600px figcaption@
+  (figcaption size large — 600px figcaption)
 figure@
 
 @figure
   @img(src: assets/downloads.svg, alt: Chart, full width, size: full)
-  @figcaption size full — 100% figcaption@
+  (figcaption size full — 100% figcaption)
 figure@
 
-@h2 Image beside text h2@
+(h2 Image beside text h2)
 ~ @row is an invisible flex band; each @col is a block placed side by side.
 ~ Lock the chart to a fixed column, let the prose fill the rest — no floats,
 ~ nothing to clear. The image fills its column automatically.

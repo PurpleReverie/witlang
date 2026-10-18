@@ -20,12 +20,12 @@
 ~ ── parameters and a body ─────────────────────────────────────────────────
 ~ parameters live on the opening tag; the body is always content.
 
-Read the @a(href: https://en.wikipedia.org/wiki/Fresnel_lens) history of the lens a@ first.
+Read the (a(href: https://en.wikipedia.org/wiki/Fresnel_lens) history of the lens a) first.
 
 ~ ── positional — a definition header gives the order ─────────────────────
 
 #lens(maker, year)
-@em ::maker:: em@, ::year::
+(em ::maker:: em), ::year::
 lens#
 
 The first lens: @lens(Augustin Fresnel, 1822). By name: @lens(maker: Augustin Fresnel, year: 1822).
@@ -42,7 +42,7 @@ station#
 
 #card(title)
 @section
-@h3 ::title:: h3@
+(h3 ::title:: h3)
 ::body::
 section@
 card#
