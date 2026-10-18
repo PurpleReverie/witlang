@@ -31,7 +31,6 @@ import type {
   Document,
   Inline,
   NodeUse,
-  Paragraph,
   ReferenceDirective,
 } from './ast.js';
 import type { Loc } from './loc.js';

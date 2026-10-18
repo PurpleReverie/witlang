@@ -15,12 +15,8 @@
 
 import { ErrorCode } from './errors.js';
 import { ParseError } from './parser-errors.js';
-import { parsePipeRun } from './parser-params.js';
 import { splitArgs } from './parser-args.js';
-import {
-  finalizeRecordArgUse,
-  tryConsumeRecordArg,
-} from './parser-record-arg.js';
+import { rejectRemovedParams } from './removed-syntax.js';
 import type {
   Block,
   Inline,
@@ -50,15 +46,9 @@ export function parseNodeUse(
   const access = consumeAccessPath(cursor);
   const argsTok = cursor.current();
   const parenParams = tryConsumeParens(cursor);
-  const pipeParams = parsePipeRun(cursor);
-  const recordArg = tryConsumeRecordArg(cursor);
-  if (recordArg !== null) {
-    return finalizeRecordArgUse(
-      open, access, parenParams, pipeParams, recordArg,
-    );
-  }
-  const params = mergeParams(parenParams, pipeParams);
-  const paramsSource = computeParamsSource(parenParams, pipeParams);
+  rejectRemovedParams(cursor);
+  const params = parenParams ?? [];
+  const paramsSource = parenParams === null ? 'none' : 'parens';
   const use = finalizeNodeUse(cursor, open, access, params, paramsSource, opts);
   // Keep the raw `(…)` text: the expander re-splits it against the
   // node's declared parameters (parser-args.ts).
@@ -106,7 +96,7 @@ function consumeAccessPath(cursor: TokenCursor): string[] | undefined {
 }
 
 // ---------------------------------------------------------------------------
-// Params (parens + pipes).
+// Params `(…)`.
 // ---------------------------------------------------------------------------
 
 function tryConsumeParens(cursor: TokenCursor): Param[] | null {
@@ -114,23 +104,6 @@ function tryConsumeParens(cursor: TokenCursor): Param[] | null {
   if (tok.kind !== 'parenArgs') return null;
   cursor.advance();
   return splitArgs(tok.raw, null, tok.loc);
-}
-
-function mergeParams(paren: Param[] | null, pipes: Param[]): Param[] {
-  const out: Param[] = [];
-  if (paren !== null) for (const p of paren) out.push(p);
-  for (const p of pipes) out.push(p);
-  return out;
-}
-
-function computeParamsSource(
-  paren: Param[] | null,
-  pipes: Param[],
-): NodeUse['paramsSource'] {
-  if (paren !== null && pipes.length > 0) return 'mixed';
-  if (paren !== null) return 'parens';
-  if (pipes.length > 0) return 'pipes';
-  return 'none';
 }
 
 // ---------------------------------------------------------------------------

@@ -113,28 +113,6 @@ function skipInlineWhitespace(cursor: TokenCursor): void {
   }
 }
 
-function readCaptureText(cursor: TokenCursor): string {
-  let text = '';
-  while (!cursor.isAtEnd()) {
-    const tok = cursor.current();
-    if (tok.kind === 'captureClose') break;
-    if (tok.kind === 'textRun') text += tok.value;
-    cursor.advance();
-  }
-  return text;
-}
-
-function expectCaptureClose(cursor: TokenCursor): void {
-  if (cursor.current().kind === 'captureClose') cursor.advance();
-}
-
-function splitCaptureNames(text: string): string[] {
-  return text
-    .split(',')
-    .map((s) => s.trim())
-    .filter((s) => s.length > 0);
-}
-
 // ---------------------------------------------------------------------------
 // Shape detection.
 // ---------------------------------------------------------------------------

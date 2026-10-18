@@ -26,7 +26,6 @@ import type {
   Italic,
   Bold,
   IfStatement,
-  EachStatement,
 } from '@witlang/parser';
 import type { Loc } from '@witlang/parser';
 import { RuntimeError, RuntimeErrorCode } from './errors.js';

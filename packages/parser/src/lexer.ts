@@ -344,15 +344,6 @@ function isFollowingBoundary(state: LexState): boolean {
   return !isAlnum(next);
 }
 
-function isPrecedingAlnum(state: LexState): boolean {
-  if (state.cur.offset <= state.paragraphStart) return false;
-  return isAlnum(state.src.charAt(state.cur.offset - 1));
-}
-
-function isFollowingAlnum(state: LexState): boolean {
-  return isAlnum(peek(state, 1));
-}
-
 // W-12c / W-21: loosened flank rules. "Preceding non-whitespace, not
 // the same marker char" — so `.`, `!`, `?`, `,`, `:`, `;`, `)`, `"`
 // all count as valid pre-close flanks (fixes the "every emphasised

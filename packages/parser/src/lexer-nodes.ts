@@ -1,5 +1,7 @@
 // Node-use recognizers: NodeOpen (`@name`), NodeClose (`name@`),
 // dotted access path (`.y.z`), parens (`(`, `)`), and pipes (`|`).
+// Pipes and `{…}` calls are 0.2 forms: still lexed so the parser can
+// name the error and `wit migrate` can rewrite them.
 //
 // All recognizers operate on the shared LexState and obey the lexer's
 // recognizer contract: return true when consumed, false otherwise.
@@ -27,7 +29,6 @@ import type {
   Dot,
   NodeClose,
   NodeOpen,
-  ParenOpen,
   PipeOpen,
   RecordArg,
 } from './tokens.js';
@@ -151,11 +152,9 @@ function tryAttachParens(state: LexState): void {
 }
 
 export function tryAttachRecordArg(state: LexState): void {
-  // M13.records-as-args: `@name {...}` (optional whitespace before `{`).
-  // The scan is balanced on `{`/`}` and tolerates newlines. Called from
-  // tryNodeOpen (post-parens) AND from tryPipeOpen (post-pipes) so the
-  // mixed case `@x |a 1| {b - 2}` produces both pipe tokens AND a
-  // recordArg token, letting the parser raise E_MIXED_PARAM_SOURCE.
+  // `@name {...}` (optional whitespace before `{`) — the 0.2 record-arg
+  // call. Still lexed so the parser can raise E_REMOVED_SYNTAX and
+  // `wit migrate` can rewrite it. Balanced on `{`/`}`, tolerates newlines.
   const { src } = state;
   let i = state.cur.offset;
   while (src.charAt(i) === ' ' || src.charAt(i) === '\t') i += 1;
@@ -276,10 +275,6 @@ export function tryPipeOpen(state: LexState, buf: RunBuf): boolean {
   else flushTextRun(state, buf);
   emitPipeOpen(state);
   lexParamState(state, '|');
-  // M13: a `{` immediately after a closing pipe (optionally with
-  // whitespace) opens a record-arg. The parser raises
-  // E_MIXED_PARAM_SOURCE when this combines with the just-emitted
-  // pipe params on the same node-use.
   tryAttachRecordArg(state);
   if (inline) state.afterInline = true;
   return true;
@@ -311,12 +306,3 @@ function emitPipeOpen(state: LexState): void {
   state.tokens.push(tok);
 }
 
-export function emitParenOpen(state: LexState): void {
-  const start = snapshot(state.cur);
-  advance(state);
-  const tok: ParenOpen = {
-    kind: 'parenOpen',
-    loc: locFrom(state.file, start, state.cur),
-  };
-  state.tokens.push(tok);
-}

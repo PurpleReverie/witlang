@@ -17,7 +17,6 @@ import {
 } from './parser-data.js';
 import { ParseError } from './parser-errors.js';
 import {
-  isEndHere,
   isStatementStart,
   parseStatementAfterParen,
 } from './parser-statements.js';

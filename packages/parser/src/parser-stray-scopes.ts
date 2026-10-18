@@ -80,13 +80,6 @@ function isSingleLineHeader(st: StrayState, i: number): boolean {
   return next?.kind === 'textRun' && /^:(?![ \t]*\n)/.test(next.value);
 }
 
-// `...` is the 0.2 body slot inside a definition — unless that definition
-// uses `::body::`, where `...` is prose (an ellipsis).
-export function insideDef(st: StrayState): boolean {
-  const def = [...st.scopes].reverse().find((s) => s.type === 'def');
-  return def !== undefined && def.bodyCapture !== true;
-}
-
 // `name@` / `name#` close the nearest open scope of that name; with none
 // open they are prose — an email address, "C#", a URL fragment.
 export function onClose(st: StrayState, i: number, type: Scope['type'], name: string): number {

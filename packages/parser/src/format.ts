@@ -86,7 +86,7 @@ function isVerbatim(node: Node): boolean {
   if (node.kind === 'scriptBlock') return true;
   if (node.kind === 'dataDef') return true;
   if (node.kind === 'nodeUse') {
-    return node.raw === true || node.paramsSource === 'form-fill';
+    return node.raw === true;
   }
   return false;
 }

@@ -20,23 +20,6 @@ export function isHandleChar(c: string): boolean {
   return isAsciiLetter(c) || isAsciiDigit(c) || c === '_' || c === '-';
 }
 
-export function isWordChar(c: string): boolean {
-  // Word continuation: handle chars plus ASCII apostrophe-ish nothing extra.
-  // Kept ASCII-only for v1.0 alignment with I.36; recognizers may broaden.
-  return isHandleChar(c);
-}
-
-export function isLineTerminator(c: string): boolean {
-  // After CRLF/CR normalization only `\n` remains, but we keep CR for the
-  // normalization pre-pass to detect bare-CR explicitly if needed later.
-  return c === '\n' || c === '\r';
-}
-
-export function isWhitespace(c: string): boolean {
-  // Space and tab only — line terminators tracked separately.
-  return c === ' ' || c === '\t';
-}
-
 // ASCII punctuation: `!`–`/`, `:`–`@`, `[`–`` ` ``, `{`–`~`. Any of these
 // after a backslash is an escape.
 export function isAsciiPunctuation(c: string): boolean {

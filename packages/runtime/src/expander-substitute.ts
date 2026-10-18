@@ -202,16 +202,6 @@ function substituteParagraph(
   return liftMixedToBlocks(mixed, p.loc);
 }
 
-// `::body::` written inside a line of prose ("stopped: ::body::") takes a
-// one-paragraph body as inline content, so the line isn't split.
-function inlineBody(body: (Block | Inline)[]): (Block | Inline)[] {
-  const content = body.filter((n) => !isBlankText(n));
-  if (content.length === 1 && content[0]!.kind === 'paragraph') {
-    return (content[0] as Paragraph).children;
-  }
-  return body;
-}
-
 function isInlineStatement(n: Block | Inline): boolean {
   return (n.kind === 'ifStatement' || n.kind === 'eachStatement') && n.inline === true;
 }
