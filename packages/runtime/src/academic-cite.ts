@@ -4,7 +4,7 @@
 //   #sources: [{ id: weil, author: Weil, Simone, year: 1952, title: …,
 //                publisher: Routledge }] !!
 //
-// `@cite(weil)`, `@cite(weil, p. 117)`, `@cite(weil; murdoch)` and
+// `@cite(weil)`, `@cite(weil, p. 117)`, `@cite(weil, 117; murdoch, 3)` and
 // `@cite(weil, narrative: true)` render in the document's style
 // (`#wit_citation_style`). `@bibliography` lists the works cited — every
 // source when none is — sorted by author and year. An unknown id is
@@ -41,10 +41,13 @@ function isCitation(node: Item): node is NodeUse {
     node.params.some((p) => p.name === null);
 }
 
+// `weil, 117; murdoch, 3` — sources separated by `;`, each with its own
+// optional locator after the first comma.
 function citesOf(cite: NodeUse, sources: Map<string, Source>, cited: Source[]): Cited[] {
-  const [ids = '', locator] = positional(cite);
-  return ids.split(';').map((raw) => {
-    const id = raw.trim();
+  return positional(cite).join(', ').split(';').map((part) => {
+    const at = part.indexOf(',');
+    const id = (at === -1 ? part : part.slice(0, at)).trim();
+    const locator = at === -1 ? undefined : part.slice(at + 1).trim() || undefined;
     const source = sources.get(id);
     if (source === undefined) {
       throw new ExpanderError(RuntimeErrorCode.E_UNKNOWN_SOURCE,

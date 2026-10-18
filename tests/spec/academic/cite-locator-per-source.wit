@@ -1,0 +1,3 @@
+#sources: [{ id: weil, author: Weil, Simone, year: 1952, title: G }, { id: murdoch, author: Murdoch, Iris, year: 1970, title: S }] !!
+
+Both @cite(weil, 117; murdoch, 3).
