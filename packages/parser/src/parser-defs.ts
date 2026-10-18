@@ -154,7 +154,8 @@ function lookaheadTerminator(
 
 function colonEndsLine(cursor: TokenCursor): boolean {
   const tok = cursor.current();
-  return tok.kind === 'textRun' && /^[ \t]*:[ \t]*\n/.test(tok.value);
+  if (tok.kind !== 'textRun') return false;
+  return /^[ \t]*:[ \t]*\n/.test(cursor.sliceSource(tok.loc.offset, tok.loc.offset + tok.loc.length + 1));
 }
 
 function scansAcrossBreak(cursor: TokenCursor): boolean {

@@ -77,10 +77,15 @@ function isDefHeader(st: StrayState, i: number): boolean {
   return /^[ \t]*$/.test(next.value) && st.tokens[i + 2]?.kind === 'captureOpen';
 }
 
+// `#x: value` on one line. A `#x:` ending its line opens a value block;
+// read the source, since a line break before a structure (`(h2 …`) is
+// lexed as a block boundary, not kept in the colon's text.
 function isSingleLineHeader(st: StrayState, i: number): boolean {
   const j = st.tokens[i + 1]?.kind === 'parenArgs' ? i + 2 : i + 1; // `#x(a):`
   const next = st.tokens[j];
-  return next?.kind === 'textRun' && /^:(?![ \t]*\n)/.test(next.value);
+  if (next?.kind !== 'textRun') return false;
+  const written = st.source.slice(next.loc.offset, next.loc.offset + next.loc.length);
+  return /^:(?![ \t]*(\n|$))/.test(written);
 }
 
 // `name@` / `name#` close the nearest open scope of that name; with none
