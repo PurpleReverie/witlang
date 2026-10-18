@@ -21,11 +21,9 @@ spec.md › Closing tags #3                                # nearest-open pairin
 spec.md › Closing tags #4                                # void hr + block ends paragraph (P0-3, B9)
 spec.md › Attaching a node to a word #1                  # A14 glue to a word
 spec.md › Value-block use #1                             # @x(...): ... !! use form
-spec.md › Indentation is cosmetic #1                     # indentation leaks into text
 spec.md › Block definition #1                            # def header
 spec.md › Block definition #3                            # ::body:: slot; ... is prose
 spec.md › How values are read #1                         # literal modifier; header
-spec.md › Single-line and value-block definitions #1     # N2 value-block leading whitespace
 spec.md › Single-line and value-block definitions #2     # header on single-line def
 spec.md › Single-line and value-block definitions #3     # E_CONDITIONAL_DEFINITION (C15)
 spec.md › Additive partials #1                           # + entries form an iterable list (B15)
@@ -49,7 +47,6 @@ tests/spec/body/form-fill-use-is-prose                   # ::body:: slot; form-f
 tests/spec/body/form-fill-use-without-slot               # E_BODY_WITHOUT_SLOT
 tests/spec/body/params-then-multi-paragraph-body         # def header; ::body::
 tests/spec/body/scatter-is-prose                         # ::body::; colon-scatter removed
-tests/spec/data/form-fill-label-first-line-is-prose      # N2 value-block leading whitespace; F16
 tests/spec/defs/body-is-reserved                         # E_RESERVED_PARAM
 tests/spec/defs/body-slot-in-header-def                  # def header + positional
 tests/spec/defs/body-slot-multi-paragraph                # ::body:: slot
@@ -73,3 +70,15 @@ tests/spec/params/space-separated-removed                # E_REMOVED_SYNTAX
 tests/spec/params/trailing-comma                         # def header + positional
 tests/spec/params/undeclared-key-is-content              # def header; values run to the next declared param
 tests/spec/params/unknown-first-key                      # def header; E_UNKNOWN_PARAM
+
+# examples rewritten to 0.3 syntax
+examples/05-parameters                                   # header, positional, multi-line, values to next param, literal href, ::body::, value-block use, captures in conditions
+examples/07-defining-nodes                               # def header; ::body::; A13 inline in figure
+examples/08-single-line-defs                             # header on single-line def
+examples/09-citations                                    # def header, positional, multi-line params, values to next param
+examples/14-iteration                                    # inline loops + @ch.last (B7)
+examples/15-references/master                            # def header; ::body::; closeless chapter uses
+examples/16-additive-partials/master                     # + entries as an iterable list (B15); closeless uses
+examples/18-math                                         # display limits munderover (B21); raw-node key: value params (P0-6)
+examples/19-diagrams                                     # raw-node key: value params (P0-6)
+examples/thesis/master                                   # headers, closeless uses, + lists, scripts in node bodies (B14)

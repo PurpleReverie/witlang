@@ -1,11 +1,10 @@
-~ chapters/two.wit — cites @weil, pulled in transitively through
-~ ../shared/sources.wit.
+~ chapters/two.wit — cites @weil, pulled in through ../shared/sources.wit.
 
 reference ../shared/schema.wit
 reference ../shared/sources.wit
 
 #chapter_two
-@chapter |number II| |title The Voice|
+@chapter(II, The Voice)
 
 Attention, as @weil argued, is the rarest form of generosity.
 

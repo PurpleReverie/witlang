@@ -27,7 +27,7 @@ node packages/cli/dist/bin.js build examples/load-demo/report.wit \
 |---|---|---|---|---|
 | `@load meta load@` | `scripts/meta.js` | json | record | `@meta.version`, `@meta.date` |
 | `@load team load@` | `scripts/team.js` | json | collection | `(each @team as person) …` |
-| `@load downloads load@` | `cat data/downloads.csv` | csv | collection | `@table \|rows @downloads\|` |
+| `@load downloads load@` | `cat data/downloads.csv` | csv | collection | `@table(rows: @downloads)` |
 | `@load env load@` | built-in | — | record | `@env.WIT_BRANCH` |
 
 The programs are Node scripts here, but anything that emits JSON/CSV/lines to
@@ -49,7 +49,7 @@ const doc = loadExternalData(parse(src, 'report.wit'), {
   meta: { version: '0.4.0' },
   sales: [{ site: 'Dunmore', lit: 'yes' }],
 });
-const out = expand(resolve(doc)); // @meta.version, @table |rows @sales|, …
+const out = expand(resolve(doc)); // @meta.version, @table(rows: @sales), …
 ```
 
 Pass a `(req) => …` function instead when you need to fetch lazily per alias.

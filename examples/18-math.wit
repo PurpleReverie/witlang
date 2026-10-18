@@ -11,6 +11,6 @@ ratio is @@math phi = (1 + sqrt 5)/2 math@@.
 ~ a sum, with sub/superscripts and a fraction
 @@mathblock sum_(i=1)^n i = (n(n+1))/2 mathblock@@
 
-~ the (engine ...) parameter selects the input syntax; asciimath is the
+~ the (engine: …) parameter selects the input syntax; asciimath is the
 ~ default, so this equation is the same as leaving the parameter off.
-@@math(engine asciimath) int_0^1 x^2 dx = 1/3 math@@
+@@math(engine: asciimath) int_0^1 x^2 dx = 1/3 math@@

@@ -1,27 +1,23 @@
 ~ dot notation reaches into records and collections
 
 #keeper: {
-  name - Aldous Vane
-  years at post - 31
-  lamp lit - true
-}
+  name: Aldous Vane
+  years at post: 31
+} !!
 
 #findings: [
-  { claim - Attention precedes perception, strength - strong }
-  { claim - Looking is never neutral,       strength - moderate }
-]
+  { claim: Attention precedes perception, strength: strong }
+  { claim: Looking is never neutral, strength: moderate }
+] !!
 
-~ record field
+~ a record field
 @keeper.name served for @keeper.years_at_post years.
 
-~ collection by index
+~ a collection item by index, counting from 0
 The first finding was: @findings.0.claim
 
-~ the renderer fuzzy-matches keys —
-~ years at post and years_at_post and yearsAtPost
-~ all resolve to the same value. the writer never has to remember
-~ exact key formatting.
+~ keys match loosely: years at post, years_at_post and yearsAtPost are one key
+Both spellings work: @keeper.years_at_post and @keeper.yearsAtPost.
 
-@keeper.years_at_post
-@keeper.years at post
-@keeper.yearsAtPost
+~ a missing field shows as unresolved, so a typo is visible
+The keeper's nickname: @keeper.nickname.

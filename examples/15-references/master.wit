@@ -1,7 +1,5 @@
 ~ master.wit — a composition script that assembles the book from parts.
-~ `reference` pulls in the definitions, data, and nodes from another file.
-~ note: #book is data (a record) — the document body is wrapped in a
-~ core-vocab @article so the wrapper never collides with the data name.
+~ `reference` pulls in the definitions and data of another file.
 
 reference ./shared/schema.wit
 reference ./shared/sources.wit
@@ -9,11 +7,11 @@ reference ./chapters/one.wit
 reference ./chapters/two.wit
 
 #book: {
-  title - The Keeper
-  subtitle - "Attention, Perception, and the Moral Life"
-  author - Aldous Vane
-  status - draft
-}
+  title: The Keeper
+  subtitle: "Attention, Perception, and the Moral Life"
+  author: Aldous Vane
+  status: draft
+} !!
 
 @article
 @header
@@ -23,6 +21,6 @@ reference ./chapters/two.wit
 @p @small Status — @book.status small@ p@
 header@
 
-@chapter_one chapter_one@
-@chapter_two chapter_two@
+@chapter_one
+@chapter_two
 article@

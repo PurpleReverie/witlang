@@ -4,11 +4,11 @@
 ~ function's return value into prose; an inline <% expr %> splices a value.
 
 #findings: [
-  { claim - Attention precedes perception, supported - true, strength - strong }
-  { claim - Looking is never neutral, supported - true, strength - strong }
-  { claim - Attention is a form of labour, supported - true, strength - moderate }
-  { claim - Perception is neutral, supported - false, strength - contested }
-]
+  { claim: Attention precedes perception, supported: true, strength: strong }
+  { claim: Looking is never neutral, supported: true, strength: strong }
+  { claim: Attention is a form of labour, supported: true, strength: moderate }
+  { claim: Perception is neutral, supported: false, strength: contested }
+] !!
 
 <%
 // lh.data — every #thing: definition, as plain JS objects

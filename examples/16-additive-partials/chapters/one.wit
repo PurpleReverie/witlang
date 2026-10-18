@@ -1,9 +1,8 @@
-~ this chapter registers itself into the shared @toc and @bibliography.
-~ the master file never lists the chapter; the chapter announces itself.
-~ each +# contributes one core-vocab @li row that merges across files.
+~ this chapter registers itself into the shared @toc and @bibliography lists.
+~ the master never lists the chapter; the chapter announces itself.
 
-+#toc: @li I — The Lamp li@
-+#bibliography: @li Simone Weil. _Gravity and Grace_. Routledge, 1952. li@
++#toc: I — The Lamp !!
++#bibliography: Simone Weil. _Gravity and Grace_. Routledge, 1952. !!
 
 #chapter_one
 @h2 I — The Lamp h2@

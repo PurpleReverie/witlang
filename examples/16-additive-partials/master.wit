@@ -1,13 +1,9 @@
-~ additive partials: prefix a definition with + and multiple declarations
-~ of the same name merge instead of overwriting.
+~ additive partials: +#name adds an entry to a list instead of redefining.
+~ each chapter file registers its own contents row and sources; the master
+~ only references the files and renders each list with a loop.
 ~
-~ the master file has no chapter list. it just references the chapter files
-~ and renders @toc and @bibliography — both fully populated by chapters
-~ that registered themselves. each partial accumulates a run of @li rows,
-~ so the master only has to wrap them in a list.
-~
-~ add a chapter: create the file, add one `reference` line.
-~ the toc and bibliography grow on their own.
+~ add a chapter: create the file and add one `reference` line —
+~ the contents and the bibliography grow on their own.
 
 reference ./chapters/one.wit
 reference ./chapters/two.wit
@@ -15,13 +11,21 @@ reference ./chapters/three.wit
 
 @main
 @h1 Contents h1@
-@ul @toc ul@
+@ul
+(each @toc as entry)
+@li @entry li@
+(end)
+ul@
 
 @h1 The Book h1@
-@chapter_one chapter_one@
-@chapter_two chapter_two@
-@chapter_three chapter_three@
+@chapter_one
+@chapter_two
+@chapter_three
 
 @h1 Bibliography h1@
-@ul @bibliography ul@
+@ul
+(each @bibliography as entry)
+@li @entry li@
+(end)
+ul@
 main@

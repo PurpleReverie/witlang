@@ -1,22 +1,24 @@
-~ #name: is the single-line form. the colon means "no body".
+~ #name: value !! is the single-line form.
 
-#year: 1923
-#place: Dunmore Head
-#keeper: Aldous Vane
+#year: 1923 !!
+#place: Dunmore Head !!
+#keeper: Aldous Vane !!
 
-~ single-line definitions can still capture and interpolate
+~ single-line definitions take parameters too — the header names them
 
-#cite: ||author, title, year|| ::author:: (::year::). _::title::_. !!
+#cite(author, title, year): ::author:: (::year::). _::title::_. !!
 
-~ complex values are wrapped in : ... !! — may span lines, may contain other nodes
+~ longer values run from : to !! — they may span lines and contain nodes
 
 #epigraph:
 The sea does not forgive forgetting.
 — coastal proverb
 !!
 
-#weil: Simone Weil, _Gravity and Grace_, 1952 !!
+~ a definition is used like any other node: @name
 
-~ a #name: definition is used like any other node: @name
+He was @keeper at @place. The year was @year.
 
-He was @keeper. The year was @year.
+@epigraph
+
+@cite(Simone Weil, Gravity and Grace, 1952)

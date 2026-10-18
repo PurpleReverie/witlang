@@ -5,9 +5,9 @@ reference ../shared/schema.wit
 reference ../shared/sources.wit
 
 #chapter_one
-@chapter |number I| |title The Lamp|
+@chapter(I, The Lamp)
 
-@epigraph |source coastal proverb|
+@epigraph(source: coastal proverb)
 The sea does not forgive forgetting.
 epigraph@
 

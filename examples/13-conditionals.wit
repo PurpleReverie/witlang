@@ -1,7 +1,7 @@
-~ statements are wrapped in parentheses — they read as asides, never as instructions.
-~ conditionals reference already-defined static data only.
+~ statements are wrapped in parentheses — they read as asides, never as
+~ instructions. conditionals test already-defined static data.
 
-#book: { status - draft }
+#book: { status: draft } !!
 
 (if @book.status is draft)
 @aside Draft — do not distribute. aside@
@@ -9,39 +9,35 @@
 
 ~ with else
 
-~ note: a record value cannot contain a literal @ (it starts a node), so
-~ store the local-part and host separately rather than a whole address.
+#author: { corresponding: true, name: Aldous Vane, email: a.vane@dunmore.org } !!
 
-#author: { corresponding - true, name - Aldous Vane, affiliation - Dunmore Head Station }
-
-(if @author.corresponding is true)
-Corresponding author: @author.name, @author.affiliation.
+(if @author.corresponding)
+Corresponding author: @author.name (@author.email).
 (else)
 @author.name
 (end)
 
-~ conditionals nest freely
+~ conditionals nest
 
-#report: { status - final, audience - external }
+#report: { status: final, audience: external } !!
 
 (if @report.status is final)
-(if @report.audience equals external)
+(if @report.audience is external)
 @aside Reviewed and approved for external circulation. aside@
 (else)
 @aside Final — internal only. aside@
 (end)
 (end)
 
-~ (if) inside (each) filters rows: only operational stations reach the
-~ table. combine with @row/@col to build a filtered table from a collection.
+~ (if) inside (each) filters rows: only operational stations reach the table
 
 #network: [
-  { name - Dunmore Head, status - operational }
-  { name - Carrick Point, status - closed }
-  { name - Ines Rock, status - operational }
-]
+  { name: Dunmore Head, status: operational }
+  { name: Carrick Point, status: closed }
+  { name: Ines Rock, status: operational }
+] !!
 
-@table |caption Operational stations|
+@table(caption: Operational stations)
   @row @col Site col@ @col Status col@ row@
   (each @network as s)
   (if @s.status is operational)

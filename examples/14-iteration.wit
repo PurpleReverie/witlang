@@ -1,12 +1,11 @@
 ~ (each @collection as item) ... (end)
 ~ the loop walks static data — no iteration state, no mutation, no surprises.
-~ note: a data def and the loop that follows it are separated by a blank line.
 
 #findings: [
-  { claim - Attention precedes perception, strength - strong }
-  { claim - Looking is never neutral, strength - moderate }
-  { claim - Attention is a form of labour, strength - strong }
-]
+  { claim: Attention precedes perception, strength: strong }
+  { claim: Looking is never neutral, strength: moderate }
+  { claim: Attention is a form of labour, strength: strong }
+] !!
 
 @ul
 (each @findings as finding)
@@ -19,12 +18,10 @@ ul@
 ~ chapter headings both render from that one source.
 
 #chapters: [
-  { number - I, title - The Lamp }
-  { number - II, title - The Voice }
-  { number - III, title - The Stranger }
-]
-
-~ the table of contents —
+  { number: I, title: The Lamp }
+  { number: II, title: The Voice }
+  { number: III, title: The Stranger }
+] !!
 
 @nav
 @ul
@@ -34,22 +31,24 @@ ul@
 ul@
 nav@
 
-~ — and the chapter headings, from the same list.
-
 (each @chapters as ch)
 @h3 @ch.number — @ch.title h3@
 (end)
 
+~ written inside a sentence, a loop stays inline. each item knows its
+~ position: @ch.index (from 0), @ch.count and @ch.last.
+
+The chapters are (each @chapters as ch)@ch.title(if @ch.last)(else), (end)(end).
+
 ~ iteration also builds tables. (each) generates the @row nodes; every @col
-~ cell can hold rich content — data, emphasis, a link — which the
-~ |rows [[...]]| form cannot. the first @row is the header row.
+~ cell can hold rich content. the first @row is the header row.
 
 #stations: [
-  { name - Dunmore Head, status - operational, keeper - A. Vane }
-  { name - Carrick Point, status - maintenance, keeper - M. Reyes }
-]
+  { name: Dunmore Head, status: operational, keeper: A. Vane }
+  { name: Carrick Point, status: maintenance, keeper: M. Reyes }
+] !!
 
-@table |caption Stations|
+@table(caption: Stations)
   @row @col Site col@ @col Status col@ @col Keeper col@ row@
   (each @stations as s)
   @row @col @s.name col@ @col @em @s.status em@ col@ @col @s.keeper col@ row@

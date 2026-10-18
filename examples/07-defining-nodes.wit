@@ -1,31 +1,28 @@
 ~ # defines a node. inside a definition:
-~   ||a, b, c||   captures parameters
-~   ::name::      interpolates a captured parameter
-~   ...           marks where the invocation body will render
+~   #name(a, b)   a header naming its parameters, in order (optional)
+~   ::name::      inserts a parameter
+~   ::body::      marks where the use's body goes
 
-#chapter ||number, title, subtitle||
+#chapter(number, title, subtitle)
 @h2 ::number:: — ::title:: h2@
 @p @em ::subtitle:: em@ p@
-...
+::body::
 chapter#
 
-~ used like this — the pipes fill the captures, the body fills the ...
+~ used like this — parameters on the opening tag, the body fills ::body::
 
-@chapter
-|number I|
-|title The Keeper|
-|subtitle On the nature of attention|
+@chapter(number: I, title: The Keeper, subtitle: On the nature of attention)
 For eleven days the lamp had burned untended.
 chapter@
 
-~ captured parameters can also thread into child nodes invisibly —
-~ here label, value and target flow straight into core-vocab elements.
+~ parameters thread into child nodes — here into core-vocab elements.
+~ #metric has no ::body::, so its uses need no closing tag.
 
-#metric ||label, value, target||
+#metric(label, value, target)
 @figure
 @figcaption ::label:: figcaption@
 @strong ::value:: strong@ — target ::target::
 figure@
 metric#
 
-@metric |label Uptime| |value 99.2%| |target 99.5%| metric@
+@metric(Uptime, 99.2%, 99.5%)

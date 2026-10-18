@@ -1,7 +1,7 @@
-~ master.wit — assembles the thesis from chapter files. Each chapter is
-~ defined as a block-shape node (#chapter_one .. #chapter_four) inside
-~ its own file; this master just references the files and emits the
-~ corresponding uses in order.
+~ master.wit — assembles the thesis from chapter files. Each chapter is a
+~ block definition (#chapter_one … #chapter_four) in its own file; this
+~ master references the files and uses each chapter in order. The chapter
+~ definitions have no ::body::, so their uses need no closing tag.
 
 reference ./shared/schema.wit
 reference ./shared/sources.wit
@@ -11,25 +11,22 @@ reference ./chapters/02-attention-and-labour.wit
 reference ./chapters/03-the-asymmetry-of-looking.wit
 reference ./chapters/04-conclusion.wit
 
-~ Thesis metadata — single-line record so the parser classifies it as
-~ a DataDef whose fields are reachable via @thesis.field.
+#thesis: { title: Attention as a Moral Practice, author: T Greig, status: draft } !!
 
-#thesis: { title - Attention as a Moral Practice, author - T Greig, status - draft } !!
-
-# @thesis.title
+@h1 @thesis.title h1@
 
 By @thesis.author
 
 (if @thesis.status is draft)
-@watermark()
+@watermark
 (end)
 
-@frontmatter frontmatter@
+@frontmatter
 
-@chapter_one chapter_one@
+@chapter_one
 
-@chapter_two chapter_two@
+@chapter_two
 
-@chapter_three chapter_three@
+@chapter_three
 
-@chapter_four chapter_four@
+@chapter_four

@@ -1,55 +1,39 @@
-~ references read as ideas, not page numbers.
-~ define a schema once, name your sources, build an argument map.
+~ citations read as ideas, not page numbers: name each source once, then
+~ cite the idea.
 
-~ 1. define the citation schema
+~ 1. an in-text citation template — the header gives the argument order
 
-#cite: ||author, title, year, publisher, page|| ::author:: (::year::, p. ::page::). _::title::_. ::publisher::. !!
+#cite(author, year)
+::author::, ::year::
+cite#
 
-~ 2. define your sources as named instances of it
+~ 2. sources, defined once
 
-#weil: Simone Weil, Gravity and Grace, 1952, Routledge, !!
-#berger: John Berger, Ways of Seeing, 1972, Penguin, !!
+#weil: @cite(Weil, 1952) !!
+#berger: @cite(Berger, 1972) !!
 
-~ 3. argument map — name the idea, not the page
+~ 3. an argument map — name the idea, not the page
 
-#weil_attention:  @weil p. 42 !!
-#weil_generosity: @weil p. 117 !!
-#berger_looking:  @berger p. 9 !!
+#weil_attention: @weil, p. 42 !!
+#berger_looking: @berger, p. 9 !!
 
-~ 4. write prose. citations are two words long and name ideas.
+~ 4. write prose. a citation is one word that names an idea.
 
-Attention, as @weil_attention argued, is the rarest form of generosity.
-Berger complicates this @berger_looking by insisting that we never look
-at one thing alone.
+Attention is the rarest form of generosity (@weil_attention). Berger
+complicates this (@berger_looking): we never look at one thing alone.
 
-~ when a reference needs no parameters at all, the bare name is enough
+~ a bibliography entry — many parameters read best one per line.
+~ a value runs to the next parameter, so "Berger, J." needs no quotes.
 
-The lamp burned, as @weil knew it would.
-
-
-~ ── bibliography entries — pick the invocation form that reads best ─────────────
-~
-~ for a bibliography (one citation per block, not woven into prose), any of
-~ the param-invocation forms work against the same template. block-form defs
-~ with `||captures||` are the form that binds named arguments at the call.
-
-#ref ||author, title, year, page||
-_::title::_, ::author:: (::year::), p. ::page::
+#ref(author, title, year, publisher)
+::author:: (::year::). _::title::_. ::publisher::.
 ref#
 
-~ form-fill body — most readable when fields are many or values are long
+@ref(
+  author: Weil, S.
+  title: Gravity and Grace
+  year: 1952
+  publisher: Routledge
+)
 
-@ref
-  author: Trinity House
-  title: Lighthouse Engineering — a Practical Guide
-  year: 1981
-  page: 203
-ref@
-
-~ record-arg — names + brace literal, comma-separated
-
-@ref { author - Berger, title - Ways of Seeing, year - 1972, page - 9 }
-
-~ pipes — terse, fits on one line per call
-
-@ref |author Fresnel| |title Mémoire sur un nouveau système| |year 1822| |page 14|
+@ref(author: Berger, J., title: Ways of Seeing, year: 1972, publisher: Penguin)

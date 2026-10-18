@@ -24,6 +24,8 @@ const PENDING = readPending(join(SPEC_DIR, 'pending.txt'));
 const CASES = [
   ...casesFromSpec(join(REPO_ROOT, 'docs', 'spec.md')),
   ...casesFromDir(SPEC_DIR, REPO_ROOT),
+  // Examples carry their target output as `<name>.expected.html`.
+  ...casesFromDir(join(REPO_ROOT, 'examples'), REPO_ROOT),
 ];
 const TMP = mkdtempSync(join(tmpdir(), 'wit-spec-'));
 afterAll(() => rmSync(TMP, { recursive: true, force: true }));
@@ -88,16 +90,33 @@ function compare(kind: 'html' | 'md', got: Built, want: string): string[] {
   return a === b ? [] : [`${kind} differs\n  expected: ${b}\n  actual:   ${a}`];
 }
 
-// Ignore the <article> wrapper, collapse whitespace runs, and drop
-// whitespace between tags. Whitespace inside text still counts, so a
-// glued word ("Weil (1952)is") is a failure.
+// Ignore the <article> wrapper, collapse whitespace runs, drop whitespace
+// between tags and just inside block-level tags (a browser never shows
+// it). Whitespace inside text and between inline elements still counts,
+// so a glued word ("Weil (1952)is") is a failure.
+const BLOCK = 'p|li|dt|dd|td|th|tr|thead|tbody|tfoot|table|caption|ul|ol|dl|' +
+  'blockquote|aside|section|article|header|footer|nav|main|div|figure|figcaption|h[1-6]';
+const AFTER_OPEN = new RegExp(`(<(?:${BLOCK})(?:\\s[^>]*)?>) `, 'g');
+const BEFORE_CLOSE = new RegExp(` (</(?:${BLOCK})>)`, 'g');
+
 function normalizeHtml(s: string): string {
-  return s
+  const body = s
     .replace(/^\s*<article class="wit-doc">/, '')
-    .replace(/<\/article>\s*$/, '')
+    .replace(/<\/article>\s*$/, '');
+  // <pre> content is compared exactly: indentation in code is meaning.
+  return body.split(/(<pre[^>]*>[\s\S]*?<\/pre>)/)
+    .map((part, i) => (i % 2 === 1 ? part : normalizeFlow(part)))
+    .join('')
+    .trim();
+}
+
+function normalizeFlow(s: string): string {
+  return s
     .replace(/\s+/g, ' ')
     .replace(/>\s+</g, '><')
-    .trim();
+    .replace(AFTER_OPEN, '$1')
+    .replace(BEFORE_CLOSE, '$1')
+    .replace(/^ +| +$/g, '');
 }
 
 function normalizeMd(s: string): string {

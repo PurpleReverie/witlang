@@ -1,7 +1,7 @@
 === html (exit 0) ===
 <article class="wit-doc"><aside><p> Draft — do not distribute. </p>
 </aside>
-<p>Corresponding author: Aldous Vane, Dunmore Head Station.</p>
+<p>Corresponding author: Aldous Vane (a.vane@dunmore.org).</p>
 <aside><p> Reviewed and approved for external circulation. </p>
 </aside>
 <table><caption>Operational stations</caption><thead><tr><th>Site</th><th>Status</th></tr>
@@ -15,7 +15,7 @@
 === md (exit 0) ===
 > Draft — do not distribute.
 
-Corresponding author: Aldous Vane, Dunmore Head Station.
+Corresponding author: Aldous Vane (a.vane@dunmore.org).
 
 > Reviewed and approved for external circulation.
 

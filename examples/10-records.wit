@@ -1,32 +1,27 @@
-~ a record is a set of named values wrapped in { }.
-~ keys use the same - delimiter as parameters.
-
-~ multi-line: opening brace on the definition line, body indented,
-~ never a brace stranded alone
+~ a record is a set of named values in { }, written key: value.
+~ a key may contain spaces; the first : ends it.
 
 #keeper: {
-  name - Aldous Vane
-  years at post - 31
-  lamp lit - true
-}
+  name: Aldous Vane
+  years at post: 31
+  lamp lit: true
+} !!
 
 ~ short records fit on one line, comma-separated
 
-#world: { location - Bag End, time - night, storm - true }
+#world: { location: Bag End, time: night, storm: true } !!
 
 ~ records nest
 
 #keeper_detailed: {
-  name - Aldous Vane
-  posted - Dunmore Head
-  history { years - 31, incidents - 2 }
-}
+  name: Aldous Vane
+  posted: Dunmore Head
+  history: { years: 31, incidents: 2 }
+} !!
 
-~ record values can be any literal: strings, numbers, booleans
+~ a record value that contains a comma is quoted
 
-#report: {
-  title - Q3 Operations Review
-  author - Mara Finch
-  quarter - Q3 2024
-  status - final
-}
+#report: { title: "Q3 Operations Review, revised", quarter: Q3 2024 } !!
+
+@keeper.name kept @keeper_detailed.posted for @keeper.years_at_post years, through
+@keeper_detailed.history.incidents incidents. See @report.title.

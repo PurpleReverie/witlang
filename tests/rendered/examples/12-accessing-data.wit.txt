@@ -1,7 +1,8 @@
 === html (exit 0) ===
 <article class="wit-doc"><p>Aldous Vane served for 31 years.</p>
 <p>The first finding was: Attention precedes perception</p>
-<p>31<span class="wit-unresolved">@keeper.years</span> at post31</p>
+<p>Both spellings work: 31 and 31.</p>
+<p>The keeper&#39;s nickname: <span class="wit-unresolved">@keeper.nickname</span>.</p>
 </article>
 
 === md (exit 0) ===
@@ -9,4 +10,6 @@ Aldous Vane served for 31 years.
 
 The first finding was: Attention precedes perception
 
-31@keeper.years at post31
+Both spellings work: 31 and 31.
+
+The keeper's nickname: @keeper.nickname.

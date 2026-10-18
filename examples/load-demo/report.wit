@@ -26,27 +26,27 @@ ul@
 @h2 Downloads by platform h2@
 ~ a real CSV file (data/downloads.csv), read at build time and handed
 ~ straight to a table node — columns come from the header row, no schema.
-@table |rows @downloads|
+@table(rows: @downloads)
 
 ~ the same chart at every size preset — figures centre by default,
-~ and |size| is small / medium / large / full (or a number / percent).
+~ and size is small / medium / large / full (or a number / percent).
 @figure
-  @img |src assets/downloads.svg| |alt Chart, small| |size small|
+  @img(src: assets/downloads.svg, alt: Chart, small, size: small)
   @figcaption size small — 220px figcaption@
 figure@
 
 @figure
-  @img |src assets/downloads.svg| |alt Chart, medium| |size medium|
+  @img(src: assets/downloads.svg, alt: Chart, medium, size: medium)
   @figcaption size medium — 380px figcaption@
 figure@
 
 @figure
-  @img |src assets/downloads.svg| |alt Chart, large| |size large|
+  @img(src: assets/downloads.svg, alt: Chart, large, size: large)
   @figcaption size large — 600px figcaption@
 figure@
 
 @figure
-  @img |src assets/downloads.svg| |alt Chart, full width| |size full|
+  @img(src: assets/downloads.svg, alt: Chart, full width, size: full)
   @figcaption size full — 100% figcaption@
 figure@
 
@@ -55,8 +55,8 @@ figure@
 ~ Lock the chart to a fixed column, let the prose fill the rest — no floats,
 ~ nothing to clear. The image fills its column automatically.
 @row
-  @col |size 260|
-    @img |src assets/downloads.svg| |alt Downloads chart|
+  @col(size: 260)
+    @img(src: assets/downloads.svg, alt: Downloads chart)
   col@
   @col
     macOS leads this cycle, with Linux close behind and Windows growing

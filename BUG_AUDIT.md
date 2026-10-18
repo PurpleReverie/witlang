@@ -691,6 +691,9 @@ name twice? Decide after trying editor auto-close on real writing.
 - **P0-5 A comma inside an unquoted named value silently truncates it.**
   `@img(src: a.png, alt: A ruler, 12 inches long)` → `alt="A ruler"`; the rest
   is dropped. Resolved by the "until the next matching `key:`" rule.
+- **P0-6 Raw-node params don't accept `key: value`.** `@@diagram(engine: graphviz)`
+  silently falls back to mermaid; only the space form `(engine graphviz)` works.
+  Found while rewriting examples/19-diagrams for 0.3.
 - **P0-3 `@hr` only works with a blank line on both sides.** `@hr` alone in a
   paragraph gives `<p><hr></p>`, and `@hr` followed by text on the next line gives
   `E_UNCLOSED_NODE`. Fixed by void core names plus the B9 paragraph split.

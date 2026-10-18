@@ -3,12 +3,12 @@
 reference ../shared/schema.wit
 reference ../shared/sources.wit
 
-+#bibliography: @entry Berger, John (1972). Ways of Seeing. Penguin. entry@
++#bibliography: Berger, John (1972). _Ways of Seeing_. Penguin. !!
 
 #chapter_one
-@chapter |number 1| |title Introduction|
+@chapter(1, Introduction)
 
-@section |title The problem|
+@heading(The problem)
 
 Attention, as @weil_attention argued, is the rarest form of
 generosity — and the easiest to mistake for something else. We
@@ -24,7 +24,7 @@ is _labour_ — and that the failure to recognize it as such has
 moral consequence. To attend is to expend; the expenditure is
 asymmetric; the asymmetry is political.
 
-@section |title The argument|
+@heading(The argument)
 
 I proceed in three steps. Chapter 2 develops the labour reading,
 drawing on @arendt_labour. Chapter 3 examines the asymmetry of

@@ -1,14 +1,14 @@
 ~ frontmatter — abstract + acknowledgements + first bibliography entry.
-~ Exposes #frontmatter as a block-shape node so master.wit can render it
-~ by calling @frontmatter().
+~ Exposes #frontmatter as a block definition; master.wit uses it as
+~ @frontmatter.
 
 reference ../shared/schema.wit
 reference ../shared/sources.wit
 
-+#bibliography: @entry Weil, Simone (1952). Gravity and Grace. Routledge. entry@
++#bibliography: Weil, Simone (1952). _Gravity and Grace_. Routledge. !!
 
 #frontmatter
-@section |title Abstract|
+@heading(Abstract)
 
 This thesis argues that attention is not a passive cognitive state
 but a moral practice — a sustained orientation of the self toward
@@ -19,7 +19,7 @@ precondition for political action. The argument unfolds across
 three substantive chapters; each closes with the same refrain:
 the lamp burns only as long as someone tends it.
 
-@section |title Acknowledgements|
+@heading(Acknowledgements)
 
 To the keeper of the lamp, who taught me that to look at something
 for long enough is to be changed by it. To my supervisor, whose

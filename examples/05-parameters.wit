@@ -1,143 +1,54 @@
-~ parameters: five syntaxes that all bind named values into a node use.
-~ pick the one that reads best where you stand. mixing inside one call
-~ is an error — the form you open with is the form that closes.
+~ parameters go in parens attached to the name: @name(key: value, …).
+~ it is the only parameter syntax.
 
+~ ── named ────────────────────────────────────────────────────────────────
 
-~ ── the five invocation forms (all equivalent) ──────────────────────────────────
-~
-~   pipes                  @figure |mood calm|
-~   parens, space-style    @img(mood calm)
-~   parens, colon-style    @img(mood: calm)
-~   record-arg             @img { mood - calm }
-~   form-fill body         @figure
-~                            mood: calm
-~                          figure@
-~   colon scatter          @figure mood:calm figure@     (single-line body only)
-~
-~ the body forms (pipes, form-fill, scatter) are shown here on @figure and
-~ the self-closing forms (parens, record-arg) on @img — a given node name is
-~ only ever opened one way within a document.
-~
-~ inside pipes / parens / record-args, value shapes are the same:
-~
-~   |value|               positional — single word, no !
-~   |key value|           named — first word is key, rest is value
-~   |key - value|         named — hyphen when the key itself is multi-word
-~   |flag!|               boolean — trailing ! marks presence
-~   |multi word flag!|    boolean — trailing ! works for any length
+@img(src: lamp.png, alt: The second-order Fresnel lens)
 
+~ a value runs until the next parameter of the node, so commas and colons
+~ inside a value need no quoting.
 
-~ ── positional ──────────────────────────────────────────────────────────────────
+@img(src: lamp.png, alt: Note: the lens, polished, at dusk)
 
-@figure
-|lamp.png|
-|caption The second-order Fresnel lens|
-figure@
+~ ── across lines — one parameter per line, commas optional ───────────────
 
-
-~ ── named ───────────────────────────────────────────────────────────────────────
-
-~ first word is key, rest is value — no hyphen needed for single-word keys
-
-@figure |mood calm| |location harbour|
-The harbour was still.
-figure@
-
-~ hyphen escape for multi-word keys
-
-@figure |background colour - dark slate|
-The lantern room was unlit.
-figure@
-
-
-~ ── flags ───────────────────────────────────────────────────────────────────────
-
-~ trailing ! — unambiguous regardless of word count.
-~ these all read as booleans: |dark mode!|  |published!|  |allow line breaks!|
-~ a mid-value ! is just punctuation — in |caption Wow! What a lens| only a
-~ final ! before | would have counted.
-
-@figure
-|full width!|
-|lamp.png|
-|caption The second-order Fresnel lens|
-figure@
-
-
-~ ── parens — self-closing, params at the open ───────────────────────────────────
-~
-~ parens always mean no body. comma-separated. same value-shapes apply inside.
-
-@img(src lamp.png, caption The second-order Fresnel lens, full width!)
-@img(tone good, verified!)
-@img(draft!, label Do not distribute)
-
-
-~ ── pipes scatter, last one wins ────────────────────────────────────────────────
-
-@figure
-|mood calm|
-The harbour was still.
-|mood tense|
-Then the bell began to ring.
-figure@
-
-
-~ ── parens, colon-style ─────────────────────────────────────────────────────────
-~
-~ inside parens, `:` is interchangeable with space as the key/value separator.
-~ pick whichever reads better — colons help when a value also contains spaces.
-
-@img(src: lamp.png, caption: The second-order Fresnel lens)
-@img(tone: good, verified!)
-
-
-~ ── record-arg — named params in brace form ─────────────────────────────────────
-~
-~ a record literal directly after the handle becomes the call's named arguments.
-~ self-closing: the matching `}` ends the call. no `name@` close, no body after.
-~ field name → capture name. great for citation-style calls in prose.
-
-@img { src - lamp.png, caption - The second-order Fresnel lens }
-
-~ across lines when the list is long
-
-@img {
-  src - lamp.png
-  caption - The second-order Fresnel lens
-  alt - A polished Fresnel lens reflecting an evening sky
-}
-
-~ colons work as the field separator inside record-args too
-
-@img { src: lamp.png, caption: The second-order Fresnel lens }
-
-
-~ ── form-fill body — one param per line ─────────────────────────────────────────
-~
-~ when the body's first line looks like `key: value`, the whole body is read as
-~ named params. the most prose-readable form for many params with long values.
-
-@figure
+@img(
   src: lamp.png
-  caption: The second-order Fresnel lens
   alt: A polished Fresnel lens reflecting an evening sky
-figure@
+)
 
-~ values can run across multiple lines if continuation lines indent deeper
+~ ── parameters and a body ─────────────────────────────────────────────────
+~ parameters live on the opening tag; the body is always content.
 
-@figure
-  src: lamp.png
-  caption:
-    The second-order Fresnel lens, installed at Dunmore Head
-    in 1857 and never replaced.
-figure@
+Read the @a(href: https://en.wikipedia.org/wiki/Fresnel_lens) history of the lens a@ first.
 
+~ ── positional — a definition header gives the order ─────────────────────
 
-~ ── colon scatter (single-line body) ────────────────────────────────────────────
-~
-~ on a one-line body, `key:value` pairs sit beside prose words. values run
-~ up to the next whitespace; quote multi-word values with "...". handy for
-~ inline calls where a full form-fill body would feel heavy.
+#lens(maker, year)
+@em ::maker:: em@, ::year::
+lens#
 
-The lamp, @figure src:lamp caption:"Second-order Fresnel" figure@, still works.
+The first lens: @lens(Augustin Fresnel, 1822). By name: @lens(maker: Augustin Fresnel, year: 1822).
+
+~ ── flags are true or false ───────────────────────────────────────────────
+
+#station(name, lit)
+::name::(if ::lit::) (lit)(end)
+station#
+
+@station(name: Dunmore Head, lit: true) and @station(name: Ines Rock, lit: false).
+
+~ ── long bodies — a value-block use closes with !! ────────────────────────
+
+#card(title)
+@section
+@h3 ::title:: h3@
+::body::
+section@
+card#
+
+@card(title: The harbour):
+The harbour was still.
+
+Then the bell began to ring.
+!!

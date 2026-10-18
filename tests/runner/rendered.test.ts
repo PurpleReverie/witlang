@@ -19,6 +19,7 @@ import { describe, expect, it } from 'vitest';
 
 import { runBuild } from '../../packages/cli/src/cmd-build.js';
 import { readFlags, writeSnapshot } from './snapshot.js';
+import { readPending } from './spec-cases.js';
 
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const SNAPSHOT_ROOT = join(REPO_ROOT, 'tests', 'rendered');
@@ -31,9 +32,24 @@ const SOURCE_DIRS = [
 ];
 
 const FLAGS = readFlags(process.env);
-const SOURCES = SOURCE_DIRS.flatMap((d) => listWit(join(REPO_ROOT, d)))
+// A source rewritten to syntax that isn't implemented yet is pending in the
+// spec suite; snapshotting its current (error) output would pin the wrong
+// thing, so it is skipped here until its pending line is removed.
+const PENDING = readPending(join(REPO_ROOT, 'tests', 'spec', 'pending.txt'));
+const ALL_SOURCES = SOURCE_DIRS.flatMap((d) => listWit(join(REPO_ROOT, d)))
   .map((abs) => relative(REPO_ROOT, abs))
   .sort();
+const SOURCES = ALL_SOURCES.filter((rel) => !isPending(rel));
+
+// A pending multi-file case (`…/master`, `…/main`, or a folder id) covers
+// every file in its folder: chapters and shared files are its inputs.
+function isPending(rel: string): boolean {
+  const id = rel.replace(/\.wit$/, '');
+  return PENDING.has(id) || [...PENDING].some((p) => {
+    const folder = /\/(master|main)$/.test(p) ? dirname(p) : p;
+    return rel.startsWith(folder + '/');
+  });
+}
 
 describe('rendered-output snapshots', () => {
   it('discovers the corpus', () => {
@@ -47,7 +63,7 @@ describe('rendered-output snapshots', () => {
   it('has no snapshot without a source', () => {
     const orphans = listFiles(SNAPSHOT_ROOT, '.txt')
       .map((abs) => relative(SNAPSHOT_ROOT, abs).replace(/\.txt$/, ''))
-      .filter((rel) => !SOURCES.includes(rel));
+      .filter((rel) => !ALL_SOURCES.includes(rel));
     if (FLAGS.update) orphans.forEach((rel) => rmSync(snapshotPath(rel)));
     else expect(orphans, 'run with WIT_SNAPSHOT_UPDATE=1 to prune').toEqual([]);
   });

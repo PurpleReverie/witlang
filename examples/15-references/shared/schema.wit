@@ -1,25 +1,26 @@
 ~ shared/schema.wit — vocabulary definitions, available to every file
 ~ that references this one.
 
-~ a chapter wrapper: the header renders from captures, the prose
-~ flows through the ... body slot.
+~ a chapter wrapper: the heading renders from the parameters, the prose
+~ flows into ::body::.
 
-#chapter ||number, title||
+#chapter(number, title)
 @h2 ::number:: — ::title:: h2@
-...
+::body::
 chapter#
 
-~ an epigraph: body flows through ..., the source is attributed below.
+~ an epigraph: the body flows into ::body::, the source is attributed below.
 
-#epigraph ||source||
+#epigraph(source)
 @blockquote
-...
+::body::
+
 — ::source::
 blockquote@
 epigraph#
 
 ~ a citation template, so every source renders in one consistent style.
 
-#cite ||author, title, year, publisher||
+#cite(author, title, year, publisher)
 ::author:: (::year::). _::title::_. ::publisher::.
 cite#
